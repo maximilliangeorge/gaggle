@@ -1,0 +1,61 @@
+# Decision Graph
+
+A graph of reasoning that lets a person and their agents store, backtrack through and explore different directions of thought without earlier or parallel directions leaking into the current one.
+
+## Language
+
+**Node**:
+One unit in the graph: a one-line statement, an optional longer body and a list of references.
+_Avoid_: Commit, entry, record
+
+**Statement**:
+The one-line text every node carries, such as "price under €30". It is required, and each node has exactly one.
+_Avoid_: Message, claim, title
+
+**Chore**:
+A node marked as tidy-up only, such as "fix typo". It is left out of merge lists and out of the context.
+_Avoid_: Hygiene commit, minor edit
+
+**Path**:
+A node's ancestry, from the root down to that node.
+_Avoid_: History, lineage, trail
+
+**Branch**:
+A named pointer to a node.
+_Avoid_: Thesis, direction, track
+
+**Head**:
+The node the current session works from.
+_Avoid_: Current node, cursor
+
+**Reference**:
+A pointer from a node to a file as it was when the node was made, or to an external resource.
+_Avoid_: Attachment, link
+
+**Store**:
+The plain files that hold one project's graph.
+_Avoid_: Repository, database
+
+**Working document**:
+A file inside the store's folder that is edited in place and has its own content on each branch.
+_Avoid_: Doc, note, attachment
+
+**Bake**:
+A prose summary of the context, kept as a working document and written by an agent through the bake skill. Each paragraph cites the nodes it rests on.
+_Avoid_: Digest, snapshot, cache
+
+**Drift**:
+The state of a reference whose target has changed since the node was made.
+_Avoid_: Stale link, rot
+
+**Context**:
+What an agent works from in a session, put together with gaggle's commands. The starting point is the nodes on the head's path, in order, minus superseded nodes and chores, plus any nodes named explicitly from other branches.
+_Avoid_: Prompt, memory
+
+**Supersede**:
+To mark an earlier node as replaced by a new one. It is set when the new node is made, and the replaced node then drops out of the context.
+_Avoid_: Override, retract, delete
+
+**Merge**:
+Joining two branches by hand. The merger writes the combined documents and settles the statements from both sides, then commits a node with two parents.
+_Avoid_: Combine, reconcile
