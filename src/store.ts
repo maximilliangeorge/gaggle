@@ -104,6 +104,25 @@ export class Store {
     return existsSync(join(this.objectsDir, id));
   }
 
+  // Takes in a graph's files (as laid out in the store: nodes/<id>,
+  // objects/<id>, branches/<name>). Nodes and objects whose content does not
+  // match their name are skipped. Branch pointers are returned, not applied.
+  importFiles(files: Map<string, Uint8Array>): { newNodes: string[]; branches: Map<string, string> } {
+    const newNodes: string[] = [];
+    const branches = new Map<string, string>();
+    for (const [path, data] of files) {
+      const slash = path.indexOf("/");
+      const dir = path.slice(0, slash);
+      const name = path.slice(slash + 1);
+      if (dir === "objects" && sha256(data) === name) this.putObject(data);
+      else if (dir === "nodes" && sha256(data) === name && !this.hasNode(name)) {
+        this.putNode(Buffer.from(data).toString("utf8"));
+        newNodes.push(name);
+      } else if (dir === "branches") branches.set(name, Buffer.from(data).toString("utf8").trim());
+    }
+    return { newNodes, branches };
+  }
+
   // Branches -----------------------------------------------------------------
 
   branchNames(): string[] {

@@ -1,6 +1,6 @@
 ---
 name: gaggle
-description: Record and read reasoning in a gaggle graph. Use when a project has a `.gaggle/` folder or a gaggle graph, when starting a session that should build on earlier sessions' decisions, when a decision is made, revised or abandoned, or when asked to branch, backtrack or compare directions of thinking.
+description: Record and read reasoning in a gaggle graph. Use when a project has a `.gaggle/` folder or a gaggle graph, when starting a session that should build on earlier sessions' decisions, when a decision is made, revised or abandoned, or when asked to branch, backtrack or compare branches.
 ---
 
 # gaggle
@@ -19,16 +19,16 @@ Done when you can name the head and the statements your task rests on.
 
 Every command looks only at the head's path. Reach wider on purpose:
 
-- `gaggle context <branch>` or `--all` for another direction or everything.
+- `gaggle context <branch>` or `--all` for another branch or the whole graph.
 - `gaggle context --with <node>` to borrow one node from elsewhere.
 - `gaggle grep <text>`, `gaggle log --label <l> --author <a> --since <node>`, `gaggle show <node>…` for lookups.
-- `gaggle diff <a> <b>` to compare two directions; `gaggle refs <file>` for the decisions resting on a file.
+- `gaggle diff <a> <b>` to compare two branches; `gaggle refs <file>` for the decisions resting on a file.
 
 Whether to open the files behind references is your call; a reference printed with `[drifted → …]` points at a file that has changed since.
 
 ## Recording
 
-> **Open policy (Q95):** whether to ask the person before each commit is not decided yet. Until it is, ask when the person is present and the statement records a decision they have not stated themselves; commit freely when working unattended.
+> **Placeholder, open question Q95:** whether to ask the person before each commit is not decided. This skill sets no rule yet; follow the person's or the project's instructions on it.
 
 Commit after each step of reasoning, not at the end of the session. One node, one statement:
 
@@ -59,11 +59,11 @@ Set the author to describe the situation, through `GAGGLE_AUTHOR` or `--author`:
 
 ## Branching and backtracking
 
-- New direction from here: `gaggle branch <name>` (the worktree moves onto it).
+- New branch from here: `gaggle branch <name>` (the worktree moves onto it).
 - Back to an earlier point: `gaggle checkout <node>`, then `gaggle branch <name>`.
-- Switch direction: `gaggle checkout <branch>`. Commit or discard document edits first; checkout refuses while documents have unsaved changes.
+- Switch branch: `gaggle checkout <branch>`. Commit or discard document edits first; checkout refuses while documents have unsaved changes.
 - Adopt one idea from another branch: `gaggle cherry-pick <node>`. It copies the statement, body and references, not document edits.
-- Bring two directions together: the **merge** skill.
+- Join two branches: the **merge** skill.
 
 Nothing is deleted: `gaggle branch -d` removes only the pointer.
 

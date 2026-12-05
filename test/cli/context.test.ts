@@ -111,7 +111,7 @@ test("cherry-pick copies a node from another branch and says when document edits
   p.commit("root");
   p.ok(["branch", "other"]);
   p.doc("o.md", "from other\n");
-  const src = p.commit("Good idea from other", "--body", "Details.", "--ref", "README.md");
+  const src = p.commit("Good idea from other", "--body", "Details.", "--ref", "README.md", "--label", "theirs");
   p.ok(["checkout", "main"]);
   const out = p.ok(["cherry-pick", src]);
   expect(out.from).toBe(src);
@@ -120,5 +120,7 @@ test("cherry-pick copies a node from another branch and says when document edits
   expect(p.exists(".gaggle/files/o.md")).toBe(false);
   const copy = p.ok(["show", out.node.id]).nodes[0];
   expect([copy.statement, copy.body, copy.from, copy.refs[0].target]).toEqual(["Good idea from other", "Details.", src, "README.md"]);
+  // Only the statement, body and references travel.
+  expect(copy.labels).toEqual([]);
   expect(statements(p.ok(["context", "--brief"]))).toEqual(["root", "Good idea from other"]);
 });

@@ -32,6 +32,9 @@ test("the second agent committing on the same branch keeps its node off the bran
   const { p, q, root } = twoWorktrees();
   q.ok(["status"]); // join on main at root
   const first = p.commit("First agent");
+  // Status warns that the branch moved on under this worktree.
+  expect(q.ok(["status"]).branchTip).toBe(first);
+  expect(q.ok(["status"], { text: true })).toContain(`main has moved on to ${first}`);
   const out = q.ok(["commit", "-m", "Second agent"]);
   expect(out.onBranch).toBe(false);
   expect(out.branch).toBe(null);

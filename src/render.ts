@@ -109,6 +109,9 @@ export function renderText(r: Result): string {
       const lines: string[] = [];
       const at = r.head ? `at ${r.head.id}: ${r.head.statement}` : "with no nodes yet";
       lines.push(r.branch ? `On branch ${r.branch} ${at}` : `Head detached ${at}`);
+      if (r.branchTip) {
+        lines.push(`${r.branch} has moved on to ${r.branchTip} since this worktree's head; gaggle checkout ${r.branch} to follow it (commit document edits first)`);
+      }
       if (r.merge) lines.push(`Merging ${r.merge.theirs}: ${r.merge.toSettle.length} statements to keep or supersede (${r.merge.toSettle.join(" ")})`);
       if (r.documents.length) lines.push("Changed working documents:", ...docChanges(r.documents));
       else lines.push("Working documents: no changes");

@@ -28,7 +28,6 @@ function gitOk(cwd: string, args: string[], stdin?: string | Uint8Array): string
 }
 
 export class GitKind implements ProjectKind {
-  readonly name = "git";
   readonly storeDir: string;
   readonly worktreeDir: string;
   private commonDir: string;
@@ -126,10 +125,10 @@ export class GitKind implements ProjectKind {
   // Returns false when the remote has no graph.
   private fetch(remote: string): boolean {
     const ls = git(this.root, ["ls-remote", remote, GRAPH_REF]);
-    if (ls.code !== 0) throw new Refusal(`could not reach remote ${remote}: ${ls.err.trim()}`);
+    if (ls.code !== 0) throw new Refusal(`could not reach remote ${remote}: ${ls.err.trim()}`, "git remote -v (check the remote and your access)");
     if (ls.out.trim() === "") return false;
     const r = git(this.root, ["fetch", "-q", "--no-tags", remote, `+${GRAPH_REF}:${this.trackingRef(remote)}`]);
-    if (r.code !== 0) throw new Refusal(`could not fetch the graph from ${remote}: ${r.err.trim()}`);
+    if (r.code !== 0) throw new Refusal(`could not fetch the graph from ${remote}: ${r.err.trim()}`, `git fetch ${remote} (to see the full error)`);
     return true;
   }
 

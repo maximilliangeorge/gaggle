@@ -94,7 +94,7 @@ export class App {
     const root = real(this.kind.root);
     const abs = isAbsolute(input) ? input : resolve(real(this.cwd), input);
     const rel = relative(root, real(abs));
-    if (rel.startsWith("..") || isAbsolute(rel)) refuse(`${input} is outside the project`);
+    if (rel.startsWith("..") || isAbsolute(rel)) refuse(`${input} is outside the project`, "reference a file inside the project, or a URL");
     return rel.split(sep).join("/");
   }
 

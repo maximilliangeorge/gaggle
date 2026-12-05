@@ -16,7 +16,6 @@ export type DriftInfo = { to: string; added: number | null; removed: number | nu
 export type GraphFiles = Map<string, Uint8Array>;
 
 export interface ProjectKind {
-  readonly name: string;
   // The root of the current worktree (or folder).
   readonly root: string;
   // Where the graph lives: shared by every worktree of the project.

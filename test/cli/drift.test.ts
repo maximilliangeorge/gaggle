@@ -44,6 +44,10 @@ test("a later node referencing the file at its new version settles the drift", (
   expect(p.ok(["drift"]).drifted).toHaveLength(1);
   p.commit("a.ts still does what we said", "--chore", "--ref", "src/a.ts");
   expect(p.ok(["drift"]).drifted).toEqual([]);
+  // Every command that prints the old reference agrees it is settled.
+  expect(p.ok(["context"]).nodes[0].refs[0].drift).toBeUndefined();
+  expect(p.ok(["show", node]).nodes[0].refs[0].drift).toBeUndefined();
+  expect(p.ok(["refs", "src/a.ts"]).nodes.map((n: any) => n.refs[0].drift)).toEqual([undefined, undefined]);
   // A superseding node settles it too, and drops the old one.
   p.write("src/a.ts", "changed again\n");
   p.codeCommit();

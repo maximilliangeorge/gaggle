@@ -198,7 +198,7 @@ export class Graph {
   resolveNode(prefix: string): string {
     const p = prefix.toLowerCase();
     if (!/^[0-9a-f]+$/.test(p)) refuse(`no node or branch named ${prefix}`, "gaggle branch");
-    if (p.length < MIN_PREFIX) refuse(`node IDs need at least ${MIN_PREFIX} characters: ${prefix}`);
+    if (p.length < MIN_PREFIX) refuse(`node IDs need at least ${MIN_PREFIX} characters: ${prefix}`, "gaggle log --all (to see the IDs)");
     const matches = this.allIds().filter((id) => id.startsWith(p));
     if (matches.length === 0) refuse(`no node or branch named ${prefix}`, "gaggle log --all");
     if (matches.length > 1) {

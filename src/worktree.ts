@@ -12,7 +12,7 @@ export type MergeState = {
   theirs: string;
   theirsName: string;
   base?: string;
-  // Statements that must be kept or superseded before the merge commit.
+  // Statements that must be kept or superseded before the merge node is made.
   toSettle: string[];
 };
 

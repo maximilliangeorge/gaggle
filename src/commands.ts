@@ -3,7 +3,6 @@ import { App } from "./app";
 import { Refusal, refuse } from "./errors";
 import { Graph, isUrl, type DocList, type Node, type Ref } from "./graph";
 import type { GraphFiles } from "./kind/types";
-import { sha256 } from "./store";
 import type { DocChange } from "./worktree";
 
 // Views: what commands hand to the renderer --------------------------------
@@ -34,18 +33,42 @@ export type NodeView = {
   documents?: string[];
 };
 
-function refView(app: App, r: Ref, withDrift: boolean): RefView {
+// References settled by a later node on these nodes' path: one that references
+// the same file at another version. Keys are `<node id> <target>`.
+function settledRefs(nodes: Node[]): Set<string> {
+  const settled = new Set<string>();
+  const latest = new Map<string, string>(); // target → pin of the latest reference so far
+  for (let i = nodes.length - 1; i >= 0; i--) {
+    const n = nodes[i]!;
+    for (const r of n.refs) {
+      if (r.pin === undefined) continue;
+      const later = latest.get(r.target);
+      if (later !== undefined && later !== r.pin) settled.add(`${n.id} ${r.target}`);
+    }
+    for (const r of n.refs) if (r.pin !== undefined && !latest.has(r.target)) latest.set(r.target, r.pin);
+  }
+  return settled;
+}
+
+function refView(app: App, n: Node, r: Ref, settled: Set<string>): RefView {
   if (r.pin === undefined) return { target: r.target, url: true };
   const v: RefView = { target: r.target, pin: r.pin };
   if (r.dirty) v.dirty = true;
-  if (withDrift) {
+  if (!settled.has(`${n.id} ${r.target}`)) {
     const d = app.drift(r.target, r.pin);
     if (d) v.drift = d;
   }
   return v;
 }
 
-type ViewOpts = { body?: boolean; refs?: boolean; supersededBy?: Map<string, string>; documents?: boolean };
+type ViewOpts = {
+  body?: boolean;
+  refs?: boolean;
+  supersededBy?: Map<string, string>;
+  documents?: boolean;
+  // References that a later node has settled; they print without drift.
+  settled?: Set<string>;
+};
 
 function view(app: App, n: Node, o: ViewOpts = {}): NodeView {
   const g = app.graph;
@@ -66,7 +89,7 @@ function view(app: App, n: Node, o: ViewOpts = {}): NodeView {
   if (by) v.supersededBy = g.short(by);
   if (n.from) v.from = g.short(n.from);
   if (n.code) v.code = n.code;
-  if (o.refs !== false) v.refs = n.refs.map((r) => refView(app, r, true));
+  if (o.refs !== false) v.refs = n.refs.map((r) => refView(app, n, r, o.settled ?? new Set()));
   if (o.documents) v.documents = [...g.docList(n).keys()];
   return v;
 }
@@ -88,42 +111,36 @@ export type ImportSummary = {
 function importGraph(app: App, remote: string, files: GraphFiles): ImportSummary {
   const { store } = app;
   const known = new Set(store.nodeIds());
-  let newNodes = 0;
-  for (const [path, data] of files) {
-    const [dir, name] = [path.slice(0, path.indexOf("/")), path.slice(path.indexOf("/") + 1)];
-    if (dir === "objects" && sha256(data) === name) store.putObject(data);
-  }
-  for (const [path, data] of files) {
-    const name = path.slice(path.indexOf("/") + 1);
-    if (path.startsWith("nodes/") && sha256(data) === name && !known.has(name)) {
-      store.putNode(Buffer.from(data).toString("utf8"));
-      newNodes++;
-    }
-  }
-  const s: ImportSummary = { remote, newNodes, created: [], fastForwarded: [], keptLocal: [], diverged: [], notRecreated: [] };
+  const { newNodes, branches } = store.importFiles(files);
+  const summary: ImportSummary = {
+    remote,
+    newNodes: newNodes.length,
+    created: [],
+    fastForwarded: [],
+    keptLocal: [],
+    diverged: [],
+    notRecreated: [],
+  };
   // A fresh graph, so the new nodes are seen.
-  const g2 = new Graph(store);
-  for (const [path, data] of files) {
-    if (!path.startsWith("branches/")) continue;
-    const name = path.slice("branches/".length);
-    const tip = Buffer.from(data).toString("utf8").trim();
+  const graph = new Graph(store);
+  for (const [name, tip] of branches) {
     if (tip !== "" && !store.hasNode(tip)) continue;
     const local = store.getBranch(name);
     if (local === undefined) {
       // A branch whose tip this graph already had was most likely deleted here.
-      if (tip !== "" && known.has(tip)) s.notRecreated.push(name);
-      else if (store.casBranch(name, undefined, tip)) s.created.push(name);
+      if (tip !== "" && known.has(tip)) summary.notRecreated.push(name);
+      else if (store.casBranch(name, undefined, tip)) summary.created.push(name);
     } else if (local === tip || tip === "") {
       continue;
-    } else if (local === "" || g2.ancestors(tip).has(local)) {
-      if (store.casBranch(name, local, tip)) s.fastForwarded.push(name);
-    } else if (g2.ancestors(local).has(tip)) {
-      s.keptLocal.push(name);
+    } else if (local === "" || graph.ancestors(tip).has(local)) {
+      if (store.casBranch(name, local, tip)) summary.fastForwarded.push(name);
+    } else if (graph.ancestors(local).has(tip)) {
+      summary.keptLocal.push(name);
     } else {
-      s.diverged.push({ name, local: g2.short(local), remote: g2.short(tip) });
+      summary.diverged.push({ name, local: graph.short(local), remote: graph.short(tip) });
     }
   }
-  return s;
+  return summary;
 }
 
 export async function init(cwd: string, env: Record<string, string | undefined>, o: { empty?: boolean }, ask: Ask | null) {
@@ -203,9 +220,13 @@ export function status(app: App) {
   const merge = app.wt.mergeState();
   const pushed = app.kind.pushedNodeIds();
   const all = app.store.nodeIds();
+  const branch = app.wt.branch();
+  const tip = branch ? app.store.getBranch(branch) || undefined : undefined;
   return {
     type: "status" as const,
-    branch: app.wt.branch() ?? null,
+    branch: branch ?? null,
+    // Set when the branch has moved on under this worktree (another worktree or a pull).
+    branchTip: tip && tip !== head?.id ? app.graph.short(tip) : null,
     head: head ? view(app, head, { body: false, refs: false, supersededBy: sup }) : null,
     documents: app.wt.changes(app.headDocs()),
     code: app.kind.code(),
@@ -238,7 +259,7 @@ function checkStatement(s: string | undefined): string {
 }
 
 function oneLine(flag: string, value: string): string {
-  if (value.includes("\n")) refuse(`${flag} must be one line`);
+  if (value.includes("\n")) refuse(`${flag} must be one line`, "put longer text in --body");
   return value.trim();
 }
 
@@ -294,7 +315,7 @@ function resolveRefs(app: App, inputs: string[], warnings: string[]): Ref[] {
   return inputs.map((input) => {
     if (isUrl(input)) return { target: input };
     const path = app.projectPath(input);
-    if (!app.fileExists(path)) refuse(`no such file: ${input}`);
+    if (!app.fileExists(path)) refuse(`no such file: ${input}`, "check the path, relative to the current folder");
     const pin = app.kind.pin(path);
     if (pin.dirty) {
       warnings.push(`${path} has uncommitted changes: the reference is pinned to ${pin.pin.slice(0, 7)} and marked dirty`);
@@ -328,13 +349,13 @@ export function commit(app: App, o: CommitOpts) {
     if (open.length > 0 && !o["keep-rest"]) {
       const list = open.map((id) => `${app.graph.short(id)} "${app.graph.node(id).statement}"`).join("; ");
       throw new Refusal(
-        `the merge commit must keep or supersede every listed statement; still open: ${list}`,
+        `the merge node must keep or supersede every listed statement; still open: ${list}`,
         `add --keep <node> or --supersedes <node> for each, or --keep-rest to keep all the others`,
       );
     }
     extraParents.push(merge.theirs);
   } else if (o.keep?.length || o["keep-rest"]) {
-    refuse("--keep and --keep-rest only apply to a merge commit", "gaggle merge <branch>");
+    refuse("--keep and --keep-rest only apply while merging", "gaggle merge <branch>");
   }
   const refs = resolveRefs(app, o.ref ?? [], warnings);
   const r = makeNode(
@@ -378,7 +399,7 @@ export function cherryPick(app: App, target: string) {
   }
   const r = makeNode(
     app,
-    { statement: src.statement, body: src.body, refs: src.refs, supersedes: [], chore: src.chore, labels: src.labels, from: src.id },
+    { statement: src.statement, body: src.body, refs: src.refs, supersedes: [], chore: false, labels: [], from: src.id },
     "head",
   );
   return {
@@ -406,7 +427,7 @@ function checkBranchName(name: string): void {
     name.endsWith(".lock") ||
     name.includes(".tmp-")
   ) {
-    refuse(`${JSON.stringify(name)} is not a valid branch name`);
+    refuse(`${JSON.stringify(name)} is not a valid branch name`, "use letters, digits, - _ . and / (no spaces)");
   }
 }
 
@@ -431,7 +452,7 @@ export function branchCreate(app: App, name: string, at: string | undefined) {
   if (app.store.hasBranch(name)) refuse(`branch ${name} already exists`, `gaggle checkout ${name}`);
   const head = app.wt.head();
   const id = at ? app.graph.resolve(at).id : head;
-  if (!app.store.casBranch(name, undefined, id ?? "")) refuse(`branch ${name} already exists`);
+  if (!app.store.casBranch(name, undefined, id ?? "")) refuse(`branch ${name} already exists`, `gaggle checkout ${name}`);
   // A branch made at the head takes the head along, so the next commit lands on it.
   const switched = id === head && !app.wt.mergeState();
   if (switched) app.wt.setHead(head, name);
@@ -450,8 +471,9 @@ export function branchRename(app: App, from: string, to: string) {
   checkBranchName(to);
   const tip = app.store.getBranch(from);
   if (tip === undefined) refuse(`no branch named ${from}`, "gaggle branch");
-  if (app.store.hasBranch(to)) refuse(`branch ${to} already exists`);
-  if (!app.store.casBranch(to, undefined, tip)) refuse(`branch ${to} already exists`);
+  if (app.store.hasBranch(to) || !app.store.casBranch(to, undefined, tip)) {
+    refuse(`branch ${to} already exists`, "pick another name, or gaggle branch -d " + to);
+  }
   app.store.deleteBranch(from);
   if (app.wt.branch() === from) app.wt.setHead(app.wt.head(), to);
   return { type: "branch-rename" as const, from, to };
@@ -487,7 +509,7 @@ export function merge(app: App, target: string | undefined, o: { abort?: boolean
   const { graph, wt } = app;
   if (o.abort) {
     const state = wt.mergeState();
-    if (!state) refuse("no merge in progress");
+    if (!state) refuse("no merge in progress", "gaggle status");
     wt.endMerge();
     wt.swap(app.headDocs());
     return { type: "merge-abort" as const, theirs: state.theirsName };
@@ -561,7 +583,8 @@ export function context(app: App, target: string | undefined, o: ScopeOpts & { b
     if (expandFrom === -1) expandFrom = ctx.length;
   }
   const full = (i: number) => !o.brief && i >= expandFrom;
-  const views = ctx.map((n, i) => view(app, n, { body: full(i), refs: full(i) }));
+  const settled = settledRefs(nodes);
+  const views = ctx.map((n, i) => view(app, n, { body: full(i), refs: full(i), settled }));
   const seen = new Set(ctx.map((n) => n.id));
   const extra = (o.with ?? [])
     .map((w) => app.graph.node(app.graph.resolve(w).id))
@@ -603,9 +626,10 @@ export function show(app: App, targets: string[]) {
     targets = [h];
   }
   const sup = app.graph.supersededBy(app.graph.all());
+  const settled = settledRefs(app.graph.path(app.wt.head()));
   return {
     type: "show" as const,
-    nodes: targets.map((t) => view(app, app.graph.node(app.graph.resolve(t).id), { supersededBy: sup, documents: true })),
+    nodes: targets.map((t) => view(app, app.graph.node(app.graph.resolve(t).id), { supersededBy: sup, documents: true, settled })),
   };
 }
 
@@ -629,7 +653,7 @@ export function grep(app: App, text: string | undefined, target: string | undefi
 export function diff(app: App, a: string | undefined, b: string | undefined) {
   if (!a) refuse("name two branches or nodes", "gaggle diff <a> <b>");
   const ra = app.graph.resolve(a);
-  const rb = b ? app.graph.resolve(b) : { id: app.wt.head() ?? refuse("there are no nodes yet"), branch: app.wt.branch() };
+  const rb = b ? app.graph.resolve(b) : { id: app.wt.head() ?? refuse("there are no nodes yet", `gaggle commit -m "<statement>"`), branch: app.wt.branch() };
   const nameA = ra.branch ?? app.graph.short(ra.id);
   const nameB = rb.branch ?? app.graph.short(rb.id);
   return {
@@ -645,12 +669,13 @@ export function refs(app: App, file: string | undefined, target: string | undefi
   const { nodes, label } = app.scope(target, o.all);
   const sup = app.graph.supersededBy(nodes);
   const hits = nodes.filter((n) => n.refs.some((r) => r.target === wanted));
+  const settled = settledRefs(nodes);
   return {
     type: "refs" as const,
     scope: label,
     target: wanted,
     nodes: hits.map((n) => {
-      const v = view(app, n, { body: false, supersededBy: sup });
+      const v = view(app, n, { body: false, supersededBy: sup, settled });
       v.refs = v.refs.filter((r) => r.target === wanted);
       return v;
     }),
@@ -673,13 +698,12 @@ export type DriftEntry = {
 // another version.
 function driftEntries(app: App, nodes: Node[]): DriftEntry[] {
   const sup = app.graph.supersededBy(nodes);
+  const settled = settledRefs(nodes);
   const out: DriftEntry[] = [];
-  nodes.forEach((n, i) => {
+  nodes.forEach((n) => {
     if (sup.has(n.id)) return;
     for (const r of n.refs) {
-      if (r.pin === undefined) continue;
-      const settled = nodes.slice(i + 1).some((m) => m.refs.some((x) => x.target === r.target && x.pin !== undefined && x.pin !== r.pin));
-      if (settled) continue;
+      if (r.pin === undefined || settled.has(`${n.id} ${r.target}`)) continue;
       const d = app.drift(r.target, r.pin);
       if (!d) continue;
       out.push({

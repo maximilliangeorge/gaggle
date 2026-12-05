@@ -22,7 +22,7 @@ A reference is **drifted** when its file has changed since the node pinned it. D
 3. Decide and record, referencing the file so the new node pins its current version:
    - **The statement no longer holds:** `gaggle commit -m "<what holds now>" --supersedes <node> --ref <file>`.
    - **It still holds and nothing new is said:** `gaggle commit --chore -m "<file> still matches <node>" --ref <file>`.
-   - **It still holds, with something worth saying:** a normal commit with `--ref <file>` and the new statement.
+   - **It still holds, with something worth saying:** a statement node (no `--chore`) with `--ref <file>` and the new statement.
 
    Several references to one file can be settled by one node. Ask the person when the change alters a decision they made.
 

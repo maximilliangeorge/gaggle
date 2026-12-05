@@ -1,11 +1,11 @@
 ---
 name: merge
-description: Walk through a manual gaggle merge of two branches of reasoning. Use when asked to merge or combine gaggle branches, when `gaggle status` shows a merge in progress, or when a commit reports its node sits off the branch.
+description: Walk through a manual gaggle merge of two branches of reasoning. Use when asked to merge gaggle branches, when `gaggle status` shows a merge in progress, or when a commit reports its node sits off the branch.
 ---
 
 # merge
 
-A gaggle merge is manual: the tool never combines documents and cannot see that two statements contradict. You read both sides, write the combined documents, and settle every listed statement. The merge ends with a commit of a node with two parents.
+A gaggle merge is manual: the tool never combines documents and cannot see that two statements contradict. You read both sides, write the combined documents, and settle every listed statement. The merge ends with a merge node: a node with two parents.
 
 ## Steps
 
@@ -27,7 +27,7 @@ A gaggle merge is manual: the tool never combines documents and cannot see that 
    gaggle commit -m "<the combined position>" --keep <node>… --supersedes <node>…
    ```
 
-   `--keep-rest` keeps everything not named, once you have gone through the list. The commit is refused while any statement is open; the refusal names them. Done when the commit succeeds.
+   `--keep-rest` keeps everything not named, once you have gone through the list. The merge node is refused while any statement is open; the refusal names them. Done when the commit succeeds.
 
 ## Backing out
 

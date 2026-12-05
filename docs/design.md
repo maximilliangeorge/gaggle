@@ -170,6 +170,7 @@ Choices made while building the first version (2026-12-05), where the design abo
 - **Drift** compares the pinned commit with the project's current commit; uncommitted code edits are not drift. Superseded nodes are skipped.
 - **Pull** fast-forwards a branch that only moved on the remote, and moves a worktree's head along with it when the worktree has no unsaved edits. A remote branch whose tip this graph already had but whose name is gone here counts as deleted and is not recreated.
 - **Push** fetches first and refuses when the remote has nodes this graph lacks (`gaggle pull` first). The `gaggle` git branch gets one commit per push; history on it is a by-product, not a feature.
+- **Status** also says when the worktree's branch has moved on past its head (another worktree committed, or a pull moved it), with `gaggle checkout <branch>` to follow it.
 - **Terminal detection** can be forced with `GAGGLE_TTY=1` or `0`; `GAGGLE_DATE` fixes the date written into nodes. Both exist for tests.
 - **The staleness hook** is `skills/bake/hooks/stale-check.sh`. It uses `gaggle log --since <node> --no-chores` and also runs after `cherry-pick` and `pull`, which can move the path too.
 
