@@ -9,7 +9,7 @@ One unit in the graph: a one-line statement, an optional longer body and a list 
 _Avoid_: Commit, entry, record
 
 **Statement**:
-The one-line text every node carries, such as "price under €30". It is required, and each node has exactly one.
+The one-line text every node carries. It is required, and each node has exactly one.
 _Avoid_: Message, claim, title
 
 **Chore**:
