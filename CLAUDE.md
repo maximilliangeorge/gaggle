@@ -1,0 +1,25 @@
+# gaggle
+
+A personal command-line tool: a git-style graph of reasoning that keeps documents written across many agent sessions from contradicting each other. The design is settled and a first version is built: the CLI in `src/`, its tests in `test/`, the agent skills and the staleness hook in `skills/`.
+
+## Read first
+
+- `docs/design.md`: what is agreed, the command reference, and what is still open. Update it as decisions land; don't restate it elsewhere.
+- `GLOSSARY.md`: the fixed vocabulary. Use its terms and avoid the listed alternatives.
+- `docs/adr/`: decision records. Ask before writing a new one.
+- `docs/spec.md`: what to build and how to test it, derived from the design. The design wins where they disagree.
+
+## Code
+
+- TypeScript on Bun. `bun test` runs every test, `bun run typecheck` checks types, `bun run build` compiles `dist/gaggle`. `bun run gaggle <args>` runs the source.
+- Tests live at the two seams the spec names: the CLI (`test/cli/`, through `test/helpers.ts`) and the project-kind contract (`test/kind/contract.ts`). A new project kind must pass the contract unchanged.
+
+`gaggle` is a working name. The user leans towards it, but ask before treating it as final.
+
+## Working with the user
+
+- Use plain language and give one concrete example per question. Abstract questions lose them. Draw examples from how the tool is used (commands, nodes, branches, documents), not from a particular subject matter.
+- Describe the tool's purpose in general terms. Don't tie it to a domain or a sample project, in the docs or in explanations.
+- Propose the loosest thing that works. Fixed schemas, fixed file sets and enforced categories have been turned down repeatedly.
+- Before recommending a design, walk through what actually happens in real use: inside a git repository, when the code branch is switched, with two worktrees, after a clone. Earlier designs were dropped once those cases were played out.
+- For design questions, use rounds of numbered questions, each with a recommended answer, worded so that "yes" accepts the recommendation.

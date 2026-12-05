@@ -1,0 +1,124 @@
+import { expect, test } from "bun:test";
+import { gaggleProject, type Project } from "../helpers";
+
+// main: r1 → m1 → m2(chore) → m3 (supersedes m1); idea branches from r1: i1 → i2
+function twoDirections(): { p: Project; ids: Record<string, string> } {
+  const p = gaggleProject();
+  const ids: Record<string, string> = {};
+  ids.r1 = p.commit("Root idea", "--body", "Why we start here.", "--label", "base");
+  ids.m1 = p.commit("Main says yes", "--body", "Long reasoning for yes.");
+  ids.m2 = p.commit("fix wording", "--chore");
+  ids.m3 = p.commit("Main says yes, with a limit", "--supersedes", ids.m1, "--body", "The limit matters.", "--author", "claude with Max");
+  p.ok(["branch", "idea", ids.r1]);
+  p.ok(["checkout", "idea"]);
+  ids.i1 = p.commit("Idea says no", "--body", "Contrary reasoning about limits.");
+  ids.i2 = p.commit("Idea refines no", "--label", "risky");
+  p.ok(["checkout", "main"]);
+  return { p, ids };
+}
+
+const statements = (out: any) => out.nodes.map((n: any) => n.statement);
+
+test("context gives the head's path in order, minus superseded nodes and chores, with bodies", () => {
+  const { p } = twoDirections();
+  const ctx = p.ok(["context"]);
+  expect(statements(ctx)).toEqual(["Root idea", "Main says yes, with a limit"]);
+  expect(ctx.nodes.map((n: any) => n.body)).toEqual(["Why we start here.", "The limit matters."]);
+  const text = p.ok(["context"], { text: true });
+  expect(text).toContain("Root idea");
+  expect(text).toContain("  Why we start here.");
+  expect(text).not.toContain("Idea says no");
+});
+
+test("context --brief gives statements only; --expand gives bodies from a node on", () => {
+  const { p, ids } = twoDirections();
+  const brief = p.ok(["context", "--brief"]);
+  expect(brief.nodes.every((n: any) => n.body === undefined)).toBe(true);
+  const exp = p.ok(["context", "--expand", ids.m3!]);
+  expect(exp.nodes.map((n: any) => n.body ?? null)).toEqual([null, "The limit matters."]);
+});
+
+test("context looks at another branch only when asked, and can borrow named nodes", () => {
+  const { p, ids } = twoDirections();
+  expect(statements(p.ok(["context", "idea"]))).toEqual(["Root idea", "Idea says no", "Idea refines no"]);
+  const all = statements(p.ok(["context", "--all"]));
+  expect(all).toContain("Idea says no");
+  expect(all).toContain("Main says yes, with a limit");
+  expect(all).not.toContain("Main says yes");
+  const withOne = p.ok(["context", "--with", ids.i1!]);
+  expect(statements(withOne)).toEqual(["Root idea", "Main says yes, with a limit"]);
+  expect(withOne.with.map((n: any) => n.statement)).toEqual(["Idea says no"]);
+});
+
+test("log lists the path newest first and filters by label, author, date and --since", () => {
+  const { p, ids } = twoDirections();
+  const log = p.ok(["log"]);
+  expect(statements(log)).toEqual(["Main says yes, with a limit", "fix wording", "Main says yes", "Root idea"]);
+  expect(log.nodes[1].chore).toBe(true);
+  expect(log.nodes[2].supersededBy).toBe(ids.m3);
+  expect(statements(p.ok(["log", "--label", "base"]))).toEqual(["Root idea"]);
+  expect(statements(p.ok(["log", "--author", "max"]))).toEqual(["Main says yes, with a limit"]);
+  expect(statements(p.ok(["log", "--since", ids.m1!]))).toEqual(["Main says yes, with a limit", "fix wording"]);
+  expect(statements(p.ok(["log", "--since", ids.m1!, "--no-chores"]))).toEqual(["Main says yes, with a limit"]);
+  expect(statements(p.ok(["log", "--after", "2027-01-01"]))).toEqual([]);
+  expect(statements(p.ok(["log", "--before", "2027-01-01"]))).toHaveLength(4);
+  expect(statements(p.ok(["log", "idea", "--label", "risky"]))).toEqual(["Idea refines no"]);
+  const text = p.ok(["log"], { text: true }).trim().split("\n");
+  expect(text).toHaveLength(4);
+  expect(text[1]).toContain("chore");
+});
+
+test("show prints nodes in full, from any branch", () => {
+  const { p, ids } = twoDirections();
+  const out = p.ok(["show", ids.m1!, ids.i1!]);
+  expect(out.nodes.map((n: any) => [n.statement, n.body, n.supersededBy ?? null])).toEqual([
+    ["Main says yes", "Long reasoning for yes.", ids.m3],
+    ["Idea says no", "Contrary reasoning about limits.", null],
+  ]);
+  const text = p.ok(["show", ids.m3!], { text: true });
+  expect(text).toContain(`supersedes ${ids.m1}`);
+  expect(text).toContain("The limit matters.");
+});
+
+test("grep finds statements and bodies on the path, or everywhere with --all", () => {
+  const { p } = twoDirections();
+  expect(statements(p.ok(["grep", "limit"]))).toEqual(["Main says yes, with a limit"]);
+  expect(statements(p.ok(["grep", "LIMIT", "--all"])).sort()).toEqual(["Idea says no", "Main says yes, with a limit"]);
+  expect(p.ok(["grep", "contrary", "idea"]).nodes[0].matchingLines).toEqual(["Contrary reasoning about limits."]);
+});
+
+test("diff lists statements on one side but not the other", () => {
+  const { p } = twoDirections();
+  const d = p.ok(["diff", "main", "idea"]);
+  expect(d.a.name).toBe("main");
+  expect(statements(d.a)).toEqual(["Main says yes, with a limit"]);
+  expect(statements(d.b)).toEqual(["Idea says no", "Idea refines no"]);
+});
+
+test("refs lists nodes that reference a file", () => {
+  const p = gaggleProject();
+  p.write("spec.txt", "s\n");
+  p.codeCommit();
+  p.commit("no ref");
+  const a = p.commit("uses spec", "--ref", "spec.txt");
+  const out = p.ok(["refs", "spec.txt"]);
+  expect(out.nodes.map((n: any) => n.id)).toEqual([a]);
+  expect(out.nodes[0].refs[0].target).toBe("spec.txt");
+});
+
+test("cherry-pick copies a node from another branch and says when document edits were left behind", () => {
+  const p = gaggleProject();
+  p.commit("root");
+  p.ok(["branch", "other"]);
+  p.doc("o.md", "from other\n");
+  const src = p.commit("Good idea from other", "--body", "Details.", "--ref", "README.md");
+  p.ok(["checkout", "main"]);
+  const out = p.ok(["cherry-pick", src]);
+  expect(out.from).toBe(src);
+  expect(out.documentsNotCopied).toEqual(["o.md"]);
+  expect(out.warnings[0]).toContain("not copied");
+  expect(p.exists(".gaggle/files/o.md")).toBe(false);
+  const copy = p.ok(["show", out.node.id]).nodes[0];
+  expect([copy.statement, copy.body, copy.from, copy.refs[0].target]).toEqual(["Good idea from other", "Details.", src, "README.md"]);
+  expect(statements(p.ok(["context", "--brief"]))).toEqual(["root", "Good idea from other"]);
+});

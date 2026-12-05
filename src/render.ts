@@ -1,0 +1,194 @@
+// The only place output formats live: every command's data as plain text.
+import type * as C from "./commands";
+
+type Result =
+  | Awaited<ReturnType<typeof C.init>>
+  | ReturnType<typeof C.push>
+  | ReturnType<typeof C.pull>
+  | ReturnType<typeof C.status>
+  | ReturnType<typeof C.commit>
+  | ReturnType<typeof C.cherryPick>
+  | ReturnType<typeof C.branchList>
+  | ReturnType<typeof C.branchCreate>
+  | ReturnType<typeof C.branchDelete>
+  | ReturnType<typeof C.branchRename>
+  | ReturnType<typeof C.checkout>
+  | ReturnType<typeof C.merge>
+  | ReturnType<typeof C.context>
+  | ReturnType<typeof C.log>
+  | ReturnType<typeof C.show>
+  | ReturnType<typeof C.grep>
+  | ReturnType<typeof C.diff>
+  | ReturnType<typeof C.refs>
+  | ReturnType<typeof C.drift>;
+
+export type { Result };
+
+const short = (pin: string) => (pin === "none" ? "none" : pin.slice(0, 7));
+
+const counts = (a: number | null, r: number | null) => (a === null || r === null ? "" : `  (+${a} −${r})`);
+
+export function refLine(r: C.RefView): string {
+  if (r.url || r.pin === undefined) return `ref ${r.target}`;
+  let s = `ref ${r.target} ${short(r.pin)}`;
+  if (r.dirty) s += " dirty";
+  if (r.drift) s += ` [drifted → ${short(r.drift.to)}]`;
+  return s;
+}
+
+function marks(n: C.NodeView): string {
+  const m: string[] = [];
+  if (n.chore) m.push("chore");
+  if (n.supersededBy) m.push(`superseded by ${n.supersededBy}`);
+  if (n.labels.length) m.push(...n.labels.map((l) => `label: ${l}`));
+  return m.length ? `  (${m.join(", ")})` : "";
+}
+
+const indent = (text: string, by = "  ") =>
+  text
+    .split("\n")
+    .map((l) => (l ? by + l : l))
+    .join("\n");
+
+function nodeBlock(n: C.NodeView): string {
+  const lines = [`${n.id} ${n.statement}${marks(n)}`];
+  if (n.body) lines.push(indent(n.body));
+  for (const r of n.refs) lines.push(`  ${refLine(r)}`);
+  return lines.join("\n");
+}
+
+function fullNode(n: C.NodeView): string {
+  const lines = [`node ${n.fullId}`];
+  for (const p of n.parents) lines.push(`parent ${p}`);
+  for (const s of n.supersedes) lines.push(`supersedes ${s}`);
+  if (n.supersededBy) lines.push(`superseded by ${n.supersededBy}`);
+  if (n.chore) lines.push("chore");
+  if (n.from) lines.push(`from ${n.from}`);
+  if (n.code) lines.push(`code ${n.code.branch ?? "(no branch)"} ${short(n.code.commit)}`);
+  for (const r of n.refs) lines.push(refLine(r));
+  for (const l of n.labels) lines.push(`label ${l}`);
+  if (n.documents?.length) lines.push(`documents ${n.documents.join(", ")}`);
+  lines.push(`author ${n.author}`, `date ${n.date}`, "", indent(n.statement, "    "));
+  if (n.body) lines.push("", indent(n.body, "    "));
+  return lines.join("\n");
+}
+
+function docChanges(changes: { path: string; change: string }[]): string[] {
+  return changes.map((c) => `  ${c.change.padEnd(8)} ${c.path}`);
+}
+
+export function renderText(r: Result): string {
+  switch (r.type) {
+    case "init": {
+      if ("already" in r && r.already) {
+        return r.worktreeCreated
+          ? `This project already has a graph; this worktree is set up on ${r.branch ?? "a detached head"}.`
+          : `This project already has a graph (${r.store}).`;
+      }
+      if ("pulled" in r && r.pulled) {
+        const lines = [`Pulled ${r.pulled.remote}'s graph: ${r.pulled.nodes} nodes, ${r.pulled.branches} branches. On branch ${r.branch}.`];
+        if (r.hint) lines.push(r.hint.replace(/^./, (c) => c.toUpperCase()) + ".");
+        return lines.join("\n");
+      }
+      return `Made an empty graph in ${r.store} with branch ${r.branch}. The first commit becomes the root.`;
+    }
+    case "push":
+      return `Pushed the graph (${r.nodes} nodes, ${r.branches} branches) to ${r.remote}'s gaggle branch.`;
+    case "pull": {
+      const lines = [`Pulled from ${r.remote}: ${r.newNodes} new node${r.newNodes === 1 ? "" : "s"}.`];
+      if (r.created.length) lines.push(`New branches: ${r.created.join(", ")}`);
+      if (r.fastForwarded.length) lines.push(`Moved on: ${r.fastForwarded.join(", ")}`);
+      for (const d of r.diverged) {
+        lines.push(`${d.name} moved on both sides: kept local ${d.local}; ${r.remote} has ${d.remote} (gaggle merge ${d.remote} to bring it in)`);
+      }
+      if (r.notRecreated.length) lines.push(`Not recreated (deleted here): ${r.notRecreated.join(", ")}`);
+      if (r.headMoved) lines.push("The head followed its branch; working documents were updated.");
+      return lines.join("\n");
+    }
+    case "status": {
+      const lines: string[] = [];
+      const at = r.head ? `at ${r.head.id}: ${r.head.statement}` : "with no nodes yet";
+      lines.push(r.branch ? `On branch ${r.branch} ${at}` : `Head detached ${at}`);
+      if (r.merge) lines.push(`Merging ${r.merge.theirs}: ${r.merge.toSettle.length} statements to keep or supersede (${r.merge.toSettle.join(" ")})`);
+      if (r.documents.length) lines.push("Changed working documents:", ...docChanges(r.documents));
+      else lines.push("Working documents: no changes");
+      lines.push(r.code ? `Code: ${r.code.branch ?? "(no branch)"} ${short(r.code.commit)}` : "Code: no commits yet");
+      lines.push(`Drift: ${r.drifted} drifted reference${r.drifted === 1 ? "" : "s"}${r.drifted ? " (gaggle drift)" : ""}`);
+      lines.push(
+        r.everPushed
+          ? `Push: ${r.unpushed} node${r.unpushed === 1 ? "" : "s"} not pushed`
+          : `Push: never pushed (${r.unpushed} node${r.unpushed === 1 ? "" : "s"})`,
+      );
+      return lines.join("\n");
+    }
+    case "commit":
+    case "cherry-pick": {
+      const where = r.branch ?? "off-branch";
+      const lines = [`[${where} ${r.node.id}] ${r.node.statement}`];
+      if (r.type === "commit") {
+        if (r.merged) lines.push(`Merged ${r.merged}.`);
+        lines.push(...docChanges(r.documents));
+      } else lines.push(`  from ${r.from}`);
+      return lines.join("\n");
+    }
+    case "branch-list":
+      return r.branches
+        .map((b) => `${b.current ? "*" : " "} ${b.name}  ${b.tip ? `${b.tip} ${b.statement}` : "(no nodes)"}`)
+        .join("\n");
+    case "branch-create":
+      return `Made branch ${r.name} at ${r.at ?? "the start"}${r.switched ? "; this worktree is now on it" : ` (gaggle checkout ${r.name} to work on it)`}.`;
+    case "branch-delete":
+      return `Deleted branch ${r.name}${r.tip ? ` (was ${r.tip}; its nodes stay reachable by ID)` : ""}.`;
+    case "branch-rename":
+      return `Renamed branch ${r.from} to ${r.to}.`;
+    case "checkout": {
+      const at = r.head ? `${r.head.id}: ${r.head.statement}` : "the start (no nodes yet)";
+      const lines = [r.branch ? `On branch ${r.branch} at ${at}` : `Head at ${at}, not on a branch. To make nodes from here, run gaggle branch <name>.`];
+      if (r.documents.length) lines.push(`Working documents swapped: ${r.documents.join(", ")}`);
+      return lines.join("\n");
+    }
+    case "merge-abort":
+      return `Aborted the merge of ${r.theirs}; working documents are back as they were.`;
+    case "merge-noop":
+      return `${r.theirs} is already part of this path; nothing to merge.`;
+    case "merge": {
+      const lines = [`Merging ${r.theirs} into ${r.ours}${r.base ? ` (they split after ${r.base})` : " (no shared node)"}.`, ""];
+      lines.push("Statements to keep or supersede:");
+      lines.push(`  on ${r.ours}:`, ...(r.oursStatements.length ? r.oursStatements.map((n) => `    ${n.id} ${n.statement}`) : ["    (none)"]));
+      lines.push(`  on ${r.theirs}:`, ...(r.theirsStatements.length ? r.theirsStatements.map((n) => `    ${n.id} ${n.statement}`) : ["    (none)"]));
+      lines.push("", `Working documents are ${r.ours}'s. Read-only copies beside them:`);
+      lines.push(`  ${r.theirsDir}/  ${r.theirs}'s versions`, `  ${r.baseDir}/  versions from before the split`);
+      for (const d of r.documents) lines.push(`  ${d.path}: ${d.state}`);
+      lines.push("", `Finish with gaggle commit -m "<statement>" --keep <node> / --supersedes <node> (or --keep-rest), or back out with gaggle merge --abort.`);
+      return lines.join("\n");
+    }
+    case "context": {
+      const blocks = r.nodes.map((n) => (r.brief ? `${n.id} ${n.statement}${marks(n)}` : nodeBlock(n)));
+      const sep = r.brief ? "\n" : "\n\n";
+      let out = blocks.length ? blocks.join(sep) : `(no statements on ${r.scope})`;
+      if (r.with.length) {
+        out += `\n\nNamed from elsewhere:\n` + r.with.map((n) => (r.brief ? `${n.id} ${n.statement}` : nodeBlock(n))).join(sep);
+      }
+      return out;
+    }
+    case "log":
+      return r.nodes.map((n) => `${n.id} ${n.statement}${marks(n)}`).join("\n");
+    case "show":
+      return r.nodes.map(fullNode).join("\n\n");
+    case "grep":
+      return r.nodes
+        .map((n) => [`${n.id} ${n.statement}${marks(n)}`, ...n.matchingLines.map((l) => `    ${l.trim()}`)].join("\n"))
+        .join("\n");
+    case "diff": {
+      const side = (s: { name: string; nodes: C.NodeView[] }, other: string) =>
+        [`On ${s.name}, not on ${other}:`, ...(s.nodes.length ? s.nodes.map((n) => `  ${n.id} ${n.statement}`) : ["  (none)"])].join("\n");
+      return `${side(r.a, r.b.name)}\n\n${side(r.b, r.a.name)}`;
+    }
+    case "refs":
+      return r.nodes.map((n) => `${n.id} ${n.statement}${marks(n)}\n${n.refs.map((x) => `  ${refLine(x)}`).join("\n")}`).join("\n");
+    case "drift":
+      return r.drifted
+        .map((d) => `${d.node}  "${d.statement}"  ${d.target}  ${short(d.from)} → ${short(d.to)}${counts(d.added, d.removed)}`)
+        .join("\n");
+  }
+}

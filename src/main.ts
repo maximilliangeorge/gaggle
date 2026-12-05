@@ -1,0 +1,195 @@
+#!/usr/bin/env bun
+// The command layer: parses arguments, decides whether it is at a terminal,
+// runs a command and renders its result as plain text or JSON.
+import { createInterface } from "node:readline";
+import { parseArgs, type ParseArgsConfig } from "node:util";
+import { App } from "./app";
+import * as C from "./commands";
+import { Refusal } from "./errors";
+import { renderText, type Result } from "./render";
+
+type Options = NonNullable<ParseArgsConfig["options"]>;
+
+const SCOPE: Options = { all: { type: "boolean" } };
+
+const COMMANDS: Record<string, { options: Options; usage: string }> = {
+  init: { options: { empty: { type: "boolean" } }, usage: "gaggle init [--empty]" },
+  push: { options: {}, usage: "gaggle push [remote]" },
+  pull: { options: {}, usage: "gaggle pull [remote]" },
+  status: { options: {}, usage: "gaggle status" },
+  commit: {
+    options: {
+      message: { type: "string", short: "m" },
+      body: { type: "string" },
+      ref: { type: "string", multiple: true },
+      supersedes: { type: "string", multiple: true },
+      chore: { type: "boolean" },
+      label: { type: "string", multiple: true },
+      author: { type: "string" },
+      keep: { type: "string", multiple: true },
+      "keep-rest": { type: "boolean" },
+    },
+    usage: `gaggle commit -m "<statement>" [--body <text>] [--ref <file or URL>]… [--supersedes <node>]… [--chore] [--label <label>] [--author <author>]`,
+  },
+  "cherry-pick": { options: {}, usage: "gaggle cherry-pick <node>" },
+  branch: {
+    options: { delete: { type: "boolean", short: "d" }, move: { type: "boolean", short: "m" } },
+    usage: "gaggle branch [<name> [node]] | -d <name> | -m <old> <new>",
+  },
+  checkout: { options: {}, usage: "gaggle checkout <branch or node>" },
+  merge: { options: { abort: { type: "boolean" } }, usage: "gaggle merge <branch> | --abort" },
+  context: {
+    options: { ...SCOPE, brief: { type: "boolean" }, expand: { type: "string" }, with: { type: "string", multiple: true } },
+    usage: "gaggle context [branch or node] [--all] [--brief] [--expand <node>] [--with <node>]…",
+  },
+  log: {
+    options: {
+      ...SCOPE,
+      label: { type: "string", multiple: true },
+      author: { type: "string" },
+      since: { type: "string" },
+      after: { type: "string" },
+      before: { type: "string" },
+      "no-chores": { type: "boolean" },
+    },
+    usage: "gaggle log [branch or node] [--all] [--label <l>] [--author <a>] [--since <node>] [--after <date>] [--before <date>] [--no-chores]",
+  },
+  show: { options: {}, usage: "gaggle show <node>…" },
+  grep: { options: SCOPE, usage: "gaggle grep <text> [branch or node] [--all]" },
+  diff: { options: {}, usage: "gaggle diff <a> [b]" },
+  refs: { options: SCOPE, usage: "gaggle refs <file> [branch or node] [--all]" },
+  drift: { options: SCOPE, usage: "gaggle drift [branch or node] [--all]" },
+};
+
+const HELP = `gaggle: a git-style graph of reasoning.
+
+${Object.values(COMMANDS)
+  .map((c) => `  ${c.usage}`)
+  .join("\n")}
+
+Every command takes --json.`;
+
+function isTerminal(env: NodeJS.ProcessEnv): boolean {
+  // GAGGLE_TTY=1 or 0 overrides detection (used by tests).
+  if (env.GAGGLE_TTY === "1") return true;
+  if (env.GAGGLE_TTY === "0") return false;
+  return !!process.stdin.isTTY && !!process.stderr.isTTY;
+}
+
+async function askYesNo(question: string): Promise<boolean> {
+  const rl = createInterface({ input: process.stdin, output: process.stderr });
+  const answer: string = await new Promise((res) => {
+    rl.question(`${question} [Y/n] `, res);
+    rl.once("close", () => res(""));
+  });
+  rl.close();
+  return !/^\s*n/i.test(answer);
+}
+
+async function run(argv: string[], env: NodeJS.ProcessEnv): Promise<Result | "help"> {
+  const [name, ...rest] = argv;
+  if (!name || name === "help" || name === "--help" || name === "-h") return "help";
+  const spec = COMMANDS[name];
+  if (!spec) throw new Refusal(`unknown command ${name}`, "gaggle help");
+  let parsed;
+  try {
+    parsed = parseArgs({
+      args: rest,
+      options: { ...spec.options, json: { type: "boolean" }, help: { type: "boolean", short: "h" } },
+      allowPositionals: true,
+      strict: true,
+    });
+  } catch (e: any) {
+    throw new Refusal(e.message.split("\n")[0], spec.usage);
+  }
+  const o = parsed.values as any;
+  const pos = parsed.positionals;
+  if (o.help) return "help";
+  const cwd = process.cwd();
+  const tty = isTerminal(env);
+
+  if (name === "init") return C.init(cwd, env, o, tty ? askYesNo : null);
+  const app = App.open(cwd, env);
+  switch (name) {
+    case "push":
+      return C.push(app, pos[0]);
+    case "pull":
+      return C.pull(app, pos[0]);
+    case "status":
+      return C.status(app);
+    case "commit":
+      if (pos.length) throw new Refusal(`unexpected argument ${pos[0]}`, spec.usage);
+      return C.commit(app, o);
+    case "cherry-pick":
+      if (pos.length !== 1) throw new Refusal("name one node to copy", spec.usage);
+      return C.cherryPick(app, pos[0]!);
+    case "branch":
+      if (o.delete) {
+        if (pos.length !== 1) throw new Refusal("name one branch to delete", spec.usage);
+        return C.branchDelete(app, pos[0]!);
+      }
+      if (o.move) {
+        if (pos.length !== 2) throw new Refusal("give the old and the new name", spec.usage);
+        return C.branchRename(app, pos[0]!, pos[1]!);
+      }
+      if (pos.length === 0) return C.branchList(app);
+      return C.branchCreate(app, pos[0]!, pos[1]);
+    case "checkout":
+      if (pos.length !== 1) throw new Refusal("name one branch or node", spec.usage);
+      return C.checkout(app, pos[0]!);
+    case "merge":
+      return C.merge(app, pos[0], o);
+    case "context":
+      return C.context(app, pos[0], o);
+    case "log":
+      return C.log(app, pos[0], o);
+    case "show":
+      return C.show(app, pos);
+    case "grep":
+      return C.grep(app, pos[0], pos[1], o);
+    case "diff":
+      return C.diff(app, pos[0], pos[1]);
+    case "refs":
+      return C.refs(app, pos[0], pos[1], o);
+    case "drift":
+      return C.drift(app, pos[0], o);
+  }
+  throw new Refusal(`unknown command ${name}`, "gaggle help");
+}
+
+async function main(): Promise<number> {
+  const argv = process.argv.slice(2);
+  const json = argv.includes("--json");
+  try {
+    const result = await run(argv, process.env);
+    if (result === "help") {
+      process.stdout.write(json ? JSON.stringify({ ok: true, usage: HELP }) + "\n" : HELP + "\n");
+      return 0;
+    }
+    const warnings: string[] = "warnings" in result && Array.isArray(result.warnings) ? result.warnings : [];
+    if (json) {
+      process.stdout.write(JSON.stringify({ ok: true, ...result, warnings }) + "\n");
+    } else {
+      const text = renderText(result);
+      if (text) process.stdout.write(text + "\n");
+      for (const w of warnings) process.stderr.write(`warning: ${w}\n`);
+    }
+    return 0;
+  } catch (e) {
+    if (e instanceof Refusal) {
+      if (json) {
+        process.stdout.write(JSON.stringify({ ok: false, error: { reason: e.reason, hint: e.hint ?? null } }) + "\n");
+      } else {
+        process.stderr.write(`gaggle: ${e.reason}\n`);
+        if (e.hint) process.stderr.write(`  try: ${e.hint}\n`);
+      }
+      return 1;
+    }
+    const msg = e instanceof Error ? e.message : String(e);
+    if (json) process.stdout.write(JSON.stringify({ ok: false, error: { reason: msg, hint: null, internal: true } }) + "\n");
+    else process.stderr.write(`gaggle: internal error: ${msg}\n`);
+    return 2;
+  }
+}
+
+process.exit(await main());

@@ -1,0 +1,54 @@
+// The project-kind seam: every difference between a git project and a plain
+// folder sits behind this interface. The rest of gaggle never asks which kind
+// of project it is in.
+
+export type CodeState = { branch: string | null; commit: string };
+
+// A reference pinned to one version of a project file.
+export type Pin = { pin: string; dirty: boolean };
+
+// How a pinned file has changed since: its new version and line counts
+// (null when they cannot be counted, as for a binary file).
+export type DriftInfo = { to: string; added: number | null; removed: number | null };
+
+// The graph's files as found on a remote, keyed by path inside the store
+// (nodes/<id>, objects/<id>, branches/<name>).
+export type GraphFiles = Map<string, Uint8Array>;
+
+export interface ProjectKind {
+  readonly name: string;
+  // The root of the current worktree (or folder).
+  readonly root: string;
+  // Where the graph lives: shared by every worktree of the project.
+  readonly storeDir: string;
+  // This worktree's own folder: head and working documents.
+  readonly worktreeDir: string;
+
+  // Keeps the worktree's .gaggle/ out of the project's own tracking.
+  hideWorktreeDir(): void;
+
+  // The current code branch and commit, if the project has one.
+  code(): CodeState | null;
+
+  // Pins a project file (path relative to root) to its current version.
+  pin(path: string): Pin;
+
+  // How a pinned file has changed since, or null if it has not.
+  drift(path: string, pin: string): DriftInfo | null;
+
+  // The author to use when none is given (git: user.name).
+  defaultAuthor(): string | null;
+
+  // The remote used when none is named, if any.
+  defaultRemote(): string | null;
+
+  // Fetches the graph from a remote; null when the remote has no graph.
+  fetchGraph(remote: string): GraphFiles | null;
+
+  // Writes the local graph to the remote. Throws a Refusal when the remote
+  // has moved on and must be pulled first.
+  pushGraph(remote: string): void;
+
+  // IDs of the nodes included in the last push, or null if never pushed.
+  pushedNodeIds(): Set<string> | null;
+}

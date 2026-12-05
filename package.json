@@ -1,0 +1,19 @@
+{
+  "name": "gaggle",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "gaggle": "dist/gaggle"
+  },
+  "scripts": {
+    "gaggle": "bun src/main.ts",
+    "build": "bun build src/main.ts --compile --outfile dist/gaggle",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test"
+  },
+  "devDependencies": {
+    "@types/bun": "1.3.5",
+    "typescript": "5.8.3"
+  }
+}

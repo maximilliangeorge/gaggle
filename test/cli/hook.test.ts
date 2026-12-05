@@ -1,0 +1,82 @@
+// The staleness hook shipped with the bake skill, run after commit, checkout
+// and merge the way an agent's harness would run it.
+import { expect, test } from "bun:test";
+import { chmodSync, mkdirSync, writeFileSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { gaggleProject, tempDir, type Project } from "../helpers";
+
+const HOOK = resolve(import.meta.dir, "../../skills/bake/hooks/stale-check.sh");
+const MAIN = resolve(import.meta.dir, "../../src/main.ts");
+
+// A `gaggle` on PATH that runs this checkout's source.
+const BIN = (() => {
+  const bin = join(tempDir(), "bin");
+  mkdirSync(bin);
+  writeFileSync(join(bin, "gaggle"), `#!/bin/sh\nexec bun ${JSON.stringify(MAIN)} "$@"\n`);
+  chmodSync(join(bin, "gaggle"), 0o755);
+  return bin;
+})();
+
+function hook(p: Project, stdin?: string): string {
+  const r = Bun.spawnSync(["sh", HOOK], {
+    cwd: p.dir,
+    stdin: stdin === undefined ? "ignore" : Buffer.from(stdin),
+    env: { ...process.env, PATH: `${BIN}:${process.env.PATH}` },
+  });
+  if (r.exitCode !== 0) throw new Error(`hook failed: ${r.stderr.toString()}`);
+  return r.stdout.toString();
+}
+
+function baked() {
+  const p = gaggleProject();
+  p.commit("One");
+  const at = p.commit("Two");
+  p.doc("CONTEXT.md", `<!-- baked at ${at} -->\nWe agree on one and two. [${at}]\n`);
+  p.commit("Bake the context", "--chore");
+  return { p, at };
+}
+
+test("a fresh bake is quiet; a new statement makes it stale", () => {
+  const { p, at } = baked();
+  expect(hook(p)).toBe("");
+  p.commit("Three");
+  expect(hook(p).trim()).toBe(`CONTEXT.md is stale: 1 new node since ${at}`);
+  p.commit("Four");
+  expect(hook(p).trim()).toBe(`CONTEXT.md is stale: 2 new nodes since ${at}`);
+});
+
+test("chores, uncommitted edits, code commits and other branches never make a bake stale", () => {
+  const { p } = baked();
+  p.ok(["branch", "elsewhere"]);
+  p.commit("On another branch");
+  p.ok(["checkout", "main"]);
+  p.commit("tidy", "--chore");
+  p.doc("notes.md", "unsaved\n");
+  p.write("code.ts", "x\n");
+  p.codeCommit();
+  expect(hook(p)).toBe("");
+});
+
+test("after checkout the notice follows that branch's own bake, and a merge makes it stale", () => {
+  const { p, at } = baked();
+  p.ok(["branch", "side"]);
+  p.commit("Side statement");
+  // The side branch's bake (inherited) is now stale; main's is not.
+  expect(hook(p)).toContain("1 new node");
+  p.ok(["checkout", "main"]);
+  expect(hook(p)).toBe("");
+  p.ok(["merge", "side"]);
+  p.ok(["commit", "-m", "Take side in", "--keep-rest"]);
+  expect(hook(p).trim()).toBe(`CONTEXT.md is stale: 2 new nodes since ${at}`);
+});
+
+test("as an agent hook it answers only gaggle commands, in the harness's format", () => {
+  const { p, at } = baked();
+  p.commit("Three");
+  const other = JSON.stringify({ tool_name: "Bash", tool_input: { command: "ls -la" } });
+  expect(hook(p, other)).toBe("");
+  const call = JSON.stringify({ tool_name: "Bash", tool_input: { command: 'gaggle commit -m "Three"' } });
+  const out = JSON.parse(hook(p, call));
+  expect(out.hookSpecificOutput.hookEventName).toBe("PostToolUse");
+  expect(out.hookSpecificOutput.additionalContext).toBe(`CONTEXT.md is stale: 1 new node since ${at}`);
+});

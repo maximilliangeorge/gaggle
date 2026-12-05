@@ -1,0 +1,63 @@
+#!/bin/sh
+# Bake staleness notice, shipped with the bake skill.
+#
+# Finds every working document whose first line is a `<!-- baked at <node> -->`
+# marker and prints one line per stale bake:
+#
+#   CONTEXT.md is stale: 2 new nodes since p7
+#
+# A bake is stale once a non-chore node is on the path after the node it was
+# baked at (`gaggle log --since <node> --no-chores`). Other branches,
+# uncommitted edits and code changes never make it stale. The hook only
+# reports; the agent decides when to rebake.
+#
+# Run it by hand, or as an agent harness hook after Bash tool calls. When a
+# tool call arrives on standard input (as JSON), it stays quiet unless the call
+# ran a gaggle command that can move the path, and answers in the harness's
+# PostToolUse format. Set GAGGLE to use a gaggle other than the one on PATH.
+
+GAGGLE=${GAGGLE:-gaggle}
+hook_mode=0
+
+if [ ! -t 0 ]; then
+  input=$(cat)
+  if [ -n "$input" ]; then
+    hook_mode=1
+    printf '%s' "$input" | grep -Eq 'gaggle +(commit|checkout|merge|cherry-pick|pull)' || exit 0
+  fi
+fi
+
+# The worktree's .gaggle/files, found from the current folder upwards.
+dir=$(pwd)
+while [ "$dir" != "/" ] && [ ! -d "$dir/.gaggle/files" ]; do
+  dir=$(dirname "$dir")
+done
+files="$dir/.gaggle/files"
+[ -d "$files" ] || exit 0
+
+notices=$(
+  find "$files" -type f | LC_ALL=C sort | while IFS= read -r f; do
+    node=$(head -n 1 "$f" | sed -n 's/^<!-- baked at \([0-9a-fA-F][0-9a-fA-F]*\) -->[[:space:]]*$/\1/p')
+    [ -n "$node" ] || continue
+    name=${f#"$files"/}
+    if ! out=$(cd "$dir" && "$GAGGLE" log --since "$node" --no-chores 2>/dev/null); then
+      echo "$name names node $node, which gaggle cannot find; rebake it"
+      continue
+    fi
+    n=$(printf '%s' "$out" | grep -c .)
+    if [ "$n" -eq 1 ]; then
+      echo "$name is stale: 1 new node since $node"
+    elif [ "$n" -gt 1 ]; then
+      echo "$name is stale: $n new nodes since $node"
+    fi
+  done
+)
+
+[ -n "$notices" ] || exit 0
+
+if [ "$hook_mode" -eq 1 ]; then
+  escaped=$(printf '%s' "$notices" | sed 's/\\/\\\\/g; s/"/\\"/g' | awk 'NR > 1 { printf "\\n" } { printf "%s", $0 }')
+  printf '{"hookSpecificOutput":{"hookEventName":"PostToolUse","additionalContext":"%s"}}\n' "$escaped"
+else
+  printf '%s\n' "$notices"
+fi
