@@ -23,3 +23,8 @@ A personal command-line tool: a git-style graph of reasoning that keeps document
 - Propose the loosest thing that works. Fixed schemas, fixed file sets and enforced categories have been turned down repeatedly.
 - Before recommending a design, walk through what actually happens in real use: inside a git repository, when the code branch is switched, with two worktrees, after a clone. Earlier designs were dropped once those cases were played out.
 - For design questions, use rounds of numbered questions, each with a recommended answer, worded so that "yes" accepts the recommendation.
+
+## Publishing
+
+- The repository is public (github.com/maximilliangeorge/gaggle). Commits use the GitHub no-reply address, set in this repository's git config; never commit with a personal email address.
+- `install.sh` on `main` is what the one-line install runs, so a push to `main` ships to everyone who installs or runs `gaggle update`. Run the full suite before pushing.
