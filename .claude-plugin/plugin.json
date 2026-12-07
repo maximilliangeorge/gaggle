@@ -1,0 +1,6 @@
+{
+  "name": "gaggle",
+  "description": "Skills and a staleness hook for gaggle, a git-style graph of reasoning that keeps documents written across agent sessions consistent.",
+  "author": { "name": "Maximillian George" },
+  "repository": "https://github.com/maximilliangeorge/gaggle"
+}

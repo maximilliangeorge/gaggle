@@ -80,3 +80,37 @@ test("as an agent hook it answers only gaggle commands, in the harness's format"
   expect(out.hookSpecificOutput.hookEventName).toBe("PostToolUse");
   expect(out.hookSpecificOutput.additionalContext).toBe(`CONTEXT.md is stale: 1 new node since ${at}`);
 });
+
+// A PATH holding only what the hook itself needs, without gaggle.
+function pathWithoutGaggle(): string {
+  const bin = join(tempDir(), "bin");
+  mkdirSync(bin);
+  for (const tool of ["sh", "cat", "grep", "find", "sort", "head", "sed", "awk", "dirname", "pwd"]) {
+    const found = Bun.which(tool);
+    if (found) Bun.spawnSync(["ln", "-s", found, join(bin, tool)]);
+  }
+  return bin;
+}
+
+function hookWithoutGaggle(dir: string, stdin?: string): { code: number; out: string } {
+  const r = Bun.spawnSync(["/bin/sh", HOOK], {
+    cwd: dir,
+    stdin: stdin === undefined ? "ignore" : Buffer.from(stdin),
+    env: { ...process.env, PATH: pathWithoutGaggle() },
+  });
+  return { code: r.exitCode ?? -1, out: r.stdout.toString() };
+}
+
+test("without gaggle on PATH it says so where a graph is in use, and stays quiet elsewhere", () => {
+  const { p } = baked();
+  const call = JSON.stringify({ tool_name: "Bash", tool_input: { command: "gaggle status" } });
+  const r = hookWithoutGaggle(p.dir, call);
+  expect(r.code).toBe(0);
+  const msg = JSON.parse(r.out).hookSpecificOutput.additionalContext;
+  expect(msg).toContain("gaggle is not on PATH");
+  expect(msg).toContain("install.sh | sh");
+  expect(hookWithoutGaggle(p.dir).out).toContain("gaggle is not on PATH");
+  // A project that does not use gaggle hears nothing.
+  const plain = tempDir();
+  expect(hookWithoutGaggle(plain, call)).toEqual({ code: 0, out: "" });
+});

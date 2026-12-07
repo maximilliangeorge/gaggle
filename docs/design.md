@@ -106,6 +106,27 @@ A graph of reasoning modelled on git. Each node builds on its parent, a branch n
 
 - TypeScript on Bun, compiled into a single file that runs without anything else installed.
 
+### Installation and updates
+
+Agreed 2026-12-07 after a grilling session on setup.
+
+- **One line installs everything:** `curl -fsSL https://raw.githubusercontent.com/maximilliangeorge/gaggle/main/install.sh | sh`. The script keeps a source clone in `~/.local/share/gaggle/src` (`GAGGLE_SRC`), builds it with Bun (required; the script points to bun.sh when it is missing), stamps the commit into the binary, and puts the binary in `~/.local/bin` (`GAGGLE_BIN_DIR`). It warns when that folder is not on PATH and never edits shell files. Running it again updates. Prebuilt release binaries can come later.
+- **The repository is a Claude Code plugin.** `install.sh` adds the source clone as a plugin source and installs `gaggle@gaggle`, or refreshes it on a later run. Without `claude` it prints the two commands. The plugin brings all skills and registers the staleness hook (`hooks/hooks.json`), so no project's settings are edited.
+- **`gaggle --version`** prints the stamped commit, or `dev` when run from source.
+- **`gaggle update`** fast-forwards the source clone and reruns its `install.sh`. With no clone, or a clone with local changes, it refuses with a hint and never resets or stashes anything.
+- **The update notice** appears only in `gaggle status`, as a warning: "gaggle 24a3bf4 is out of date (latest 9e1c0d2); run `gaggle update`". `status` reads the last result from `~/.local/share/gaggle/update-check`; when that is over a day old it starts a background `git ls-remote` of `main` and does not wait, so the next `status` shows the result. Offline, the old result stays and no retry happens that day. "Newer" means `main` differs from the stamped commit. `dev` builds never check; `GAGGLE_NO_UPDATE_CHECK=1` turns the check off.
+- **The hook without the binary:** in a project without `.gaggle/` the hook is silent. Where `.gaggle/` exists and `gaggle` is not on PATH, it tells the agent (after a gaggle command) that bakes were not checked, with the install line.
+
+### Setup
+
+A **setup** skill gets a project ready, whatever state it is in, and is safe to run again. It runs only when a person asks; the gaggle skill suggests it when a command finds no graph.
+
+- It checks that `gaggle` runs (otherwise it gives the install line) and that the folder is a git repository (otherwise it stops; it never runs `git init`).
+- **No graph yet, or a fresh clone:** `gaggle init`, which pulls the remote's graph when there is one. It never deletes `.git/gaggle/`; `--empty` is explained only when asked for.
+- **Second worktree, or already set up:** `gaggle status`, then a report.
+- It keeps a marked section (`<!-- gaggle:start -->` … `<!-- gaggle:end -->`) in `CLAUDE.md`, and in `AGENTS.md` when that exists, pointing agents at the graph: added when missing, replaced on a rerun.
+- It writes no bake, sets no author and does not push. It ends by suggesting `gaggle push` (when there is a remote and the graph was never pushed) and a bake later.
+
 ## Command reference
 
 Where a command means the same as in git, it takes git's name. Every command has `--json`.
@@ -117,7 +138,9 @@ Where a command means the same as in git, it takes git's name. Every command has
 | `gaggle init` | Creates an empty graph with one branch, `main`; the first commit is the root. In a clone whose remote has a `gaggle` branch, pulls it instead (asks first at a terminal; `--empty` starts fresh). Outside git it stops and says to run `git init`, until plain folders are built. |
 | `gaggle push [remote]` | Writes the graph onto the `gaggle` branch and pushes it to `origin` or the named remote. |
 | `gaggle pull [remote]` | Fetches the `gaggle` branch and adds its nodes. A branch that moved on both sides keeps the local pointer, and the other is reported. |
-| `gaggle status` | Branch and head with its statement, changed working documents, code branch and commit, drifted references, and how far the graph is ahead of the last push. |
+| `gaggle status` | Branch and head with its statement, changed working documents, code branch and commit, drifted references, and how far the graph is ahead of the last push. Warns when a newer gaggle is available. |
+| `gaggle update` | Updates gaggle and its plugin from the source clone. |
+| `gaggle --version` | The commit this binary was built from. |
 
 ### Making nodes
 
@@ -152,12 +175,13 @@ All of these look only at the head's path unless given `--all` or a branch name.
 
 ## Skills
 
-The first set of skills bundled with gaggle:
+The first set of skills bundled with gaggle, shipped as the gaggle Claude Code plugin:
 
 - **gaggle:** the basics: when to commit, supersede and mark a chore, how to set the author, and how to build context with the commands.
 - **bake:** writes and refreshes summaries, and ships the staleness hook.
 - **merge:** walks through a manual merge: reading both sides, writing the documents, settling every statement.
 - **drift review:** works through `gaggle drift` and settles each drifted reference with a superseding or confirming node.
+- **setup:** gets a project ready to use a graph (see Setup).
 
 ## Implementation choices
 

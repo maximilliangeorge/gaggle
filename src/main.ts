@@ -7,6 +7,7 @@ import { App } from "./app";
 import * as C from "./commands";
 import { Refusal } from "./errors";
 import { renderText, type Result } from "./render";
+import * as U from "./update";
 
 type Options = NonNullable<ParseArgsConfig["options"]>;
 
@@ -59,6 +60,8 @@ const COMMANDS: Record<string, { options: Options; usage: string }> = {
   diff: { options: {}, usage: "gaggle diff <a> [b]" },
   refs: { options: SCOPE, usage: "gaggle refs <file> [branch or node] [--all]" },
   drift: { options: SCOPE, usage: "gaggle drift [branch or node] [--all]" },
+  update: { options: {}, usage: "gaggle update" },
+  "--version": { options: {}, usage: "gaggle --version" },
 };
 
 const HELP = `gaggle: a git-style graph of reasoning.
@@ -109,14 +112,18 @@ async function run(argv: string[], env: NodeJS.ProcessEnv): Promise<Result | "he
   const tty = isTerminal(env);
 
   if (name === "init") return C.init(cwd, env, o, tty ? askYesNo : null);
+  if (name === "--version") return { type: "version" as const, version: U.version(env) };
+  if (name === "update") return U.update(env);
   const app = App.open(cwd, env);
   switch (name) {
     case "push":
       return C.push(app, pos[0]);
     case "pull":
       return C.pull(app, pos[0]);
-    case "status":
-      return C.status(app);
+    case "status": {
+      const notice = U.updateNotice(env);
+      return { ...C.status(app), warnings: notice ? [notice] : [] };
+    }
     case "commit":
       if (pos.length) throw new Refusal(`unexpected argument ${pos[0]}`, spec.usage);
       return C.commit(app, o);

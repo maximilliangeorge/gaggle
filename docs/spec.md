@@ -134,7 +134,7 @@ The CLI is deterministic and runs no model. Everything that needs judgement, suc
 ### Language and packaging
 
 - TypeScript on Bun, compiled into one executable that runs with nothing else installed. Git is required at runtime for git projects only.
-- The skills ship in the same repository as the CLI, as agent skills plus the staleness hook. How they are installed into an agent's environment is not yet decided (see Further Notes).
+- The skills ship in the same repository as the CLI, as agent skills plus the staleness hook. The repository is a Claude Code plugin, installed together with the CLI by `install.sh` (see Further Notes).
 
 ### Modules
 
@@ -212,7 +212,7 @@ None yet: the repository has no code. The first tests set the pattern: a small h
 
 ## Further Notes
 
-- How the skills and hook get installed (for example as a plugin, or copied by a `gaggle` command) is not decided. It should be settled before the skills are released, without adding a model to the CLI.
+- Installation is settled (2026-12-07; details in `docs/design.md`, Installation and updates, and Setup): one `curl … install.sh | sh` line builds the CLI from a source clone and installs the repository as a Claude Code plugin; `gaggle update` reruns it; `gaggle status` mentions a newer version once a day at most; a **setup** skill gets a project ready.
 - The exact layout of the read-only copies a merge puts beside the working documents is left to the implementation, as long as they are clearly separate from the working documents and never saved by `commit`.
 - The name `gaggle` is a working name; the store folder `.gaggle/` and the `gaggle` git branch follow it and change with it.
-- No issue tracker is set up (the repository has no remote), so this spec lives in the repository instead of an issue. If one is added, this spec can be posted there with the `ready-for-agent` label.
+- No issue tracker was set up when this spec was written, so it lives in the repository instead of an issue. If one is added, this spec can be posted there with the `ready-for-agent` label.

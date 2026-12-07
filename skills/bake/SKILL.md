@@ -52,12 +52,4 @@ CONTEXT.md is stale: 2 new nodes since p7
 
 A bake is stale once a non-chore node is added to the path or the head moves past it. Other branches, uncommitted edits and code commits never make it stale. The notice is information: rebake when the summary is about to be relied on, not after every node.
 
-In Claude Code, register it as a PostToolUse hook on Bash (the script reads the tool call from standard input and stays quiet for other commands):
-
-```json
-{ "hooks": { "PostToolUse": [ { "matcher": "Bash", "hooks": [ { "type": "command", "command": "<path to>/skills/bake/hooks/stale-check.sh" } ] } ] } }
-```
-
-## Pointing agents at the bake
-
-Add a line to the project's `CLAUDE.md` (or `AGENTS.md`) so new sessions read the bake first, for example: "The agreed state of the reasoning is in `.gaggle/files/CONTEXT.md`; read it before starting, and check `gaggle status`."
+The gaggle Claude Code plugin registers it as a PostToolUse hook on Bash. It reads the tool call from standard input and stays quiet for other commands and in projects without `.gaggle/`. Where a project uses gaggle but the `gaggle` binary is missing, it says so instead of checking.

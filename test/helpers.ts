@@ -40,7 +40,7 @@ export function sh(cwd: string, cmd: string[], stdin?: string): string {
 // An empty home folder, so the user's own git config stays out of tests.
 const TEST_HOME = mkdtempSync(join(tmpdir(), "gaggle-home-"));
 
-const GIT_ENV = {
+export const GIT_ENV = {
   HOME: TEST_HOME,
   GIT_AUTHOR_NAME: "Test Person",
   GIT_AUTHOR_EMAIL: "test@example.com",
@@ -61,6 +61,7 @@ export function runGaggle(cwd: string, args: string[], opts: RunOptions = {}): R
       GAGGLE_DATE: "2026-12-05T10:00:00Z",
       GAGGLE_AUTHOR: "test agent",
       GAGGLE_TTY: "0",
+      GAGGLE_NO_UPDATE_CHECK: "1",
       ...opts.env,
     },
   });

@@ -1,6 +1,6 @@
 # gaggle
 
-A personal command-line tool: a git-style graph of reasoning that keeps documents written across many agent sessions from contradicting each other. The design is settled and a first version is built: the CLI in `src/`, its tests in `test/`, the agent skills and the staleness hook in `skills/`.
+A personal command-line tool: a git-style graph of reasoning that keeps documents written across many agent sessions from contradicting each other. The design is settled and a first version is built: the CLI in `src/`, its tests in `test/`, the agent skills and the staleness hook in `skills/`. The repository is also the Claude Code plugin (`.claude-plugin/`, `hooks/hooks.json`), installed with the CLI by `install.sh`.
 
 ## Read first
 

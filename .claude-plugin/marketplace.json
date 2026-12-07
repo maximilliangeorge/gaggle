@@ -1,0 +1,14 @@
+{
+  "name": "gaggle",
+  "owner": {
+    "name": "Maximillian George"
+  },
+  "description": "gaggle: a git-style graph of reasoning, with its agent skills and staleness hook.",
+  "plugins": [
+    {
+      "name": "gaggle",
+      "source": "./",
+      "description": "Skills and a staleness hook for gaggle, a git-style graph of reasoning."
+    }
+  ]
+}

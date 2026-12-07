@@ -1,5 +1,6 @@
 // The only place output formats live: every command's data as plain text.
 import type * as C from "./commands";
+import type * as U from "./update";
 
 type Result =
   | Awaited<ReturnType<typeof C.init>>
@@ -20,7 +21,9 @@ type Result =
   | ReturnType<typeof C.grep>
   | ReturnType<typeof C.diff>
   | ReturnType<typeof C.refs>
-  | ReturnType<typeof C.drift>;
+  | ReturnType<typeof C.drift>
+  | ReturnType<typeof U.update>
+  | { type: "version"; version: string };
 
 export type { Result };
 
@@ -105,6 +108,14 @@ export function renderText(r: Result): string {
       if (r.headMoved) lines.push("The head followed its branch; working documents were updated.");
       return lines.join("\n");
     }
+    case "version":
+      return `gaggle ${r.version}`;
+    case "update":
+      if (r.upToDate) return `gaggle is up to date (${short(r.to)}).`;
+      return [
+        `Updated gaggle ${short(r.from)} → ${short(r.to)}${r.commits === undefined ? "" : ` (${r.commits} commit${r.commits === 1 ? "" : "s"})`}.`,
+        "Plugin refreshed; restart Claude Code sessions to load the new skills.",
+      ].join("\n");
     case "status": {
       const lines: string[] = [];
       const at = r.head ? `at ${r.head.id}: ${r.head.statement}` : "with no nodes yet";

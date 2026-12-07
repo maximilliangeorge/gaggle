@@ -236,6 +236,7 @@ export function status(app: App) {
     merge: merge
       ? { theirs: merge.theirsName, toSettle: merge.toSettle.map((id) => app.graph.short(id)) }
       : null,
+    warnings: [] as string[],
   };
 }
 
