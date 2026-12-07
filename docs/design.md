@@ -57,7 +57,7 @@ A graph of reasoning modelled on git. Each node builds on its parent, a branch n
 
 - A baked file is a summary of the context in readable prose, such as `CONTEXT.md`. A plain listing would only repeat `gaggle context`.
 - **Baking exists only as a skill.** The CLI has no `bake` command. The bake skill uses `log`, `commit --chore` and working documents.
-- **A bake is a working document**, such as `.gaggle/files/CONTEXT.md`, whose first line names the node it was baked at (`<!-- baked at p7 -->`). The skill commits it as a chore. It therefore has its own content per branch, swaps on checkout, is shared across worktrees through the graph, and never makes itself stale. No list of bakes is kept; a bake is just another working document. Agents find it because the project's `CLAUDE.md` points there.
+- **A bake is a working document**, such as `.gaggle/files/CONTEXT.md`, whose first line names the node it was baked at (`<!-- baked at p7 -->`). The skill commits it as a chore. It therefore has its own content per branch, swaps on checkout, is shared across worktrees through the graph, and never makes itself stale. No list of bakes is kept; a bake is just another working document. Agents find it through the gaggle skill, which the project's `CLAUDE.md` points to.
 - **Stable wording through citations:** each paragraph ends with the nodes it rests on, as in `[p4 p6]`. On a rebake, only paragraphs citing a changed node are rewritten, new nodes are added, and every other paragraph stays exactly as it was. The skill works out which paragraphs are affected and checks afterwards that the rest are untouched.
 - **Staleness is a notice, not an action.** A baked file is stale once a non-chore node is added to the path or the head moves. Nodes on other branches, uncommitted edits and code changes never make it stale. The skill checks with `gaggle log --since <baked-at node>`. A hook shipped with the skills runs that check after `commit`, `checkout` and `merge` and tells the agent, as in `CONTEXT.md is stale: 2 new nodes since p7`. The agent decides when to rebake.
 - A baked reference shows only its pinned version, with no drift marker, so code commits never alter the file. Every change to the file makes an agent read it again, so it changes only when the graph moves.
@@ -125,7 +125,20 @@ A **setup** skill gets a project ready, whatever state it is in, and is safe to 
 - **No graph yet, or a fresh clone:** `gaggle init`, which pulls the remote's graph when there is one. It never deletes `.git/gaggle/`; `--empty` is explained only when asked for.
 - **Second worktree, or already set up:** `gaggle status`, then a report.
 - It keeps a marked section (`<!-- gaggle:start -->` … `<!-- gaggle:end -->`) in `CLAUDE.md`, and in `AGENTS.md` when that exists, pointing agents at the graph: added when missing, replaced on a rerun.
-- It writes no bake, sets no author and does not push. It ends by suggesting `gaggle push` (when there is a remote and the graph was never pushed) and a bake later.
+- It writes no bake, sets no author and does not push. It ends by suggesting `gaggle push` (when there is a remote and the graph was never pushed) and a bake later, or a retrofit when the graph is empty and the repository has docs.
+
+### Retrofit
+
+Agreed 2026-12-07. A **retrofit** skill seeds an empty graph from a project's existing docs. It runs only when a person asks, and needs the person present to approve its plan.
+
+- **Docs stay where they are.** Each node references the doc it came from, pinned at the current code commit, so drift reports later changes to it. A doc moves into `.gaggle/files/` only when the person asks. The retrofit edits no project file and makes no git commit.
+- **One node per decision**, not per document, so a single point can later be superseded on its own.
+- **Today's state only.** No earlier nodes are invented to be superseded; a rejected direction becomes a statement of its own. Git history is read only when the person asks.
+- **Code is a source of candidates, never of unconfirmed nodes.** A decision only the code shows ("Built with TypeScript on Bun") is proposed marked *inferred from code* and committed only if the person keeps it. Descriptions of the code are never proposed.
+- **Plan first.** An inventory of sources with a verdict each, then the proposed statements, written to `.gaggle/retrofit-plan.md`. Open questions come first, labelled `open`, and are repeated in the final report. Contradictions between sources are shown with both sources and settled by the person; the skill never picks one. The person settles contradictions and open questions one by one and approves decisions by section ("docs/design.md, Storage: 9 decisions"), opening a section only to cut or reword single statements; a dry run on this repository gave 148 decisions, too many to approve line by line. Nothing is committed before the person approves. Unattended, it stops at the plan.
+- **Glossary terms** become one node each, so a term can be superseded on its own.
+- **Only into an empty graph.** With any node in the graph it refuses, and prints the start-over line, `rm -rf .git/gaggle && gaggle init --empty`, which it never runs itself. The same line is the undo after a retrofit, printed in its report. Docs added later go in by hand.
+- Nodes carry the author `claude (retrofit)`. The report ends by suggesting a bake and `gaggle push`.
 
 ## Command reference
 
@@ -182,6 +195,7 @@ The first set of skills bundled with gaggle, shipped as the gaggle Claude Code p
 - **merge:** walks through a manual merge: reading both sides, writing the documents, settling every statement.
 - **drift review:** works through `gaggle drift` and settles each drifted reference with a superseding or confirming node.
 - **setup:** gets a project ready to use a graph (see Setup).
+- **retrofit:** seeds an empty graph from a project's existing docs (see Retrofit).
 
 ## Implementation choices
 

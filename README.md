@@ -29,7 +29,7 @@ gaggle push                            # share the graph on the `gaggle` git bra
 
 ## Skills
 
-The plugin ships five skills: **gaggle** (recording and reading), **bake** (prose summaries of the context), **merge**, **drift-review** (settling references whose files changed) and **setup**, plus a hook that reports stale summaries.
+The plugin ships six skills: **gaggle** (recording and reading), **bake** (prose summaries of the context), **merge**, **drift-review** (settling references whose files changed), **setup** and **retrofit** (seeding an empty graph from a project's existing docs), plus a hook that reports stale summaries.
 
 ## Develop
 

@@ -127,7 +127,8 @@ The CLI is deterministic and runs no model. Everything that needs judgement, suc
 77. As an agent, I want a bake to show references only at their pinned versions, without drift markers, so that code commits never change the baked file.
 78. As an agent, I want a **merge** skill that walks me through reading both sides, writing the combined documents and settling every statement, so that merges are done consistently.
 79. As an agent, I want a **drift review** skill that works through `gaggle drift` and settles each drifted reference with a node that supersedes or confirms the old one, so that drift gets resolved rather than ignored.
-80. As a person, I want the project's `CLAUDE.md` to point agents at the bake, so that new sessions find the summary without searching.
+80. As a person, I want the project's `CLAUDE.md` to point agents at the graph and the gaggle skill, which reads the bake first, so that new sessions find the summary without searching.
+81. As a person adopting gaggle in an existing project, I want a **retrofit** skill that reads the project's docs, proposes one statement per decision with a reference to its source, calls out open questions and contradictions, and commits only what I approve into an empty graph, so that the graph starts from the project's real state.
 
 ## Implementation Decisions
 
@@ -152,7 +153,7 @@ The CLI is split into a few deep modules, each with a small interface hiding a l
    - detect drift for a pinned reference (the new version and added/removed line counts, or nothing);
    - push and pull the graph (git: write the graph onto the `gaggle` branch with git's low-level commands without checking it out, then push; fetch and unpack on pull); report whether a remote already has a graph, for `init`.
    The git implementation is built now. The plain-folder implementation comes later and must pass the same contract tests.
-6. **Skills.** Four skills (gaggle, bake, merge, drift review) and one hook. The hook is a small deterministic script that runs `gaggle log --since <baked-at node>` for each bake it finds and prints a staleness notice. It holds no model logic; the judgement lives in the skill text.
+6. **Skills.** Six skills (gaggle, bake, merge, drift review, setup, retrofit) and one hook. The hook is a small deterministic script that runs `gaggle log --since <baked-at node>` for each bake it finds and prints a staleness notice. It holds no model logic; the judgement lives in the skill text.
 
 ### Behaviour decided beyond design.md
 

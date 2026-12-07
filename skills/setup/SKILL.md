@@ -41,7 +41,8 @@ Gets the project to the point where `gaggle status` works and agents are pointed
 
 5. **Report**, in a few lines: what was done (graph created, graph pulled, or already in place), the branch and head, and whether the pointer was added, updated or already current. End with these suggestions, as they apply:
    - "Run `gaggle push` to share the graph with origin": only when `gaggle status` reports the graph was never pushed and `git remote` lists a remote.
-   - "Ask for a bake once there are a few nodes": when the graph has no bake yet.
+   - "Ask for a retrofit to seed the graph from the existing docs": when the graph has no nodes and the repository has docs (a `docs/` folder, decision records, or a README beyond a few lines).
+   - "Ask for a bake once there are a few nodes": when the graph has nodes but no bake yet.
 
 ## Left out on purpose
 

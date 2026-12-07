@@ -37,7 +37,7 @@ The plain files that hold one project's graph.
 _Avoid_: Repository, database
 
 **Working document**:
-A file inside the store's folder that is edited in place and has its own content on each branch.
+A file inside the worktree's `.gaggle/files/` that is edited in place and has its own content on each branch.
 _Avoid_: Doc, note, attachment
 
 **Bake**:
