@@ -14,4 +14,4 @@ The graph is stored as plain files in git's style: each node and each saved docu
 ## Consequences
 
 - We write the graph operations ourselves: walking a path, comparing nodes, copying a node across branches and merging.
-- Git, when present, is used only to back up and share the store.
+- The store itself never depends on git. Git, when present, is used around it: to back up and share the store, to pin a reference to a code commit and detect drift, and to keep the worktree's `.gaggle/` out of the project's tracking.

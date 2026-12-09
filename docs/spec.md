@@ -165,7 +165,7 @@ These fill gaps the design leaves open. Each is the loosest choice that works an
 - **Exit codes:** 0 on success, non-zero on a refusal or error. A commit whose node ended up off the branch is a success with a warning, since the node is saved.
 - **Bakes are found by their first line.** The hook treats any working document whose first line is a `baked at` marker as a bake. No list of bakes is kept.
 
-### Open question carried over
+### Q95, settled after the first version
 
 - **Q95, who writes nodes:** decided on 2026-12-09. An agent commits without asking and names each node in its reply. The rule is in the gaggle skill, and the CLI behaves the same either way.
 
@@ -197,7 +197,7 @@ A test checks what a user of gaggle can observe: command output, JSON fields, ex
 
 ### Prior art
 
-None yet: the repository has no code. The first tests set the pattern: a small helper that makes a temporary project, runs gaggle with fixed date and author, and returns parsed JSON, exit code and standard error. Bun's built-in test runner is used.
+The first version's tests set the pattern: a small helper (`test/helpers.ts`) makes a temporary project, runs gaggle with a fixed date and author, and returns parsed JSON, exit code and standard error. Bun's built-in test runner is used.
 
 ## Out of Scope
 

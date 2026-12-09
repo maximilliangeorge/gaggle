@@ -1,4 +1,4 @@
-# Decision Graph
+# Graph of reasoning
 
 A graph of reasoning that lets a person and their agents store, backtrack through and explore different directions of thought without earlier or parallel directions leaking into the current one.
 
@@ -6,7 +6,7 @@ A graph of reasoning that lets a person and their agents store, backtrack throug
 
 **Gaggle graph**:
 The whole set of nodes and branches a project keeps. Say "the gaggle graph" when speaking to a person; "the graph" alone is fine inside these docs, where nothing else could be meant.
-_Avoid_: The graph (to a person), decision log, knowledge base
+_Avoid_: The graph (to a person), knowledge base
 
 **Node**:
 One unit in the graph: a one-line statement, an optional longer body and a list of references.
@@ -54,7 +54,7 @@ _Avoid_: Stale link, rot
 
 **Context**:
 What an agent works from in a session, put together with gaggle's commands. The starting point is the nodes on the head's path, in order, minus superseded nodes and chores, plus any nodes named explicitly from other branches.
-_Avoid_: Prompt, memory
+_Avoid_: Prompt
 
 **Supersede**:
 To mark an earlier node as replaced by a new one. It is set when the new node is made, and the replaced node then drops out of the context.
