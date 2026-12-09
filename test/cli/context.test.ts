@@ -1,5 +1,6 @@
 import { expect, test } from "bun:test";
-import { gaggleProject, type Project } from "../helpers";
+import { resolve } from "node:path";
+import { GIT_ENV, gaggleProject, type Project } from "../helpers";
 
 // main: r1 → m1 → m2(chore) → m3 (supersedes m1); idea branches from r1: i1 → i2
 function twoDirections(): { p: Project; ids: Record<string, string> } {
@@ -123,4 +124,15 @@ test("cherry-pick copies a node from another branch and says when document edits
   // Only the statement, body and references travel.
   expect(copy.labels).toEqual([]);
   expect(statements(p.ok(["context", "--brief"]))).toEqual(["root", "Good idea from other"]);
+});
+
+test("output longer than a pipe's buffer reaches a slow reader whole", () => {
+  const p = gaggleProject();
+  const id = p.commit("A node with a long body", "--body", "x".repeat(200_000));
+  const main = resolve(import.meta.dir, "../../src/main.ts");
+  const r = Bun.spawnSync(["sh", "-c", `bun "${main}" show ${id} --json | (sleep 1; wc -c)`], {
+    cwd: p.dir,
+    env: { ...process.env, ...GIT_ENV, GAGGLE_NO_UPDATE_CHECK: "1" },
+  });
+  expect(Number(r.stdout.toString().trim())).toBeGreaterThan(200_000);
 });

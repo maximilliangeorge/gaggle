@@ -199,4 +199,6 @@ async function main(): Promise<number> {
   }
 }
 
-process.exit(await main());
+// Not process.exit: it can end the process before a pipe has taken all of
+// standard output, which cut output off at 64 KB for a slow reader.
+process.exitCode = await main();
