@@ -7,7 +7,13 @@ description: Record and read reasoning in a gaggle graph. Use when a project has
 
 `gaggle` keeps a git-style graph of reasoning. Each **node** carries a one-line **statement**, an optional body and **references** to files. A **branch** names one line of thinking; the **head** is the node you work from. The **path** is the head's ancestry. Working documents live in `.gaggle/files/` and swap when the head moves. `gaggle help` lists every command; add `--json` to any command for structured output.
 
-When you mention it to the person, say "the gaggle graph", not "the graph", and "a gaggle branch" where a git branch could be meant. A project has other graphs and other branches, and the short forms leave the person guessing.
+## Talking to the person
+
+The person does not read gaggle's output and may not know its terms. When you tell them something about it:
+
+- Say "the gaggle graph", not "the graph", and "a gaggle branch" where a git branch could be meant. A project has other graphs and other branches, and the short forms leave the person guessing.
+- Say that it is about gaggle, and what it means for them. Do not pass on a warning in gaggle's own words (pinned, dirty, drifted, detached, superseded). Not "the references are pinned to ebd6cbd and marked dirty", but "I recorded this in the gaggle graph. `prototypes/` is not committed to git yet, so gaggle cannot tell me later if those files change."
+- Leave out what they cannot act on. A warning that changes nothing for them belongs in the node's body, not in your reply.
 
 ## Starting a session
 

@@ -16,6 +16,7 @@ A graph of reasoning modelled on git. Each node builds on its parent, a branch n
 
 - A personal, single-user tool for now.
 - A command-line tool, written to feel like git. An agent is the main caller: every command prints plain text and has a `--json` option.
+- **Agents put gaggle's output in plain words for the person.** They say it is about gaggle and what it means, instead of passing on terms such as pinned, dirty or drifted, and say "the gaggle graph" and "a gaggle branch". A line such as "the references are pinned to ebd6cbd and marked dirty" told a person nothing (2026-12-09). The rule lives in the gaggle skill.
 - **Interactive only at a terminal.** When a person runs a command at a terminal, gaggle may explain and ask, as `init` does after a clone ("origin has a gaggle graph: 142 nodes, 5 branches. Pull it? [Y/n]"). When an agent calls it, gaggle takes the default, prints what it did, and offers a flag for the other choice, such as `init --empty`.
 - The CLI is deterministic. No model runs inside it. Work that needs a model, such as writing a summary, lives in a set of agent skills shipped with gaggle.
 - Nodes are written by agents, either unattended or with the person present. **An agent commits without asking** and names each node it made in its reply (Q95, decided 2026-12-09). Recording is the purpose of the tool, and a wrong node costs one superseding node. The rule lives in the gaggle skill, not the CLI; a project's own instructions win, and the retrofit skill keeps its approve-first plan.
