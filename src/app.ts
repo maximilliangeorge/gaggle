@@ -40,7 +40,7 @@ export class App {
     if (!app.wt.exists()) {
       app.kind.hideWorktreeDir();
       app.wt.create();
-    }
+    } else app.wt.ensureReadme();
     return app;
   }
 

@@ -318,7 +318,11 @@ function resolveRefs(app: App, inputs: string[], warnings: string[]): Ref[] {
     const path = app.projectPath(input);
     if (!app.fileExists(path)) refuse(`no such file: ${input}`, "check the path, relative to the current folder");
     const pin = app.kind.pin(path);
-    if (pin.dirty) {
+    if (pin.untracked) {
+      warnings.push(
+        `${path} is not tracked by git: the reference is marked dirty and no code commit holds the file, so drift cannot be checked until it is committed`,
+      );
+    } else if (pin.dirty) {
       warnings.push(`${path} has uncommitted changes: the reference is pinned to ${pin.pin.slice(0, 7)} and marked dirty`);
     }
     return { target: path, pin: pin.pin, ...(pin.dirty ? { dirty: true } : {}) };

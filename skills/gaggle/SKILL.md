@@ -7,6 +7,8 @@ description: Record and read reasoning in a gaggle graph. Use when a project has
 
 `gaggle` keeps a git-style graph of reasoning. Each **node** carries a one-line **statement**, an optional body and **references** to files. A **branch** names one line of thinking; the **head** is the node you work from. The **path** is the head's ancestry. Working documents live in `.gaggle/files/` and swap when the head moves. `gaggle help` lists every command; add `--json` to any command for structured output.
 
+When you mention it to the person, say "the gaggle graph", not "the graph", and "a gaggle branch" where a git branch could be meant. A project has other graphs and other branches, and the short forms leave the person guessing.
+
 ## Starting a session
 
 1. `gaggle status`: branch, head, unsaved documents, drift, merge in progress.
@@ -28,23 +30,43 @@ Whether to open the files behind references is your call; a reference printed wi
 
 ## Recording
 
-> **Placeholder, open question Q95:** whether to ask the person before each commit is not decided. This skill sets no rule yet; follow the person's or the project's instructions on it.
+Commit without asking the person first. In your reply, name each node you made by its ID and statement, so they can correct it; a wrong node costs one superseding node. A project's own instructions on asking win over this rule.
 
-Commit after each step of reasoning, not at the end of the session. One node, one statement:
+Commit after each step of reasoning, not at the end of the session, and keep doing so while you build: a decision made while writing code is a step too. One node, one statement:
 
 ```
 gaggle commit -m "<statement>" [--body "<why>"] [--ref <file or URL>]…
 ```
 
-- **Statement**: one line that stands alone when read in a list of others. It records what is now agreed, not what you did ("Use one store per project", not "Looked at stores").
+- **Statement**: one line that stands alone when read in a list of others. It records what is now agreed, not what you did ("Use one store per project", not "Looked at stores"). For something that exists but is not agreed, see Open statements.
 - **Body**: the reasoning, alternatives dropped, open doubts.
-- **References**: the files and URLs the statement rests on. A file is pinned to the current code commit; a warning about `dirty` means the code was uncommitted, so say in the body what you read.
+- **References**: the files and URLs the statement rests on. A file is pinned to the current code commit; a warning about `dirty` means the code was uncommitted, so say in the body what you read. A warning that the file is "not tracked by git" means no code commit holds it at all: its drift cannot be checked until it is committed, so the body is the only record of what you read.
 - **Documents**: edit `.gaggle/files/` in place; `commit` saves every change with the node. There is no staging.
 - **Labels**: `--label <word>` to group nodes your own way. No list is enforced.
 
 ### Superseding
 
 When a statement replaces earlier ones, name them: `--supersedes <node>` (repeatable). The old nodes drop out of the context. The tool never infers this from wording, so a revision without `--supersedes` leaves both statements in the context, contradicting each other. Check `gaggle context --brief` for statements your new one replaces before committing.
+
+### Open statements
+
+Some things need recording though nobody agreed to them: work that went past what the graph agreed, a finding that conflicts with a statement, a question. Record each as a statement of the fact, labelled `open`, and supersede nothing:
+
+```
+gaggle commit -m "The prototype adds a second layout, which is not agreed" --label open --body "<what conflicts, naming the nodes>"
+```
+
+Name the nodes it conflicts with in the body. Both stay in the context until the person settles it, with a node that supersedes the open node and, if the decision changed, the agreed one. `gaggle log --label open` lists them; tell the person about each one you add.
+
+### Backfilled nodes
+
+When you record work after the fact (another session did it, or you did it earlier without committing), label the node `backfill`. Say in the body when the work happened and what you read to reconstruct it, since the node's date is the day you wrote it:
+
+```
+gaggle commit -m "<statement>" --label backfill --ref <file> --body "Work done 2026-12-08; recorded from reading <file>."
+```
+
+Add `--label open` as well when the work went past what was agreed. `gaggle log --label backfill` lists them.
 
 ### Chores
 

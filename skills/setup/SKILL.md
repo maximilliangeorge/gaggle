@@ -30,6 +30,8 @@ Gets the project to the point where `gaggle status` works and agents are pointed
    ## Reasoning graph
 
    This project records its reasoning in a gaggle graph. Start each session with the gaggle skill (`gaggle status`, then the context).
+
+   When you mention it to the person, say "the gaggle graph", not "the graph", and "a gaggle branch" where a git branch could be meant.
    <!-- gaggle:end -->
    ```
 

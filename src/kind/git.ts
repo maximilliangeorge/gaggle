@@ -71,7 +71,8 @@ export class GitKind implements ProjectKind {
   pin(path: string): Pin {
     const commit = this.headCommit() ?? "none";
     const status = git(this.root, ["status", "--porcelain", "--", path]).out.trim();
-    return { pin: commit, dirty: status !== "" || commit === "none" };
+    const untracked = status.startsWith("??") || commit === "none";
+    return { pin: commit, dirty: status !== "" || commit === "none", ...(untracked ? { untracked } : {}) };
   }
 
   drift(path: string, pin: string): DriftInfo | null {

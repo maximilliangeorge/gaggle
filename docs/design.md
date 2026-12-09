@@ -18,13 +18,15 @@ A graph of reasoning modelled on git. Each node builds on its parent, a branch n
 - A command-line tool, written to feel like git. An agent is the main caller: every command prints plain text and has a `--json` option.
 - **Interactive only at a terminal.** When a person runs a command at a terminal, gaggle may explain and ask, as `init` does after a clone ("origin has a gaggle graph: 142 nodes, 5 branches. Pull it? [Y/n]"). When an agent calls it, gaggle takes the default, prints what it did, and offers a flag for the other choice, such as `init --empty`.
 - The CLI is deterministic. No model runs inside it. Work that needs a model, such as writing a summary, lives in a set of agent skills shipped with gaggle.
-- Nodes are written by agents, either unattended or with the person present. Whether an agent asks before committing is set in the skill layer, not the CLI. The exact policy is still to be decided.
+- Nodes are written by agents, either unattended or with the person present. **An agent commits without asking** and names each node it made in its reply (Q95, decided 2026-12-09). Recording is the purpose of the tool, and a wrong node costs one superseding node. The rule lives in the gaggle skill, not the CLI; a project's own instructions win, and the retrofit skill keeps its approve-first plan.
 
 ### Nodes
 
 - A node has a statement, an optional body, a list of references, an optional free-form label and an author. The tool enforces no list of labels.
 - The **statement** is a required one-line text, as a message is part of a git commit. A node can be a statement alone, with no document changed.
 - Nodes are never changed after they are made.
+- **Open statements:** a statement usually records what is agreed. One that records something not agreed (work that went past the graph, a finding that conflicts with a statement, a question) carries the label `open` and supersedes nothing. It stays in the context beside the statements it conflicts with until a later node supersedes it. This is a convention of the skills; the CLI attaches no meaning to the label.
+- **Backfilled nodes:** a node written after the fact, from reading the result, carries the label `backfill`, and its body says when the work happened and what was read. Also a convention of the skills. A field for the date of the work was considered and left out: it serves a rare case, and the node would still sit after newer nodes on the path.
 - **Superseding:** a node can name earlier nodes it replaces: `gaggle commit -m "<statement>" --supersedes a1b2`. The superseded node drops out of the context. Superseding is set when the node is made; the tool never infers it from the wording.
 - **Chores:** `gaggle commit --chore -m "fix typo"` marks a node as tidy-up only. It is left out of merge lists and out of the context, but its document changes still apply. A node without the flag counts as a statement, so an agent that forgets the flag only adds noise, and no real decision is lost. Making statements opt-in was considered and rejected, because a forgotten flag would let a real decision slip past merges unseen.
 - **Author:** a free-text line on every node. It is set with `--author` or the `GAGGLE_AUTHOR` environment variable, and otherwise taken from git's `user.name`. The skills set it to describe the situation, such as `claude (unattended)` or `claude with Max`. The CLI attaches no meaning to it.
@@ -39,7 +41,7 @@ A graph of reasoning modelled on git. Each node builds on its parent, a branch n
 ### References and drift
 
 - A reference to a project file is pinned: in git, to the project's commit hash; in a plain folder, to a hash of the file's content, with a copy of the file kept in `objects/`. Either way it keeps its meaning after the file moves on.
-- A reference to a file with uncommitted code changes is recorded, marked `dirty` in the node, and a warning is printed.
+- A reference to a file with uncommitted code changes is recorded, marked `dirty` in the node, and a warning is printed. A file git does not track is marked the same way, and the warning says that no code commit holds it. Its drift cannot be checked until it is committed, and it then shows as wholly added. Recording the content that was read would fix this and is left for later.
 - A node records the code branch and commit it was made on. Moving the head never switches the code branch.
 - **Drift** is a reference whose file has changed since it was pinned. `gaggle drift` lists one line per drifted reference: `a1b2  "<statement>"  <file>  77c0b2 → e41a90  (+12 −3)`. `gaggle status` gives a one-line count, and every command that prints a reference marks it: `ref <file> 77c0b2 [drifted → e41a90]`.
 - Drift can warrant a review of the graph, but a code change alone never changes anything in the graph.
@@ -77,7 +79,7 @@ A graph of reasoning modelled on git. Each node builds on its parent, a branch n
 ### Storage
 
 - Plain files, not a git repository. See [ADR 0001](adr/0001-plain-file-store-not-a-git-repository.md).
-- In a git project, the graph lives in the repository's shared git folder, `.git/gaggle/`, which every worktree sees. Each worktree's `.gaggle/` holds only its head and working documents, and is hidden from git through `.git/info/exclude`. See [ADR 0002](adr/0002-store-on-a-dedicated-git-branch.md).
+- In a git project, the graph lives in the repository's shared git folder, `.git/gaggle/`, which every worktree sees. Each worktree's `.gaggle/` holds only its head and working documents, and is hidden from git through `.git/info/exclude`. Because that folder looks empty to a person, gaggle keeps a short `README.md` in it that points to `.git/gaggle/` and to `gaggle log`. See [ADR 0002](adr/0002-store-on-a-dedicated-git-branch.md).
 - `gaggle push` writes the graph onto a dedicated `gaggle` git branch, without checking that branch out, and pushes it. `gaggle pull` fetches it and takes in its nodes. There is no separate local save, because `.git/gaggle/` and the branch sit in the same `.git` folder.
 - Git repositories come first. Plain folders come later, with everything in `.gaggle/`.
 - **One seam for both kinds of project.** Everything that differs sits behind one interface: setting up the store at `init`, where the graph is stored, hiding `.gaggle/`, how a reference is pinned, how drift is detected, and syncing. The rest of gaggle never asks which kind of project it is in.
@@ -91,6 +93,7 @@ A graph of reasoning modelled on git. Each node builds on its parent, a branch n
 └─ branches/      one pointer file per branch
 
 <worktree>/.gaggle/
+├─ README.md      says where the nodes are and how to read them
 ├─ HEAD           the node this worktree works from
 ├─ BRANCH         the branch the head is on (empty when detached)
 ├─ merge/         during a merge only: state.json, theirs/ and base/ (read-only)
@@ -124,7 +127,7 @@ A **setup** skill gets a project ready, whatever state it is in, and is safe to 
 - It checks that `gaggle` runs (otherwise it gives the install line) and that the folder is a git repository (otherwise it stops; it never runs `git init`).
 - **No graph yet, or a fresh clone:** `gaggle init`, which pulls the remote's graph when there is one. It never deletes `.git/gaggle/`; `--empty` is explained only when asked for.
 - **Second worktree, or already set up:** `gaggle status`, then a report.
-- It keeps a marked section (`<!-- gaggle:start -->` … `<!-- gaggle:end -->`) in `CLAUDE.md`, and in `AGENTS.md` when that exists, pointing agents at the graph: added when missing, replaced on a rerun.
+- It keeps a marked section (`<!-- gaggle:start -->` … `<!-- gaggle:end -->`) in `CLAUDE.md`, and in `AGENTS.md` when that exists, pointing agents at the graph: added when missing, replaced on a rerun. The section also tells agents to say "the gaggle graph" and "a gaggle branch" to the person, since "the graph" alone left a person guessing (2026-12-09).
 - It writes no bake, sets no author and does not push. It ends by suggesting `gaggle push` (when there is a remote and the graph was never pushed) and a bake later, or a retrofit when the graph is empty and the repository has docs.
 
 ### Retrofit
@@ -214,7 +217,7 @@ Choices made while building the first version (2026-12-05), where the design abo
 
 ## Open
 
-- **Q95 Who writes nodes:** agents, unattended or with the person present. The policy lives in the skill layer and is still to be decided.
+- **Starting a session:** whether the line in a project's `CLAUDE.md` is enough to make an agent open the graph, or a session-start hook is needed. Held on 2026-12-09 to see how the line does.
 
 ## Rejected directions
 

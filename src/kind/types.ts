@@ -4,8 +4,9 @@
 
 export type CodeState = { branch: string | null; commit: string };
 
-// A reference pinned to one version of a project file.
-export type Pin = { pin: string; dirty: boolean };
+// A reference pinned to one version of a project file. `untracked` is set
+// when the project has never recorded the file, so the pin does not hold it.
+export type Pin = { pin: string; dirty: boolean; untracked?: boolean };
 
 // How a pinned file has changed since: its new version and line counts
 // (null when they cannot be counted, as for a binary file).

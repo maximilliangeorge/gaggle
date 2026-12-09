@@ -49,3 +49,18 @@ test("text output is plain and refusals exit non-zero with a reason and a hint",
   expect(r.code).not.toBe(0);
   expect(r.stderr).toMatch(/nonexistent/);
 });
+
+test("the worktree folder holds a README that says where the nodes are", () => {
+  const p = gaggleProject();
+  const readme = p.read(".gaggle/README.md");
+  expect(readme).toContain(".git/gaggle/");
+  expect(readme).toContain("gaggle log");
+  expect(p.git("status", "--porcelain")).toBe("");
+});
+
+test("a worktree set up before the README existed gets it on the next command", () => {
+  const p = gaggleProject();
+  p.remove(".gaggle/README.md");
+  p.ok(["status"]);
+  expect(p.exists(".gaggle/README.md")).toBe(true);
+});

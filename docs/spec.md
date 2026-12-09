@@ -167,7 +167,7 @@ These fill gaps the design leaves open. Each is the loosest choice that works an
 
 ### Open question carried over
 
-- **Q95, who writes nodes:** whether an agent asks before committing is a skill-layer policy, still undecided. The gaggle skill is written with this as a clearly marked placeholder, and the CLI behaves the same either way.
+- **Q95, who writes nodes:** decided on 2026-12-09. An agent commits without asking and names each node in its reply. The rule is in the gaggle skill, and the CLI behaves the same either way.
 
 ## Testing Decisions
 
@@ -207,7 +207,6 @@ None yet: the repository has no code. The first tests set the pattern: a small h
 - Any automatic combining of documents during a merge, and any detection that two statements contradict each other.
 - A `bake` command in the CLI, a stored list of bakes, or a separate summary cache.
 - Any model running inside the CLI.
-- Deciding policy Q95 (whether agents ask before committing).
 - Fixed schemas, fixed sets of files, or an enforced list of labels.
 - Choosing the final name of the tool.
 

@@ -4,6 +4,10 @@ A graph of reasoning that lets a person and their agents store, backtrack throug
 
 ## Language
 
+**Gaggle graph**:
+The whole set of nodes and branches a project keeps. Say "the gaggle graph" when speaking to a person; "the graph" alone is fine inside these docs, where nothing else could be meant.
+_Avoid_: The graph (to a person), decision log, knowledge base
+
 **Node**:
 One unit in the graph: a one-line statement, an optional longer body and a list of references.
 _Avoid_: Commit, entry, record

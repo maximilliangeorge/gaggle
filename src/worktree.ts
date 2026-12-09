@@ -16,6 +16,27 @@ export type MergeState = {
   toSettle: string[];
 };
 
+// Tells a person browsing the worktree folder where the graph is.
+const README = `# gaggle
+
+This folder belongs to gaggle, which keeps this project's graph of reasoning.
+
+The nodes are not stored here. They are in the repository's shared git folder
+(\`.git/gaggle/\`), which every worktree sees. To read them, run in the project:
+
+    gaggle log          one line per node, newest first
+    gaggle context      every statement on the path, with its body
+    gaggle show <node>  one node in full
+
+What is here:
+
+- \`HEAD\` and \`BRANCH\`: the node and the branch this worktree works from.
+- \`files/\`: working documents, such as a baked summary. It is empty until
+  one is written.
+
+git does not see this folder. gaggle writes this file and replaces any edits to it.
+`;
+
 export class Worktree {
   constructor(
     public dir: string,
@@ -42,10 +63,18 @@ export class Worktree {
     return existsSync(this.headFile);
   }
 
+  // Writes the README when it is missing or out of date.
+  ensureReadme(): void {
+    const file = join(this.dir, "README.md");
+    if (existsSync(file) && readFileSync(file, "utf8") === README) return;
+    writeAtomic(file, README);
+  }
+
   // Sets up a worktree that has never used gaggle: on `main` (or the first
   // branch), with that branch's documents.
   create(): void {
     mkdirSync(this.filesDir, { recursive: true });
+    this.ensureReadme();
     const names = this.graph.store.branchNames();
     const branch = names.includes("main") ? "main" : names[0];
     const tip = branch ? this.graph.store.getBranch(branch) || undefined : undefined;

@@ -142,3 +142,13 @@ test("nodes never change and IDs are content hashes printed as short unique pref
   expect(p.ok(["show", file!]).nodes[0].id).toBe(id);
   expect(p.run(["show", id.slice(0, 3)]).json.error.reason).toContain("at least 4");
 });
+
+test("a reference to a file git does not track says so, and names no commit as holding it", () => {
+  const p = gaggleProject();
+  p.write("proto/a.html", "one\n");
+  const out = p.ok(["commit", "-m", "The prototype exists", "--ref", "proto/a.html"]);
+  expect(out.node.refs[0]).toMatchObject({ target: "proto/a.html", dirty: true });
+  expect(out.warnings[0]).toContain("not tracked by git");
+  expect(out.warnings[0]).not.toContain("pinned to");
+  expect(out.warnings[0]).not.toContain("uncommitted changes");
+});
