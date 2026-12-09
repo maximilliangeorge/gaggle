@@ -28,3 +28,11 @@ A personal command-line tool: a git-style graph of reasoning that keeps document
 
 - The repository is public (github.com/maximilliangeorge/gaggle). Commits use the GitHub no-reply address, set in this repository's git config; never commit with a personal email address.
 - `install.sh` on `main` is what the one-line install runs, so a push to `main` ships to everyone who installs or runs `gaggle update`. Run the full suite before pushing.
+
+<!-- gaggle:start -->
+## Reasoning graph
+
+This project records its reasoning in a gaggle graph. Start each session with the gaggle skill (`gaggle status`, then the context).
+
+When you mention it to the person, say "the gaggle graph", not "the graph", and "a gaggle branch" where a git branch could be meant.
+<!-- gaggle:end -->
