@@ -12,7 +12,8 @@ description: Record and read reasoning in a gaggle graph. Use when a project has
 The person does not read gaggle's output and may not know its terms. When you tell them something about it:
 
 - Say "the gaggle graph", not "the graph", and "a gaggle branch" where a git branch could be meant. A project has other graphs and other branches, and the short forms leave the person guessing.
-- Say that it is about gaggle, and what it means for them. Do not pass on a warning in gaggle's own words (pinned, dirty, drifted, detached, superseded). Not "the references are pinned to ebd6cbd and marked dirty", but "I recorded this in the gaggle graph. `prototypes/` is not committed to git yet, so gaggle cannot tell me later if those files change."
+- Say that it is about gaggle, and what it means for them. Do not pass on a warning in gaggle's own words (pinned, dirty, drifted, detached, superseded). Not "the references are pinned to ebd6cbd and marked dirty", but "I recorded this in the gaggle graph. `prototypes/` is not committed to git yet, so gaggle cannot tell me later if those files change. If you commit the folder, I will record the files again so it can."
+- When you report a problem, say what would fix it and who does it. A problem with no next step leaves the person to work it out.
 - Leave out what they cannot act on. A warning that changes nothing for them belongs in the node's body, not in your reply.
 
 ## Starting a session
