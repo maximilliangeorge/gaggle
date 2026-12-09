@@ -37,7 +37,7 @@ Whether to open the files behind references is your call; a reference printed wi
 
 ## Recording
 
-Commit without asking the person first. In your reply, name each node you made by its ID and statement, so they can correct it; a wrong node costs one superseding node. A project's own instructions on asking win over this rule.
+Commit without asking the person first. In your reply, name each node you made by its ID and statement, so they can object. That reply is how the person approves: no objection means the node stands, and when they object you record a node that supersedes it. A project's own instructions on asking win over this rule.
 
 Commit after each step of reasoning, not at the end of the session, and keep doing so while you build: a decision made while writing code is a step too. One node, one statement:
 

@@ -14,7 +14,7 @@ A personal command-line tool: a git-style graph of reasoning that keeps document
 - TypeScript on Bun. `bun test` runs every test, `bun run typecheck` checks types, `bun run build` compiles `dist/gaggle`. `bun run gaggle <args>` runs the source.
 - Tests live at the two seams the spec names: the CLI (`test/cli/`, through `test/helpers.ts`) and the project-kind contract (`test/kind/contract.ts`). A new project kind must pass the contract unchanged.
 
-`gaggle` is a working name. The user leans towards it, but ask before treating it as final.
+The tool's name is `gaggle`. It was a working name until 2026-12-09, when the user said to assume it.
 
 ## Working with the user
 

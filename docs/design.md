@@ -1,6 +1,6 @@
 # Design
 
-State of the design after the ideation sessions of 2026-12-03 and 2026-12-04. The interview is complete; the user confirmed this document on 2026-12-04. Terms are defined in [GLOSSARY.md](../GLOSSARY.md). The tool's working name is `gaggle`, with its store in `.gaggle/`. The final name is still open, though the user leans towards gaggle.
+State of the design after the ideation sessions of 2026-12-03 and 2026-12-04. The interview is complete; the user confirmed this document on 2026-12-04. Terms are defined in [GLOSSARY.md](../GLOSSARY.md). The tool is called `gaggle`, with its store in `.gaggle/`. It was a working name until 2026-12-09, when the user said to assume it.
 
 ## Problem
 
@@ -19,7 +19,7 @@ A graph of reasoning modelled on git. Each node builds on its parent, a branch n
 - **Agents put gaggle's output in plain words for the person.** They say it is about gaggle and what it means, instead of passing on terms such as pinned, dirty or drifted, and say "the gaggle graph" and "a gaggle branch". A line such as "the references are pinned to ebd6cbd and marked dirty" told a person nothing (2026-12-09). The rule lives in the gaggle skill.
 - **Interactive only at a terminal.** When a person runs a command at a terminal, gaggle may explain and ask, as `init` does after a clone ("origin has a gaggle graph: 142 nodes, 5 branches. Pull it? [Y/n]"). When an agent calls it, gaggle takes the default, prints what it did, and offers a flag for the other choice, such as `init --empty`.
 - The CLI is deterministic. No model runs inside it. Work that needs a model, such as writing a summary, lives in a set of agent skills shipped with gaggle.
-- Nodes are written by agents, either unattended or with the person present. **An agent commits without asking** and names each node it made in its reply (Q95, decided 2026-12-09). Recording is the purpose of the tool, and a wrong node costs one superseding node. The rule lives in the gaggle skill, not the CLI; a project's own instructions win, and the retrofit skill keeps its approve-first plan.
+- Nodes are written by agents, either unattended or with the person present. **An agent commits without asking** and names each node it made in its reply (Q95, decided 2026-12-09). **The person green-lights every node by reading that reply:** no objection counts as approval, and an objection is settled by a node that supersedes the one objected to. Recording is the purpose of the tool, and a wrong node costs one superseding node. The rule lives in the gaggle skill, not the CLI; a project's own instructions win, and the retrofit skill keeps its approve-first plan.
 
 ### Nodes
 
@@ -42,7 +42,7 @@ A graph of reasoning modelled on git. Each node builds on its parent, a branch n
 ### References and drift
 
 - A reference to a project file is pinned: in git, to the project's commit hash; in a plain folder, to a hash of the file's content, with a copy of the file kept in `objects/`. Either way it keeps its meaning after the file moves on.
-- A reference to a file with uncommitted code changes is recorded, marked `dirty` in the node, and a warning is printed. A file git does not track is marked the same way, and the warning says that no code commit holds it. Its drift cannot be checked until it is committed, and it then shows as wholly added. Recording the content that was read would fix this and is left for later.
+- A reference to a file with uncommitted code changes is recorded, marked `dirty` in the node, and a warning is printed. A file git does not track is marked the same way, and the warning says that no code commit holds it. Its drift cannot be checked until it is committed, and it then shows as wholly added. Decided 2026-12-09: such a reference will also record the content that was read, so its drift can be checked. Not built yet; how the comparison works is still to be settled.
 - A node records the code branch and commit it was made on. Moving the head never switches the code branch.
 - **Drift** is a reference whose file has changed since it was pinned. `gaggle drift` lists one line per drifted reference: `a1b2  "<statement>"  <file>  77c0b2 → e41a90  (+12 −3)`. `gaggle status` gives a one-line count, and every command that prints a reference marks it: `ref <file> 77c0b2 [drifted → e41a90]`.
 - Drift can warrant a review of the graph, but a code change alone never changes anything in the graph.
@@ -218,7 +218,8 @@ Choices made while building the first version (2026-12-05), where the design abo
 
 ## Open
 
-- **Starting a session:** whether the line in a project's `CLAUDE.md` is enough to make an agent open the graph, or a session-start hook is needed. Held on 2026-12-09 to see how the line does.
+- **Starting a session:** the line in a project's `CLAUDE.md` is assumed to be enough to make an agent open the graph, so there is no session-start hook (2026-12-09). This is subject to test: if sessions start without opening the graph, the hook comes back.
+- **Content of uncommitted references:** decided in principle (see References and drift); the design of the comparison is open.
 
 ## Rejected directions
 

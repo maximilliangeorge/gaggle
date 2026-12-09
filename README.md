@@ -1,8 +1,6 @@
 # gaggle
 
-A git-style graph of reasoning. Agents and people record each step of their reasoning as a **node**: a one-line statement, an optional body, and references to the files it rests on. Branches hold alternative lines of thinking, working documents travel with the graph, and every session starts from the agreed context instead of rereading everything. The point is that documents written across many agent sessions stop contradicting each other.
-
-`gaggle` is a working name.
+A git-style graph of reasoning. Agents record each step of the reasoning as a **node**, and tell the person what they recorded so the person can object: a one-line statement, an optional body, and references to the files it rests on. Branches hold alternative lines of thinking, working documents travel with the graph, and every session starts from the agreed context instead of rereading everything. The point is that documents written across many agent sessions stop contradicting each other.
 
 ## Install
 

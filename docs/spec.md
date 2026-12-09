@@ -208,11 +208,10 @@ The first version's tests set the pattern: a small helper (`test/helpers.ts`) ma
 - A `bake` command in the CLI, a stored list of bakes, or a separate summary cache.
 - Any model running inside the CLI.
 - Fixed schemas, fixed sets of files, or an enforced list of labels.
-- Choosing the final name of the tool.
 
 ## Further Notes
 
 - Installation is settled (2026-12-07; details in `docs/design.md`, Installation and updates, and Setup): one `curl … install.sh | sh` line builds the CLI from a source clone and installs the repository as a Claude Code plugin; `gaggle update` reruns it; `gaggle status` mentions a newer version once a day at most; a **setup** skill gets a project ready.
 - The exact layout of the read-only copies a merge puts beside the working documents is left to the implementation, as long as they are clearly separate from the working documents and never saved by `commit`.
-- The name `gaggle` is a working name; the store folder `.gaggle/` and the `gaggle` git branch follow it and change with it.
+- The tool's name is `gaggle` (assumed final on 2026-12-09); the store folder `.gaggle/` and the `gaggle` git branch follow it.
 - No issue tracker was set up when this spec was written, so it lives in the repository instead of an issue. If one is added, this spec can be posted there with the `ready-for-agent` label.
