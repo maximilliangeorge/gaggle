@@ -15,7 +15,8 @@ Each has the date it came in. A graph restated after that date has already been 
 
 | Since | Convention | A statement that breaks it | What replaces it |
 |---|---|---|---|
-| 2026-12-05 | A revision supersedes what it revises. | "The store goes back to one file per node", with the earlier statement still in the context. | One node that supersedes both and states the whole fact as it now stands. |
+| 2026-12-05 | A statement stands alone when read in a list. | "The hook is silent without `.gaggle/`", in a graph that now has two hooks. | The same statement with the thing named: "The staleness hook is silent without `.gaggle/`." |
+| 2026-12-05 | A revision supersedes what it revises. | "The store goes back to one file per node", with the earlier statement still in the context. Or half of a statement that a later one has replaced or repeats. | One node that supersedes both and states the whole fact as it now stands. For a half, the old statement without it. |
 | 2026-12-09 | A statement that is not agreed carries the label `open`. | A question or an unagreed finding with no label. | The same statement, labelled `open`. |
 | 2026-12-15 | One fact per statement. | "The store is plain files, one per node, named by hash, and never changed." | One node per fact, each superseding the old node. |
 | 2026-12-15 | No status in the wording. | "Proposed: drift is listed by file." | "Drift is listed by file." Labelled `open` if it is still a proposal, unlabelled if it was agreed or built. |
