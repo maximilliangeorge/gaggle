@@ -35,7 +35,7 @@ The CLI is deterministic and runs no model. Everything that needs judgement, suc
 12. As an agent, I want to add a longer body with `--body`, so that the reasoning behind a statement is kept next to it.
 13. As an agent, I want to reference a project file or a URL with `--ref`, repeatable, so that a node points at the material it rests on.
 14. As an agent, I want a reference to a project file pinned to the project's current git commit, so that it keeps its meaning after the file changes.
-15. As an agent referencing a file with uncommitted code changes, I want the reference recorded, marked `dirty` and a warning printed, so that I know the pinned version is not exactly what I read.
+15. As an agent referencing a file with uncommitted code changes, I want the reference marked `dirty` and a copy of what I read kept, so that I can commit a node before the code is committed and its drift is still checked against what I read. A folder or a file over 1 MB gets no copy and a warning instead.
 16. As an agent, I want each node to record the code branch and commit it was made on, so that the nodes behind a piece of code can be looked up later.
 17. As an agent, I want to name earlier nodes a new node replaces with `--supersedes`, repeatable, so that the replaced statements drop out of the context.
 18. As an agent, I want superseding to happen only when I say so, never inferred from wording, so that the graph never drops a statement on a guess.
@@ -74,14 +74,19 @@ The CLI is deterministic and runs no model. Everything that needs judgement, suc
 
 ### Drift
 
-45. As an agent, I want `gaggle drift` to list one line per reference whose file has changed since it was pinned, with old and new versions and line counts, so that I know which decisions may need review.
+45. As an agent, I want `gaggle drift` to list the references whose file has changed since it was pinned, by file, with the nodes resting on each file, old and new versions, line counts and the command that shows the change, so that one read of one change settles every decision resting on that file.
+45a. As an agent, I want a file I read before it was committed to count as drifted only when it is later committed with other content, so that committing my own work does not make my own nodes drift.
 46. As an agent, I want every command that prints a reference to mark it as drifted where it applies, so that I never read a stale reference without noticing.
 47. As an agent, I want a reference to stop counting as drifted once a later node on the path references the same file at a newer version, so that drift is settled by recording a decision, not by a flag.
 48. As a person, I want a code change alone never to change anything in the graph, so that the graph only moves when someone decides something.
 
 ### Status
 
-49. As an agent, I want `gaggle status` to show the branch, head and its statement, changed working documents, code branch and commit, a drift count, and how far the graph is ahead of the last push, so that I can orient myself in one call.
+49. As an agent, I want `gaggle status` to show the branch, head and its statement, changed working documents, code branch and commit, a drift count with the number of files, and how far the graph is ahead of the last push, so that I can orient myself in one call.
+49a. As an agent, I want `gaggle status` to say how many code commits were made since the head node, so that work a session did without recording it is noticed and backfilled.
+49b. As an agent, I want `gaggle status` to give the number of statements in the context, whether a bake covers them, and how many are open, so that a missing bake and unsettled questions are seen at the start of every session.
+49c. As an agent, I want `gaggle commit` to warn about a long statement and to list the statements resting on the files my node references, so that a revision that should supersede an earlier statement is caught. Neither ever refuses the commit.
+49d. As an agent, I want `gaggle context` and `gaggle log` to take `--label` and `--without-label`, so that a long path can be read in part.
 
 ### Merging
 
@@ -150,10 +155,11 @@ The CLI is split into a few deep modules, each with a small interface hiding a l
    - hide the worktree's `.gaggle/` from the project (`.git/info/exclude` for git);
    - report the current code branch and commit, if any;
    - pin a reference to a project file (git: the project's commit hash plus whether the file is dirty; plain folder: a content hash and a saved copy);
-   - detect drift for a pinned reference (the new version and added/removed line counts, or nothing);
+   - detect drift for a pinned reference (the new version, added/removed line counts and a command that shows the change, or nothing), given the content that was read when the pin was dirty;
+   - count the code versions recorded since an earlier one;
    - push and pull the graph (git: write the graph onto the `gaggle` branch with git's low-level commands without checking it out, then push; fetch and unpack on pull); report whether a remote already has a graph, for `init`.
    The git implementation is built now. The plain-folder implementation comes later and must pass the same contract tests.
-6. **Skills.** Six skills (gaggle, bake, merge, drift review, setup, retrofit) and one hook. The hook is a small deterministic script that runs `gaggle log --since <baked-at node>` for each bake it finds and prints a staleness notice. It holds no model logic; the judgement lives in the skill text.
+6. **Skills.** Six skills (gaggle, bake, merge, drift review, setup, retrofit) and two hooks. The staleness hook is a small deterministic script that runs `gaggle log --since <baked-at node>` for each bake it finds and prints a staleness notice. The session-start hook prints `gaggle status` in a project that holds a graph. Neither holds model logic; the judgement lives in the skill text.
 
 ### Behaviour decided beyond design.md
 
@@ -186,7 +192,7 @@ A test checks what a user of gaggle can observe: command output, JSON fields, ex
 
 ### Seam 2: the project kind
 
-- A contract test suite written against the project-kind interface, not against the git implementation. It covers: setting up and locating the store, hiding `.gaggle/`, reporting the code branch and commit, pinning a reference (clean and dirty), detecting drift with line counts, and a push/pull round trip including a remote that already has a graph.
+- A contract test suite written against the project-kind interface, not against the git implementation. It covers: setting up and locating the store, hiding `.gaggle/`, reporting the code branch and commit, pinning a reference (clean and dirty), detecting drift with line counts, drift for a file read before it was recorded, counting the versions recorded since an earlier one, and a push/pull round trip including a remote that already has a graph.
 - The suite runs against the git implementation now, using real temporary repositories. When the plain-folder implementation is built, the same suite runs against it unchanged; a kind passes only when the whole suite passes.
 - These tests exist so a second project kind can be added and trusted without re-running every CLI scenario against it first. The CLI suite remains the final check.
 

@@ -1,15 +1,18 @@
 // Ties one invocation together: the project kind, the store, the graph and
 // this worktree's state.
-import { existsSync, realpathSync } from "node:fs";
+import { existsSync, readFileSync, realpathSync, statSync } from "node:fs";
 import { isAbsolute, relative, resolve, sep } from "node:path";
 import { refuse } from "./errors";
-import { Graph, type Node } from "./graph";
+import { Graph, type Node, type Ref } from "./graph";
 import { detectKind, type ProjectKind } from "./kind";
 import type { DriftInfo } from "./kind/types";
 import { Store } from "./store";
 import { Worktree } from "./worktree";
 
 export type Env = Record<string, string | undefined>;
+
+// A file read with uncommitted changes is copied into the store up to this size.
+const MAX_READ_COPY = 1024 * 1024;
 
 export class App {
   readonly store: Store;
@@ -102,10 +105,22 @@ export class App {
     return existsSync(resolve(this.kind.root, projectPath));
   }
 
-  drift(target: string, pin: string): DriftInfo | null {
-    const key = `${pin} ${target}`;
-    if (!this.driftMemo.has(key)) this.driftMemo.set(key, this.kind.drift(target, pin));
+  drift(ref: Ref): DriftInfo | null {
+    if (ref.pin === undefined) return null;
+    const key = `${ref.pin} ${ref.content ?? ""} ${ref.target}`;
+    if (!this.driftMemo.has(key)) {
+      const read = ref.content && this.store.hasObject(ref.content) ? this.store.getObject(ref.content) : undefined;
+      this.driftMemo.set(key, this.kind.drift(ref.target, ref.pin, read));
+    }
     return this.driftMemo.get(key)!;
+  }
+
+  // A project file's content, or null for a folder or a file too large to keep a copy of.
+  readFile(projectPath: string): Buffer | null {
+    const abs = resolve(this.kind.root, projectPath);
+    const st = statSync(abs);
+    if (!st.isFile() || st.size > MAX_READ_COPY) return null;
+    return readFileSync(abs);
   }
 
   author(flag: string | undefined): string {

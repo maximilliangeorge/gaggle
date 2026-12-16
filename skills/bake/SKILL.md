@@ -25,6 +25,8 @@ Another paragraph. [p6]
 
 ## Baking for the first time
 
+`gaggle status` says "no bake" on its `Context:` line until a working document carries the marker. The first bake is worth writing once the context is too long to read at the start of every session, at about 40 statements.
+
 1. `gaggle status`: the head must have no unsaved document changes other than the bake itself. Note the head's short ID: this is the baked-at node.
 2. `gaggle context` (with `--expand` for long paths) to read every statement on the path.
 3. Write the bake in the format above. Every statement in the context is covered by at least one paragraph's citation.
@@ -49,6 +51,8 @@ Done when the check in step 4 passes and the bake's first line names the head th
 ```
 CONTEXT.md is stale: 2 new nodes since p7
 ```
+
+`gaggle status` says the same on its `Context:` line ("CONTEXT.md baked at p7, 2 statements since"), so a session sees it at the start too.
 
 A bake is stale once a non-chore node is added to the path or the head moves past it. Other branches, uncommitted edits and code commits never make it stale. The notice is information: rebake when the summary is about to be relied on, not after every node.
 

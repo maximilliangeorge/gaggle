@@ -1,6 +1,7 @@
 // The git project kind. The graph lives in the repository's shared git folder
 // (.git/gaggle/), and travels on a dedicated `gaggle` branch that is written
 // with git's low-level commands and never checked out.
+import { createHash } from "node:crypto";
 import { appendFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
 import { dirname, isAbsolute, join, resolve } from "node:path";
 import { Refusal } from "../errors";
@@ -26,6 +27,29 @@ function gitOk(cwd: string, args: string[], stdin?: string | Uint8Array): string
   if (r.code !== 0) throw new Error(`git ${args.join(" ")} failed: ${r.err.trim()}`);
   return r.out;
 }
+
+// Added and removed line counts from `git diff --numstat` (null for a binary file).
+function numstat(out: string): { added: number | null; removed: number | null } {
+  let added = 0;
+  let removed = 0;
+  for (const line of out.split("\n").filter(Boolean)) {
+    const [a, r] = line.split("\t");
+    if (a === "-" || r === "-") return { added: null, removed: null };
+    added += Number(a);
+    removed += Number(r);
+  }
+  return { added, removed };
+}
+
+// The ID git gives this content as a blob, worked out without calling git.
+function blobId(data: Uint8Array, idLength: number): string {
+  const h = createHash(idLength === 64 ? "sha256" : "sha1");
+  h.update(`blob ${data.length}\0`);
+  h.update(data);
+  return h.digest("hex");
+}
+
+const quote = (path: string) => (/^[\w./-]+$/.test(path) ? path : `'${path.replace(/'/g, "'\\''")}'`);
 
 export class GitKind implements ProjectKind {
   readonly storeDir: string;
@@ -75,9 +99,10 @@ export class GitKind implements ProjectKind {
     return { pin: commit, dirty: status !== "" || commit === "none", ...(untracked ? { untracked } : {}) };
   }
 
-  drift(path: string, pin: string): DriftInfo | null {
+  drift(path: string, pin: string, read?: Uint8Array): DriftInfo | null {
     const head = this.headCommit();
     if (!head || head === pin) return null;
+    if (read) return this.driftFromRead(path, pin, head, read);
     const from = pin === "none" ? this.emptyTree() : pin;
     if (git(this.root, ["cat-file", "-e", `${from}^{tree}`]).code !== 0) {
       // The pinned commit is not in this clone: the file cannot be compared.
@@ -85,18 +110,40 @@ export class GitKind implements ProjectKind {
     }
     const out = git(this.root, ["diff", "--numstat", from, head, "--", path]).out.trim();
     if (out === "") return null;
-    let added: number | null = 0;
-    let removed: number | null = 0;
-    for (const line of out.split("\n")) {
-      const [a, r] = line.split("\t");
-      if (a === "-" || r === "-") {
-        added = removed = null;
-        break;
-      }
-      added! += Number(a);
-      removed! += Number(r);
+    const diff = `git diff ${from.slice(0, 7)} ${head.slice(0, 7)} -- ${quote(path)}`;
+    return { to: head, ...numstat(out), diff };
+  }
+
+  // The file as a commit holds it (a blob ID), or null when it does not.
+  private blobAt(commit: string, path: string): string | null {
+    const r = git(this.root, ["rev-parse", "-q", "--verify", `${commit}:${path}`]);
+    return r.code === 0 ? r.out.trim() : null;
+  }
+
+  // Drift for a file that was read with uncommitted changes. It has drifted
+  // when a commit since the pin touched the file and left it other than as read.
+  private driftFromRead(path: string, pin: string, head: string, read: Uint8Array): DriftInfo | null {
+    const now = this.blobAt(head, path);
+    // The usual case costs one git call: the file was committed as it was read.
+    if (now === blobId(read, head.length)) return null;
+    // No commit since the pin touched the file: it is still waiting to be committed.
+    if (pin === "none" ? now === null : git(this.root, ["rev-list", "-1", `${pin}..${head}`, "--", path]).out.trim() === "") {
+      if (pin === "none" || git(this.root, ["cat-file", "-e", `${pin}^{commit}`]).code === 0) return null;
     }
-    return { to: head, added, removed };
+    // Hashed by git as well, so that its filters (line endings) apply.
+    const was = gitOk(this.root, ["hash-object", "-w", "--path", path, "--stdin"], read).trim();
+    if (was === now) return null;
+    const to = now ?? gitOk(this.root, ["hash-object", "-w", "--stdin"], "").trim();
+    const out = git(this.root, ["diff", "--numstat", was, to]).out.trim();
+    const diff = now
+      ? `git diff ${was.slice(0, 10)} ${head.slice(0, 7)}:${quote(path)}`
+      : `git show ${was.slice(0, 10)}  (the file is gone)`;
+    return { to: head, ...numstat(out), diff };
+  }
+
+  commitsSince(commit: string): number | null {
+    const r = git(this.root, ["rev-list", "--count", `${commit}..HEAD`]);
+    return r.code === 0 ? Number(r.out.trim()) : null;
   }
 
   private emptyTree(): string {

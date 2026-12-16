@@ -55,7 +55,7 @@ test("author falls back from --author to GAGGLE_AUTHOR to git's user.name", () =
   expect(p.ok(["show", id]).nodes[0].author).toBe("Git Person");
 });
 
-test("references to files are pinned to the code commit; dirty files are marked with a warning", () => {
+test("references to files are pinned to the code commit; a dirty file is marked and a copy of what was read is kept", () => {
   const p = gaggleProject();
   p.write("src/a.ts", "one\n");
   const commit = p.codeCommit();
@@ -66,9 +66,14 @@ test("references to files are pinned to the code commit; dirty files are marked 
   p.write("src/a.ts", "one\ntwo\n");
   const dirty = p.ok(["commit", "-m", "Read a dirty file", "--ref", "src/a.ts"]);
   expect(dirty.node.refs[0]).toMatchObject({ target: "src/a.ts", pin: commit, dirty: true });
-  expect(dirty.warnings[0]).toContain("uncommitted");
-  const text = p.run(["commit", "-m", "again", "--ref", "src/a.ts"], { text: true });
-  expect(text.stderr).toContain("warning:");
+  // Nothing is left for the agent to do, so no warning is printed.
+  expect(dirty.warnings).toEqual([]);
+  expect(dirty.node.refs[0].content).toMatch(/^[0-9a-f]{64}$/);
+  expect(p.ok(["show", dirty.node.id]).nodes[0].refs[0].content).toBe(dirty.node.refs[0].content);
+  expect(clean.node.refs[0].content).toBeUndefined();
+  // A folder cannot be copied, so the warning stays for it.
+  const text = p.run(["commit", "-m", "again", "--ref", "src"], { text: true });
+  expect(text.stderr).toContain("warning: src has uncommitted changes");
 });
 
 test("a reference is given relative to the current folder", () => {
@@ -146,9 +151,59 @@ test("nodes never change and IDs are content hashes printed as short unique pref
 test("a reference to a file git does not track says so, and names no commit as holding it", () => {
   const p = gaggleProject();
   p.write("proto/a.html", "one\n");
-  const out = p.ok(["commit", "-m", "The prototype exists", "--ref", "proto/a.html"]);
+  let out = p.ok(["commit", "-m", "The prototype exists", "--ref", "proto/a.html"]);
   expect(out.node.refs[0]).toMatchObject({ target: "proto/a.html", dirty: true });
+  // A file is copied, so its drift can be checked; a folder cannot be.
+  expect(out.node.refs[0].content).toBeDefined();
+  expect(out.warnings).toEqual([]);
+  out = p.ok(["commit", "-m", "The prototype folder exists", "--ref", "proto"]);
+  expect(out.node.refs[0].content).toBeUndefined();
   expect(out.warnings[0]).toContain("not tracked by git");
   expect(out.warnings[0]).not.toContain("pinned to");
   expect(out.warnings[0]).not.toContain("uncommitted changes");
+});
+
+test("a long statement draws a notice and is still recorded", () => {
+  const p = gaggleProject();
+  expect(p.ok(["commit", "-m", "x".repeat(160)]).warnings).toEqual([]);
+  const long = p.ok(["commit", "-m", "x".repeat(161)]);
+  expect(long.warnings[0]).toContain("161 characters");
+  expect(long.warnings[0]).toContain("several facts");
+  expect(p.ok(["log"]).nodes).toHaveLength(2);
+});
+
+test("a commit lists the live statements resting on the same file, and infers nothing", () => {
+  const p = gaggleProject();
+  p.write("config.json", "{}\n");
+  p.write("other.txt", "x\n");
+  p.codeCommit();
+  const first = p.commit("The grid has 12 columns", "--ref", "config.json");
+  const gone = p.commit("The gutter is 8", "--ref", "config.json");
+  p.commit("The gutter is 16", "--ref", "config.json", "--supersedes", gone);
+  p.commit("Unrelated", "--ref", "other.txt");
+  p.commit("config.json was reformatted", "--chore", "--ref", "config.json");
+  const out = p.ok(["commit", "-m", "The grid goes back to 8 columns", "--ref", "config.json"]);
+  expect(out.alsoResting).toHaveLength(1);
+  expect(out.alsoResting[0].target).toBe("config.json");
+  expect(out.alsoResting[0].nodes.map((n: any) => n.statement)).toEqual(["The grid has 12 columns", "The gutter is 16"]);
+  // Both statements are still in the context: nothing was superseded for the agent.
+  expect(p.ok(["context"]).nodes.map((n: any) => n.id)).toContain(first);
+  // A chore that supersedes the old node is the way to settle it afterwards.
+  p.ok(["commit", "--chore", "-m", `${first} is replaced by ${out.node.id}`, "--supersedes", first]);
+  expect(p.ok(["context"]).nodes.map((n: any) => n.id)).not.toContain(first);
+
+  const text = p.ok(["commit", "-m", "The grid has a baseline", "--ref", "config.json"], { text: true });
+  expect(text).toContain("Also resting on config.json:");
+  expect(text).toContain("The grid goes back to 8 columns");
+  expect(text).toContain("--supersedes <node>");
+  // A file many statements rest on gets the count only: a list would be noise.
+  for (let i = 0; i < 3; i++) p.commit(`Fact ${i}`, "--ref", "config.json");
+  const many = p.ok(["commit", "-m", "One more", "--ref", "config.json"]);
+  expect([many.alsoResting[0].statements, many.alsoResting[0].nodes]).toEqual([6, []]);
+  const manyText = p.ok(["commit", "-m", "And another", "--ref", "config.json"], { text: true });
+  expect(manyText).toContain("Also resting on config.json: 7 statements (gaggle refs config.json)");
+  expect(manyText).not.toContain("--supersedes");
+  // A chore, and a node with no reference in common, list nothing.
+  expect(p.ok(["commit", "--chore", "-m", "tidy", "--ref", "config.json"]).alsoResting).toEqual([]);
+  expect(p.ok(["commit", "-m", "No references"]).alsoResting).toEqual([]);
 });

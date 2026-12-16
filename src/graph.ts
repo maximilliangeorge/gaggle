@@ -8,6 +8,9 @@ export type Ref = {
   target: string; // project path relative to the root, or a URL
   pin?: string; // absent for URLs
   dirty?: boolean;
+  // For a file read with uncommitted changes: the saved copy of what was read
+  // (an object ID), since the pinned commit does not hold it.
+  content?: string;
 };
 
 export type CodeHeader = { branch: string | null; commit: string };
@@ -48,6 +51,8 @@ export function serializeNode(n: NodeData): string {
     if (r.pin === undefined) h.push(`ref ${r.target}`);
     else h.push(`ref ${r.target} ${r.pin}${r.dirty ? " dirty" : ""}`);
   }
+  // A line of its own, so a gaggle from before it existed still reads the ref.
+  for (const r of n.refs) if (r.content) h.push(`content ${r.content} ${r.target}`);
   for (const l of n.labels) h.push(`label ${l}`);
   h.push(`author ${n.author}`);
   h.push(`date ${n.date}`);
@@ -112,6 +117,14 @@ export function parseNode(id: string, text: string): Node {
         if (dirty) parts.pop();
         const pin = parts.pop()!;
         n.refs.push({ target: parts.join(" "), pin, ...(dirty ? { dirty } : {}) });
+        break;
+      }
+      case "content": {
+        // `content <object> <path>`: what was read for the ref to that path.
+        const i = val.indexOf(" ");
+        const target = val.slice(i + 1);
+        const ref = n.refs.find((r) => r.target === target && r.pin !== undefined);
+        if (ref) ref.content = val.slice(0, i);
         break;
       }
       case "label":

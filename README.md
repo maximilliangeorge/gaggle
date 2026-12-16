@@ -8,14 +8,14 @@ A git-style graph of reasoning. Agents record each step of the reasoning as a **
 curl -fsSL https://raw.githubusercontent.com/maximilliangeorge/gaggle/main/install.sh | sh
 ```
 
-This needs git and [Bun](https://bun.sh). It builds `gaggle` from a source clone in `~/.local/share/gaggle/src`, puts it in `~/.local/bin`, and installs the Claude Code plugin with the agent skills and the staleness hook. `gaggle update` updates both; `gaggle status` says when an update is available (`GAGGLE_NO_UPDATE_CHECK=1` turns that off).
+This needs git and [Bun](https://bun.sh). It builds `gaggle` from a source clone in `~/.local/share/gaggle/src`, puts it in `~/.local/bin`, and installs the Claude Code plugin with the agent skills and two hooks. `gaggle update` updates both; `gaggle status` says when an update is available (`GAGGLE_NO_UPDATE_CHECK=1` turns that off).
 
 ## Use
 
 In a git repository, ask your agent to "set up gaggle here" (the **setup** skill), or run `gaggle init` yourself. Then:
 
 ```
-gaggle status                          # branch, head, unsaved documents, drift
+gaggle status                          # branch, head, code, drift, context, open statements
 gaggle commit -m "Use one store per project" --body "Why…" --ref src/store.ts
 gaggle context --brief                 # the agreed statements on this branch
 gaggle branch idea && gaggle commit -m "Try two stores"
@@ -27,7 +27,7 @@ gaggle push                            # share the graph on the `gaggle` git bra
 
 ## Skills
 
-The plugin ships six skills: **gaggle** (recording and reading), **bake** (prose summaries of the context), **merge**, **drift-review** (settling references whose files changed), **setup** and **retrofit** (seeding an empty graph from a project's existing docs), plus a hook that reports stale summaries.
+The plugin ships six skills: **gaggle** (recording and reading), **bake** (prose summaries of the context), **merge**, **drift-review** (settling references whose files changed), **setup** and **retrofit** (seeding an empty graph from a project's existing docs), plus two hooks: one prints `gaggle status` when a session starts, the other reports stale summaries.
 
 ## Develop
 

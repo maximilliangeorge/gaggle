@@ -27,6 +27,8 @@ type Result =
 
 export type { Result };
 
+const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
+
 const short = (pin: string) => (pin === "none" ? "none" : pin.slice(0, 7));
 
 const counts = (a: number | null, r: number | null) => (a === null || r === null ? "" : `  (+${a} −${r})`);
@@ -56,7 +58,7 @@ const indent = (text: string, by = "  ") =>
 function nodeBlock(n: C.NodeView): string {
   const lines = [`${n.id} ${n.statement}${marks(n)}`];
   if (n.body) lines.push(indent(n.body));
-  for (const r of n.refs) lines.push(`  ${refLine(r)}`);
+  for (const r of n.refs ?? []) lines.push(`  ${refLine(r)}`);
   return lines.join("\n");
 }
 
@@ -68,7 +70,7 @@ function fullNode(n: C.NodeView): string {
   if (n.chore) lines.push("chore");
   if (n.from) lines.push(`from ${n.from}`);
   if (n.code) lines.push(`code ${n.code.branch ?? "(no branch)"} ${short(n.code.commit)}`);
-  for (const r of n.refs) lines.push(refLine(r));
+  for (const r of n.refs ?? []) lines.push(refLine(r));
   for (const l of n.labels) lines.push(`label ${l}`);
   if (n.documents?.length) lines.push(`documents ${n.documents.join(", ")}`);
   lines.push(`author ${n.author}`, `date ${n.date}`, "", indent(n.statement, "    "));
@@ -126,8 +128,23 @@ export function renderText(r: Result): string {
       if (r.merge) lines.push(`Merging ${r.merge.theirs}: ${r.merge.toSettle.length} statements to keep or supersede (${r.merge.toSettle.join(" ")})`);
       if (r.documents.length) lines.push("Changed working documents:", ...docChanges(r.documents));
       else lines.push("Working documents: no changes");
-      lines.push(r.code ? `Code: ${r.code.branch ?? "(no branch)"} ${short(r.code.commit)}` : "Code: no commits yet");
-      lines.push(`Drift: ${r.drifted} drifted reference${r.drifted === 1 ? "" : "s"}${r.drifted ? " (gaggle drift)" : ""}`);
+      let code = r.code ? `Code: ${r.code.branch ?? "(no branch)"} ${short(r.code.commit)}` : "Code: no commits yet";
+      if (r.codeSince) {
+        code += `; ${plural(r.codeSince.commits, "commit")} since the head node was made (git log ${short(r.codeSince.commit)}..HEAD)`;
+      }
+      lines.push(code);
+      lines.push(
+        r.drifted
+          ? `Drift: ${plural(r.drifted, "drifted reference")} in ${plural(r.driftedFiles, "file")} (gaggle drift)`
+          : "Drift: 0 drifted references",
+      );
+      const baked = r.bakes.map((b) =>
+        b.since === null
+          ? `${b.path} baked at ${b.at}, which is not in this graph`
+          : `${b.path} baked at ${b.at}${b.since ? `, ${plural(b.since, "statement")} since` : ""}`,
+      );
+      lines.push(`Context: ${plural(r.statements, "statement")}${baked.length ? `; ${baked.join("; ")}` : ", no bake"}`);
+      if (r.open) lines.push(`Open: ${plural(r.open, "statement")} not agreed yet (gaggle context --label open --brief)`);
       lines.push(
         r.everPushed
           ? `Push: ${r.unpushed} node${r.unpushed === 1 ? "" : "s"} not pushed`
@@ -142,6 +159,15 @@ export function renderText(r: Result): string {
       if (r.type === "commit") {
         if (r.merged) lines.push(`Merged ${r.merged}.`);
         lines.push(...docChanges(r.documents));
+        for (const f of r.alsoResting) {
+          if (f.nodes.length) lines.push(`Also resting on ${f.target}:`, ...f.nodes.map((n) => `  ${n.id} ${n.statement}`));
+          else lines.push(`Also resting on ${f.target}: ${f.statements} statements (gaggle refs ${f.target})`);
+        }
+        if (r.alsoResting.some((f) => f.nodes.length)) {
+          lines.push(
+            `If ${r.node.id} replaces one of these, supersede it: gaggle commit --chore -m "<node> is replaced by ${r.node.id}" --supersedes <node>`,
+          );
+        }
       } else lines.push(`  from ${r.from}`);
       return lines.join("\n");
     }
@@ -199,10 +225,24 @@ export function renderText(r: Result): string {
       return `${side(r.a, r.b.name)}\n\n${side(r.b, r.a.name)}`;
     }
     case "refs":
-      return r.nodes.map((n) => `${n.id} ${n.statement}${marks(n)}\n${n.refs.map((x) => `  ${refLine(x)}`).join("\n")}`).join("\n");
-    case "drift":
-      return r.drifted
-        .map((d) => `${d.node}  "${d.statement}"  ${d.target}  ${short(d.from)} → ${short(d.to)}${counts(d.added, d.removed)}`)
-        .join("\n");
+      return r.nodes.map((n) => `${n.id} ${n.statement}${marks(n)}\n${(n.refs ?? []).map((x) => `  ${refLine(x)}`).join("\n")}`).join("\n");
+    case "drift": {
+      // One block per file: the nodes resting on it, then the commands that show the change.
+      const files = new Map<string, C.DriftEntry[]>();
+      for (const d of r.drifted) files.set(d.target, [...(files.get(d.target) ?? []), d]);
+      return [...files.entries()]
+        .map(([target, entries]) => {
+          const lines = [target];
+          const diffs = new Map<string, string[]>();
+          for (const d of entries) {
+            const from = d.content ? "as read" : short(d.from);
+            lines.push(`  ${d.node}  "${d.statement}"  ${from} → ${short(d.to)}${counts(d.added, d.removed)}`);
+            if (d.diff) diffs.set(d.diff, [...(diffs.get(d.diff) ?? []), d.node]);
+          }
+          for (const [cmd, nodes] of diffs) lines.push(`  ${cmd}${diffs.size > 1 ? `  (${nodes.join(" ")})` : ""}`);
+          return lines.join("\n");
+        })
+        .join("\n\n");
+    }
   }
 }

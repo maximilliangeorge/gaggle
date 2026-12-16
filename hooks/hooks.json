@@ -1,5 +1,12 @@
 {
   "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/skills/gaggle/hooks/session-start.sh\"" }
+        ]
+      }
+    ],
     "PostToolUse": [
       {
         "matcher": "Bash",

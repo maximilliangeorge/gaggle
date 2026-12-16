@@ -136,3 +136,28 @@ test("output longer than a pipe's buffer reaches a slow reader whole", () => {
   });
   expect(Number(r.stdout.toString().trim())).toBeGreaterThan(200_000);
 });
+
+test("context and log can be narrowed to labels, or leave labels out", () => {
+  const p = gaggleProject();
+  const a = p.commit("The architecture", "--label", "design");
+  const b = p.commit("A value in a config file", "--label", "detail");
+  const c = p.commit("An open question", "--label", "open", "--label", "design");
+  const d = p.commit("No label at all");
+  const ids = (args: string[]) => p.ok(args).nodes.map((n: any) => n.id);
+  expect(ids(["context", "--label", "design"])).toEqual([a, c]);
+  expect(ids(["context", "--label", "detail", "--label", "open"])).toEqual([b, c]);
+  expect(ids(["context", "--without-label", "detail"])).toEqual([a, c, d]);
+  expect(ids(["context", "--label", "design", "--without-label", "open"])).toEqual([a]);
+  expect(ids(["log", "--without-label", "detail", "--without-label", "open"])).toEqual([d, a]);
+  expect(p.ok(["context", "--brief", "--without-label", "detail"], { text: true })).not.toContain("config file");
+});
+
+test("commands that do not load references leave them out instead of showing none", () => {
+  const p = gaggleProject();
+  p.commit("Rests on the readme", "--ref", "README.md");
+  expect("refs" in p.ok(["log"]).nodes[0]).toBe(false);
+  expect("refs" in p.ok(["context", "--brief"]).nodes[0]).toBe(false);
+  expect("refs" in p.ok(["status"]).head).toBe(false);
+  expect(p.ok(["context"]).nodes[0].refs).toHaveLength(1);
+  expect(p.ok(["show"]).nodes[0].refs).toHaveLength(1);
+});

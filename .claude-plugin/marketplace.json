@@ -3,12 +3,12 @@
   "owner": {
     "name": "Maximillian George"
   },
-  "description": "gaggle: a git-style graph of reasoning, with its agent skills and staleness hook.",
+  "description": "gaggle: a git-style graph of reasoning, with its agent skills and hooks.",
   "plugins": [
     {
       "name": "gaggle",
       "source": "./",
-      "description": "Skills and a staleness hook for gaggle, a git-style graph of reasoning."
+      "description": "Skills and hooks for gaggle, a git-style graph of reasoning."
     }
   ]
 }

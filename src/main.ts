@@ -12,6 +12,7 @@ import * as U from "./update";
 type Options = NonNullable<ParseArgsConfig["options"]>;
 
 const SCOPE: Options = { all: { type: "boolean" } };
+const LABELS: Options = { label: { type: "string", multiple: true }, "without-label": { type: "string", multiple: true } };
 
 const COMMANDS: Record<string, { options: Options; usage: string }> = {
   init: { options: { empty: { type: "boolean" } }, usage: "gaggle init [--empty]" },
@@ -40,20 +41,26 @@ const COMMANDS: Record<string, { options: Options; usage: string }> = {
   checkout: { options: {}, usage: "gaggle checkout <branch or node>" },
   merge: { options: { abort: { type: "boolean" } }, usage: "gaggle merge <branch> | --abort" },
   context: {
-    options: { ...SCOPE, brief: { type: "boolean" }, expand: { type: "string" }, with: { type: "string", multiple: true } },
-    usage: "gaggle context [branch or node] [--all] [--brief] [--expand <node>] [--with <node>]…",
+    options: {
+      ...SCOPE,
+      ...LABELS,
+      brief: { type: "boolean" },
+      expand: { type: "string" },
+      with: { type: "string", multiple: true },
+    },
+    usage: "gaggle context [branch or node] [--all] [--brief] [--expand <node>] [--with <node>]… [--label <l>]… [--without-label <l>]…",
   },
   log: {
     options: {
       ...SCOPE,
-      label: { type: "string", multiple: true },
+      ...LABELS,
       author: { type: "string" },
       since: { type: "string" },
       after: { type: "string" },
       before: { type: "string" },
       "no-chores": { type: "boolean" },
     },
-    usage: "gaggle log [branch or node] [--all] [--label <l>] [--author <a>] [--since <node>] [--after <date>] [--before <date>] [--no-chores]",
+    usage: "gaggle log [branch or node] [--all] [--label <l>]… [--without-label <l>]… [--author <a>] [--since <node>] [--after <date>] [--before <date>] [--no-chores]",
   },
   show: { options: {}, usage: "gaggle show <node>…" },
   grep: { options: SCOPE, usage: "gaggle grep <text> [branch or node] [--all]" },

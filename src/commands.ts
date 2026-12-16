@@ -12,7 +12,9 @@ export type RefView = {
   url?: boolean;
   pin?: string;
   dirty?: boolean;
-  drift?: { to: string; added: number | null; removed: number | null };
+  // The saved copy of what was read, for a file that had uncommitted changes.
+  content?: string;
+  drift?: { to: string; added: number | null; removed: number | null; diff?: string };
 };
 
 export type NodeView = {
@@ -29,23 +31,28 @@ export type NodeView = {
   author: string;
   date: string;
   code?: { branch: string | null; commit: string };
-  refs: RefView[];
+  // Absent where a command does not load references.
+  refs?: RefView[];
   documents?: string[];
 };
+
+// The version of a file a reference holds: the pinned commit, and the content
+// that was read when the file had uncommitted changes.
+const version = (r: Ref) => `${r.pin} ${r.content ?? ""}`;
 
 // References settled by a later node on these nodes' path: one that references
 // the same file at another version. Keys are `<node id> <target>`.
 function settledRefs(nodes: Node[]): Set<string> {
   const settled = new Set<string>();
-  const latest = new Map<string, string>(); // target → pin of the latest reference so far
+  const latest = new Map<string, string>(); // target → version of the latest reference so far
   for (let i = nodes.length - 1; i >= 0; i--) {
     const n = nodes[i]!;
     for (const r of n.refs) {
       if (r.pin === undefined) continue;
       const later = latest.get(r.target);
-      if (later !== undefined && later !== r.pin) settled.add(`${n.id} ${r.target}`);
+      if (later !== undefined && later !== version(r)) settled.add(`${n.id} ${r.target}`);
     }
-    for (const r of n.refs) if (r.pin !== undefined && !latest.has(r.target)) latest.set(r.target, r.pin);
+    for (const r of n.refs) if (r.pin !== undefined && !latest.has(r.target)) latest.set(r.target, version(r));
   }
   return settled;
 }
@@ -54,8 +61,9 @@ function refView(app: App, n: Node, r: Ref, settled: Set<string>): RefView {
   if (r.pin === undefined) return { target: r.target, url: true };
   const v: RefView = { target: r.target, pin: r.pin };
   if (r.dirty) v.dirty = true;
+  if (r.content) v.content = r.content;
   if (!settled.has(`${n.id} ${r.target}`)) {
-    const d = app.drift(r.target, r.pin);
+    const d = app.drift(r);
     if (d) v.drift = d;
   }
   return v;
@@ -82,7 +90,6 @@ function view(app: App, n: Node, o: ViewOpts = {}): NodeView {
     labels: n.labels,
     author: n.author,
     date: n.date,
-    refs: [],
   };
   if (o.body !== false && n.body) v.body = n.body;
   const by = o.supersededBy?.get(n.id);
@@ -214,9 +221,32 @@ export function pull(app: App, remoteArg: string | undefined) {
   return { type: "pull" as const, ...summary, headMoved };
 }
 
+// Labels as the skills use them. The CLI only counts `open` statements.
+const OPEN = "open";
+
+// Working documents that are bakes, with the statements added to the path
+// since each was baked (null when its node cannot be found).
+function bakes(app: App, path: Node[]) {
+  return app.wt.bakes().map((b) => {
+    let at: string | undefined;
+    try {
+      at = app.graph.resolveNode(b.node);
+    } catch {}
+    if (!at) return { path: b.path, at: b.node, since: null };
+    const baked = app.graph.ancestors(at);
+    return { path: b.path, at: b.node, since: path.filter((n) => !n.chore && !baked.has(n.id)).length };
+  });
+}
+
 export function status(app: App) {
   const head = app.headNode();
-  const sup = app.graph.supersededBy(app.graph.path(head?.id));
+  const path = app.graph.path(head?.id);
+  const sup = app.graph.supersededBy(path);
+  const ctx = app.graph.context(path);
+  const drifted = driftEntries(app, path);
+  const code = app.kind.code();
+  // Code commits made since the head node: work that the path may not record.
+  const since = head?.code && code && head.code.commit !== code.commit ? app.kind.commitsSince(head.code.commit) : null;
   const merge = app.wt.mergeState();
   const pushed = app.kind.pushedNodeIds();
   const all = app.store.nodeIds();
@@ -229,8 +259,13 @@ export function status(app: App) {
     branchTip: tip && tip !== head?.id ? app.graph.short(tip) : null,
     head: head ? view(app, head, { body: false, refs: false, supersededBy: sup }) : null,
     documents: app.wt.changes(app.headDocs()),
-    code: app.kind.code(),
-    drifted: driftEntries(app, app.graph.path(head?.id)).length,
+    code,
+    codeSince: since ? { commit: head!.code!.commit, commits: since } : null,
+    drifted: drifted.length,
+    driftedFiles: new Set(drifted.map((d) => d.target)).size,
+    statements: ctx.length,
+    open: ctx.filter((n) => n.labels.includes(OPEN)).length,
+    bakes: bakes(app, path),
     unpushed: pushed ? all.filter((id) => !pushed.has(id)).length : all.length,
     everPushed: pushed !== null,
     merge: merge
@@ -318,14 +353,19 @@ function resolveRefs(app: App, inputs: string[], warnings: string[]): Ref[] {
     const path = app.projectPath(input);
     if (!app.fileExists(path)) refuse(`no such file: ${input}`, "check the path, relative to the current folder");
     const pin = app.kind.pin(path);
+    if (!pin.dirty) return { target: path, pin: pin.pin };
+    // No code commit holds what was read, so a copy is kept and drift is
+    // checked against that. A folder or a very large file has no copy.
+    const read = app.readFile(path);
+    if (read) return { target: path, pin: pin.pin, dirty: true, content: app.store.putObject(read) };
     if (pin.untracked) {
       warnings.push(
-        `${path} is not tracked by git: the reference is marked dirty and no code commit holds the file, so drift cannot be checked until it is committed`,
+        `${path} is not tracked by git: the reference is marked dirty and no code commit holds it, so drift cannot be checked until it is committed`,
       );
-    } else if (pin.dirty) {
+    } else {
       warnings.push(`${path} has uncommitted changes: the reference is pinned to ${pin.pin.slice(0, 7)} and marked dirty`);
     }
-    return { target: path, pin: pin.pin, ...(pin.dirty ? { dirty: true } : {}) };
+    return { target: path, pin: pin.pin, dirty: true };
   });
 }
 
@@ -341,9 +381,37 @@ export type CommitOpts = {
   "keep-rest"?: boolean;
 };
 
+// A statement longer than this draws a notice: it probably holds several facts.
+const LONG_STATEMENT = 160;
+// A commit lists the statements resting on the same file up to this many;
+// past it the list would be noise, and only the count is given.
+const ALSO_RESTING = 5;
+
+// The statements in the context that reference a file the new node references
+// too. Listed after a commit so that a revision which forgot --supersedes is
+// seen; nothing is inferred from it.
+function alsoResting(app: App, node: Node) {
+  const ctx = app.graph.context(app.graph.path(node.id)).filter((n) => n.id !== node.id);
+  return [...new Set(node.refs.map((r) => r.target))]
+    .map((target) => {
+      const nodes = ctx.filter((n) => n.refs.some((r) => r.target === target));
+      return {
+        target,
+        statements: nodes.length,
+        nodes: nodes.length > ALSO_RESTING ? [] : nodes.map((n) => view(app, n, { body: false, refs: false })),
+      };
+    })
+    .filter((f) => f.statements > 0);
+}
+
 export function commit(app: App, o: CommitOpts) {
   const statement = checkStatement(o.message);
   const warnings: string[] = [];
+  if (statement.length > LONG_STATEMENT && !o.chore) {
+    warnings.push(
+      `the statement is ${statement.length} characters long and may hold several facts; one fact per statement lets each be superseded on its own`,
+    );
+  }
   const supersedes = [...new Set((o.supersedes ?? []).map((s) => app.graph.resolve(s).id))];
   const merge = app.wt.mergeState();
   const extraParents: string[] = [];
@@ -385,6 +453,7 @@ export function commit(app: App, o: CommitOpts) {
     onBranch: r.onBranch,
     merged: merge ? merge.theirsName : undefined,
     documents: r.changes,
+    alsoResting: o.chore ? [] : alsoResting(app, r.node),
     warnings: [...warnings, ...r.warnings],
   };
 }
@@ -575,9 +644,23 @@ export function merge(app: App, target: string | undefined, o: { abort?: boolean
 
 export type ScopeOpts = { all?: boolean };
 
-export function context(app: App, target: string | undefined, o: ScopeOpts & { brief?: boolean; expand?: string; with?: string[] }) {
+export type LabelOpts = { label?: string[]; "without-label"?: string[] };
+
+// Keeps nodes carrying any --label, and drops those carrying any --without-label.
+function byLabel(nodes: Node[], o: LabelOpts): Node[] {
+  let list = nodes;
+  if (o.label?.length) list = list.filter((n) => o.label!.some((l) => n.labels.includes(l)));
+  if (o["without-label"]?.length) list = list.filter((n) => !o["without-label"]!.some((l) => n.labels.includes(l)));
+  return list;
+}
+
+export function context(
+  app: App,
+  target: string | undefined,
+  o: ScopeOpts & LabelOpts & { brief?: boolean; expand?: string; with?: string[] },
+) {
   const { nodes, label } = app.scope(target, o.all);
-  const ctx = app.graph.context(nodes);
+  const ctx = byLabel(app.graph.context(nodes), o);
   let expandFrom = 0;
   if (o.expand) {
     const id = app.graph.resolve(o.expand).id;
@@ -598,8 +681,8 @@ export function context(app: App, target: string | undefined, o: ScopeOpts & { b
   return { type: "context" as const, scope: label, brief: !!o.brief, nodes: views, with: extra };
 }
 
-export type LogOpts = ScopeOpts & {
-  label?: string[];
+export type LogOpts = ScopeOpts &
+  LabelOpts & {
   author?: string;
   since?: string;
   after?: string;
@@ -612,7 +695,7 @@ export function log(app: App, target: string | undefined, o: LogOpts) {
   const sup = app.graph.supersededBy(nodes);
   let list = nodes;
   if (o.since) list = list.filter((n) => !app.graph.ancestors(app.graph.resolve(o.since!).id).has(n.id));
-  if (o.label?.length) list = list.filter((n) => o.label!.some((l) => n.labels.includes(l)));
+  list = byLabel(list, o);
   if (o.author) list = list.filter((n) => n.author.toLowerCase().includes(o.author!.toLowerCase()));
   if (o.after) list = list.filter((n) => n.date >= o.after!);
   if (o.before) list = list.filter((n) => n.date < o.before!);
@@ -681,7 +764,7 @@ export function refs(app: App, file: string | undefined, target: string | undefi
     target: wanted,
     nodes: hits.map((n) => {
       const v = view(app, n, { body: false, supersededBy: sup, settled });
-      v.refs = v.refs.filter((r) => r.target === wanted);
+      v.refs = v.refs!.filter((r) => r.target === wanted);
       return v;
     }),
   };
@@ -695,7 +778,11 @@ export type DriftEntry = {
   to: string;
   added: number | null;
   removed: number | null;
+  // A command that shows the change.
+  diff?: string;
   dirty?: boolean;
+  // Set when the change is counted from the content that was read, not from the pinned commit.
+  content?: string;
 };
 
 // Drifted references on these nodes. Superseded nodes are skipped, and a
@@ -709,7 +796,7 @@ function driftEntries(app: App, nodes: Node[]): DriftEntry[] {
     if (sup.has(n.id)) return;
     for (const r of n.refs) {
       if (r.pin === undefined || settled.has(`${n.id} ${r.target}`)) continue;
-      const d = app.drift(r.target, r.pin);
+      const d = app.drift(r);
       if (!d) continue;
       out.push({
         node: app.graph.short(n.id),
@@ -718,6 +805,7 @@ function driftEntries(app: App, nodes: Node[]): DriftEntry[] {
         from: r.pin,
         ...d,
         ...(r.dirty ? { dirty: true } : {}),
+        ...(r.content ? { content: r.content } : {}),
       });
     }
   });
@@ -726,5 +814,6 @@ function driftEntries(app: App, nodes: Node[]): DriftEntry[] {
 
 export function drift(app: App, target: string | undefined, o: ScopeOpts) {
   const { nodes, label } = app.scope(target, o.all);
-  return { type: "drift" as const, scope: label, drifted: driftEntries(app, nodes) };
+  const drifted = driftEntries(app, nodes);
+  return { type: "drift" as const, scope: label, files: new Set(drifted.map((d) => d.target)).size, drifted };
 }

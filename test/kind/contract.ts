@@ -90,6 +90,37 @@ export function projectKindContract(name: string, make: () => KindFixture) {
       expect(f.kind().pin("a.txt").pin).toBe(d!.to);
     });
 
+    test("a file read before it was recorded drifts only when recorded with other content", () => {
+      const f = make();
+      f.write("a.txt", "one\n");
+      f.record();
+      f.write("a.txt", "one\ntwo\n");
+      const { pin } = f.kind().pin("a.txt");
+      const read = Buffer.from("one\ntwo\n");
+      expect(f.kind().drift("a.txt", pin, read)).toBe(null);
+      f.write("other.txt", "unrelated\n");
+      f.record(); // records a.txt too, as it was read
+      expect(f.kind().drift("a.txt", pin, read)).toBe(null);
+      f.write("a.txt", "one\ntwo\nthree\n");
+      f.record();
+      const d = f.kind().drift("a.txt", pin, read);
+      expect(d).not.toBe(null);
+      expect([d!.added, d!.removed]).toEqual([1, 0]);
+    });
+
+    test("counts the versions recorded since an earlier one", () => {
+      const f = make();
+      const start = f.kind().code();
+      if (start === null) return;
+      expect(f.kind().commitsSince(start.commit)).toBe(0);
+      f.write("a.txt", "a\n");
+      f.record();
+      f.write("a.txt", "b\n");
+      f.record();
+      expect(f.kind().commitsSince(start.commit)).toBe(2);
+      expect(f.kind().commitsSince("0".repeat(40))).toBe(null);
+    });
+
     test("push and pull round trip, including a remote that already has a graph", () => {
       const f = make();
       const k = f.kind();

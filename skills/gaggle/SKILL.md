@@ -18,9 +18,14 @@ The person does not read gaggle's output and may not know its terms. When you te
 
 ## Starting a session
 
-1. `gaggle status`: branch, head, unsaved documents, drift, merge in progress.
-2. Read the bake if there is one (such as `.gaggle/files/CONTEXT.md`). Otherwise `gaggle context --brief`, then `gaggle context --expand <node>` for the recent part in full.
-3. If `status` reports drift, run the **drift review** skill before relying on the drifted statements. If a merge is in progress, run the **merge** skill.
+1. `gaggle status`: branch, head, unsaved documents, code, drift, context, open statements, merge in progress. The gaggle plugin prints it when a session starts; run it yourself if you do not see it.
+2. Read the bake if `status` names one (such as `.gaggle/files/CONTEXT.md`), then `gaggle log --since <baked-at node>` for what came after it. Otherwise `gaggle context --brief`, then `gaggle context --expand <node>` for the recent part in full.
+3. Act on what `status` reports:
+   - **"N commits since the head node was made":** code was committed after the last node. Read the `git log` range on that line. Work in it that no node describes was done by a session that recorded nothing: record it now as backfilled nodes (below), before your own task. If the nodes already describe it, go on.
+   - **Drift:** run the **drift review** skill before relying on the drifted statements.
+   - **"no bake"** and more than about 40 statements: tell the person, and run the **bake** skill if they agree. Every session pays for reading the whole list until one exists.
+   - **Open:** read them (`gaggle context --label open --brief`) and tell the person which ones touch your task.
+   - **A merge in progress:** run the **merge** skill.
 
 Done when you can name the head and the statements your task rests on.
 
@@ -30,6 +35,7 @@ Every command looks only at the head's path. Reach wider on purpose:
 
 - `gaggle context <branch>` or `--all` for another branch or the whole graph.
 - `gaggle context --with <node>` to borrow one node from elsewhere.
+- `gaggle context --label <l>` for only the statements with a label, and `--without-label <l>` to leave a label out, when the path is long and your task needs one part of it.
 - `gaggle grep <text>`, `gaggle log --label <l> --author <a> --since <node>`, `gaggle show <node>…` for lookups.
 - `gaggle diff <a> <b>` to compare two branches; `gaggle refs <file>` for the decisions resting on a file.
 
@@ -46,14 +52,24 @@ gaggle commit -m "<statement>" [--body "<why>"] [--ref <file or URL>]…
 ```
 
 - **Statement**: one line that stands alone when read in a list of others. It records what is now agreed, not what you did ("Use one store per project", not "Looked at stores"). For something that exists but is not agreed, see Open statements.
+- **One fact per statement.** A statement is superseded whole, so one that holds five facts has to be restated in full when one of them changes, and in practice is amended instead. Not "The store is plain files, one per node, named by hash, and never changed", but four statements. `commit` prints a notice for a statement over 160 characters; split it next time.
+- **No status in the wording.** Never write "proposed", "next", "for now" or "agreed" into a statement: the words stay after they stop being true. A proposal is an open statement of the thing itself (see Open statements), and agreeing to it is a node that supersedes it.
 - **Body**: the reasoning, alternatives dropped, open doubts.
-- **References**: the files and URLs the statement rests on. A file is pinned to the current code commit; a warning about `dirty` means the code was uncommitted, so say in the body what you read. A warning that the file is "not tracked by git" means no code commit holds it at all: its drift cannot be checked until it is committed, so the body is the only record of what you read.
+- **References**: the files and URLs the statement rests on. A file is pinned to the current code commit. When the file has uncommitted changes, gaggle keeps a copy of what you read and checks drift against that, so you can commit a node before the code is committed. A warning about `dirty` or "not tracked by git" now appears only for a folder or a very large file, which cannot be copied: say in the body what you read.
 - **Documents**: edit `.gaggle/files/` in place; `commit` saves every change with the node. There is no staging.
 - **Labels**: `--label <word>` to group nodes your own way. No list is enforced.
 
+### What not to record
+
+Do not record what a file already says. Values that live in a config file (numbers, colours, positions), a description of how the code works, and a receipt that something was sent or run are not decisions: the file or the tool that holds them is the record. Record the decision around them once, with a reference: "The layout's values are kept in `config/layout.json` and tuned by the person" with `--ref config/layout.json`, not one node per value. A value earns a node only when the reason for it is a decision that the file cannot show.
+
 ### Superseding
 
-When a statement replaces earlier ones, name them: `--supersedes <node>` (repeatable). The old nodes drop out of the context. The tool never infers this from wording, so a revision without `--supersedes` leaves both statements in the context, contradicting each other. Check `gaggle context --brief` for statements your new one replaces before committing.
+When a statement replaces earlier ones, name them: `--supersedes <node>` (repeatable). The old nodes drop out of the context. The tool never infers this from wording, so a revision without `--supersedes` leaves both statements in the context, contradicting each other.
+
+An amendment always supersedes and restates. If you are about to write "in place of", "goes back to", "no longer", "stays" or "is out", an earlier statement is changing: find it, supersede it, and state the whole fact as it now stands.
+
+To find what your new statement replaces, look where it is likely to be, not through the whole context: `gaggle refs <file>` for the statements resting on the file you are about to reference, or `gaggle grep <word>`. After a commit with `--ref`, gaggle lists the statements that rest on the same file ("Also resting on …"), or gives their number when more than five do. Read that list every time. If your node replaced one and you forgot to say so, settle it at once with the line gaggle prints: `gaggle commit --chore -m "<old> is replaced by <new>" --supersedes <old>`.
 
 ### Open statements
 
@@ -63,7 +79,9 @@ Some things need recording though nobody agreed to them: work that went past wha
 gaggle commit -m "The prototype adds a second layout, which is not agreed" --label open --body "<what conflicts, naming the nodes>"
 ```
 
-Name the nodes it conflicts with in the body. Both stay in the context until the person settles it, with a node that supersedes the open node and, if the decision changed, the agreed one. `gaggle log --label open` lists them; tell the person about each one you add.
+Name the nodes it conflicts with in the body. Both stay in the context until the person settles it, with a node that supersedes the open node and, if the decision changed, the agreed one. `gaggle status` counts them and `gaggle context --label open --brief` lists them; tell the person about each one you add.
+
+A proposal is recorded the same way: state the thing itself ("Drift is listed by file"), label it `open`, and leave "proposed" out of the wording. When the person agrees, or the thing is built as proposed, commit a node that supersedes the open one and states it without the label. Until that node exists the proposal still counts as open, whatever a later statement says.
 
 ### Backfilled nodes
 
@@ -77,7 +95,7 @@ Add `--label open` as well when the work went past what was agreed. `gaggle log 
 
 ### Chores
 
-`--chore` marks tidy-up that adds no statement: typo fixes, reformatting, a rebake. Chores stay out of the context and merge lists; their document edits still apply. When in doubt, leave the flag off: a stray statement is noise, a decision marked as chore is lost from merges.
+`--chore` marks a node that no later session needs to read: a typo fix, reformatting, a rebake, a confirmation from a drift review, a node that only supersedes one you forgot to. Chores stay out of the context and merge lists; their document edits still apply. Anything with a fact in it is not a chore, however small: a default value, where something was sent, what a check found. When in doubt, leave the flag off: a stray statement is noise, a decision marked as chore is lost from merges.
 
 ### Author
 
@@ -103,6 +121,8 @@ A refusal exits non-zero with a reason and a `try:` line (JSON: `error.reason`, 
 ## Syncing
 
 `gaggle push` and `gaggle pull` carry the graph on the project's `gaggle` git branch. Run them when the person asks, or as the project's instructions say.
+
+Until it is pushed the graph exists on one machine only. At the end of a session in which you made nodes, look at the `Push:` line of `gaggle status` and, when it shows nodes not pushed and the project has a remote, tell the person how many and that `gaggle push` would back them up. Pushing stays their call.
 
 ## Updates
 

@@ -9,8 +9,9 @@ export type CodeState = { branch: string | null; commit: string };
 export type Pin = { pin: string; dirty: boolean; untracked?: boolean };
 
 // How a pinned file has changed since: its new version and line counts
-// (null when they cannot be counted, as for a binary file).
-export type DriftInfo = { to: string; added: number | null; removed: number | null };
+// (null when they cannot be counted, as for a binary file), and a command
+// that shows the change.
+export type DriftInfo = { to: string; added: number | null; removed: number | null; diff?: string };
 
 // The graph's files as found on a remote, keyed by path inside the store
 // (nodes/<id>, objects/<id>, branches/<name>).
@@ -33,8 +34,14 @@ export interface ProjectKind {
   // Pins a project file (path relative to root) to its current version.
   pin(path: string): Pin;
 
-  // How a pinned file has changed since, or null if it has not.
-  drift(path: string, pin: string): DriftInfo | null;
+  // How a pinned file has changed since, or null if it has not. `read` is
+  // the file's content as it was read, given when the pin was dirty: the file
+  // has then drifted only if it was recorded since with other content.
+  drift(path: string, pin: string, read?: Uint8Array): DriftInfo | null;
+
+  // How many versions the project has recorded since `commit` (git: commits
+  // on the current branch that `commit` does not hold), or null if unknown.
+  commitsSince(commit: string): number | null;
 
   // The author to use when none is given (git: user.name).
   defaultAuthor(): string | null;

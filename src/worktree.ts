@@ -102,6 +102,17 @@ export class Worktree {
     return listFiles(this.filesDir).filter((f) => !f.includes(".tmp-"));
   }
 
+  // Working documents whose first line is a `<!-- baked at <node> -->` marker.
+  bakes(): { path: string; node: string }[] {
+    const out: { path: string; node: string }[] = [];
+    for (const path of this.docPaths()) {
+      const first = readFileSync(join(this.filesDir, path), "utf8").split("\n", 1)[0]!;
+      const m = /^<!-- baked at ([0-9a-fA-F]+) -->\s*$/.exec(first);
+      if (m) out.push({ path, node: m[1]! });
+    }
+    return out;
+  }
+
   // Working documents that differ from the given saved list.
   changes(saved: DocList): DocChange[] {
     const out: DocChange[] = [];

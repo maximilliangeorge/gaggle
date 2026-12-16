@@ -26,10 +26,12 @@ A graph of reasoning modelled on git. Each node builds on its parent, a branch n
 - A node has a statement, an optional body, a list of references, an optional free-form label and an author. The tool enforces no list of labels.
 - The **statement** is a required one-line text, as a message is part of a git commit. A node can be a statement alone, with no document changed.
 - Nodes are never changed after they are made.
-- **Open statements:** a statement usually records what is agreed. One that records something not agreed (work that went past the graph, a finding that conflicts with a statement, a question) carries the label `open` and supersedes nothing. It stays in the context beside the statements it conflicts with until a later node supersedes it. This is a convention of the skills; the CLI attaches no meaning to the label.
+- **Open statements:** a statement usually records what is agreed. One that records something not agreed (work that went past the graph, a finding that conflicts with a statement, a question, a proposal) carries the label `open` and supersedes nothing. It stays in the context beside the statements it conflicts with until a later node supersedes it. This is a convention of the skills. The CLI knows the label in one place only: `gaggle status` counts the open statements in the context, so every session sees them (2026-12-15).
+- **One fact per statement, and no status in the wording** (2026-12-15). After a week of real use, 16 statements amended an earlier one without superseding it, and 7 still began "Proposed" or "Next" after the thing was built. A statement is superseded whole, so one holding several facts gets amended instead of restated. The gaggle skill now asks for one fact per statement, says an amendment always supersedes and restates, and keeps "proposed", "next" and "agreed" out of the wording: a proposal is an open statement of the thing itself, and agreeing to it is a node that supersedes it. The skill also says what not to record: what a file already says, such as the values in a config file.
+- **Notices from `commit`, never refusals** (2026-12-15). A statement over 160 characters draws a warning that it may hold several facts. After a commit with references, `commit` lists the statements in the context that reference the same file ("Also resting on `<file>`"), or only their number when more than five do, and prints the line that supersedes one afterwards: a chore with `--supersedes`. It lists and infers nothing, so superseding is still only ever set by the caller. A chore lists nothing.
 - **Backfilled nodes:** a node written after the fact, from reading the result, carries the label `backfill`, and its body says when the work happened and what was read. Also a convention of the skills. A field for the date of the work was considered and left out: it serves a rare case, and the node would still sit after newer nodes on the path.
 - **Superseding:** a node can name earlier nodes it replaces: `gaggle commit -m "<statement>" --supersedes a1b2`. The superseded node drops out of the context. Superseding is set when the node is made; the tool never infers it from the wording.
-- **Chores:** `gaggle commit --chore -m "fix typo"` marks a node as tidy-up only. It is left out of merge lists and out of the context, but its document changes still apply. A node without the flag counts as a statement, so an agent that forgets the flag only adds noise, and no real decision is lost. Making statements opt-in was considered and rejected, because a forgotten flag would let a real decision slip past merges unseen.
+- **Chores:** `gaggle commit --chore -m "fix typo"` marks a node as tidy-up only: one that no later session needs to read. It is left out of merge lists and out of the context, but its document changes still apply. A node without the flag counts as a statement, so an agent that forgets the flag only adds noise, and no real decision is lost. Making statements opt-in was considered and rejected, because a forgotten flag would let a real decision slip past merges unseen.
 - **Author:** a free-text line on every node. It is set with `--author` or the `GAGGLE_AUTHOR` environment variable, and otherwise taken from git's `user.name`. The skills set it to describe the situation, such as `claude (unattended)` or `claude with Max`. The CLI attaches no meaning to it.
 
 ### Working documents
@@ -42,9 +44,11 @@ A graph of reasoning modelled on git. Each node builds on its parent, a branch n
 ### References and drift
 
 - A reference to a project file is pinned: in git, to the project's commit hash; in a plain folder, to a hash of the file's content, with a copy of the file kept in `objects/`. Either way it keeps its meaning after the file moves on.
-- A reference to a file with uncommitted code changes is recorded, marked `dirty` in the node, and a warning is printed. A file git does not track is marked the same way, and the warning says that no code commit holds it. Its drift cannot be checked until it is committed, and it then shows as wholly added. Decided 2026-12-09: such a reference will also record the content that was read, so its drift can be checked. Not built yet; how the comparison works is still to be settled.
+- A reference to a file with uncommitted code changes, or to a file git does not track, is marked `dirty` in the node, and **a copy of the content that was read is kept in `objects/`** (decided 2026-12-09, built 2026-12-15). The node names the copy on a `content <object> <file>` line of its own, so a gaggle from before the line existed still reads the reference. No warning is printed, since nothing is left for the agent to do. Agents commit a node after each step, before the code is committed, so this is the normal case: in one graph 128 of 161 references were dirty.
+- **Drift for a reference with a copy:** the file has drifted when a code commit since the pinned one touched it and left it other than as it was read. Committing the file exactly as it was read is not drift; neither is leaving it uncommitted while other files are committed. The line counts and the command that shows the change compare the copy with the file at the current commit. In git the comparison costs one call in the usual case.
+- A folder, and a file over 1 MB, get no copy: the reference is marked `dirty` and a warning is printed, as before. Its drift is compared from the pinned commit, so a file git did not track shows as wholly added once it is committed.
 - A node records the code branch and commit it was made on. Moving the head never switches the code branch.
-- **Drift** is a reference whose file has changed since it was pinned. `gaggle drift` lists one line per drifted reference: `a1b2  "<statement>"  <file>  77c0b2 → e41a90  (+12 −3)`. `gaggle status` gives a one-line count, and every command that prints a reference marks it: `ref <file> 77c0b2 [drifted → e41a90]`.
+- **Drift** is a reference whose file has changed since it was pinned. `gaggle drift` lists the drifted references by file: the file, one line per node resting on it (`a1b2  "<statement>"  77c0b2 → e41a90  (+12 −3)`, with `as read` in place of the old version when a copy was kept), then the command that shows the change. One read of one change then settles every reference to the file; a flat list had put one file referenced by ten nodes on ten lines (2026-12-15). `gaggle status` gives both counts on one line ("100 drifted references in 43 files"), and every command that prints a reference marks it: `ref <file> 77c0b2 [drifted → e41a90]`.
 - Drift can warrant a review of the graph, but a code change alone never changes anything in the graph.
 - Drift is settled only by a new node that references the file at its current version. That node supersedes the old one if the decision changed, or confirms it (as a chore if it adds nothing) if it still holds. A reference stops counting as drifted once a later node on the path references the same file at a newer version.
 
@@ -52,6 +56,7 @@ A graph of reasoning modelled on git. Each node builds on its parent, a branch n
 
 - The CLI gives the agent a set of commands for putting together the context a task needs. There is no single fixed context, and no model decides relevance.
 - The starting point is the nodes on the head's path, in order, minus superseded nodes and chores, plus any nodes named by ID from other branches.
+- `context` and `log` can be narrowed by label: `--label <l>` keeps nodes carrying any of the labels named, `--without-label <l>` drops them. The labels stay free-form; this only lets a label a project already uses shape what a session reads (2026-12-15).
 - Every command looks only at the head's path unless given `--all` or a branch name, so other directions stay out of view unless asked for.
 - Whether the files behind references are loaded is left to the layer that uses the tool.
 - The commands are listed under [Command reference](#command-reference).
@@ -62,6 +67,7 @@ A graph of reasoning modelled on git. Each node builds on its parent, a branch n
 - **Baking exists only as a skill.** The CLI has no `bake` command. The bake skill uses `log`, `commit --chore` and working documents.
 - **A bake is a working document**, such as `.gaggle/files/CONTEXT.md`, whose first line names the node it was baked at (`<!-- baked at p7 -->`). The skill commits it as a chore. It therefore has its own content per branch, swaps on checkout, is shared across worktrees through the graph, and never makes itself stale. No list of bakes is kept; a bake is just another working document. Agents find it through the gaggle skill, which the project's `CLAUDE.md` points to.
 - **Stable wording through citations:** each paragraph ends with the nodes it rests on, as in `[p4 p6]`. On a rebake, only paragraphs citing a changed node are rewritten, new nodes are added, and every other paragraph stays exactly as it was. The skill works out which paragraphs are affected and checks afterwards that the rest are untouched.
+- **The first bake is prompted by `status`** (2026-12-15), which says "no bake" on its `Context:` line until a working document carries the marker, and otherwise names each bake with the statements added since. A graph of 126 nodes had no bake after a week, because the hook is silent when there is none. The CLI names no size at which to bake; the gaggle skill suggests about 40 statements.
 - **Staleness is a notice, not an action.** A baked file is stale once a non-chore node is added to the path or the head moves. Nodes on other branches, uncommitted edits and code changes never make it stale. The skill checks with `gaggle log --since <baked-at node>`. A hook shipped with the skills runs that check after `commit`, `checkout` and `merge` and tells the agent, as in `CONTEXT.md is stale: 2 new nodes since p7`. The agent decides when to rebake.
 - A baked reference shows only its pinned version, with no drift marker, so code commits never alter the file. Every change to the file makes an agent read it again, so it changes only when the graph moves.
 - **No separate cache.** Each branch keeps its own summary, so switching back restores it without a model call. Checking out an older node restores the summary as it was then, and the freshness check shows whether it still fits.
@@ -84,13 +90,13 @@ A graph of reasoning modelled on git. Each node builds on its parent, a branch n
 - `gaggle push` writes the graph onto a dedicated `gaggle` git branch, without checking that branch out, and pushes it. `gaggle pull` fetches it and takes in its nodes. There is no separate local save, because `.git/gaggle/` and the branch sit in the same `.git` folder.
 - Git repositories come first. Plain folders come later, with everything in `.gaggle/`.
 - **One seam for both kinds of project.** Everything that differs sits behind one interface: setting up the store at `init`, where the graph is stored, hiding `.gaggle/`, how a reference is pinned, how drift is detected, and syncing. The rest of gaggle never asks which kind of project it is in.
-- A node is a plain-text file in the style of a git commit: header lines, a blank line, the statement, then the body. Header lines: `parent` (two on a merge), `supersedes`, `chore`, `from` (on a cherry-pick), `documents`, `code`, `ref` (with `dirty` where it applies), `label`, `author`, `date`. Branch pointers and the head are one-line files holding a node ID.
+- A node is a plain-text file in the style of a git commit: header lines, a blank line, the statement, then the body. Header lines: `parent` (two on a merge), `supersedes`, `chore`, `from` (on a cherry-pick), `documents`, `code`, `ref` (with `dirty` where it applies), `content` (the copy of a dirty file), `label`, `author`, `date`. Branch pointers and the head are one-line files holding a node ID.
 - A node's ID is the SHA-256 hash of its file. Commands print and accept the shortest unique prefix, never fewer than 4 characters.
 
 ```
 .git/gaggle/      shared by every worktree
 ├─ nodes/         one small text file per node, named by its hash
-├─ objects/       saved document versions, named by their hash
+├─ objects/       saved document versions and copies of dirty files, named by their hash
 └─ branches/      one pointer file per branch
 
 <worktree>/.gaggle/
@@ -115,7 +121,8 @@ A graph of reasoning modelled on git. Each node builds on its parent, a branch n
 Agreed 2026-12-07 after a grilling session on setup.
 
 - **One line installs everything:** `curl -fsSL https://raw.githubusercontent.com/maximilliangeorge/gaggle/main/install.sh | sh`. The script keeps a source clone in `~/.local/share/gaggle/src` (`GAGGLE_SRC`), builds it with Bun (required; the script points to bun.sh when it is missing), stamps the commit into the binary, and puts the binary in `~/.local/bin` (`GAGGLE_BIN_DIR`). It warns when that folder is not on PATH and never edits shell files. Running it again updates. Prebuilt release binaries can come later.
-- **The repository is a Claude Code plugin.** `install.sh` adds the source clone as a plugin source and installs `gaggle@gaggle`, or refreshes it on a later run. Without `claude` it prints the two commands. The plugin brings all skills and registers the staleness hook (`hooks/hooks.json`), so no project's settings are edited.
+- **The repository is a Claude Code plugin.** `install.sh` adds the source clone as a plugin source and installs `gaggle@gaggle`, or refreshes it on a later run. Without `claude` it prints the two commands. The plugin brings all skills and registers the two hooks (`hooks/hooks.json`), so no project's settings are edited.
+- **A session-start hook prints `gaggle status`** (2026-12-15) in any project whose repository holds a graph, and is silent elsewhere. The line in `CLAUDE.md` alone was tested for a week and was not enough: one day had 6 code commits and no node, and a feature built then appeared nowhere in the graph. The hook is `skills/gaggle/hooks/session-start.sh`; it finds the graph through the shared git folder, so it also works in a worktree that has never run gaggle. Without the binary it gives the install line. The line in `CLAUDE.md` stays, for agents that do not load the plugin.
 - **`gaggle --version`** prints the stamped commit, or `dev` when run from source.
 - **`gaggle update`** fast-forwards the source clone and reruns its `install.sh`. With no clone, or a clone with local changes, it refuses with a hint and never resets or stashes anything.
 - **The update notice** appears only in `gaggle status`, as a warning: "gaggle 24a3bf4 is out of date (latest 9e1c0d2); run `gaggle update`". `status` reads the last result from `~/.local/share/gaggle/update-check`; when that is over a day old it starts a background `git ls-remote` of `main` and does not wait, so the next `status` shows the result. Offline, the old result stays and no retry happens that day. "Newer" means `main` differs from the stamped commit. `dev` builds never check; `GAGGLE_NO_UPDATE_CHECK=1` turns the check off.
@@ -155,7 +162,7 @@ Where a command means the same as in git, it takes git's name. Every command has
 | `gaggle init` | Creates an empty graph with one branch, `main`; the first commit is the root. In a clone whose remote has a `gaggle` branch, pulls it instead (asks first at a terminal; `--empty` starts fresh). Outside git it stops and says to run `git init`, until plain folders are built. |
 | `gaggle push [remote]` | Writes the graph onto the `gaggle` branch and pushes it to `origin` or the named remote. |
 | `gaggle pull [remote]` | Fetches the `gaggle` branch and adds its nodes. A branch that moved on both sides keeps the local pointer, and the other is reported. |
-| `gaggle status` | Branch and head with its statement, changed working documents, code branch and commit, drifted references, and how far the graph is ahead of the last push. Warns when a newer gaggle is available. |
+| `gaggle status` | Branch and head with its statement, changed working documents, code branch and commit (and the code commits made since the head node), drifted references and the files they are in, the number of statements in the context and whether a bake covers them, the number of open statements, and how far the graph is ahead of the last push. Warns when a newer gaggle is available. |
 | `gaggle update` | Updates gaggle and its plugin from the source clone. |
 | `gaggle --version` | The commit this binary was built from. |
 
@@ -163,7 +170,7 @@ Where a command means the same as in git, it takes git's name. Every command has
 
 | Command | What it does |
 |---|---|
-| `gaggle commit -m "<statement>"` | Makes a node from the head and moves the branch on. Refuses when the head is not a branch's tip, and asks for `gaggle branch <name>` first, so no node is left that no branch reaches. It saves every changed working document. Options: `--body`, `--ref <file or URL>` (repeatable), `--supersedes <node>` (repeatable), `--chore`, `--label` (repeatable), `--author`; on a merge commit also `--keep <node>` (repeatable) and `--keep-rest`. Prints the new node's ID. |
+| `gaggle commit -m "<statement>"` | Makes a node from the head and moves the branch on. Refuses when the head is not a branch's tip, and asks for `gaggle branch <name>` first, so no node is left that no branch reaches. It saves every changed working document. Options: `--body`, `--ref <file or URL>` (repeatable), `--supersedes <node>` (repeatable), `--chore`, `--label` (repeatable), `--author`; on a merge commit also `--keep <node>` (repeatable) and `--keep-rest`. Prints the new node's ID, and the statements that rest on the same files. |
 | `gaggle cherry-pick <node>` | Copies a node from another branch: same statement, body and references, plus a `from` line. Says so if the original also edited documents, which are not copied. |
 
 ### Branches and moving
@@ -182,19 +189,19 @@ All of these look only at the head's path unless given `--all` or a branch name.
 
 | Command | What it gives |
 |---|---|
-| `gaggle context` | Every statement and body on the path, superseded nodes and chores left out. `--brief` gives statements only; `--expand <node>` gives bodies only from that node on; `--with <node>` (repeatable) adds nodes named from elsewhere. |
-| `gaggle log` | The path, one statement per line. Newest first. Filters: `--label`, `--author`, `--since <node>` (nodes on the path that are not on that node's path), `--after <date>`, `--before <date>`, `--no-chores`. |
+| `gaggle context` | Every statement and body on the path, superseded nodes and chores left out. `--brief` gives statements only; `--expand <node>` gives bodies only from that node on; `--with <node>` (repeatable) adds nodes named from elsewhere; `--label <l>` and `--without-label <l>` (repeatable) narrow it by label. |
+| `gaggle log` | The path, one statement per line. Newest first. Filters: `--label`, `--without-label`, `--author`, `--since <node>` (nodes on the path that are not on that node's path), `--after <date>`, `--before <date>`, `--no-chores`. |
 | `gaggle show <node>…` | Nodes in full, with body and references. |
 | `gaggle grep <text>` | Nodes whose statement or body matches. |
 | `gaggle diff <a> <b>` | Statements on one branch or node but not the other. |
 | `gaggle refs <file>` | Nodes that reference the file. |
-| `gaggle drift` | References whose file has changed since it was pinned. |
+| `gaggle drift` | References whose file has changed since it was pinned, by file, with the command that shows each change. |
 
 ## Skills
 
 The first set of skills bundled with gaggle, shipped as the gaggle Claude Code plugin:
 
-- **gaggle:** the basics: when to commit, supersede and mark a chore, how to set the author, and how to build context with the commands.
+- **gaggle:** the basics: what to do with each line of `status` at the start of a session, when to commit, supersede and mark a chore, what not to record, how to set the author, and how to build context with the commands. It ships the session-start hook.
 - **bake:** writes and refreshes summaries, and ships the staleness hook.
 - **merge:** walks through a manual merge: reading both sides, writing the documents, settling every statement.
 - **drift review:** works through `gaggle drift` and settles each drifted reference with a superseding or confirming node.
@@ -213,13 +220,15 @@ Choices made while building the first version (2026-12-05), where the design abo
 - **Pull** fast-forwards a branch that only moved on the remote, and moves a worktree's head along with it when the worktree has no unsaved edits. A remote branch whose tip this graph already had but whose name is gone here counts as deleted and is not recreated.
 - **Push** fetches first and refuses when the remote has nodes this graph lacks (`gaggle pull` first). The `gaggle` git branch gets one commit per push; history on it is a by-product, not a feature.
 - **Status** also says when the worktree's branch has moved on past its head (another worktree committed, or a pull moved it), with `gaggle checkout <branch>` to follow it.
+- **Code commits since the head node** (2026-12-15): `status` compares the code commit recorded on the head node with the current one and prints "6 commits since the head node was made (git log a1b1ad6..HEAD)". It is how a session that recorded nothing is noticed; the gaggle skill says to read that range and backfill what no node describes. The count is of commits the head node's commit does not hold, so a node made just before its own code was committed leaves a count of 1, and after a code branch switch it counts that branch's commits. The agent reads the range to tell; the tool does not guess.
+- **`log --json`, `context --brief --json` and the head in `status --json`** leave `refs` out, as they leave `body` out, since they do not load references. They used to print an empty list, which read as "no references" (2026-12-15).
 - **Terminal detection** can be forced with `GAGGLE_TTY=1` or `0`; `GAGGLE_DATE` fixes the date written into nodes. Both exist for tests.
 - **The staleness hook** is `skills/bake/hooks/stale-check.sh`. It uses `gaggle log --since <node> --no-chores` and also runs after `cherry-pick` and `pull`, which can move the path too.
 
 ## Open
 
-- **Starting a session:** the line in a project's `CLAUDE.md` is assumed to be enough to make an agent open the graph, so there is no session-start hook (2026-12-09). This is subject to test: if sessions start without opening the graph, the hook comes back.
-- **Content of uncommitted references:** decided in principle (see References and drift); the design of the comparison is open.
+- **Branches in real use:** the first week of real use ran on one path. Proposals were written onto the main line as statements, not explored on gaggle branches, so branching and merging are still untested outside the test suite (2026-12-15).
+- **A fairer test of the graph:** give a fresh agent a task with the graph and without it, instead of asking it to describe the project.
 
 ## Rejected directions
 

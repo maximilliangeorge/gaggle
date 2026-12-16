@@ -2,8 +2,8 @@
 // and merge the way an agent's harness would run it.
 import { expect, test } from "bun:test";
 import { chmodSync, mkdirSync, writeFileSync } from "node:fs";
-import { join, resolve } from "node:path";
-import { gaggleProject, tempDir, type Project } from "../helpers";
+import { dirname, join, resolve } from "node:path";
+import { GIT_ENV, gaggleProject, gitProject, tempDir, type Project } from "../helpers";
 
 const HOOK = resolve(import.meta.dir, "../../skills/bake/hooks/stale-check.sh");
 const MAIN = resolve(import.meta.dir, "../../src/main.ts");
@@ -113,4 +113,40 @@ test("without gaggle on PATH it says so where a graph is in use, and stays quiet
   // A project that does not use gaggle hears nothing.
   const plain = tempDir();
   expect(hookWithoutGaggle(plain, call)).toEqual({ code: 0, out: "" });
+});
+
+// The session-start notice shipped with the gaggle skill.
+const START = resolve(import.meta.dir, "../../skills/gaggle/hooks/session-start.sh");
+
+function sessionStart(dir: string, path = `${BIN}:${process.env.PATH}`): string {
+  const r = Bun.spawnSync(["/bin/sh", START], {
+    cwd: dir,
+    stdin: Buffer.from(JSON.stringify({ hook_event_name: "SessionStart", source: "startup" })),
+    env: { ...process.env, ...GIT_ENV, PATH: path, GAGGLE_NO_UPDATE_CHECK: "1" },
+  });
+  if (r.exitCode !== 0) throw new Error(`hook failed: ${r.stderr.toString()}`);
+  return r.stdout.toString();
+}
+
+test("a session in a project with a graph starts with gaggle status; other projects hear nothing", () => {
+  const p = gaggleProject();
+  p.commit("Here we are");
+  p.write("a.txt", "a\n");
+  p.codeCommit();
+  const out = sessionStart(p.dir);
+  expect(out).toContain("records its reasoning in a gaggle graph");
+  expect(out).toContain("On branch main at");
+  expect(out).toContain("1 commit since the head node was made");
+  expect(out).toContain("Context: 1 statement, no bake");
+  // From a subfolder, and in a second worktree that has never run gaggle.
+  mkdirSync(join(p.dir, "sub"));
+  expect(sessionStart(join(p.dir, "sub"))).toContain("On branch main at");
+  const second = join(tempDir(), "second");
+  p.git("worktree", "add", "-q", second, "-b", "feature");
+  expect(sessionStart(second)).toContain("On branch main at");
+  // Without the binary it says how to get it.
+  expect(sessionStart(p.dir, `${pathWithoutGaggle()}:${dirname(Bun.which("git")!)}`)).toContain("gaggle is not on PATH");
+  // A git project without a graph, and a folder outside git, are left alone.
+  expect(sessionStart(gitProject().dir)).toBe("");
+  expect(sessionStart(tempDir())).toBe("");
 });
