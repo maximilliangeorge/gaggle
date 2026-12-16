@@ -66,6 +66,8 @@ function git(src: string, args: string[]): { ok: boolean; out: string } {
   return { ok: r.exitCode === 0, out: r.stdout.toString().trim() };
 }
 
+const RESTATE_SKILL = "skills/restate/SKILL.md";
+
 // Pulls the source clone and reruns its installer, which rebuilds the binary
 // and refreshes the plugin.
 export function update(env: Env) {
@@ -77,7 +79,7 @@ export function update(env: Env) {
   }
   const after = git(src, ["rev-parse", "HEAD"]).out;
   const from = version(env);
-  if (from === after) return { type: "update" as const, from, to: after, commits: 0, upToDate: true };
+  if (from === after) return { type: "update" as const, from, to: after, commits: 0, upToDate: true, conventionsChanged: false };
   const r = Bun.spawnSync(["sh", join(src, "install.sh")], {
     cwd: src,
     env: { ...env, GAGGLE_SRC: src },
@@ -88,5 +90,15 @@ export function update(env: Env) {
   // Count from the build's commit when the clone knows it, else from where the clone was.
   const counted = git(src, ["cat-file", "-e", `${from}^{commit}`]).ok ? from : before;
   const count = git(src, ["rev-list", "--count", `${counted}..${after}`]);
-  return { type: "update" as const, from, to: after, commits: count.ok ? Number(count.out) : undefined, upToDate: false };
+  // The restate skill holds the conventions for statements. When this update
+  // changed it, graphs written before may need restating.
+  const conventions = !git(src, ["diff", "--quiet", counted, after, "--", RESTATE_SKILL]).ok;
+  return {
+    type: "update" as const,
+    from,
+    to: after,
+    commits: count.ok ? Number(count.out) : undefined,
+    upToDate: false,
+    conventionsChanged: conventions,
+  };
 }

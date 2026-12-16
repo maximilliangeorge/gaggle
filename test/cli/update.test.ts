@@ -105,6 +105,24 @@ test("update reruns the installer when the binary is older than the clone", () =
   expect(installed()).toBe(o.head());
 });
 
+test("update says when the conventions for statements changed", () => {
+  const { o, env } = sourceClone();
+  const before = o.head();
+  o.work.write("skills/restate/SKILL.md", "a new row\n");
+  o.work.codeCommit("add a convention");
+  o.work.git("push", "-q", "origin", "main");
+  const r = runGaggle(tempDir(), ["update"], { env: { ...env, GAGGLE_TEST_VERSION: before } });
+  expect(r.json).toMatchObject({ commits: 1, conventionsChanged: true });
+  // An update that leaves the conventions alone says nothing about them.
+  const after = o.head();
+  o.work.write("new.txt", "x\n");
+  o.work.codeCommit("something else");
+  o.work.git("push", "-q", "origin", "main");
+  const text = runGaggle(tempDir(), ["update"], { env: { ...env, GAGGLE_TEST_VERSION: after }, text: true });
+  expect(text.stdout).toContain("Updated gaggle");
+  expect(text.stdout).not.toContain("conventions");
+});
+
 test("update refuses with a hint when there is no clone or the clone has local changes", () => {
   const none = runGaggle(tempDir(), ["update"], { env: updateEnv({ GAGGLE_SRC: join(tempDir(), "nothing") }) });
   expect(none.code).toBe(1);

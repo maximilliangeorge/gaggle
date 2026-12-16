@@ -127,3 +127,5 @@ Until it is pushed the graph exists on one machine only. At the end of a session
 ## Updates
 
 When `gaggle status` warns that gaggle is out of date, tell the person; `gaggle update` updates the tool and these skills. Run it only when they ask.
+
+After an update, tell the person to restart the session so the new skills load. When the update's output says the conventions for statements changed (`conventionsChanged` in JSON), the statements already in a project's graph may break the new ones: tell the person, and in the new session offer the **restate** skill over every branch. The same holds for each other project with a gaggle graph.

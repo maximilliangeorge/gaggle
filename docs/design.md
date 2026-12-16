@@ -151,6 +151,19 @@ Agreed 2026-12-07. A **retrofit** skill seeds an empty graph from a project's ex
 - **Only into an empty graph.** With any node in the graph it refuses, and prints the start-over line, `rm -rf .git/gaggle && gaggle init --empty`, which it never runs itself. The same line is the undo after a retrofit, printed in its report. Docs added later go in by hand.
 - Nodes carry the author `claude (retrofit)`. The report ends by suggesting a bake and `gaggle push`.
 
+### Restate
+
+Agreed 2026-12-16. A node is never changed, and its ID is the hash of its file, so no update can rewrite the nodes a graph already holds. A **restate** skill does it softly instead: an agent reads the context, finds the statements that break a current convention, and commits new nodes that supersede them. The old nodes stay in the graph and drop out of the context.
+
+- **The conventions are a dated table in the skill**: one row per convention, with a statement that breaks it and what replaces it. A change to how statements are written adds a row; that row is the migration.
+- **A pass ends with a marker**: a chore labelled `restate`, "Restated to the conventions of 2026-12-15". The next pass checks the nodes before it only against newer rows. This is a convention of the skill; the CLI attaches no meaning to the label.
+- **It runs when a person asks, and after an update.** `gaggle update` prints one line when the update changed the skill's file ("The conventions for statements changed; ask your agent to restate each project's gaggle graph"), and the gaggle skill passes it on. The CLI compares the file between the two commits and does not read the table. Nothing prompts a pass in a project that was not open when the update ran.
+- **Scope:** the current branch's path, or every branch when the person asks or the pass follows an update. Superseding holds only on the path of the node that does it, so a statement that stands on several branches is restated on each, with the same wording. A later merge of two such branches lists both copies.
+- **Plan first**, in `.gaggle/restate-plan.md`, approved by group as in a retrofit. The skill changes wording and shape, never meaning: whether a proposal was agreed, or which of two conflicting statements holds, goes to the person one by one. Unattended, it stops at the plan.
+- **Drift review runs first**, because a restated node references its files at their current version.
+- **The reasoning moves along:** the old body is carried into the new nodes, with the ID and date of the node restated, since the new node carries today's date.
+- Nodes carry the author `claude (restate)`. The report gives an undo per branch, which moves the branch back and keeps the restated nodes under another name; it suits only the time before the pass is built on or pushed.
+
 ## Command reference
 
 Where a command means the same as in git, it takes git's name. Every command has `--json`.
@@ -163,7 +176,7 @@ Where a command means the same as in git, it takes git's name. Every command has
 | `gaggle push [remote]` | Writes the graph onto the `gaggle` branch and pushes it to `origin` or the named remote. |
 | `gaggle pull [remote]` | Fetches the `gaggle` branch and adds its nodes. A branch that moved on both sides keeps the local pointer, and the other is reported. |
 | `gaggle status` | Branch and head with its statement, changed working documents, code branch and commit (and the code commits made since the head node), drifted references and the files they are in, the number of statements in the context and whether a bake covers them, the number of open statements, and how far the graph is ahead of the last push. Warns when a newer gaggle is available. |
-| `gaggle update` | Updates gaggle and its plugin from the source clone. |
+| `gaggle update` | Updates gaggle and its plugin from the source clone. Says when the conventions for statements changed. |
 | `gaggle --version` | The commit this binary was built from. |
 
 ### Making nodes
@@ -207,6 +220,7 @@ The first set of skills bundled with gaggle, shipped as the gaggle Claude Code p
 - **drift review:** works through `gaggle drift` and settles each drifted reference with a superseding or confirming node.
 - **setup:** gets a project ready to use a graph (see Setup).
 - **retrofit:** seeds an empty graph from a project's existing docs (see Retrofit).
+- **restate:** brings the statements already in a graph in line with the current conventions (see Restate).
 
 ## Implementation choices
 

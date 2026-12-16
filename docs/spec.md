@@ -134,6 +134,7 @@ The CLI is deterministic and runs no model. Everything that needs judgement, suc
 79. As an agent, I want a **drift review** skill that works through `gaggle drift` and settles each drifted reference with a node that supersedes or confirms the old one, so that drift gets resolved rather than ignored.
 80. As a person, I want the project's `CLAUDE.md` to point agents at the graph and the gaggle skill, which reads the bake first, so that new sessions find the summary without searching.
 81. As a person adopting gaggle in an existing project, I want a **retrofit** skill that reads the project's docs, proposes one statement per decision with a reference to its source, calls out open questions and contradictions, and commits only what I approve into an empty graph, so that the graph starts from the project's real state.
+81a. As a person whose graph was written under older conventions, I want a **restate** skill that finds the statements breaking a current convention, proposes restated ones in a plan I approve by group, and supersedes the old ones, so that a graph follows a change to gaggle though its nodes are never rewritten. I want `gaggle update` to say when the conventions changed, so that I know to ask for it.
 
 ## Implementation Decisions
 
@@ -159,7 +160,7 @@ The CLI is split into a few deep modules, each with a small interface hiding a l
    - count the code versions recorded since an earlier one;
    - push and pull the graph (git: write the graph onto the `gaggle` branch with git's low-level commands without checking it out, then push; fetch and unpack on pull); report whether a remote already has a graph, for `init`.
    The git implementation is built now. The plain-folder implementation comes later and must pass the same contract tests.
-6. **Skills.** Six skills (gaggle, bake, merge, drift review, setup, retrofit) and two hooks. The staleness hook is a small deterministic script that runs `gaggle log --since <baked-at node>` for each bake it finds and prints a staleness notice. The session-start hook prints `gaggle status` in a project that holds a graph. Neither holds model logic; the judgement lives in the skill text.
+6. **Skills.** Seven skills (gaggle, bake, merge, drift review, setup, retrofit, restate) and two hooks. The staleness hook is a small deterministic script that runs `gaggle log --since <baked-at node>` for each bake it finds and prints a staleness notice. The session-start hook prints `gaggle status` in a project that holds a graph. Neither holds model logic; the judgement lives in the skill text.
 
 ### Behaviour decided beyond design.md
 

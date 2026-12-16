@@ -117,6 +117,9 @@ export function renderText(r: Result): string {
       return [
         `Updated gaggle ${short(r.from)} → ${short(r.to)}${r.commits === undefined ? "" : ` (${r.commits} commit${r.commits === 1 ? "" : "s"})`}.`,
         "Plugin refreshed; restart Claude Code sessions to load the new skills.",
+        ...(r.conventionsChanged
+          ? ["The conventions for statements changed; ask your agent to restate each project's gaggle graph."]
+          : []),
       ].join("\n");
     case "status": {
       const lines: string[] = [];

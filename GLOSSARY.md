@@ -60,6 +60,10 @@ _Avoid_: Prompt
 To mark an earlier node as replaced by a new one. It is set when the new node is made, and the replaced node then drops out of the context.
 _Avoid_: Override, retract, delete
 
+**Restate**:
+To supersede a statement with one or more new statements that say the same thing in the form gaggle now asks for. It is how a graph follows a change to the conventions, since nodes are never rewritten.
+_Avoid_: Migrate (for nodes), rewrite, clean up
+
 **Merge**:
 Joining two branches by hand. The merger writes the combined documents and settles the statements from both sides, then commits a node with two parents.
 _Avoid_: Combine, reconcile
