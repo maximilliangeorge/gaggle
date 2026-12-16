@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gaggle dashboard: three looks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=JetBrains+Mono:wght@400;500;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { display: flex; flex-direction: column; background: #fff; }
+  button, input { font: inherit; color: inherit; }
+  ol, ul, dl, dd, p, h1, h2 { margin: 0; padding: 0; }
+  ol, ul { list-style: none; }
+
+  /* ---------- switcher (not part of any look) ---------- */
+  .switch { flex: none; display: flex; align-items: center; gap: 14px; padding: 8px 14px; background: #ECECEC; color: #222; font: 13px/1.3 system-ui, sans-serif; border-bottom: 1px solid #D0D0D0; }
+  .switch .tabs { display: flex; gap: 4px; }
+  .switch button { border: 1px solid #BDBDBD; background: #fff; border-radius: 6px; padding: 4px 12px; cursor: pointer; }
+  .switch button[aria-pressed="true"] { background: #222; color: #fff; border-color: #222; }
+  .switch button:focus-visible { outline: 2px solid #1a5fd0; outline-offset: 2px; }
+  .switch .what { color: #555; min-width: 0; }
+  .look { flex: 1; min-height: 0; }
+  .look[hidden] { display: none; }
+
+  /* ================= A: Workbench ================= */
+  .a {
+    --bg: #FFFFFF; --panel: #F3F4F1; --ink: #15171A; --soft: #686D74; --line: #DFE0DC;
+    --blue: #2742D6; --marker: #FFE45E; --amber: #8A5A00;
+    display: grid; grid-template-columns: 300px minmax(0, 1fr) 290px;
+    background: var(--bg); color: var(--ink);
+    font: 14px/1.45 "Geist", system-ui, sans-serif;
+  }
+  .a .id, .a code, .a .cmd { font-family: "Geist Mono", ui-monospace, monospace; font-size: .9em; }
+  .a .id { color: var(--soft); }
+  .a mark { background: var(--marker); color: inherit; padding: 0 1px; border-radius: 2px; }
+  .a a { color: var(--blue); text-underline-offset: 3px; }
+  .a :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .a > * { overflow-y: auto; min-height: 0; }
+
+  .a .index { background: var(--panel); border-right: 1px solid var(--line); padding: 16px 0 24px; }
+  .a .top { padding: 0 16px 12px; }
+  .a .name { font-weight: 600; font-size: 15px; letter-spacing: -.01em; }
+  .a .find { position: relative; margin-top: 12px; }
+  .a .find input { width: 100%; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 36px 8px 12px; font-size: 15px; }
+  .a .find kbd { position: absolute; right: 8px; top: 8px; font: 12px "Geist Mono", monospace; color: var(--soft); border: 1px solid var(--line); border-radius: 4px; padding: 1px 6px; }
+  .a .scope { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+  .a .scope button { border: 1px solid var(--line); background: none; border-radius: 99px; padding: 2px 11px; cursor: pointer; color: var(--soft); }
+  .a .scope button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .a .count { color: var(--soft); margin-top: 10px; font-size: 13px; }
+  .a .list li { padding: 10px 16px 10px 13px; border-left: 3px solid transparent; border-top: 1px solid var(--line); cursor: pointer; }
+  .a .list li.picked { background: var(--bg); border-left-color: var(--blue); }
+  .a .list li.gap { color: var(--soft); font-size: 13px; padding-block: 6px; cursor: default; }
+  .a .st { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .a .hit, .a .row { color: var(--soft); font-size: 13px; margin-top: 3px; }
+  .a .hit { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .a .row { display: flex; justify-content: space-between; gap: 8px; }
+  .a .gone { color: var(--amber); font-size: 13px; margin-top: 3px; }
+  .a .only { color: var(--blue); }
+
+  .a .reader { padding: 36px 48px 48px; }
+  .a .reader .inner { max-width: 68ch; }
+  .a .crumb { color: var(--soft); font-size: 13px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .a h1 { font-size: 25px; line-height: 1.28; font-weight: 600; letter-spacing: -.015em; margin: 12px 0 24px; text-wrap: pretty; }
+  .a .body { font-size: 16px; line-height: 1.62; }
+  .a .body p { margin-bottom: 14px; }
+  .a .body h2 { font-size: 16px; font-weight: 600; margin: 26px 0 8px; }
+  .a .body li { padding-left: 18px; position: relative; margin-bottom: 10px; }
+  .a .body li::before { content: ""; position: absolute; left: 2px; top: .72em; width: 7px; height: 1.5px; background: var(--soft); }
+  .a .step { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 32px; }
+  .a .step a { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; text-decoration: none; color: var(--ink); }
+  .a .step a:hover { border-color: var(--ink); }
+  .a .step span { display: block; color: var(--soft); font-size: 13px; margin-bottom: 2px; }
+
+  .a .facts { border-left: 1px solid var(--line); padding: 36px 20px 32px; font-size: 13.5px; }
+  .a .cmd { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: var(--panel); border-radius: 8px; padding: 8px 8px 8px 12px; }
+  .a .cmd button { border: 1px solid var(--line); background: var(--bg); border-radius: 6px; padding: 2px 9px; cursor: pointer; font-family: "Geist", sans-serif; }
+  .a .facts h2 { font-size: 13.5px; font-weight: 600; margin: 22px 0 4px; }
+  .a .facts p { color: var(--soft); }
+  .a .facts p .dark { color: var(--ink); }
+  .a .facts .file { overflow-wrap: anywhere; }
+  .a .facts s { color: var(--soft); }
+  .a .ok { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #2E9C5E; margin-right: 6px; }
+  .a .toc a { display: block; padding: 2px 0; }
+
+  /* ================= B: Sheets ================= */
+  .b {
+    --desk: #1F2B31; --desk-2: #2A3940; --desk-ink: #D3DCDE; --desk-soft: #8DA0A7;
+    --sheet: #FAF8F2; --ink: #1B2023; --soft: #646B6E; --line: #DDD8CC;
+    --marker: #F5D256; --link: #1C5C8A;
+    display: grid; grid-template-columns: 330px minmax(0, 1fr);
+    background: var(--desk); color: var(--desk-ink);
+    font: 14px/1.45 "Schibsted Grotesk", system-ui, sans-serif;
+  }
+  .b .id, .b code { font-family: ui-monospace, Menlo, monospace; font-size: .86em; }
+  .b mark { background: var(--marker); color: #1B2023; padding: 0 2px; border-radius: 2px; }
+  .b :focus-visible { outline: 2px solid var(--marker); outline-offset: 2px; }
+  .b > * { overflow-y: auto; min-height: 0; }
+
+  .b .index { padding: 22px 0 28px 22px; }
+  .b .name { font-family: "Literata", serif; font-size: 22px; font-weight: 500; }
+  .b .find { display: block; width: calc(100% - 6px); margin-top: 14px; background: transparent; border: 0; border-bottom: 2px solid var(--marker); padding: 4px 0 6px; font-family: "Literata", serif; font-size: 24px; color: #fff; }
+  .b .scope { display: flex; gap: 16px; margin-top: 12px; }
+  .b .scope button { background: none; border: 0; padding: 0 0 2px; cursor: pointer; color: var(--desk-soft); border-bottom: 2px solid transparent; }
+  .b .scope button[aria-pressed="true"] { color: #fff; border-bottom-color: #fff; }
+  .b .count { color: var(--desk-soft); margin: 10px 0 14px; font-size: 13px; }
+  .b .list li { padding: 10px 14px 10px 12px; border-radius: 8px 0 0 8px; cursor: pointer; }
+  .b .list li.picked { background: var(--sheet); color: var(--ink); }
+  .b .list li.next { background: var(--desk-2); }
+  .b .list li.gap { color: var(--desk-soft); font-size: 13px; padding-block: 4px; cursor: default; }
+  .b .st { font-family: "Literata", serif; font-size: 14.5px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .b .hit, .b .row, .b .gone { color: var(--desk-soft); font-size: 12.5px; margin-top: 3px; }
+  .b .picked .row { color: var(--soft); }
+  .b .hit { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .b .row { display: flex; justify-content: space-between; gap: 8px; }
+  .b .gone { color: var(--marker); }
+
+  .b .stack { padding: 22px 28px 60px 0; }
+  .b .mode { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; max-width: 760px; margin: 0 auto 12px; font-size: 13px; color: var(--desk-soft); }
+  .b .mode button { background: none; border: 0; padding: 0; cursor: pointer; color: var(--desk-soft); text-decoration: underline; text-underline-offset: 3px; }
+  .b .mode button[aria-pressed="true"] { color: #fff; text-decoration: none; }
+  .b .sheet { background: var(--sheet); color: var(--ink); max-width: 760px; margin: 0 auto; padding: 40px 56px 32px; border-radius: 3px; }
+  .b .sheet a { color: var(--link); text-underline-offset: 3px; }
+  .b .sheet .id { color: var(--soft); }
+  .b .crumb { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: var(--soft); font-size: 13px; }
+  .b h1 { font-family: "Literata", serif; font-weight: 500; font-size: 27px; line-height: 1.27; margin: 14px 0 22px; text-wrap: pretty; }
+  .b .body { font-family: "Literata", serif; font-size: 17px; line-height: 1.68; max-width: 64ch; }
+  .b .body p { margin-bottom: 15px; }
+  .b .body h2 { font-family: "Schibsted Grotesk", sans-serif; font-size: 14px; font-weight: 600; margin: 28px 0 8px; }
+  .b .body li { padding-left: 20px; text-indent: -20px; margin-bottom: 10px; }
+  .b .body li::before { content: "–"; display: inline-block; width: 20px; text-indent: 0; color: var(--soft); }
+  .b .facts { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; gap: 16px 32px; font-size: 13.5px; }
+  .b .facts dt { font-weight: 600; margin-bottom: 2px; }
+  .b .facts dd { color: var(--soft); overflow-wrap: anywhere; }
+  .b .between { max-width: 760px; margin: 0 auto; padding: 12px 56px; font-size: 13px; color: var(--desk-soft); }
+
+  /* ================= C: Log ================= */
+  .c {
+    --bg: #1D1C24; --panel: #27262F; --ink: #E7E3DA; --soft: #928D9E; --line: #3A3846;
+    --amber: #F0B556; --teal: #72C7BB; --rose: #E58F8F;
+    display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); grid-template-rows: auto minmax(0, 1fr) auto;
+    background: var(--bg); color: var(--ink);
+    font: 13px/1.55 "JetBrains Mono", ui-monospace, monospace;
+  }
+  .c mark { background: var(--amber); color: #1D1C24; padding: 0 1px; }
+  .c :focus-visible { outline: 2px solid var(--amber); outline-offset: 1px; }
+  .c a { color: var(--teal); text-underline-offset: 3px; }
+  .c .soft { color: var(--soft); }
+
+  .c .prompt { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 1ch; padding: 12px 18px; background: var(--panel); border-bottom: 1px solid var(--line); font-size: 15px; flex-wrap: wrap; }
+  .c .prompt .sigil { color: var(--amber); }
+  .c .prompt input { background: none; border: 0; border-bottom: 1px dashed var(--soft); width: 12ch; padding: 0; color: var(--amber); font-weight: 500; }
+  .c .prompt button { background: none; border: 0; padding: 0; cursor: pointer; color: var(--soft); }
+  .c .prompt button[aria-pressed="true"] { color: var(--ink); }
+  .c .prompt .tally { margin-left: auto; color: var(--soft); font-size: 13px; }
+
+  .c .log, .c .show { overflow-y: auto; min-height: 0; }
+  .c .log { border-right: 1px solid var(--line); padding: 8px 0; }
+  .c .log li { display: grid; grid-template-columns: 2ch 5ch minmax(0, 1fr) auto; gap: 1ch; padding: 3px 18px 3px 14px; cursor: pointer; }
+  .c .log li .t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .c .log li .n { color: var(--soft); }
+  .c .log li .i { color: var(--soft); }
+  .c .log li .g { color: var(--soft); }
+  .c .log li.picked { background: var(--panel); }
+  .c .log li.picked .g, .c .log li.picked .i { color: var(--amber); }
+  .c .log li.other .g { color: var(--teal); }
+  .c .log li.sub { grid-template-columns: 2ch minmax(0, 1fr); color: var(--soft); padding-block: 0 3px; cursor: default; }
+  .c .log li.sub .t { padding-left: 6ch; }
+  .c .log li.sub.warn .t { color: var(--rose); }
+  .c .log li.sub.tealnote .t { color: var(--teal); }
+
+  .c .show { padding: 20px 26px 32px; }
+  .c .show .inner { max-width: 78ch; }
+  .c h1 { font-size: 16px; line-height: 1.5; font-weight: 700; margin: 6px 0 18px; text-wrap: pretty; }
+  .c pre { margin: 0; font: inherit; font-size: 13.5px; line-height: 1.65; white-space: pre-wrap; }
+  .c .kv { margin-top: 22px; padding-top: 14px; border-top: 1px dashed var(--line); display: grid; grid-template-columns: 11ch minmax(0, 1fr); gap: 5px 1ch; }
+  .c .kv dt { color: var(--soft); }
+  .c .kv dd { overflow-wrap: anywhere; }
+  .c .kv s { color: var(--soft); }
+
+  .c .keys { grid-column: 1 / -1; display: flex; gap: 3ch; flex-wrap: wrap; padding: 7px 18px; border-top: 1px solid var(--line); color: var(--soft); font-size: 12px; }
+  .c .keys kbd { font: inherit; color: var(--ink); }
+  .c .keys .state { margin-left: auto; }
+
+  @media (max-width: 900px) {
+    html, body { height: auto; }
+    body { display: block; }
+    .switch .what { display: none; }
+    .a, .b, .c { display: block; }
+    .a > *, .b > *, .c .log, .c .show { overflow: visible; }
+    .a .reader { padding: 24px 16px; } .a .facts { border-left: 0; border-top: 1px solid var(--line); padding: 20px 16px; }
+    .b .index { padding: 16px; } .b .list li { border-radius: 8px; }
+    .b .stack { padding: 0 0 32px; } .b .sheet { padding: 24px 18px; } .b .facts { grid-template-columns: 1fr; } .b .between, .b .mode { padding-inline: 18px; }
+    .c .show { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="switch">
+  <div class="tabs" role="group" aria-label="Which look to show">
+    <button type="button" data-look="a" aria-pressed="true">1 Workbench</button>
+    <button type="button" data-look="b" aria-pressed="false">2 Sheets</button>
+    <button type="button" data-look="c" aria-pressed="false">3 Log</button>
+  </div>
+  <span class="what" id="what"></span>
+</div>
+
+<!-- ================= A ================= -->
+<section class="look a" data-look="a" aria-label="Look 1: Workbench">
+  <nav class="index" aria-label="Statements">
+    <div class="top">
+      <span class="name">gaggle</span>
+      <div class="find"><input type="search" value="store" aria-label="Find a word in a statement or its body"><kbd>/</kbd></div>
+      <div class="scope" role="group" aria-label="Which gaggle branches to search">
+        <button type="button" aria-pressed="false">main</button>
+        <button type="button" aria-pressed="false">plain-folders</button>
+        <button type="button" aria-pressed="true">All</button>
+      </div>
+      <p class="count">14 statements on 2 gaggle branches</p>
+    </div>
+    <ol class="list" data-list></ol>
+  </nav>
+
+  <article class="reader">
+    <div class="inner">
+      <div class="crumb"><span class="id">9cb8ca7e</span><span>Today 13:00</span><span>claude (retrofit)</span></div>
+      <h1 data-statement></h1>
+      <div class="body" data-body></div>
+      <div class="step">
+        <a href="#"><span>Before it on the path</span>The store never depends on git; git, when present, is used around it.</a>
+        <a href="#"><span>After it</span>Nodes never appear in code pull requests.</a>
+      </div>
+    </div>
+  </article>
+
+  <aside class="facts" aria-label="About this node">
+    <div class="cmd"><span>gaggle show 9cb8</span><button type="button">Copy</button></div>
+
+    <h2>In this body</h2>
+    <p class="toc"><a href="#">Alternatives dropped</a><a href="#">What follows</a></p>
+
+    <h2>Gaggle branches</h2>
+    <p>On <span class="dark">main</span> and <span class="dark">plain-folders</span>. Made before they split at <span class="id">6846</span>; neither has replaced it.</p>
+
+    <h2>Rests on</h2>
+    <p class="file"><a href="#"><code>docs/adr/0002-store-on-a-dedicated-git-branch.md</code></a></p>
+    <p><span class="ok"></span>Unchanged since code commit <span class="id">a2ef05d</span>. 3 statements rest on it.</p>
+
+    <h2>Replaced</h2>
+    <p><s>The store's git branch is checked out at <code>.gaggle/</code>.</s> <span class="id">3fa1</span></p>
+
+    <h2>Code then</h2>
+    <p>main at <span class="id">a2ef05d</span></p>
+
+    <h2>Labels</h2>
+    <p>None</p>
+
+    <h2>Documents</h2>
+    <p>No working documents saved with it</p>
+  </aside>
+</section>
+
+<!-- ================= B ================= -->
+<section class="look b" data-look="b" aria-label="Look 2: Sheets" hidden>
+  <nav class="index" aria-label="Statements">
+    <span class="name">gaggle</span>
+    <input class="find" type="search" value="store" aria-label="Find a word in a statement or its body">
+    <div class="scope" role="group" aria-label="Which gaggle branches to search">
+      <button type="button" aria-pressed="false">main</button>
+      <button type="button" aria-pressed="false">plain-folders</button>
+      <button type="button" aria-pressed="true">All</button>
+    </div>
+    <p class="count">14 statements on 2 gaggle branches</p>
+    <ol class="list" data-list></ol>
+  </nav>
+
+  <div class="stack">
+    <div class="mode">
+      <span>Reading the 14 matches in path order</span>
+      <span role="group" aria-label="What to read in a row"><button type="button" aria-pressed="true">Matches</button> &nbsp; <button type="button" aria-pressed="false">Whole path</button></span>
+    </div>
+
+    <article class="sheet">
+      <div class="crumb"><span class="id">9cb8ca7e</span><span>Today 13:00, claude (retrofit)</span></div>
+      <h1 data-statement></h1>
+      <div class="body" data-body></div>
+      <dl class="facts">
+        <div><dt>Rests on</dt><dd><a href="#">docs/adr/0002-store-on-a-dedicated-git-branch.md</a> as it was at code commit <span class="id">a2ef05d</span>; unchanged since. 3 statements rest on it.</dd></div>
+        <div><dt>Gaggle branches</dt><dd>On main and plain-folders: made before they split at <span class="id">6846</span>, and neither has replaced it.</dd></div>
+        <div><dt>Replaced</dt><dd><s>The store's git branch is checked out at <code>.gaggle/</code>.</s> <span class="id">3fa1</span></dd></div>
+        <div><dt>Code then</dt><dd>main at <span class="id">a2ef05d</span></dd></div>
+        <div><dt>Labels</dt><dd>None</dd></div>
+        <div><dt>Documents</dt><dd>No working documents saved with it</dd></div>
+      </dl>
+    </article>
+
+    <p class="between">Next match, 1 statement further along the path</p>
+
+    <article class="sheet">
+      <div class="crumb"><span class="id">804a11c3</span><span>Today 13:00, claude (retrofit)</span></div>
+      <h1>Nodes never appear in code pull requests; a node links to code by recording the project's commit hash and branch.</h1>
+      <div class="body">
+        <p>Follows from keeping the graph off the code branches, see <code>docs/adr/0002-<mark>store</mark>-on-a-dedicated-git-branch.md</code>.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>Rests on</dt><dd><a href="#">docs/adr/0002-store-on-a-dedicated-git-branch.md</a>; unchanged since.</dd></div>
+        <div><dt>Gaggle branches</dt><dd>On main and plain-folders.</dd></div>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<!-- ================= C ================= -->
+<section class="look c" data-look="c" aria-label="Look 3: Log" hidden>
+  <div class="prompt">
+    <span class="sigil">$</span><span>gaggle grep</span>
+    <input type="search" value="store" aria-label="Find a word in a statement or its body">
+    <span role="group" aria-label="Which gaggle branches to search">
+      <button type="button" aria-pressed="false">main</button>
+      <button type="button" aria-pressed="false">plain-folders</button>
+      <button type="button" aria-pressed="true">--all</button>
+    </span>
+    <span class="tally">14 statements, 2 gaggle branches</span>
+  </div>
+
+  <nav class="log" aria-label="Statements"><ol data-log></ol></nav>
+
+  <article class="show">
+    <div class="inner">
+      <div class="soft">9cb8ca7e &nbsp; Today 13:00 &nbsp; claude (retrofit)</div>
+      <h1 data-statement></h1>
+      <pre data-plain></pre>
+      <dl class="kv">
+        <dt>branches</dt><dd>main, plain-folders <span class="soft">(made before the split at 6846)</span></dd>
+        <dt>rests on</dt><dd><a href="#">docs/adr/0002-store-on-a-dedicated-git-branch.md</a> <span class="soft">@ a2ef05d, unchanged</span></dd>
+        <dt>replaced</dt><dd><s>The store's git branch is checked out at .gaggle/.</s> <span class="soft">3fa1</span></dd>
+        <dt>code then</dt><dd>main @ a2ef05d</dd>
+        <dt>labels</dt><dd class="soft">none</dd>
+        <dt>documents</dt><dd class="soft">none saved with it</dd>
+      </dl>
+    </div>
+  </article>
+
+  <div class="keys">
+    <span><kbd>j</kbd> <kbd>k</kbd> move</span>
+    <span><kbd>/</kbd> find</span>
+    <span><kbd>b</kbd> gaggle branch</span>
+    <span><kbd>y</kbd> copy <kbd>gaggle show 9cb8</kbd></span>
+    <span class="state">main at 3200, no drift</span>
+  </div>
+</section>
+
+<script>
+  const statement = 'In a git project the <mark>store</mark> is saved on its own git branch that shares no history with the code, so the graph does not change when the code branch is switched but still clones and pushes with the project.';
+
+  const items = [
+    { id: '8d88', lines: 1, st: '<mark>Store</mark> the graph as plain files in git\'s style: each node and saved document version is a file named by a hash of its content.' },
+    { id: '774b', lines: 1, st: 'Not a nested git repository with one node per commit: git will not track it as ordinary files.', hit: '…plain-file-<mark>store</mark>-not-a-git…' },
+    { gap: '2 more made with these' },
+    { id: 'e061', lines: 2, st: 'The <mark>store</mark> never depends on git; git, when present, is used around it.' },
+    { id: '9cb8', lines: 19, picked: true, st: 'In a git project the <mark>store</mark> is saved on its own git branch that shares no history with the code.' },
+    { id: '804a', lines: 1, next: true, st: 'Nodes never appear in code pull requests; a node links to code by recording the project\'s commit hash and branch.', hit: '…adr/0002-<mark>store</mark>-on-a-dedicated…' },
+    { id: '97a2', lines: 1, st: 'A <mark>store</mark> fully separate from the project\'s repository is kept as the choice outside git or on opt-out.', gone: 'Replaced on plain-folders' },
+    { id: '9d17', lines: 3, other: 'only on plain-folders', st: 'In a plain folder the <mark>store</mark> sits in <code>.gaggle/store/</code>, beside the working documents.' },
+    { gap: '5 more, made apart' },
+  ];
+
+  const body = {
+    intro: [
+      'The graph must not change when the code branch is switched, yet should still clone and push with the project. A branch of its own, sharing no history with the code, gives both.',
+      'The graph itself sits in the repository\'s shared git folder, `.git/gaggle/`, which every worktree sees. Each worktree has its own `.gaggle/` folder holding only its head and its working documents. Saving writes the graph onto the branch with git\'s low-level commands, without checking the branch out. After a clone, the tool fetches the branch and unpacks it into `.git/gaggle/`.',
+    ],
+    sections: [
+      ['Alternatives dropped', [
+        'Committed on the code branches. A code checkout swaps the <mark>store</mark>, so nodes made on one code branch vanish on another and the head can point at a node that is not on disk.',
+        'The branch checked out at `.gaggle/`. This was the first version. Git checks a branch out in only one worktree at a time, so a second worktree could not have the graph.',
+        'Ignored by the project\'s repository, fully separate. Kept as the choice outside git or on opt-out. Not the default, because the graph is then not cloned or backed up with the project.',
+      ]],
+      ['What follows', [
+        'Nodes never appear in code pull requests.',
+        'The graph reaches the remote through `gaggle push` and comes back through `gaggle pull`. There is no separate local save.',
+        'All worktrees of a repository share one graph with no syncing step.',
+      ]],
+    ],
+  };
+
+  const code = s => s.replace(/`([^`]+)`/g, '<code>$1</code>');
+  const bodyHtml = body.intro.map(p => `<p>${code(p)}</p>`).join('') +
+    body.sections.map(([h, lis]) => `<h2>${h}</h2><ul>${lis.map(l => `<li>${code(l)}</li>`).join('')}</ul>`).join('');
+  // Look 3 shows the body exactly as written: plain text, marks only.
+  const bodyPlain = body.intro.join('\n\n') + '\n\n' +
+    body.sections.map(([h, lis]) => `## ${h}\n\n${lis.map(l => '- ' + l).join('\n')}`).join('\n\n');
+
+  const lines = n => n === 1 ? '1 line' : n + ' lines';
+
+  for (const el of document.querySelectorAll('[data-statement]')) el.innerHTML = statement;
+  for (const el of document.querySelectorAll('[data-body]')) el.innerHTML = bodyHtml;
+  for (const el of document.querySelectorAll('[data-plain]')) el.innerHTML = bodyPlain;
+
+  for (const el of document.querySelectorAll('[data-list]')) {
+    el.innerHTML = items.map(it => it.gap ? `<li class="gap">${it.gap}</li>` : `
+      <li class="${it.picked ? 'picked' : ''} ${it.next ? 'next' : ''}">
+        <div class="st">${it.st}</div>
+        ${it.hit ? `<div class="hit">in the body: ${it.hit}</div>` : ''}
+        ${it.gone ? `<div class="gone">${it.gone}</div>` : ''}
+        <div class="row"><span class="id">${it.id}</span><span class="${it.other ? 'only' : ''}">${it.other || lines(it.lines)}</span></div>
+      </li>`).join('');
+  }
+
+  for (const el of document.querySelectorAll('[data-log]')) {
+    el.innerHTML = items.map(it => it.gap ? `<li class="sub"><span class="g">:</span><span class="t">${it.gap}</span></li>` : `
+      <li class="${it.picked ? 'picked' : ''} ${it.other ? 'other' : ''}">
+        <span class="g">${it.picked ? '>' : it.other ? '○' : '●'}</span><span class="i">${it.id}</span><span class="t">${it.st.replace(/<\/?code>/g, '')}</span><span class="n">${it.lines}</span>
+      </li>
+      ${it.hit ? `<li class="sub"><span class="g">│</span><span class="t">body: ${it.hit}</span></li>` : ''}
+      ${it.gone ? `<li class="sub warn"><span class="g">│</span><span class="t">${it.gone.toLowerCase()}</span></li>` : ''}
+      ${it.other ? `<li class="sub tealnote"><span class="g">│</span><span class="t">${it.other}</span></li>` : ''}`).join('');
+  }
+
+  const notes = {
+    a: 'Plain and crisp. The facts about the node sit beside the body, so a long body never buries them; the rail also lists the body\'s own headings.',
+    b: 'Reading first. Matches are sheets stacked in path order, so several long bodies read in a row; the index is the dark desk around them.',
+    c: 'The CLI with a screen. Search is the grep command, the list is the log, and the body is shown exactly as written.',
+  };
+  function show(look) {
+    if (!notes[look]) look = 'a';
+    for (const s of document.querySelectorAll('section.look')) s.hidden = s.dataset.look !== look;
+    for (const b of document.querySelectorAll('.switch button')) b.setAttribute('aria-pressed', b.dataset.look === look);
+    document.getElementById('what').textContent = notes[look];
+    history.replaceState(null, '', '#' + look);
+  }
+  for (const b of document.querySelectorAll('.switch button')) b.addEventListener('click', () => show(b.dataset.look));
+  addEventListener('keydown', e => {
+    if (e.target.tagName === 'INPUT') return;
+    const look = { 1: 'a', 2: 'b', 3: 'c' }[e.key];
+    if (look) show(look);
+  });
+  show(location.hash.slice(1));
+</script>
+</body>
+</html>

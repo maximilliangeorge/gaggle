@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gaggle dashboard option D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  .mock {
+    --mist: #E4EBE8; --down: #F6F9F7; --ink: #16302E; --sedge: #5E7672; --rule: #C3D0CB;
+    --water: #1F6583; --water-wash: #CFE3EA; --reed: #8A6410; --reed-wash: #F1E6C6;
+    --serif: "IBM Plex Serif", Georgia, serif;
+    --sans: "IBM Plex Sans", system-ui, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+    background: var(--mist); color: var(--ink);
+    border-radius: var(--radius, 10px); padding: 16px;
+    font-family: var(--sans); font-size: 12.5px; line-height: 1.45;
+  }
+  .mock code, .mock .id { font-family: var(--mono); font-size: 11.5px; }
+  .mock .id { color: var(--sedge); }
+  .mock button, .mock input { font: inherit; color: inherit; }
+  .mock a { color: var(--water); text-underline-offset: 2px; }
+  .mock :focus-visible { outline: 2px solid var(--water); outline-offset: 2px; }
+
+  .top { display: flex; align-items: baseline; gap: 12px; }
+  .top .name { font-family: var(--serif); font-style: italic; font-size: 19px; line-height: 1; }
+  .top .where { color: var(--sedge); }
+  .top .where b { color: var(--ink); font-weight: 500; }
+
+  .ask { margin: 14px 0 8px; display: flex; align-items: center; gap: 10px; background: var(--down); border: 1.5px solid var(--ink); border-radius: 8px; padding: 4px 6px 4px 14px; }
+  .ask input { flex: 1; min-width: 0; border: 0; background: none; font-family: var(--serif); font-size: 20px; padding: 6px 0; }
+  .ask input:focus { outline: none; }
+  .ask:focus-within { outline: 2px solid var(--water); outline-offset: 2px; }
+  .ask span { color: var(--sedge); white-space: nowrap; padding-right: 8px; }
+
+  .starts { display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--sedge); margin-bottom: 16px; }
+  .starts a.open { color: var(--reed); }
+
+  .run { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 0 16px; padding: 14px 0; border-top: 1px solid var(--rule); }
+  @media (max-width: 560px) { .run { grid-template-columns: 1fr; gap: 8px; } }
+  .run .from { color: var(--sedge); }
+  .run .from a { display: block; font-family: var(--mono); font-size: 11.5px; overflow-wrap: anywhere; margin-top: 2px; }
+  .run .from small { display: block; font-size: 11.5px; margin-top: 6px; }
+
+  .sts { list-style: none; margin: 0; padding: 0; position: relative; }
+  .sts.joined::before { content: ""; position: absolute; left: 4px; top: 12px; bottom: 12px; width: 2px; background: var(--ink); }
+  .sts li { position: relative; padding: 4px 8px 4px 20px; border-radius: 6px; }
+  .sts li::before { content: ""; position: absolute; left: 0; top: 10px; width: 10px; height: 10px; box-sizing: border-box; border-radius: 50%; border: 2px solid var(--ink); background: var(--mist); }
+  .sts p { margin: 0; font-family: var(--serif); font-size: 14px; line-height: 1.45; max-width: 62ch; }
+  .sts mark { background: var(--water-wash); color: inherit; border-radius: 2px; padding: 0 1px; }
+  .sts .id { margin-left: 6px; }
+  .sts li.is-picked { background: var(--down); padding-top: 10px; padding-bottom: 12px; margin: 4px 0; }
+  .sts li.is-picked::before { top: 16px; background: var(--water); border-color: var(--water); }
+
+  .more { margin-top: 8px; display: grid; grid-template-columns: auto minmax(0,1fr); gap: 3px 14px; font-family: var(--sans); }
+  .more dt { color: var(--sedge); } .more dd { margin: 0; }
+  .next { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 10px; }
+
+  .foot { border-top: 1px solid var(--rule); padding-top: 10px; color: var(--sedge); display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+  .foot code { background: var(--ink); color: var(--down); border-radius: 5px; padding: 3px 8px; }
+  .foot button { background: none; border: 1px solid var(--rule); border-radius: 5px; padding: 2px 8px; cursor: pointer; }
+</style>
+</head>
+<body>
+<section class="mock" aria-label="Mockup D">
+  <div class="top">
+    <span class="name">gaggle</span>
+    <span class="where">176 statements on <b>main</b></span>
+  </div>
+
+  <label class="ask">
+    <input type="search" value="store" aria-label="Find a choice by a word in it">
+    <span>13 statements</span>
+  </label>
+  <div class="starts">
+    <span>Or start from:</span>
+    <a href="#" class="open">2 not agreed yet</a>
+    <a href="#">made today</a>
+    <a href="#">replaced lately</a>
+    <a href="#">a file</a>
+  </div>
+
+  <div class="run">
+    <div class="from">5 made together, resting on
+      <a href="#">docs/adr/0001-plain-file-store-not-a-git-repository.md</a>
+      <small>File unchanged since</small>
+    </div>
+    <ol class="sts joined">
+      <li><p><mark>Store</mark> the graph as plain files in git's style: each node and saved document version is a file named by a hash of its content, and files are only ever added.<span class="id">8d88</span></p></li>
+      <li><p>Not a nested git repository with one node per commit: git will not track it as ordinary files.<span class="id">774b</span></p></li>
+      <li><p>Not nodes as commits in the project's own history: thinking branches and code branches would become the same thing.<span class="id">da9e</span></p></li>
+      <li><p>gaggle implements the graph operations itself: walking a path, comparing nodes, copying a node across branches and merging.<span class="id">5fe3</span></p></li>
+      <li class="is-picked">
+        <p>The <mark>store</mark> never depends on git; git, when present, is used around it: to back up and share the <mark>store</mark>, to pin references and detect drift, and to hide <code>.gaggle/</code>.<span class="id">e061</span></p>
+        <dl class="more">
+          <dt>Note</dt><dd>Settles contradiction C3 of the retrofit plan, decided by the person on 2026-12-09.</dd>
+          <dt>Replaced</dt><dd>Nothing</dd>
+          <dt>Made</dt><dd>Today 13:00 by claude (retrofit), with the code on main at <span class="id">a2ef05d</span></dd>
+        </dl>
+        <div class="next">
+          <a href="#">What came just before and after</a>
+          <a href="#">Open the file as it was then</a>
+        </div>
+      </li>
+    </ol>
+  </div>
+
+  <div class="run">
+    <div class="from">3 made together, resting on
+      <a href="#">docs/adr/0002-store-on-a-dedicated-git-branch.md</a>
+      <small>File unchanged since</small>
+    </div>
+    <ol class="sts joined">
+      <li><p>In a git project the <mark>store</mark> is saved on its own git branch that shares no history with the code, so the graph does not change when the code branch is switched but still clones and pushes with the project.<span class="id">9cb8</span></p></li>
+      <li><p>Nodes never appear in code pull requests; a node links to code by recording the project's commit hash and branch.<span class="id">804a</span></p></li>
+      <li><p>A <mark>store</mark> fully separate from the project's repository is kept as the choice outside git or on opt-out, not the default.<span class="id">97a2</span></p></li>
+    </ol>
+  </div>
+
+  <div class="run">
+    <div class="from">5 made apart</div>
+    <ol class="sts">
+      <li><p>Call the plain files that hold one project's graph the <mark>store</mark>, not a repository or database.<span class="id">ac83</span></p></li>
+      <li><p>The graph module reads and writes through the <mark>store</mark> and never touches git.<span class="id">700d</span></p></li>
+      <li><p><a href="#">3 more</a></p></li>
+    </ol>
+  </div>
+
+  <div class="foot">
+    <span>The same from a terminal:</span><code>gaggle grep store</code><button type="button">Copy</button>
+  </div>
+</section>
+</body>
+</html>

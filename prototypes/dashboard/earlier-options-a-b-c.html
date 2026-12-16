@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gaggle dashboard options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  .sheet { font-family: "IBM Plex Sans", var(--font-sans, system-ui), sans-serif; }
+  .intro h2 { font-size: 17px; font-weight: 600; margin: 28px 0 4px; }
+  .intro:first-child h2 { margin-top: 0; }
+  .intro p { font-size: 13.5px; line-height: 1.5; margin: 0 0 12px; max-width: 64ch; opacity: .8; }
+
+  /* ---------- the mock's own identity: marsh at first light ---------- */
+  .mock {
+    --mist: #E4EBE8;      /* frame ground */
+    --down: #F6F9F7;      /* panels */
+    --ink: #16302E;       /* text */
+    --sedge: #5E7672;     /* quiet text */
+    --rule: #C3D0CB;      /* lines */
+    --water: #1F6583;     /* selected, references */
+    --water-wash: #D6E6EC;
+    --reed: #8A6410;      /* not agreed yet */
+    --reed-wash: #F1E6C6;
+    --serif: "IBM Plex Serif", Georgia, serif;
+    --sans: "IBM Plex Sans", system-ui, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+    background: var(--mist); color: var(--ink);
+    border-radius: var(--radius, 10px); padding: 16px;
+    font-family: var(--sans); font-size: 12.5px; line-height: 1.45;
+  }
+  .mock code, .mock .id { font-family: var(--mono); font-size: 11.5px; }
+  .mock .id { color: var(--sedge); }
+  .mock button, .mock input { font: inherit; color: inherit; }
+  .mock :focus-visible { outline: 2px solid var(--water); outline-offset: 2px; }
+
+  .bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding-bottom: 12px; border-bottom: 1px solid var(--rule); }
+  .bar .name { font-family: var(--serif); font-style: italic; font-size: 19px; line-height: 1; }
+  .bar .where { color: var(--sedge); }
+  .bar .where b { color: var(--ink); font-weight: 500; }
+  .bar .find { margin-left: auto; flex: 0 1 220px; min-width: 140px; background: var(--down); border: 1px solid var(--rule); border-radius: 6px; padding: 5px 9px; }
+  .bar .find::placeholder { color: var(--sedge); }
+  .tabs { display: flex; gap: 2px; }
+  .tabs button { background: none; border: 0; padding: 4px 9px; border-radius: 6px; color: var(--sedge); cursor: pointer; }
+  .tabs button[aria-pressed="true"] { background: var(--ink); color: var(--down); }
+
+  .tally { margin: 12px 0; color: var(--sedge); }
+  .tally b { font-weight: 500; color: var(--ink); }
+  .tally .open { color: var(--reed); }
+
+  .split { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  @media (max-width: 560px) { .split { grid-template-columns: 1fr; } }
+
+  .tag-open { font-size: 11px; font-weight: 500; color: var(--reed); background: var(--reed-wash); border-radius: 4px; padding: 0 5px; white-space: nowrap; }
+  .cmd { display: flex; align-items: center; gap: 8px; background: var(--ink); color: var(--down); border-radius: 6px; padding: 6px 6px 6px 10px; margin-top: 10px; }
+  .cmd code { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cmd button { background: rgba(246,249,247,.14); border: 0; border-radius: 4px; padding: 2px 8px; color: var(--down); cursor: pointer; }
+  h4 { font-size: 11.5px; font-weight: 600; color: var(--sedge); margin: 14px 0 4px; }
+
+  /* ---------- A: the path ---------- */
+  .path { list-style: none; margin: 0; padding: 0; position: relative; }
+  .path::before { content: ""; position: absolute; left: 5px; top: 8px; bottom: 8px; width: 2px; background: var(--ink); }
+  .path .day { padding: 10px 0 4px 22px; font-weight: 600; font-size: 11.5px; color: var(--sedge); }
+  .path .day:first-child { padding-top: 0; }
+  .node { position: relative; padding: 6px 8px 6px 22px; border-radius: 6px; display: grid; grid-template-columns: 34px minmax(0,1fr); gap: 0 8px; }
+  .node::before { content: ""; position: absolute; left: 1px; top: 11px; width: 10px; height: 10px; border-radius: 50%; background: var(--mist); border: 2px solid var(--ink); box-sizing: border-box; }
+  .node.is-open::before { border-color: var(--reed); background: var(--reed-wash); }
+  .node.is-picked { background: var(--down); }
+  .node.is-picked::before { background: var(--water); border-color: var(--water); }
+  .node .st { font-family: var(--serif); font-size: 13.5px; line-height: 1.42; }
+  .node .more { grid-column: 2; margin-top: 3px; color: var(--sedge); }
+  .was { grid-column: 2; margin: 5px 0 2px; padding-left: 10px; border-left: 2px solid var(--rule); color: var(--sedge); }
+  .was s { font-family: var(--serif); font-size: 12.5px; text-decoration-color: var(--sedge); }
+  .path .rest { padding: 8px 0 0 22px; color: var(--sedge); }
+
+  .detail { background: var(--down); border-radius: 8px; padding: 14px; }
+  .detail .big { font-family: var(--serif); font-size: 16px; line-height: 1.38; margin: 6px 0 0; }
+  .detail p { margin: 0; }
+  .detail .why { font-family: var(--serif); font-size: 13px; }
+  .ref { display: flex; justify-content: space-between; gap: 8px; padding: 3px 0; }
+  .ref a { color: var(--water); text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
+  .ref span { color: var(--sedge); white-space: nowrap; }
+  .facts { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin: 0; }
+  .facts dt { color: var(--sedge); } .facts dd { margin: 0; }
+
+  /* ---------- B: needs you ---------- */
+  .band { background: var(--down); border-radius: 8px; padding: 12px 14px; margin-bottom: 10px; }
+  .band h3 { font-size: 13px; font-weight: 600; margin: 0 0 2px; display: flex; gap: 8px; align-items: baseline; }
+  .band h3 small { font-weight: 400; font-size: 12px; color: var(--sedge); }
+  .band .note { color: var(--sedge); margin: 0 0 8px; }
+  .item { padding: 8px 0 8px 12px; border-left: 3px solid var(--reed); margin-top: 8px; }
+  .item .st { font-family: var(--serif); font-size: 13.5px; line-height: 1.42; margin: 2px 0 0; }
+  .item.drift { border-left-color: var(--water); }
+  .turn { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 12px; padding: 8px 0; border-top: 1px solid var(--rule); }
+  .turn:first-of-type { border-top: 0; }
+  .turn div > span { display: block; font-size: 11.5px; color: var(--sedge); margin-bottom: 2px; }
+  .turn p { font-family: var(--serif); font-size: 13px; line-height: 1.42; margin: 0; }
+  .turn s { color: var(--sedge); text-decoration-color: var(--sedge); }
+  .files { list-style: none; margin: 6px 0 0; padding: 0; }
+  .files li { display: grid; grid-template-columns: minmax(0,1fr) 30px; gap: 2px 8px; padding: 5px 0; }
+  .files a { color: var(--ink); font-family: var(--mono); font-size: 11.5px; overflow-wrap: anywhere; text-decoration: none; }
+  .files b { font-weight: 500; text-align: right; }
+  .files i { grid-column: 1 / -1; height: 4px; border-radius: 2px; background: var(--water); }
+
+  /* ---------- C: branches ---------- */
+  .map { background: var(--down); border-radius: 8px; padding: 10px 6px 4px; margin: 12px 0; }
+  .map svg { display: block; width: 100%; height: auto; }
+  .map text { font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 11px; fill: #16302E; }
+  .map .q { fill: #5E7672; }
+  .map .m { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 10.5px; }
+  .sides { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 12px; }
+  @media (max-width: 560px) { .sides { grid-template-columns: 1fr; } }
+  .side { background: var(--down); border-radius: 8px; padding: 12px 14px; border-top: 3px solid var(--ink); }
+  .side.other { border-top-color: var(--water); }
+  .side h3 { margin: 0 0 6px; font-size: 13px; font-weight: 600; }
+  .side h3 small { font-weight: 400; color: var(--sedge); font-size: 12px; }
+  .side ul { list-style: none; margin: 0; padding: 0; }
+  .side li { padding: 6px 0; border-top: 1px solid var(--rule); display: grid; grid-template-columns: 34px minmax(0,1fr); gap: 8px; }
+  .side li span:last-child { font-family: var(--serif); font-size: 13px; line-height: 1.42; }
+  .shared { color: var(--sedge); margin: 10px 2px 0; }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<!-- ================= A ================= -->
+<div class="intro">
+  <h2>Option A: read the path</h2>
+  <p>One column, newest first, the way <code>gaggle log</code> runs. Pick a statement to see why it was agreed, what it replaced and which files it rests on. Best for “what did we decide about this, and why?”</p>
+</div>
+<section class="mock" aria-label="Mockup A">
+  <div class="bar">
+    <span class="name">gaggle</span>
+    <span class="where">on <b>main</b> at <span class="id">fd52</span></span>
+    <input class="find" type="search" placeholder="Find a statement" aria-label="Find a statement">
+  </div>
+  <p class="tally"><b>176 statements</b> on this path. <b class="open">2 not agreed yet</b>, no files changed under a decision.</p>
+  <div class="split">
+    <ol class="path">
+      <li class="day">Today</li>
+      <li class="node is-open"><span class="id">fd52</span><span class="st">The line in a project's CLAUDE.md is assumed to be enough to make an agent open the gaggle graph, so there is no session-start hook; subject to test. <span class="tag-open">not agreed yet</span></span></li>
+      <li class="node is-open"><span class="id">23c0</span><span class="st">How drift is compared for a reference that records its content is not designed. <span class="tag-open">not agreed yet</span></span></li>
+      <li class="node"><span class="id">2099</span><span class="st">The tool is called gaggle; it was a working name until 2026-12-09.</span></li>
+      <li class="node is-picked"><span class="id">2e7a</span><span class="st">Agents write the nodes: an agent commits without asking and names each node it made in its reply; a project's own instructions win.</span>
+        <div class="was"><span class="id">51ac</span> replaced<br><s>An agent proposes each node and waits for the person to approve it.</s></div></li>
+      <li class="node"><span class="id">43d8</span><span class="st">The person green-lights every node by reading the agent's reply: no objection counts as approval.</span></li>
+      <li class="day">Tuesday 8 December</li>
+      <li class="node"><span class="id">7749</span><span class="st">Superseding is set when the node is made, with <code>--supersedes</code>; the tool never infers it from wording.</span></li>
+      <li class="node"><span class="id">e959</span><span class="st">No staging step: <code>gaggle commit</code> saves every changed working document.</span>
+        <span class="more">Replaced 1 earlier statement</span></li>
+      <li class="rest">169 earlier statements</li>
+    </ol>
+    <aside class="detail">
+      <span class="id">2e7a</span>
+      <p class="big">Agents write the nodes: an agent commits without asking and names each node it made in its reply; a project's own instructions win.</p>
+      <h4>Why</h4>
+      <p class="why">Asking before every node stalled sessions. A wrong node costs one superseding node, so the person corrects after the fact.</p>
+      <h4>Rests on</h4>
+      <div class="ref"><a href="#">docs/design.md</a><span>unchanged since</span></div>
+      <div class="ref"><a href="#">skills/gaggle/SKILL.md</a><span>unchanged since</span></div>
+      <h4>Made</h4>
+      <dl class="facts">
+        <dt>By</dt><dd>claude with Maximillian</dd>
+        <dt>When</dt><dd>Today 13:00</dd>
+        <dt>Code</dt><dd>main at <span class="id">a2ef05d</span></dd>
+      </dl>
+      <div class="cmd"><code>gaggle show 2e7a</code><button type="button">Copy</button></div>
+    </aside>
+  </div>
+</section>
+
+<!-- ================= B ================= -->
+<div class="intro">
+  <h2>Option B: what needs you</h2>
+  <p>Opens on the things only a person can settle: statements nobody agreed to, files that changed under a decision, and recent changes of mind to check. Best for a two-minute look before starting a session.</p>
+</div>
+<section class="mock" aria-label="Mockup B">
+  <div class="bar">
+    <span class="name">gaggle</span>
+    <span class="where">on <b>main</b> at <span class="id">fd52</span></span>
+    <div class="tabs" style="margin-left:auto">
+      <button type="button" aria-pressed="true">Needs you</button>
+      <button type="button" aria-pressed="false">All statements</button>
+    </div>
+  </div>
+  <div class="split" style="margin-top:12px; grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)">
+    <div>
+      <div class="band">
+        <h3>Not agreed yet <small>2 statements</small></h3>
+        <div class="item">
+          <span class="id">fd52</span>
+          <p class="st">The line in a project's CLAUDE.md is assumed to be enough to make an agent open the gaggle graph, so there is no session-start hook; subject to test.</p>
+        </div>
+        <div class="item">
+          <span class="id">23c0</span>
+          <p class="st">How drift is compared for a reference that records its content is not designed.</p>
+          <div class="cmd"><code>gaggle commit -m "…" --supersedes 23c0</code><button type="button">Copy</button></div>
+        </div>
+      </div>
+      <div class="band">
+        <h3>Files changed under a decision <small>1 file</small></h3>
+        <div class="item drift">
+          <code>docs/spec.md</code> changed 2 code commits ago
+          <p class="st">3 statements were agreed against the older version: <span class="id">4541</span> <span class="id">341b</span> <span class="id">b46b</span></p>
+        </div>
+      </div>
+      <div class="band" style="margin-bottom:0">
+        <h3>Changes of mind <small>this week</small></h3>
+        <div class="turn">
+          <div><span>Was <span class="id">51ac</span></span><p><s>An agent proposes each node and waits for the person to approve it.</s></p></div>
+          <div><span>Now <span class="id">2e7a</span></span><p>An agent commits without asking and names each node it made in its reply.</p></div>
+        </div>
+        <div class="turn">
+          <div><span>Was <span class="id">c40e</span></span><p><s>Changed working documents are staged before a commit.</s></p></div>
+          <div><span>Now <span class="id">e959</span></span><p>No staging step: <code>gaggle commit</code> saves every changed working document.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="band">
+      <h3>Files decisions rest on</h3>
+      <p class="note">Pick a file to list its statements.</p>
+      <ul class="files">
+        <li><a href="#">docs/design.md</a><b>123</b><i style="width:100%"></i></li>
+        <li><a href="#">GLOSSARY.md</a><b>18</b><i style="width:15%"></i></li>
+        <li><a href="#">docs/spec.md</a><b>14</b><i style="width:11.5%"></i></li>
+        <li><a href="#">CLAUDE.md</a><b>12</b><i style="width:10%"></i></li>
+        <li><a href="#">skills/gaggle/SKILL.md</a><b>5</b><i style="width:4%"></i></li>
+        <li><a href="#">docs/adr/0001-plain-file-store…</a><b>5</b><i style="width:4%"></i></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= C ================= -->
+<div class="intro">
+  <h2>Option C: compare gaggle branches</h2>
+  <p>A map of where lines of thinking split and joined, with the statements each side added since. Best once there is more than one gaggle branch; with only <code>main</code> it is a straight line.</p>
+</div>
+<section class="mock" aria-label="Mockup C">
+  <div class="bar">
+    <span class="name">gaggle</span>
+    <span class="where">comparing <b>main</b> with <b>plain-folders</b></span>
+    <input class="find" type="search" placeholder="Find a statement" aria-label="Find a statement">
+  </div>
+  <div class="map">
+    <svg viewBox="0 0 680 150" role="img" aria-label="main runs left to right. store-layout split off and was merged back. plain-folders split at 6846 and is still separate.">
+      <!-- store-layout, merged back -->
+      <path d="M96 56 C 116 56, 116 24, 140 24 L 220 24 C 244 24, 244 56, 264 56" fill="none" stroke="#5E7672" stroke-width="2"/>
+      <g fill="#F6F9F7" stroke="#5E7672" stroke-width="2"><circle cx="150" cy="24" r="4.5"/><circle cx="184" cy="24" r="4.5"/><circle cx="216" cy="24" r="4.5"/></g>
+      <text x="140" y="12" class="q">store-layout, merged</text>
+      <!-- main -->
+      <path d="M20 56 L 610 56" fill="none" stroke="#16302E" stroke-width="2.5"/>
+      <g fill="#F6F9F7" stroke="#16302E" stroke-width="2">
+        <circle cx="28" cy="56" r="4.5"/><circle cx="62" cy="56" r="4.5"/><circle cx="96" cy="56" r="4.5"/>
+        <circle cx="264" cy="56" r="4.5"/><circle cx="304" cy="56" r="4.5"/>
+        <circle cx="430" cy="56" r="4.5"/><circle cx="474" cy="56" r="4.5"/><circle cx="518" cy="56" r="4.5"/><circle cx="562" cy="56" r="4.5"/>
+      </g>
+      <circle cx="350" cy="56" r="6" fill="#16302E"/>
+      <circle cx="610" cy="56" r="6.5" fill="#16302E"/>
+      <text x="622" y="60">main</text>
+      <text x="350" y="42" text-anchor="middle" class="m">6846</text>
+      <text x="342" y="78" text-anchor="end" class="q">split here</text>
+      <!-- plain-folders -->
+      <path d="M350 56 C 376 56, 376 112, 404 112 L 540 112" fill="none" stroke="#1F6583" stroke-width="2.5"/>
+      <g fill="#F6F9F7" stroke="#1F6583" stroke-width="2"><circle cx="420" cy="112" r="4.5"/><circle cx="480" cy="112" r="4.5"/></g>
+      <circle cx="540" cy="112" r="6.5" fill="#1F6583"/>
+      <text x="552" y="116">plain-folders</text>
+      <text x="20" y="140" class="q">Older</text>
+      <text x="660" y="140" text-anchor="end" class="q">Newer</text>
+    </svg>
+  </div>
+  <div class="sides">
+    <div class="side">
+      <h3>Only on main <small>5 statements</small></h3>
+      <ul>
+        <li><span class="id">b46b</span><span>Everything that differs between a git project and a plain folder sits behind one interface.</span></li>
+        <li><span class="id">29ce</span><span>In a git project the graph lives in the repository's shared git folder, <code>.git/gaggle/</code>.</span></li>
+        <li><span class="id">2dca</span><span>Each worktree's <code>.gaggle/</code> holds only its head and working documents.</span></li>
+      </ul>
+      <p class="shared">2 more</p>
+    </div>
+    <div class="side other">
+      <h3>Only on plain-folders <small>3 statements</small></h3>
+      <ul>
+        <li><span class="id">9d17</span><span>In a plain folder the graph lives in <code>.gaggle/store/</code>, beside the working documents.</span></li>
+        <li><span class="id">e2b0</span><span>A plain folder has one head; there are no worktrees to share with.</span></li>
+        <li><span class="id">a5f3</span><span>A plain folder is shared by copying <code>.gaggle/</code>; <code>push</code> refuses with that hint.</span></li>
+      </ul>
+      <div class="cmd"><code>gaggle merge plain-folders</code><button type="button">Copy</button></div>
+    </div>
+  </div>
+  <p class="shared">The dashboard lists both sides and does not judge which statements conflict; that stays with whoever merges.</p>
+</section>
+
+</div>
+</body>
+</html>

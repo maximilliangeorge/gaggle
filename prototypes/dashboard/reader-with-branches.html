@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gaggle dashboard option E</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  .mock {
+    --mist: #E4EBE8; --down: #F6F9F7; --ink: #16302E; --sedge: #5E7672; --rule: #C3D0CB;
+    --water: #1F6583; --water-wash: #CFE3EA; --reed: #8A6410;
+    --serif: "IBM Plex Serif", Georgia, serif;
+    --sans: "IBM Plex Sans", system-ui, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+    background: var(--mist); color: var(--ink);
+    border-radius: var(--radius, 10px); padding: 16px;
+    font-family: var(--sans); font-size: 12.5px; line-height: 1.45;
+  }
+  .mock code, .mock .id { font-family: var(--mono); font-size: .9em; }
+  .mock .id { color: var(--sedge); font-size: 11.5px; }
+  .mock button, .mock input { font: inherit; color: inherit; }
+  .mock a { color: var(--water); text-underline-offset: 2px; }
+  .mock :focus-visible { outline: 2px solid var(--water); outline-offset: 2px; }
+  .mock mark { background: var(--water-wash); color: inherit; border-radius: 2px; padding: 0 1px; }
+
+  .cols { display: grid; grid-template-columns: 218px minmax(0, 1fr); gap: 16px; align-items: start; }
+  @media (max-width: 600px) { .cols { grid-template-columns: 1fr; } }
+
+  /* index */
+  .index { position: sticky; top: 8px; }
+  .index .name { font-family: var(--serif); font-style: italic; font-size: 19px; line-height: 1; }
+  .index .find { display: block; width: 100%; box-sizing: border-box; margin: 12px 0 4px; background: var(--down); border: 1.5px solid var(--ink); border-radius: 7px; padding: 6px 10px; font-family: var(--serif); font-size: 15px; }
+  .index .count { color: var(--sedge); margin: 0 0 8px; }
+  .list { list-style: none; margin: 0; padding: 0; position: relative; }
+  .list::before { content: ""; position: absolute; left: 4px; top: 12px; bottom: 12px; width: 2px; background: var(--ink); }
+  .list li { position: relative; padding: 6px 6px 6px 20px; border-radius: 6px; }
+  .list li::before { content: ""; position: absolute; left: 0; top: 11px; width: 10px; height: 10px; box-sizing: border-box; border-radius: 50%; border: 2px solid var(--ink); background: var(--mist); }
+  .list .st { font-family: var(--serif); font-size: 12.5px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .list .meta { display: flex; justify-content: space-between; gap: 8px; color: var(--sedge); font-size: 11.5px; margin-top: 2px; }
+  .list .hit { color: var(--sedge); font-size: 11.5px; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .list li.is-picked { background: var(--down); }
+  .list li.is-picked::before { background: var(--water); border-color: var(--water); }
+  .list .gap { padding: 2px 0 2px 20px; color: var(--sedge); font-size: 11.5px; }
+  .list .gap::before { display: none; }
+
+  .scope { display: flex; gap: 2px; margin: 8px 0 6px; background: var(--down); border-radius: 7px; padding: 2px; }
+  .scope button { flex: 1; border: 0; background: none; border-radius: 5px; padding: 3px 6px; cursor: pointer; color: var(--sedge); }
+  .scope button[aria-pressed="true"] { background: var(--ink); color: var(--down); }
+  .list li.other::before { border-color: var(--water); }
+  .list .tag { color: var(--water); font-size: 11.5px; }
+  .list .gone { color: var(--reed); font-size: 11.5px; margin-top: 2px; }
+
+  /* reader */
+  .reader { background: var(--down); border-radius: 8px; padding: 20px 22px 18px; }
+  .reader .crumb { display: flex; justify-content: space-between; gap: 12px; color: var(--sedge); }
+  .reader h3 { font-family: var(--serif); font-weight: 500; font-size: 19px; line-height: 1.35; margin: 10px 0 14px; }
+  .body { font-family: var(--serif); font-size: 14px; line-height: 1.6; max-width: 62ch; border-top: 1px solid var(--rule); padding-top: 12px; }
+  .body p { margin: 0 0 11px; }
+  .body p.item { padding-left: 14px; text-indent: -14px; margin-bottom: 7px; }
+  .body .sub { font-family: var(--sans); font-weight: 600; font-size: 12.5px; margin: 16px 0 6px; }
+  .after { border-top: 1px solid var(--rule); margin-top: 16px; padding-top: 12px; display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 8px 12px; }
+  .after dt { color: var(--sedge); } .after dd { margin: 0; }
+  .after s { font-family: var(--serif); color: var(--sedge); }
+  .after .mono { font-family: var(--mono); font-size: 11.5px; overflow-wrap: anywhere; }
+  .step { display: flex; justify-content: space-between; gap: 12px; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--rule); }
+  .step a { max-width: 48%; text-decoration: none; }
+  .step a span { display: block; color: var(--sedge); font-size: 11.5px; }
+  .step a b { font-family: var(--serif); font-weight: 400; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+  .step a:last-child { text-align: right; }
+</style>
+</head>
+<body>
+<section class="mock" aria-label="Mockup E">
+  <div class="cols">
+
+    <nav class="index" aria-label="Statements">
+      <span class="name">gaggle</span>
+      <input class="find" type="search" value="store" aria-label="Find a word in a statement or its body">
+      <div class="scope" role="group" aria-label="Which gaggle branches to search">
+        <button type="button" aria-pressed="false">main</button>
+        <button type="button" aria-pressed="false">plain-folders</button>
+        <button type="button" aria-pressed="true">All</button>
+      </div>
+      <p class="count">14 statements on 2 gaggle branches</p>
+      <ol class="list">
+        <li><div class="st"><mark>Store</mark> the graph as plain files in git's style: each node and saved document version is a file named by a hash of its content.</div>
+          <div class="meta"><span class="id">8d88</span><span>1 line</span></div></li>
+        <li><div class="st">Not a nested git repository with one node per commit: git will not track it as ordinary files.</div>
+          <div class="hit">in the body: …plain-file-<mark>store</mark>-not-a-git…</div>
+          <div class="meta"><span class="id">774b</span><span>1 line</span></div></li>
+        <li class="gap">2 more made with these</li>
+        <li><div class="st">The <mark>store</mark> never depends on git; git, when present, is used around it.</div>
+          <div class="meta"><span class="id">e061</span><span>2 lines</span></div></li>
+        <li class="is-picked"><div class="st">In a git project the <mark>store</mark> is saved on its own git branch that shares no history with the code.</div>
+          <div class="meta"><span class="id">9cb8</span><span>19 lines</span></div></li>
+        <li><div class="st">Nodes never appear in code pull requests; a node links to code by recording the project's commit hash and branch.</div>
+          <div class="hit">in the body: …adr/0002-<mark>store</mark>-on-a-dedicated…</div>
+          <div class="meta"><span class="id">804a</span><span>1 line</span></div></li>
+        <li><div class="st">A <mark>store</mark> fully separate from the project's repository is kept as the choice outside git or on opt-out.</div>
+          <div class="gone">Replaced on plain-folders</div>
+          <div class="meta"><span class="id">97a2</span><span>1 line</span></div></li>
+        <li class="other"><div class="st">In a plain folder the <mark>store</mark> sits in <code>.gaggle/store/</code>, beside the working documents.</div>
+          <div class="meta"><span class="id">9d17</span><span class="tag">only on plain-folders</span></div></li>
+        <li class="gap">5 more, made apart</li>
+      </ol>
+    </nav>
+
+    <article class="reader">
+      <div class="crumb"><span class="id">9cb8ca7e</span><span>Today 13:00, claude (retrofit)</span></div>
+      <h3>In a git project the <mark>store</mark> is saved on its own git branch that shares no history with the code, so the graph does not change when the code branch is switched but still clones and pushes with the project.</h3>
+
+      <div class="body">
+        <p>The graph must not change when the code branch is switched, yet should still clone and push with the project. A branch of its own, sharing no history with the code, gives both.</p>
+        <p>The graph itself sits in the repository's shared git folder, <code>.git/gaggle/</code>, which every worktree sees. Each worktree has its own <code>.gaggle/</code> folder holding only its head and its working documents. Saving writes the graph onto the branch with git's low-level commands, without checking the branch out. After a clone, the tool fetches the branch and unpacks it into <code>.git/gaggle/</code>.</p>
+        <p><a href="#">13 more lines</a></p>
+      </div>
+
+      <dl class="after">
+        <dt>Branches</dt>
+        <dd>On main and plain-folders: it was made before they split at <span class="id">6846</span>, and neither has replaced it.</dd>
+        <dt>Rests on</dt>
+        <dd><a href="#" class="mono">docs/adr/0002-store-on-a-dedicated-git-branch.md</a><br>as it was at code commit <span class="id">a2ef05d</span>; unchanged since. 3 statements rest on it.</dd>
+        <dt>Replaced</dt>
+        <dd><s>The store's git branch is checked out at <code>.gaggle/</code>.</s> <span class="id">3fa1</span></dd>
+        <dt>Labels</dt>
+        <dd>None</dd>
+        <dt>Code then</dt>
+        <dd>main at <span class="id">a2ef05d</span></dd>
+        <dt>Documents</dt>
+        <dd>No working documents saved with it</dd>
+      </dl>
+
+      <div class="step">
+        <a href="#"><span>Before it on the path</span><b>The store never depends on git; git, when present, is used around it.</b></a>
+        <a href="#"><span>After it</span><b>Nodes never appear in code pull requests.</b></a>
+      </div>
+    </article>
+
+  </div>
+</section>
+</body>
+</html>

@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gaggle dashboard: path, splits and earlier states</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { display: flex; flex-direction: column; background: #fff; }
+  button, input { font: inherit; color: inherit; }
+  ol, ul, dl, dd, p, h1, h2, h3 { margin: 0; padding: 0; }
+  ol, ul { list-style: none; }
+
+  /* switcher: not part of the app */
+  .switch { flex: none; display: flex; align-items: center; gap: 14px; padding: 8px 14px; background: #ECECEC; color: #222; font: 13px/1.3 system-ui, sans-serif; border-bottom: 1px solid #D0D0D0; }
+  .switch .tabs { display: flex; gap: 4px; }
+  .switch button { border: 1px solid #BDBDBD; background: #fff; border-radius: 6px; padding: 4px 12px; cursor: pointer; white-space: nowrap; }
+  .switch button[aria-pressed="true"] { background: #222; color: #fff; border-color: #222; }
+  .switch .what { color: #555; min-width: 0; }
+
+  .app {
+    --bg: #FFFFFF; --panel: #F3F4F1; --ink: #15171A; --soft: #686D74; --line: #DFE0DC;
+    --blue: #2742D6; --marker: #FFE45E; --amber: #8A5A00; --amber-wash: #FFF4D6;
+    --teal: #0B7F74; --teal-wash: #E1F3F0; --merged: #9A9EA4;
+    flex: 1; min-height: 0; display: flex; flex-direction: column;
+    background: var(--bg); color: var(--ink);
+    font: 14px/1.45 "Geist", system-ui, sans-serif;
+  }
+  .app .id, .app code, .app .cmd { font-family: "Geist Mono", ui-monospace, monospace; font-size: .9em; }
+  .app .id { color: var(--soft); }
+  .app a, .app .link { color: var(--blue); text-underline-offset: 3px; }
+  .app .link { background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
+  .app :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .app .soft { color: var(--soft); }
+  .app .teal { color: var(--teal); }
+
+  /* top bar */
+  .bar { flex: none; display: flex; align-items: center; gap: 16px; padding: 10px 16px; border-bottom: 1px solid var(--line); background: var(--panel); flex-wrap: wrap; }
+  .bar .name { font-weight: 600; font-size: 15px; letter-spacing: -.01em; }
+  .bar .find { position: relative; flex: 0 1 280px; }
+  .bar .find input { width: 100%; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 6px 34px 6px 12px; }
+  .bar .find kbd { position: absolute; right: 7px; top: 6px; font: 12px "Geist Mono", monospace; color: var(--soft); border: 1px solid var(--line); border-radius: 4px; padding: 0 6px; }
+  .bar .branches { display: flex; gap: 6px; flex-wrap: wrap; }
+  .bar .branches button { border: 1px solid var(--line); background: var(--bg); border-radius: 99px; padding: 2px 11px; cursor: pointer; color: var(--soft); }
+  .bar .branches button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .bar .branches i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; background: var(--ink); }
+  .bar .branches [aria-pressed="true"] i { background: #fff; }
+  .bar .state { margin-left: auto; color: var(--soft); font-size: 13px; }
+
+  /* the strip: every node in the order it was made, oldest on the left */
+  .strip { flex: none; position: relative; height: 116px; border-bottom: 1px solid var(--line); overflow: hidden; }
+  .strip svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .strip svg * { vector-effect: non-scaling-stroke; fill: none; }
+  .strip .lbl { position: absolute; font-size: 12.5px; white-space: nowrap; color: var(--soft); }
+  .strip .lbl.r { transform: translateX(-100%); }
+  .strip .lbl b { font-weight: 600; color: var(--ink); }
+  .strip .day { position: absolute; top: 0; bottom: 0; border-left: 1px solid var(--line); }
+  .strip .dot { position: absolute; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-radius: 50%; background: var(--bg); border: 2px solid var(--ink); padding: 0; }
+  .strip button.dot { cursor: pointer; }
+  .strip button.dot:hover { transform: scale(1.35); }
+  .strip .dot.fork { border-color: var(--teal); }
+  .strip .dot.old { border-color: var(--merged); }
+  .strip .dot.head { background: var(--ink); }
+  .strip .play { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--blue); }
+  .strip .play span { position: absolute; top: 4px; left: 6px; background: var(--blue); color: #fff; border-radius: 4px; padding: 0 7px; font-size: 12.5px; white-space: nowrap; }
+  .strip .play.then { background: var(--amber); }
+  .strip .play.then span { background: var(--amber); }
+  .strip .veil { position: absolute; top: 0; bottom: 0; right: 0; background: rgba(255,255,255,.72); border-left: 1px dashed var(--amber); }
+  .strip .band { position: absolute; top: 0; bottom: 0; right: 0; background: var(--teal-wash); }
+
+  .screen { flex: 1; min-height: 0; display: grid; }
+  .screen[hidden] { display: none; }
+  .screen > * { overflow-y: auto; min-height: 0; }
+
+  /* shared pieces */
+  .cmd { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: var(--panel); border-radius: 8px; padding: 8px 8px 8px 12px; margin-top: 6px; overflow-wrap: anywhere; }
+  .cmd button { flex: none; border: 1px solid var(--line); background: var(--bg); border-radius: 6px; padding: 2px 9px; cursor: pointer; font-family: "Geist", sans-serif; font-size: 13px; }
+  .rail { border-left: 1px solid var(--line); padding: 28px 20px 32px; font-size: 13.5px; }
+  .rail h2 { font-size: 13.5px; font-weight: 600; margin: 22px 0 4px; }
+  .rail h2:first-child { margin-top: 0; }
+  .rail p { color: var(--soft); }
+  .rail p .dark { color: var(--ink); }
+  .rail .do { display: block; width: 100%; margin-top: 8px; border: 1px solid var(--ink); background: var(--ink); color: #fff; border-radius: 8px; padding: 7px 12px; cursor: pointer; text-align: left; }
+  .rail .do.plain { background: var(--bg); color: var(--ink); border-color: var(--line); }
+
+  /* ---------- screen 1: the path ---------- */
+  .s-path { grid-template-columns: 330px minmax(0, 1fr) 300px; }
+  .pathcol { background: var(--panel); border-right: 1px solid var(--line); padding-bottom: 24px; }
+  .pathcol .opts, .thencol .opts { padding: 12px 16px; font-size: 13px; color: var(--soft); display: flex; justify-content: space-between; gap: 8px; }
+  .path li.dayhead::before, .path li.dayhead::after { display: none; }
+  .path li.dayhead { position: sticky; top: 0; z-index: 1; background: var(--panel); padding: 8px 16px 6px; cursor: default; font-weight: 600; font-size: 13px; border-bottom: 1px solid var(--line); border-top: 1px solid var(--line); }
+  .path { position: relative; }
+  .path li { position: relative; padding: 9px 16px 9px 38px; cursor: pointer; }
+  .path li::before { content: ""; position: absolute; left: 19px; top: 0; bottom: 0; width: 2px; background: var(--ink); }
+  .path li::after { content: ""; position: absolute; left: 15px; top: 15px; width: 10px; height: 10px; border-radius: 50%; background: var(--panel); border: 2px solid var(--ink); }
+  .path li.picked { background: var(--bg); box-shadow: inset 3px 0 var(--blue); }
+  .path li.picked::after { background: var(--blue); border-color: var(--blue); }
+  .path li.head::after { background: var(--ink); }
+  .path li.gap { color: var(--soft); font-size: 13px; padding-block: 5px; cursor: default; }
+  .path li.gap::before { background: none; border-left: 2px dotted var(--soft); }
+  .path li.gap::after { display: none; }
+  .path li.was .st { color: var(--soft); text-decoration: line-through; text-decoration-color: var(--merged); }
+  .path li.was::after { border-color: var(--merged); }
+  .path .st { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .path .row { display: flex; justify-content: space-between; gap: 8px; color: var(--soft); font-size: 13px; margin-top: 3px; }
+  .path .note { font-size: 13px; margin-top: 3px; color: var(--amber); }
+  .path .chip { display: inline-block; font-size: 12px; border-radius: 4px; padding: 0 6px; background: var(--amber-wash); color: var(--amber); }
+  .path .chip.dark { background: var(--ink); color: #fff; }
+  /* a split or a merge, drawn on the rail */
+  .path li.turn { padding-block: 10px; cursor: default; font-size: 13.5px; }
+  .path li.turn::after { top: 14px; border-color: var(--teal); background: var(--teal); }
+  .path li.turn .box { border: 1px solid var(--teal); background: var(--teal-wash); border-radius: 8px; padding: 8px 10px; position: relative; }
+  .path li.turn .box::before { content: ""; position: absolute; left: -15px; top: 10px; width: 14px; height: 2px; background: var(--teal); }
+  .path li.turn.old::after { border-color: var(--merged); background: var(--merged); }
+  .path li.turn.old .box { border-color: var(--line); background: var(--bg); }
+  .path li.turn.old .box::before { background: var(--merged); }
+  .path li.turn .first { color: var(--soft); margin-top: 2px; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+
+  .reader { padding: 30px 48px 48px; }
+  .reader .inner { max-width: 68ch; }
+  .crumb { color: var(--soft); font-size: 13px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .reader h1 { font-size: 25px; line-height: 1.28; font-weight: 600; letter-spacing: -.015em; margin: 12px 0 24px; text-wrap: pretty; }
+  .body { font-size: 16px; line-height: 1.62; }
+  .body p { margin-bottom: 14px; }
+  .body h2 { font-size: 16px; font-weight: 600; margin: 26px 0 8px; }
+  .body li { padding-left: 18px; position: relative; margin-bottom: 10px; }
+  .body li::before { content: ""; position: absolute; left: 2px; top: .72em; width: 7px; height: 1.5px; background: var(--soft); }
+
+  /* how one statement came about: what it replaced, what replaced it */
+  .chain { margin-top: 8px; }
+  .chain li { position: relative; padding: 0 0 14px 20px; color: var(--soft); }
+  .chain li::before { content: ""; position: absolute; left: 4px; top: 12px; bottom: -6px; width: 2px; background: var(--line); }
+  .chain li:last-child::before { display: none; }
+  .chain li::after { content: ""; position: absolute; left: 0; top: 5px; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--merged); background: var(--bg); }
+  .chain li.now { color: var(--ink); }
+  .chain li.now::after { border-color: var(--blue); background: var(--blue); }
+  .chain li.side::after { border-color: var(--teal); }
+  .chain .when { display: block; font-size: 12.5px; color: var(--soft); }
+  .chain s { text-decoration-color: var(--merged); }
+
+  /* ---------- screen 2: a split ---------- */
+  .s-split { grid-template-columns: minmax(0, 1fr) 300px; }
+  .split { padding: 28px 40px 48px; }
+  .split .inner { max-width: 1020px; }
+  .split h1 { font-size: 25px; font-weight: 600; letter-spacing: -.015em; line-height: 1.28; }
+  .split .lede { font-size: 16px; color: var(--soft); margin-top: 6px; max-width: 70ch; }
+  .trunk { margin: 22px 0 0; border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; display: flex; gap: 14px; align-items: baseline; }
+  .trunk .t { flex: 1; }
+  .split h2 { font-size: 16px; font-weight: 600; margin: 30px 0 4px; }
+  .split h2 + p { color: var(--soft); margin-bottom: 12px; max-width: 70ch; }
+  .sides { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+  .sides .head { font-weight: 600; padding: 8px 0; border-bottom: 2px solid var(--ink); display: flex; justify-content: space-between; align-items: baseline; }
+  .sides .head.pf { border-color: var(--teal); color: var(--teal); }
+  .sides .head span { font-weight: 400; font-size: 13px; color: var(--soft); }
+  .sides .cell { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .sides .cell .verb { font-size: 13px; color: var(--soft); margin-bottom: 2px; }
+  .sides .cell .verb.changed { color: var(--teal); }
+  .sides .cell .meta { font-size: 13px; color: var(--soft); margin-top: 3px; }
+  .sides .cell s { color: var(--soft); text-decoration-color: var(--merged); }
+  .sides .more { padding: 10px 0; color: var(--soft); font-size: 13px; }
+
+  /* ---------- screen 3: an earlier state ---------- */
+  .s-then { grid-template-columns: 330px minmax(0, 1fr) 320px; grid-template-rows: auto minmax(0, 1fr); }
+  .banner { grid-column: 1 / -1; background: var(--amber-wash); color: var(--amber); padding: 9px 16px; display: flex; gap: 16px; justify-content: space-between; flex-wrap: wrap; border-bottom: 1px solid var(--line); overflow: visible; }
+  .banner b { font-weight: 600; }
+  .thencol { background: var(--panel); border-right: 1px solid var(--line); padding-bottom: 24px; }
+  .since { padding: 28px 40px 48px; }
+  .since .inner { max-width: 72ch; }
+  .since h1 { font-size: 25px; font-weight: 600; letter-spacing: -.015em; line-height: 1.28; }
+  .since .lede { font-size: 16px; color: var(--soft); margin-top: 6px; }
+  .since h2 { font-size: 16px; font-weight: 600; margin: 30px 0 8px; }
+  .swap { border-top: 1px solid var(--line); padding: 12px 0; display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 4px 10px; }
+  .swap .k { color: var(--soft); font-size: 13px; padding-top: 1px; }
+  .swap s { color: var(--soft); text-decoration-color: var(--merged); }
+  .tally { border-top: 1px solid var(--line); padding: 10px 0; display: flex; justify-content: space-between; gap: 12px; }
+  .name-in { width: 100%; margin-top: 6px; border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font-family: "Geist Mono", monospace; font-size: 13px; }
+  .facts3 li { padding: 8px 0; border-top: 1px solid var(--line); color: var(--soft); }
+  .facts3 li:first-child { border-top: 0; }
+  .facts3 b { color: var(--ink); font-weight: 500; }
+
+  @media (max-width: 900px) {
+    html, body { height: auto; } body { display: block; }
+    .switch .what { display: none; }
+    .screen { display: block; } .screen[hidden] { display: none; }
+    .screen > * { overflow: visible; }
+    .reader, .split, .since { padding: 24px 16px; }
+    .rail { border-left: 0; border-top: 1px solid var(--line); padding: 20px 16px; }
+    .sides { grid-template-columns: 1fr; }
+    .strip .lbl { font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="switch">
+  <div class="tabs" role="group" aria-label="Which screen to show">
+    <button type="button" data-go="path" aria-pressed="true">1 The path</button>
+    <button type="button" data-go="split" aria-pressed="false">2 A split</button>
+    <button type="button" data-go="then" aria-pressed="false">3 An earlier state</button>
+  </div>
+  <span class="what" id="what"></span>
+</div>
+
+<div class="app">
+  <div class="bar">
+    <span class="name">gaggle</span>
+    <div class="find"><input type="search" placeholder="Find a word" aria-label="Find a word in a statement or its body"><kbd>/</kbd></div>
+    <div class="branches" role="group" aria-label="Which gaggle branch to follow">
+      <button type="button" aria-pressed="true"><i></i>main</button>
+      <button type="button" aria-pressed="false"><i style="background:var(--teal)"></i>plain-folders</button>
+      <button type="button" aria-pressed="false"><i style="background:var(--merged)"></i>store-layout, merged</button>
+    </div>
+    <span class="state">Head on main at <span class="id">3200</span>. Nothing drifted.</span>
+  </div>
+
+  <div class="strip" id="strip" aria-label="Every node in the order it was made, oldest on the left"></div>
+
+  <!-- ============ 1: the path ============ -->
+  <section class="screen s-path" data-screen="path" aria-label="The path of main">
+    <nav class="pathcol" aria-label="The path, newest first">
+      <div class="opts"><span>177 nodes on main, newest first</span><label><input type="checkbox" checked> Show replaced</label></div>
+      <ol class="path" id="path"></ol>
+    </nav>
+
+    <article class="reader">
+      <div class="inner">
+        <div class="crumb"><span class="id">9cb8ca7e</span><span>Monday 7 December, 14:20</span><span>claude (retrofit)</span></div>
+        <h1 data-statement></h1>
+        <div class="body" data-body></div>
+      </div>
+    </article>
+
+    <aside class="rail" aria-label="About this node">
+      <h2>How this came about</h2>
+      <ol class="chain">
+        <li><s>The store's git branch is checked out at <code>.gaggle/</code>.</s> <span class="id">3fa1</span><span class="when">Monday 7 December, 11:02. Stood for 3 hours.</span></li>
+        <li class="now">This node replaced it. <span class="id">9cb8</span><span class="when">Stands on main and plain-folders.</span></li>
+        <li class="side">On plain-folders, a later node adds a second place for the store. <a href="#">9d17</a><span class="when">Today, 11:30. It replaces nothing here.</span></li>
+      </ol>
+
+      <h2>The gaggle graph at this point</h2>
+      <p>41 nodes had been made. 136 came after on main.</p>
+      <button type="button" class="do plain" data-go="then">See it as it stood here</button>
+
+      <h2>Rests on</h2>
+      <p style="overflow-wrap:anywhere"><a href="#"><code>docs/adr/0002-store-on-a-dedicated-git-branch.md</code></a></p>
+      <p>Unchanged since code commit <span class="id">a2ef05d</span>. 3 nodes rest on it.</p>
+
+      <h2>Code then</h2>
+      <p>main at <span class="id">a2ef05d</span></p>
+
+      <div class="cmd" style="margin-top:22px"><span>gaggle show 9cb8</span><button type="button">Copy</button></div>
+    </aside>
+  </section>
+
+  <!-- ============ 2: a split ============ -->
+  <section class="screen s-split" data-screen="split" aria-label="Where main and plain-folders split" hidden>
+    <div class="split"><div class="inner">
+      <h1>main and plain-folders split today at 10:05</h1>
+      <p class="lede">They share the first 151 nodes. Since the split, main has made 27 and plain-folders 8. Nothing has been merged back.</p>
+
+      <div class="trunk">
+        <span class="soft">Last node they share</span>
+        <span class="t">Plain folders are not built yet; outside git, <code>gaggle init</code> stops and says to run <code>git init</code>.</span>
+        <span class="id">6846</span>
+      </div>
+
+      <h2>One side replaced what the other kept</h2>
+      <p>These 2 are where the gaggle branches say different things. A merge would ask you to settle each.</p>
+      <div class="sides">
+        <div class="head">main</div>
+        <div class="head pf">plain-folders</div>
+
+        <div class="cell"><div class="verb">Still stands</div>Plain folders are not built yet; outside git, <code>gaggle init</code> stops and says to run <code>git init</code>.<div class="meta"><span class="id">6846</span></div></div>
+        <div class="cell"><div class="verb changed">Replaced it with</div>Outside git, <code>gaggle init</code> makes the store in the folder and carries on.<div class="meta"><span class="id">51ac</span>, today 11:12</div></div>
+
+        <div class="cell"><div class="verb">Still stands</div>A store fully separate from the project's repository is kept as the choice outside git or on opt-out.<div class="meta"><span class="id">97a2</span></div></div>
+        <div class="cell"><div class="verb changed">Replaced it with</div>In a plain folder the store sits in <code>.gaggle/store/</code>, beside the working documents.<div class="meta"><span class="id">9d17</span>, today 11:30</div></div>
+      </div>
+
+      <h2>Made on one side only</h2>
+      <p>These replace nothing on the other side. A merge would keep them unless you say otherwise.</p>
+      <div class="sides">
+        <div class="head">main <span>27 nodes</span></div>
+        <div class="head pf">plain-folders <span>6 more nodes</span></div>
+
+        <div class="cell">A read-only dashboard for exploring the gaggle graph is sketched in <code>prototypes/dashboard/</code>.<div class="meta"><span class="id">3200</span>, today 15:40, open</div></div>
+        <div class="cell">A plain folder has no code commit to record, so a node made there records none.<div class="meta"><span class="id">c40e</span>, today 12:04</div></div>
+
+        <div class="cell">The line in a project's CLAUDE.md is assumed to be enough to make an agent open the gaggle graph.<div class="meta"><span class="id">fd52</span>, today 14:55, open</div></div>
+        <div class="cell">Drift in a plain folder compares a file with the copy saved when the node was made.<div class="meta"><span class="id">77e0</span>, today 12:20</div></div>
+
+        <div class="more"><a href="#">25 more on main</a></div>
+        <div class="more"><a href="#">4 more on plain-folders</a></div>
+      </div>
+    </div></div>
+
+    <aside class="rail" aria-label="What you can do with this split">
+      <h2>Follow one side</h2>
+      <p>Read the path of either gaggle branch from the split onward.</p>
+      <button type="button" class="do plain" data-go="path">Path of main</button>
+      <button type="button" class="do plain">Path of plain-folders</button>
+
+      <h2>Working documents</h2>
+      <p><span class="dark">1 differs:</span> <code>design.md</code> has 14 changed lines on plain-folders.</p>
+
+      <h2>Join them again</h2>
+      <p>The dashboard only reads. An agent settles a merge with you; this starts one.</p>
+      <div class="cmd"><span>gaggle merge plain-folders</span><button type="button">Copy</button></div>
+
+      <h2>The same list in the terminal</h2>
+      <div class="cmd"><span>gaggle diff main plain-folders</span><button type="button">Copy</button></div>
+    </aside>
+  </section>
+
+  <!-- ============ 3: an earlier state ============ -->
+  <section class="screen s-then" data-screen="then" aria-label="The gaggle graph as it stood at an earlier node" hidden>
+    <div class="banner"><span>You are reading the gaggle graph as it stood at <b>e061</b>, Monday 7 December, 14:12. Nothing has been moved.</span><button type="button" class="link" data-go="path" style="color:inherit">Back to now</button></div>
+
+    <nav class="thencol" aria-label="What stood then">
+      <div class="opts"><span>37 statements stood then</span></div>
+      <ol class="path" id="then"></ol>
+    </nav>
+
+    <div class="since"><div class="inner">
+      <h1>What has changed since this point</h1>
+      <p class="lede">136 nodes were made on main after it. Most add to what stood; 4 change it.</p>
+
+      <h2>Replaced since</h2>
+      <div class="swap"><span class="k">Then</span><s>The store's git branch is checked out at <code>.gaggle/</code>.</s>
+        <span class="k">Now</span><span>In a git project the store is saved on its own git branch that shares no history with the code. <span class="id">9cb8</span>, 8 minutes later</span></div>
+      <div class="swap"><span class="k">Then</span><s>A node records the code commit only when asked to.</s>
+        <span class="k">Now</span><span>Every node records the project's commit hash and branch. <span class="id">804a</span>, the same day</span></div>
+      <div class="swap"><span class="k">Then</span><s>The tool's name is a working name.</s>
+        <span class="k">Now</span><span>The tool's name is <code>gaggle</code>. <span class="id">a41f</span>, today</span></div>
+      <p class="tally"><a href="#">1 more replaced</a></p>
+
+      <h2>Added since</h2>
+      <p class="tally"><span>Monday 7 December, after 14:12</span><a href="#">55 nodes</a></p>
+      <p class="tally"><span>Tuesday 8 December</span><a href="#">32 nodes</a></p>
+      <p class="tally"><span>Today</span><a href="#">49 nodes, and the split to plain-folders</a></p>
+    </div></div>
+
+    <aside class="rail" aria-label="Going back to this point">
+      <h2>Try another direction from here</h2>
+      <p>A new gaggle branch that starts at this node. main keeps its 136 later nodes; nothing is deleted.</p>
+      <input class="name-in" value="store-rethink" aria-label="Name for the new gaggle branch">
+      <div class="cmd"><span>gaggle branch store-rethink e061<br>gaggle checkout store-rethink</span><button type="button">Copy</button></div>
+
+      <h2>What that does in this worktree</h2>
+      <ul class="facts3">
+        <li><b>Working documents are swapped</b> to how they were here. 2 differ from now. Yours have no unsaved changes, so the checkout will go through.</li>
+        <li><b>The code stays where it is.</b> It was at <span class="id">a2ef05d</span> then and is at <span class="id">2c0c6ac</span> now, 14 commits later.</li>
+        <li><b>Other worktrees are not moved.</b> Each has its own head.</li>
+      </ul>
+
+      <h2>Only hand this state to an agent</h2>
+      <p>Gives the context as it stood here without moving the head.</p>
+      <div class="cmd"><span>gaggle context e061</span><button type="button">Copy</button></div>
+    </aside>
+  </section>
+</div>
+
+<script>
+  // ---- content ----
+  const statement = 'In a git project the store is saved on its own git branch that shares no history with the code, so the graph does not change when the code branch is switched but still clones and pushes with the project.';
+  const body = {
+    intro: [
+      'The graph must not change when the code branch is switched, yet should still clone and push with the project. A branch of its own, sharing no history with the code, gives both.',
+      'The graph itself sits in the repository\'s shared git folder, `.git/gaggle/`, which every worktree sees. Each worktree has its own `.gaggle/` folder holding only its head and its working documents. Saving writes the graph onto the branch with git\'s low-level commands, without checking the branch out.',
+    ],
+    sections: [
+      ['Alternatives dropped', [
+        'Committed on the code branches. A code checkout swaps the store, so nodes made on one code branch vanish on another and the head can point at a node that is not on disk.',
+        'The branch checked out at `.gaggle/`. This was the first version. Git checks a branch out in only one worktree at a time, so a second worktree could not have the graph.',
+      ]],
+      ['What follows', [
+        'Nodes never appear in code pull requests.',
+        'All worktrees of a repository share one graph with no syncing step.',
+      ]],
+    ],
+  };
+  const code = s => s.replace(/`([^`]+)`/g, '<code>$1</code>');
+  document.querySelector('[data-statement]').textContent = statement;
+  document.querySelector('[data-body]').innerHTML = body.intro.map(p => `<p>${code(p)}</p>`).join('') +
+    body.sections.map(([h, lis]) => `<h2>${h}</h2><ul>${lis.map(l => `<li>${code(l)}</li>`).join('')}</ul>`).join('');
+
+  const row = it => {
+    if (it.day) return `<li class="dayhead">${it.day}</li>`;
+    if (it.gap) return `<li class="gap">${it.gap}</li>`;
+    if (it.turn) return `<li class="turn ${it.old ? 'old' : ''}"><div class="box">${it.turn}${it.first ? `<div class="first">${it.first}</div>` : ''}${it.go ? `<div style="margin-top:4px"><button type="button" class="link" data-go="split">See what each side decided</button></div>` : ''}</div></li>`;
+    return `<li class="${it.cls || ''}"><div class="st">${code(it.st)}</div>
+      ${it.note ? `<div class="note">${it.note}</div>` : ''}
+      <div class="row"><span><span class="id">${it.id}</span> ${it.chip ? `<span class="chip ${it.chipDark ? 'dark' : ''}">${it.chip}</span>` : ''}</span><span>${it.at}</span></div></li>`;
+  };
+
+  document.getElementById('path').innerHTML = [
+    { day: 'Today, Wednesday 9 December' },
+    { id: '3200', at: '15:40', cls: 'head', chip: 'head', chipDark: true, st: 'A read-only dashboard for exploring the gaggle graph is sketched in `prototypes/dashboard/`.' },
+    { id: 'fd52', at: '14:55', chip: 'open', st: 'The line in a project\'s CLAUDE.md is assumed to be enough to make an agent open the gaggle graph.' },
+    { gap: '25 more nodes' },
+    { turn: '<b class="teal">plain-folders</b> splits off here. It has made 8 nodes since.', first: 'First: Outside git, gaggle init makes the store in the folder and carries on.', go: true },
+    { id: '6846', at: '10:05', st: 'Plain folders are not built yet; outside git, `gaggle init` stops and says to run `git init`.' },
+    { gap: '21 more nodes' },
+    { day: 'Tuesday 8 December' },
+    { gap: '10 more nodes' },
+    { turn: '<b>store-layout</b> was merged in here. 7 nodes: 5 kept, 2 replaced in the merge.', old: true },
+    { gap: '24 more nodes' },
+    { day: 'Monday 7 December' },
+    { turn: '<b>store-layout</b> splits off here.', old: true },
+    { gap: '17 more nodes' },
+    { id: '804a', at: '14:31', st: 'Nodes never appear in code pull requests; a node links to code by recording the project\'s commit hash and branch.' },
+    { id: '9cb8', at: '14:20', cls: 'picked', note: 'Replaces 3fa1', st: 'In a git project the store is saved on its own git branch that shares no history with the code.' },
+    { id: 'e061', at: '14:12', st: 'The store never depends on git; git, when present, is used around it.' },
+    { gap: '9 more nodes' },
+    { id: '3fa1', at: '11:02', cls: 'was', note: 'Replaced by 9cb8, 3 hours later', st: 'The store\'s git branch is checked out at `.gaggle/`.' },
+    { id: '774b', at: '10:48', st: 'Not a nested git repository with one node per commit: git will not track it as ordinary files.' },
+    { id: '8d88', at: '10:44', st: 'Store the graph as plain files in git\'s style: each node and saved document version is a file named by a hash of its content.' },
+    { gap: '26 more nodes, down to the first' },
+  ].map(row).join('');
+
+  document.getElementById('then').innerHTML = [
+    { day: 'Monday 7 December, up to 14:12' },
+    { id: 'e061', at: '14:12', cls: 'picked', st: 'The store never depends on git; git, when present, is used around it.' },
+    { gap: '9 more nodes' },
+    { id: '3fa1', at: '11:02', note: 'Stood then. Replaced 8 minutes after this point.', st: 'The store\'s git branch is checked out at `.gaggle/`.' },
+    { id: '774b', at: '10:48', st: 'Not a nested git repository with one node per commit: git will not track it as ordinary files.' },
+    { id: '8d88', at: '10:44', st: 'Store the graph as plain files in git\'s style: each node and saved document version is a file named by a hash of its content.' },
+    { id: '1c7e', at: '10:31', note: 'Stood then. Replaced today.', st: 'The tool\'s name is a working name.' },
+    { gap: '25 more nodes, down to the first' },
+  ].map(row).join('');
+
+  // ---- the strip ----
+  const N = 177, X = i => 20 + i / (N - 1) * 960, pct = i => X(i) / 10 + '%';
+  const Y = { pf: 30, main: 58, sl: 86 };
+  const SPLIT = 150, SL_OUT = 60, SL_IN = 85, PICK = 41, THEN = 40;
+  function strip(mode) {
+    const tick = (x, y, c) => `<line x1="${x}" x2="${x}" y1="${y - 4}" y2="${y + 4}" stroke="${c}"/>`;
+    let s = mode === 'split' ? `<div class="band" style="left:${pct(SPLIT)}"></div>` : '';
+    s += `<svg viewBox="0 0 1000 116" preserveAspectRatio="none" aria-hidden="true">`;
+    s += `<path d="M${X(0)},${Y.main} L${X(N - 1)},${Y.main}" stroke="#15171A" stroke-width="2"/>`;
+    for (let i = 0; i < N; i++) s += tick(X(i), Y.main, [38, 12, 77, 101].includes(i) ? '#C9CBCE' : '#15171A');
+    s += `<path d="M${X(SPLIT)},${Y.main} C${X(SPLIT + 3)},${Y.main} ${X(SPLIT + 2)},${Y.pf} ${X(SPLIT + 5)},${Y.pf} L${X(172)},${Y.pf}" stroke="#0B7F74" stroke-width="2"/>`;
+    for (const i of [155, 157, 158, 161, 164, 167, 170, 172]) s += tick(X(i), Y.pf, '#0B7F74');
+    s += `<path d="M${X(SL_OUT)},${Y.main} C${X(SL_OUT + 3)},${Y.main} ${X(SL_OUT + 2)},${Y.sl} ${X(SL_OUT + 5)},${Y.sl} L${X(SL_IN - 5)},${Y.sl} C${X(SL_IN - 2)},${Y.sl} ${X(SL_IN - 3)},${Y.main} ${X(SL_IN)},${Y.main}" stroke="#9A9EA4" stroke-width="2"/>`;
+    for (const i of [66, 68, 70, 72, 75, 77, 79]) s += tick(X(i), Y.sl, '#9A9EA4');
+    s += `</svg>`;
+    const at = (i, y) => `left:${pct(i)};top:${y}px`;
+    for (const [i, d] of [[0, 'Monday 7 December'], [96, 'Tuesday 8 December'], [128, 'Today']])
+      s += `<div class="day" style="left:${pct(i)}"></div><span class="lbl" style="${at(i, 98)};padding-left:6px">${d}</span>`;
+    s += `<span class="lbl" style="${at(1, 36)}"><b>main</b></span>`;
+    s += `<span class="lbl r" style="${at(SPLIT - 1, 20)}"><b class="teal">plain-folders</b> splits off</span>`;
+    s += `<span class="lbl" style="${at(SL_IN + 2, 76)}"><b>store-layout</b>, merged back</span>`;
+    s += `<span class="dot old" style="${at(SL_OUT, Y.main)}"></span><span class="dot old" style="${at(SL_IN, Y.main)}"></span>`;
+    s += `<button type="button" class="dot fork" data-go="split" style="${at(SPLIT, Y.main)}" aria-label="See the split between main and plain-folders"></button>`;
+    s += `<span class="dot head" style="${at(N - 1, Y.main)}"></span><span class="lbl r" style="${at(N - 1, 66)};margin-left:6px">head</span>`;
+    if (mode === 'path') s += `<div class="play" style="left:${pct(PICK)}"><span>reading 9cb8</span></div>`;
+    if (mode === 'then') s += `<div class="veil" style="left:${pct(THEN)}"></div><div class="play then" style="left:${pct(THEN)}"><span>as it stood at e061</span></div>`;
+    document.getElementById('strip').innerHTML = s;
+  }
+
+  // ---- moving between screens ----
+  const notes = {
+    path: 'The path of main as a list with times, with splits and merges marked where they happened. The strip above shows every node in the order it was made.',
+    split: 'Reached from a split in the strip or the list. It shows the one thing a merge would ask about first: statements one side replaced and the other kept.',
+    then: 'Reached from any node. The strip fades what came after, the list shows what stood then, and the rail gives the commands to start again from there.',
+  };
+  function show(screen) {
+    if (!notes[screen]) screen = 'path';
+    for (const s of document.querySelectorAll('.screen')) s.hidden = s.dataset.screen !== screen;
+    for (const b of document.querySelectorAll('.switch button')) b.setAttribute('aria-pressed', b.dataset.go === screen);
+    document.getElementById('what').textContent = notes[screen];
+    strip(screen);
+    history.replaceState(null, '', '#' + screen);
+  }
+  document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) show(b.dataset.go); });
+  addEventListener('keydown', e => {
+    if (e.target.tagName === 'INPUT') return;
+    const s = { 1: 'path', 2: 'split', 3: 'then' }[e.key];
+    if (s) show(s);
+  });
+  show(location.hash.slice(1));
+</script>
+</body>
+</html>
