@@ -2,7 +2,7 @@
 
 Written 2026-12-05 from [design.md](design.md), [GLOSSARY.md](../GLOSSARY.md) and the ADRs in [adr/](adr/). The design document stays the source of truth for the command reference and the file formats; this spec says what to build and how to test it. Where the two disagree, the design wins and this spec should be corrected.
 
-Corpora and digests were added on 2026-12-17 from the design section of that name. That part is specified and not built.
+Corpora and digests were added on 2026-12-17 from the design section of that name, and built the same day.
 
 ## Problem Statement
 
@@ -142,7 +142,7 @@ The CLI is deterministic and runs no model. Everything that needs judgement, suc
 
 ### Corpora and digests
 
-Specified 2026-12-17, not built. The examples use a corpus named `sync`.
+Specified and built 2026-12-17. The examples use a corpus named `sync`.
 
 82. As an agent, I want `gaggle commit` with no corpus named to work as it does today, so that I never have to decide where a node goes while I work. Such a node is naked and belongs to the top.
 83. As an agent, I want `--corpus <name>` on `commit`, repeatable, so that I can put a node in one or several corpora when I already know where it goes.
@@ -206,7 +206,7 @@ The CLI is split into a few deep modules, each with a small interface hiding a l
    - count the code versions recorded since an earlier one;
    - push and pull the graph (git: write the graph onto the `gaggle` branch with git's low-level commands without checking it out, then push; fetch and unpack on pull); report whether a remote already has a graph, for `init`.
    The git implementation is built now. The plain-folder implementation comes later and must pass the same contract tests.
-6. **Skills.** Seven skills (gaggle, bake, merge, drift review, setup, retrofit, restate) and two hooks; the digest skill will be the eighth and adds no hook, since `gaggle status` carries the notice. The staleness hook is a small deterministic script that runs `gaggle log --since <baked-at node>` for each bake it finds and prints a staleness notice. The session-start hook prints `gaggle status` in a project that holds a graph. Neither holds model logic; the judgement lives in the skill text.
+6. **Skills.** Eight skills (gaggle, bake, digest, merge, drift review, setup, retrofit, restate) and two hooks. The digest skill adds no hook, since `gaggle status` carries the notice. The staleness hook is a small deterministic script that runs `gaggle log --since <baked-at node>` for each bake it finds and prints a staleness notice. The session-start hook prints `gaggle status` in a project that holds a graph. Neither holds model logic; the judgement lives in the skill text.
 
 ### Behaviour decided beyond design.md
 
@@ -230,7 +230,8 @@ Made 2026-12-17 while writing the stories above. The design names the rules; the
 - **Which nodes the context leaves out.** A node that is in at least one corpus, where every corpus it is in has a current digest and every current digest of each covers the point at which the node joined. Everything else is shown, so a doubt always shows more, never less.
 - **The top is never folded.** The digest of the top is shown as its one line and hides nothing.
 - **Superseding a digest with a node that is not a digest** is allowed and unfolds the corpus for good: its nodes show in full again.
-- **Marks in the output.** A digest line reads `a1b2  [digest of sync, 22 nodes]  <statement>`, and a stale one `[digest of sync, 22 nodes, stale: 2 joined, 1 superseded]`. A node shown from a corpus carries `[sync]`. In `--json`, a node has `corpora`, `digestOf` and `takes`, and a digest has `stale`, `joined` and `superseded`.
+- **Marks in the output.** A digest line reads `a1b2 [digest of sync, 22 nodes] <statement>`, and a stale one `[digest of sync, 22 nodes, stale: 2 joined, 1 superseded]`. A node shown from a corpus carries `[sync]`. In `--json`, a node has `corpora`, `digestOf` (null for the top) and `takes` where they are set, so a node in no corpus prints as before; a current digest also has `digest`, with `nodes`, `stale`, `joined` and `superseded`.
+- **`--confirm` makes its node a chore** without `--chore`, and is refused for a node that is not a current digest on the path.
 - **Naked nodes in `status`** are counted without digests.
 
 ### Q95, settled after the first version

@@ -1,7 +1,7 @@
 // The commands. Each returns plain data; render.ts turns it into text or JSON.
 import { App } from "./app";
 import { Refusal, refuse } from "./errors";
-import { Graph, isUrl, type DocList, type Node, type Ref } from "./graph";
+import { Graph, TOP, isUrl, type Corpora, type DigestInfo, type DocList, type Node, type Ref } from "./graph";
 import type { GraphFiles } from "./kind/types";
 import type { DocChange } from "./worktree";
 
@@ -34,7 +34,33 @@ export type NodeView = {
   // Absent where a command does not load references.
   refs?: RefView[];
   documents?: string[];
+  // The four below are present only when set.
+  corpora?: string[];
+  // On a digest: the corpus it stands for, null for the digest of the top.
+  digestOf?: string | null;
+  takes?: string[];
+  confirms?: string;
+  // On a current digest, where the command worked it out.
+  digest?: DigestView;
 };
+
+export type DigestView = {
+  nodes: number;
+  stale: boolean;
+  joined: string[];
+  superseded: string[];
+};
+
+const place = (c: string) => (c === TOP ? "the top" : c);
+
+function digestView(g: Graph, d: DigestInfo): DigestView {
+  return {
+    nodes: d.nodes,
+    stale: d.stale,
+    joined: d.joined.map((n) => g.short(n.id)),
+    superseded: d.superseded.map((n) => g.short(n.id)),
+  };
+}
 
 // The version of a file a reference holds: the pinned commit, and the content
 // that was read when the file had uncommitted changes.
@@ -76,6 +102,8 @@ type ViewOpts = {
   documents?: boolean;
   // References that a later node has settled; they print without drift.
   settled?: Set<string>;
+  // Corpora on the path the command looks at.
+  corp?: Corpora;
 };
 
 function view(app: App, n: Node, o: ViewOpts = {}): NodeView {
@@ -98,6 +126,15 @@ function view(app: App, n: Node, o: ViewOpts = {}): NodeView {
   if (n.code) v.code = n.code;
   if (o.refs !== false) v.refs = n.refs.map((r) => refView(app, n, r, o.settled ?? new Set()));
   if (o.documents) v.documents = [...g.docList(n).keys()];
+  const corpora = o.corp?.of.get(n.id) ?? n.corpora;
+  if (corpora.length) v.corpora = corpora;
+  if (n.digest !== undefined) {
+    v.digestOf = n.digest === TOP ? null : n.digest;
+    if (n.takes.length) v.takes = n.takes.map((t) => g.short(t));
+    const d = o.corp?.digests.find((x) => x.node.id === n.id);
+    if (d) v.digest = digestView(g, d);
+  }
+  if (n.confirms) v.confirms = g.short(n.confirms);
   return v;
 }
 
@@ -243,6 +280,7 @@ export function status(app: App) {
   const path = app.graph.path(head?.id);
   const sup = app.graph.supersededBy(path);
   const ctx = app.graph.context(path);
+  const corp = app.graph.corpora(path);
   const drifted = driftEntries(app, path);
   const code = app.kind.code();
   // Code commits made since the head node: work that the path may not record.
@@ -263,7 +301,16 @@ export function status(app: App) {
     codeSince: since ? { commit: head!.code!.commit, commits: since } : null,
     drifted: drifted.length,
     driftedFiles: new Set(drifted.map((d) => d.target)).size,
-    statements: ctx.length,
+    // What `context` shows; open statements are counted on the whole path.
+    statements: ctx.filter((n) => !corp.hidden.has(n.id)).length,
+    corpora:
+      corp.names.length || corp.digests.length
+        ? {
+            digests: corp.digests.length,
+            stale: corp.digests.filter((d) => d.stale).map((d) => place(d.of)),
+            naked: ctx.filter((n) => !corp.of.has(n.id) && n.digest === undefined).length,
+          }
+        : null,
     open: ctx.filter((n) => n.labels.includes(OPEN)).length,
     bakes: bakes(app, path),
     unpushed: pushed ? all.filter((id) => !pushed.has(id)).length : all.length,
@@ -286,6 +333,10 @@ type NewNode = {
   labels: string[];
   author?: string;
   from?: string;
+  corpora?: string[];
+  digest?: string;
+  takes?: string[];
+  confirms?: string;
 };
 
 function checkStatement(s: string | undefined): string {
@@ -332,6 +383,10 @@ function makeNode(app: App, n: NewNode, documents: DocList | "head", parents2: s
     date: app.date(),
     statement: n.statement,
     body: n.body ?? "",
+    corpora: n.corpora ?? [],
+    digest: n.digest,
+    takes: n.takes ?? [],
+    confirms: n.confirms,
   });
   const warnings: string[] = [];
   const moved = store.casBranch(branch!, head ?? "", node.id);
@@ -379,7 +434,79 @@ export type CommitOpts = {
   author?: string;
   keep?: string[];
   "keep-rest"?: boolean;
+  corpus?: string[];
+  "digest-of"?: string;
+  digest?: boolean;
+  take?: string[];
+  confirm?: string;
 };
+
+function corpusName(name: string): string {
+  if (!/^[A-Za-z0-9_-]+$/.test(name)) refuse(`${JSON.stringify(name)} is not a valid corpus name`, "use one word of letters, digits, - and _");
+  return name;
+}
+
+// The corpus and digest lines of a new node, checked against the nodes it
+// will sit on: `parents` are the head and, in a merge, the other side.
+function corpusLines(app: App, o: CommitOpts, supersedes: string[], parents: string[], warnings: string[]) {
+  const g = app.graph;
+  const corpora = [...new Set((o.corpus ?? []).map(corpusName))];
+  if (o.digest && o["digest-of"]) refuse("--digest is the digest of the top; --digest-of names a corpus", "use one of the two");
+  const digest = o.digest ? TOP : o["digest-of"] !== undefined ? corpusName(o["digest-of"]) : undefined;
+  if (digest !== undefined && o.chore) refuse("a digest is a statement, not a chore", "leave out --chore");
+  if (o.take?.length && (digest === undefined || digest === TOP)) {
+    refuse("only the digest of a corpus takes nodes", `gaggle commit --digest-of <corpus> --take <node> -m "<statement>"`);
+  }
+  if (o.confirm !== undefined && (digest !== undefined || corpora.length)) {
+    refuse("--confirm makes a chore of its own", `gaggle commit --confirm ${o.confirm} -m "<statement>"`);
+  }
+  if (digest === undefined && !corpora.length && o.confirm === undefined) return {};
+
+  const ours = g.path(parents[0]);
+  const seen = new Set(ours.map((n) => n.id));
+  const nodes = [...ours];
+  for (const p of parents.slice(1)) for (const n of g.path(p)) if (!seen.has(n.id)) (seen.add(n.id), nodes.push(n));
+  const before = g.corpora(ours);
+
+  const takes = [...new Set((o.take ?? []).map((t) => g.resolve(t).id))];
+  for (const t of takes) if (!seen.has(t)) refuse(`${g.short(t)} is not on this path, so a digest here cannot take it`, "gaggle log");
+  let confirms: string | undefined;
+  if (o.confirm !== undefined) {
+    confirms = g.resolve(o.confirm).id;
+    if (!before.digests.some((d) => d.node.id === confirms)) {
+      refuse(`${g.short(confirms)} is not a current digest on this path`, "gaggle corpus");
+    }
+  }
+
+  const fake = { id: "(new)", parents, supersedes, chore: !!o.chore || !!confirms, corpora, digest, takes, confirms } as Node;
+  const after = g.corpora([...nodes, fake]);
+  const name = (n: Node) => (n === fake ? "this one" : g.short(n.id));
+  const loop = g.corpusLoop(after);
+  if (loop !== undefined && g.corpusLoop(before) === undefined) {
+    refuse(
+      `this would put ${place(loop)} under itself: each digest would make the other stale forever`,
+      "place the digest in a corpus that does not sit under its own",
+    );
+  }
+  const known = new Set(g.digestClashes(before).map((c) => `${c.of} ${c.place}`));
+  for (const c of g.digestClashes(after)) {
+    if (known.has(`${c.of} ${c.place}`)) continue;
+    const old = c.nodes.filter((n) => n !== fake);
+    throw new Refusal(
+      `${place(c.of)} would have two digests in ${place(c.place)}: ${c.nodes.map(name).join(" and ")}`,
+      `add --supersedes ${g.short(old[0]!.id)}`,
+    );
+  }
+  if (digest !== undefined) {
+    const mine = (after.of.get(fake.id) ?? [TOP]).map(place).sort().join(", ");
+    for (const s of supersedes) {
+      const old = before.digests.find((d) => d.node.id === s && d.of === digest);
+      const theirs = old?.places.map(place).sort().join(", ");
+      if (old && theirs !== mine) warnings.push(`${g.short(s)} lived in ${theirs}; this digest is in ${mine}`);
+    }
+  }
+  return { corpora, digest, takes, confirms };
+}
 
 // A statement longer than this draws a notice: it probably holds several facts.
 const LONG_STATEMENT = 160;
@@ -430,6 +557,21 @@ export function commit(app: App, o: CommitOpts) {
   } else if (o.keep?.length || o["keep-rest"]) {
     refuse("--keep and --keep-rest only apply while merging", "gaggle merge <branch>");
   }
+  const lines = corpusLines(app, o, supersedes, [...(app.wt.head() ? [app.wt.head()!] : []), ...extraParents], warnings);
+  if (merge && !lines.digest && !lines.corpora?.length) {
+    // A merge may bring two digests of one corpus into one place.
+    const g = app.graph;
+    const fake = { id: "(new)", parents: [merge.ours, merge.theirs], supersedes, chore: false, corpora: [], takes: [] } as unknown as Node;
+    const seen = new Set<string>();
+    const nodes = [...g.path(merge.ours), ...g.path(merge.theirs)].filter((n) => !seen.has(n.id) && seen.add(n.id));
+    const clash = g.digestClashes(g.corpora([...nodes, fake]))[0];
+    if (clash) {
+      throw new Refusal(
+        `${place(clash.of)} would have two digests in ${place(clash.place)}: ${clash.nodes.map((n) => g.short(n.id)).join(" and ")}`,
+        `add --supersedes ${g.short(clash.nodes[1]!.id)}; the digest that is left is then stale and is rewritten next`,
+      );
+    }
+  }
   const refs = resolveRefs(app, o.ref ?? [], warnings);
   const r = makeNode(
     app,
@@ -438,9 +580,10 @@ export function commit(app: App, o: CommitOpts) {
       body: o.body,
       refs,
       supersedes,
-      chore: !!o.chore,
+      chore: !!o.chore || lines.confirms !== undefined,
       labels: (o.label ?? []).map((l) => oneLine("--label", l)),
       author: o.author,
+      ...lines,
     },
     app.wt.save(),
     extraParents,
@@ -453,7 +596,7 @@ export function commit(app: App, o: CommitOpts) {
     onBranch: r.onBranch,
     merged: merge ? merge.theirsName : undefined,
     documents: r.changes,
-    alsoResting: o.chore ? [] : alsoResting(app, r.node),
+    alsoResting: r.node.chore ? [] : alsoResting(app, r.node),
     warnings: [...warnings, ...r.warnings],
   };
 }
@@ -469,6 +612,13 @@ export function cherryPick(app: App, target: string) {
   if (edited.length) {
     warnings.push(
       `${app.graph.short(src.id)} also edited documents (${edited.join(", ")}); those edits were not copied`,
+    );
+  }
+  if (src.corpora.length || src.digest !== undefined) {
+    warnings.push(
+      src.digest !== undefined
+        ? `${app.graph.short(src.id)} is a digest; it was copied as a plain statement, with no corpus`
+        : `${app.graph.short(src.id)} is in ${src.corpora.join(", ")}; the corpus was not copied`,
     );
   }
   const r = makeNode(
@@ -657,10 +807,14 @@ function byLabel(nodes: Node[], o: LabelOpts): Node[] {
 export function context(
   app: App,
   target: string | undefined,
-  o: ScopeOpts & LabelOpts & { brief?: boolean; expand?: string; with?: string[] },
+  o: ScopeOpts & LabelOpts & { brief?: boolean; expand?: string; with?: string[]; unfold?: string[] },
 ) {
   const { nodes, label } = app.scope(target, o.all);
-  const ctx = byLabel(app.graph.context(nodes), o);
+  const names = app.graph.corpora(nodes).names;
+  for (const u of o.unfold ?? []) if (!names.includes(u)) refuse(`no corpus named ${u} on ${label}`, "gaggle corpus");
+  const corp = app.graph.corpora(nodes, o.unfold);
+  // A corpus shows as its digest's one line; the body is one `show` away.
+  const ctx = byLabel(app.graph.context(nodes), o).filter((n) => !corp.hidden.has(n.id));
   let expandFrom = 0;
   if (o.expand) {
     const id = app.graph.resolve(o.expand).id;
@@ -670,9 +824,9 @@ export function context(
     expandFrom = ctx.findIndex((n) => kept.has(n.id));
     if (expandFrom === -1) expandFrom = ctx.length;
   }
-  const full = (i: number) => !o.brief && i >= expandFrom;
+  const full = (i: number) => !o.brief && i >= expandFrom && ctx[i]!.digest === undefined;
   const settled = settledRefs(nodes);
-  const views = ctx.map((n, i) => view(app, n, { body: full(i), refs: full(i), settled }));
+  const views = ctx.map((n, i) => view(app, n, { body: full(i), refs: full(i), settled, corp }));
   const seen = new Set(ctx.map((n) => n.id));
   const extra = (o.with ?? [])
     .map((w) => app.graph.node(app.graph.resolve(w).id))
@@ -714,10 +868,43 @@ export function show(app: App, targets: string[]) {
     targets = [h];
   }
   const sup = app.graph.supersededBy(app.graph.all());
-  const settled = settledRefs(app.graph.path(app.wt.head()));
+  const path = app.graph.path(app.wt.head());
+  const settled = settledRefs(path);
+  const corp = app.graph.corpora(path);
   return {
     type: "show" as const,
-    nodes: targets.map((t) => view(app, app.graph.node(app.graph.resolve(t).id), { supersededBy: sup, documents: true, settled })),
+    nodes: targets.map((t) => view(app, app.graph.node(app.graph.resolve(t).id), { supersededBy: sup, documents: true, settled, corp })),
+  };
+}
+
+// Every corpus on the head's path, or the statements of one.
+export function corpus(app: App, name: string | undefined) {
+  const g = app.graph;
+  const { nodes, label } = app.scope(undefined, false);
+  const corp = g.corpora(nodes);
+  const digestsOf = (c: string) =>
+    corp.digests
+      .filter((d) => d.of === c)
+      .map((d) => ({ id: g.short(d.node.id), statement: d.node.statement, stale: d.stale, in: d.places.map(place) }));
+  if (name === undefined) {
+    return {
+      type: "corpus-list" as const,
+      scope: label,
+      corpora: corp.names.map((c) => ({
+        name: c,
+        nodes: corp.members.get(c)!.length,
+        digests: digestsOf(c),
+        under: [...new Set(corp.digests.filter((d) => d.of === c).flatMap((d) => d.places))].map(place),
+      })),
+      top: { naked: corp.members.get(TOP)!.filter((n) => n.digest === undefined).length, digests: digestsOf(TOP) },
+    };
+  }
+  if (!corp.names.includes(name)) refuse(`no corpus named ${name} on ${label}`, "gaggle corpus");
+  return {
+    type: "corpus" as const,
+    name,
+    digests: corp.digests.filter((d) => d.of === name).map((d) => view(app, d.node, { body: false, refs: false, corp })),
+    nodes: corp.members.get(name)!.map((n) => view(app, n, { body: false, refs: false, corp })),
   };
 }
 

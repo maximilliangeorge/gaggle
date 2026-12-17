@@ -24,6 +24,7 @@ The person does not read gaggle's output and may not know its terms. When you te
    - **"N commits since the head node was made":** code was committed after the last node. Read the `git log` range on that line. Work in it that no node describes was done by a session that recorded nothing: record it now as backfilled nodes (below), before your own task. If the nodes already describe it, go on.
    - **Drift:** run the **drift review** skill before relying on the drifted statements.
    - **"no bake"** and more than about 40 statements: tell the person, and run the **bake** skill if they agree. Every session pays for reading the whole list until one exists.
+   - **"Corpora: … N stale":** a digest no longer covers its part of the reasoning. Run the **digest** skill before relying on that part. With no bake and no digests, and more than about 40 statements, the same skill says when grouping is worth it.
    - **Open:** read them (`gaggle context --label open --brief`) and tell the person which ones touch your task.
    - **A merge in progress:** run the **merge** skill.
 
@@ -35,6 +36,7 @@ Every command looks only at the head's path. Reach wider on purpose:
 
 - `gaggle context <branch>` or `--all` for another branch or the whole graph.
 - `gaggle context --with <node>` to borrow one node from elsewhere.
+- A line such as `a1b2 [digest of sync, 22 nodes] …` stands for a whole part of the reasoning, a corpus. `gaggle show a1b2` gives the full account; `gaggle corpus sync` lists the statements behind it, and `gaggle context --unfold sync` shows the context with them in full. Open a corpus only when your task reaches into it. The **digest** skill writes these.
 - `gaggle context --label <l>` for only the statements with a label, and `--without-label <l>` to leave a label out, when the path is long and your task needs one part of it.
 - `gaggle grep <text>`, `gaggle log --label <l> --author <a> --since <node>`, `gaggle show <node>…` for lookups.
 - `gaggle diff <a> <b>` to compare two branches; `gaggle refs <file>` for the decisions resting on a file.
@@ -58,6 +60,7 @@ gaggle commit -m "<statement>" [--body "<why>"] [--ref <file or URL>]…
 - **References**: the files and URLs the statement rests on. A file is pinned to the current code commit. When the file has uncommitted changes, gaggle keeps a copy of what you read and checks drift against that, so you can commit a node before the code is committed. A warning about `dirty` or "not tracked by git" now appears only for a folder or a very large file, which cannot be copied: say in the body what you read.
 - **Documents**: edit `.gaggle/files/` in place; `commit` saves every change with the node. There is no staging.
 - **Labels**: `--label <word>` to group nodes your own way. No list is enforced.
+- **Corpus**: leave it out. A node is committed in no corpus, and the **digest** skill places it later.
 
 ### What not to record
 
@@ -95,7 +98,7 @@ Add `--label open` as well when the work went past what was agreed. `gaggle log 
 
 ### Chores
 
-`--chore` marks a node that no later session needs to read: a typo fix, reformatting, a rebake, a confirmation from a drift review, a node that only supersedes one you forgot to. Chores stay out of the context and merge lists; their document edits still apply. Anything with a fact in it is not a chore, however small: a default value, where something was sent, what a check found. When in doubt, leave the flag off: a stray statement is noise, a decision marked as chore is lost from merges.
+`--chore` marks a node that no later session needs to read: a typo fix, reformatting, a rebake, a confirmation from a drift review or of a digest, a node that only supersedes one you forgot to. Chores stay out of the context and merge lists; their document edits still apply. Anything with a fact in it is not a chore, however small: a default value, where something was sent, what a check found. When in doubt, leave the flag off: a stray statement is noise, a decision marked as chore is lost from merges.
 
 ### Author
 

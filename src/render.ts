@@ -18,6 +18,7 @@ type Result =
   | ReturnType<typeof C.context>
   | ReturnType<typeof C.log>
   | ReturnType<typeof C.show>
+  | ReturnType<typeof C.corpus>
   | ReturnType<typeof C.grep>
   | ReturnType<typeof C.diff>
   | ReturnType<typeof C.refs>
@@ -41,9 +42,32 @@ export function refLine(r: C.RefView): string {
   return s;
 }
 
-function marks(n: C.NodeView): string {
+// What a digest stands for and how it stands, as in "digest of sync, 22 nodes, stale: 2 joined".
+function digestMark(n: C.NodeView): string {
+  let s = n.digestOf === null ? "digest of the top" : `digest of ${n.digestOf}`;
+  const d = n.digest;
+  if (!d) return s;
+  s += `, ${plural(d.nodes, "node")}`;
+  if (!d.stale) return s;
+  const why = [
+    ...(d.joined.length ? [`${d.joined.length} joined`] : []),
+    ...(d.superseded.length ? [`${d.superseded.length} superseded`] : []),
+  ];
+  return `${s}, stale: ${why.length ? why.join(", ") : "a digest under it is stale"}`;
+}
+
+// A line of the context: a digest carries what it stands for, a node shown
+// from a corpus carries the corpus.
+function contextLine(n: C.NodeView): string {
+  const tag = n.digestOf !== undefined ? `[${digestMark(n)}] ` : n.corpora?.length ? `[${n.corpora.join(", ")}] ` : "";
+  return `${n.id} ${tag}${n.statement}${marks(n, false)}`;
+}
+
+function marks(n: C.NodeView, corpora = true): string {
   const m: string[] = [];
   if (n.chore) m.push("chore");
+  if (corpora && n.digestOf !== undefined) m.push(n.digestOf === null ? "digest of the top" : `digest of ${n.digestOf}`);
+  if (corpora && n.corpora?.length) m.push(`in ${n.corpora.join(", ")}`);
   if (n.supersededBy) m.push(`superseded by ${n.supersededBy}`);
   if (n.labels.length) m.push(...n.labels.map((l) => `label: ${l}`));
   return m.length ? `  (${m.join(", ")})` : "";
@@ -56,7 +80,7 @@ const indent = (text: string, by = "  ") =>
     .join("\n");
 
 function nodeBlock(n: C.NodeView): string {
-  const lines = [`${n.id} ${n.statement}${marks(n)}`];
+  const lines = [contextLine(n)];
   if (n.body) lines.push(indent(n.body));
   for (const r of n.refs ?? []) lines.push(`  ${refLine(r)}`);
   return lines.join("\n");
@@ -69,6 +93,10 @@ function fullNode(n: C.NodeView): string {
   if (n.supersededBy) lines.push(`superseded by ${n.supersededBy}`);
   if (n.chore) lines.push("chore");
   if (n.from) lines.push(`from ${n.from}`);
+  for (const c of n.corpora ?? []) lines.push(`corpus ${c}`);
+  if (n.digestOf !== undefined) lines.push(digestMark(n));
+  if (n.takes?.length) lines.push(`takes ${n.takes.join(" ")}`);
+  if (n.confirms) lines.push(`confirms ${n.confirms}`);
   if (n.code) lines.push(`code ${n.code.branch ?? "(no branch)"} ${short(n.code.commit)}`);
   for (const r of n.refs ?? []) lines.push(refLine(r));
   for (const l of n.labels) lines.push(`label ${l}`);
@@ -147,6 +175,11 @@ export function renderText(r: Result): string {
           : `${b.path} baked at ${b.at}${b.since ? `, ${plural(b.since, "statement")} since` : ""}`,
       );
       lines.push(`Context: ${plural(r.statements, "statement")}${baked.length ? `; ${baked.join("; ")}` : ", no bake"}`);
+      if (r.corpora) {
+        const c = r.corpora;
+        const stale = c.stale.length ? `, ${c.stale.length} stale (${c.stale.join(", ")})` : "";
+        lines.push(`Corpora: ${plural(c.digests, "digest")}${stale}; ${plural(c.naked, "naked node")}`);
+      }
       if (r.open) lines.push(`Open: ${plural(r.open, "statement")} not agreed yet (gaggle context --label open --brief)`);
       lines.push(
         r.everPushed
@@ -206,7 +239,7 @@ export function renderText(r: Result): string {
       return lines.join("\n");
     }
     case "context": {
-      const blocks = r.nodes.map((n) => (r.brief ? `${n.id} ${n.statement}${marks(n)}` : nodeBlock(n)));
+      const blocks = r.nodes.map((n) => (r.brief ? contextLine(n) : nodeBlock(n)));
       const sep = r.brief ? "\n" : "\n\n";
       let out = blocks.length ? blocks.join(sep) : `(no statements on ${r.scope})`;
       if (r.with.length) {
@@ -218,6 +251,17 @@ export function renderText(r: Result): string {
       return r.nodes.map((n) => `${n.id} ${n.statement}${marks(n)}`).join("\n");
     case "show":
       return r.nodes.map(fullNode).join("\n\n");
+    case "corpus-list": {
+      const digests = (ds: { id: string; stale: boolean }[]) =>
+        ds.length ? `digest ${ds.map((d) => `${d.id}${d.stale ? " (stale)" : ""}`).join(", ")}` : "no digest";
+      const lines = r.corpora.map(
+        (c) => `${c.name}  ${plural(c.nodes, "node")}  ${digests(c.digests)}${c.under.length ? `  under ${c.under.join(", ")}` : ""}`,
+      );
+      lines.push(`(the top)  ${plural(r.top.naked, "naked node")}  ${digests(r.top.digests)}`);
+      return lines.join("\n");
+    }
+    case "corpus":
+      return [...r.digests.map(contextLine), ...r.nodes.map((n) => `${n.id} ${n.statement}${marks(n, false)}`)].join("\n");
     case "grep":
       return r.nodes
         .map((n) => [`${n.id} ${n.statement}${marks(n)}`, ...n.matchingLines.map((l) => `    ${l.trim()}`)].join("\n"))

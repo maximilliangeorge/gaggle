@@ -28,6 +28,44 @@ export type NodeData = {
   date: string;
   statement: string;
   body: string;
+  // The corpora the node names as the ones it lives in.
+  corpora: string[];
+  // Set on a digest: the corpus it stands for, TOP for the digest of the top.
+  digest?: string;
+  // On a digest: the nodes it places in its corpus.
+  takes: string[];
+  // On a chore: the digest it confirms as still covering its corpus.
+  confirms?: string;
+};
+
+// The corpus every node in no corpus belongs to. It has no name.
+export const TOP = "";
+
+// A current digest and how it stands against its corpus on a set of nodes.
+export type DigestInfo = {
+  node: Node;
+  of: string;
+  // The corpora the digest lives in; [TOP] when it names none and none takes it.
+  places: string[];
+  // Statements in its corpus.
+  nodes: number;
+  // Nodes that joined its corpus, and nodes of it that were superseded, since
+  // the digest was written or last confirmed.
+  joined: Node[];
+  superseded: Node[];
+  // True also while a digest living in its corpus is stale.
+  stale: boolean;
+};
+
+export type Corpora = {
+  names: string[];
+  // Node ID → the corpora it is in. Absent for a naked node.
+  of: Map<string, string[]>;
+  // Corpus → its statements, in path order.
+  members: Map<string, Node[]>;
+  digests: DigestInfo[];
+  // Nodes the context leaves out, because digests stand for them.
+  hidden: Set<string>;
 };
 
 export type Node = NodeData & { id: string };
@@ -53,6 +91,11 @@ export function serializeNode(n: NodeData): string {
   }
   // A line of its own, so a gaggle from before it existed still reads the ref.
   for (const r of n.refs) if (r.content) h.push(`content ${r.content} ${r.target}`);
+  // Lines of their own, which a gaggle from before corpora skips.
+  for (const c of n.corpora) h.push(`corpus ${c}`);
+  if (n.digest !== undefined) h.push(n.digest === TOP ? "digest" : `digest ${n.digest}`);
+  for (const t of n.takes) h.push(`takes ${t}`);
+  if (n.confirms) h.push(`confirms ${n.confirms}`);
   for (const l of n.labels) h.push(`label ${l}`);
   h.push(`author ${n.author}`);
   h.push(`date ${n.date}`);
@@ -79,6 +122,8 @@ export function parseNode(id: string, text: string): Node {
     date: "",
     statement,
     body,
+    corpora: [],
+    takes: [],
   };
   for (const line of header) {
     const sp = line.indexOf(" ");
@@ -129,6 +174,18 @@ export function parseNode(id: string, text: string): Node {
       }
       case "label":
         n.labels.push(val);
+        break;
+      case "corpus":
+        n.corpora.push(val);
+        break;
+      case "digest":
+        n.digest = val;
+        break;
+      case "takes":
+        n.takes.push(val);
+        break;
+      case "confirms":
+        n.confirms = val;
         break;
       case "author":
         n.author = val;
@@ -292,6 +349,140 @@ export class Graph {
   context(nodes: Node[]): Node[] {
     const sup = this.supersededBy(nodes);
     return nodes.filter((n) => !n.chore && !sup.has(n.id));
+  }
+
+  // Corpora and digests on these nodes, worked out from the nodes alone. The
+  // nodes must come ancestors first. A corpus named in `unfold` hides nothing.
+  corpora(nodes: Node[], unfold: string[] = []): Corpora {
+    const byId = new Map(nodes.map((n) => [n.id, n]));
+    const sup = this.supersededBy(nodes);
+    const live = (n: Node) => !n.chore && !sup.has(n.id);
+    // Corpus → node → the node at whose commit it joined: itself when it names
+    // the corpus, the digest when a digest takes it.
+    const joins = new Map<string, Map<string, string>>();
+    const join = (c: string, id: string, at: string) => {
+      let m = joins.get(c);
+      if (!m) joins.set(c, (m = new Map()));
+      if (!m.has(id)) m.set(id, at);
+    };
+    for (const n of nodes) {
+      for (const c of n.corpora) join(c, n.id, n.id);
+      if (n.digest !== undefined && n.digest !== TOP) {
+        if (!joins.has(n.digest)) joins.set(n.digest, new Map());
+        for (const t of n.takes) if (byId.has(t)) join(n.digest, t, n.id);
+      }
+    }
+    const of = new Map<string, string[]>();
+    for (const [c, m] of joins) for (const id of m.keys()) of.set(id, [...(of.get(id) ?? []), c]);
+    const top = new Map<string, string>();
+    for (const n of nodes) if (!of.has(n.id)) top.set(n.id, n.id);
+    joins.set(TOP, top);
+
+    const ancestors = (tip: string): Set<string> => {
+      const seen = new Set<string>([tip]);
+      const stack = [tip];
+      while (stack.length) {
+        for (const p of byId.get(stack.pop()!)?.parents ?? []) {
+          if (!seen.has(p)) {
+            seen.add(p);
+            stack.push(p);
+          }
+        }
+      }
+      return seen;
+    };
+    // What a digest covers: its own path, and the path of each chore confirming it.
+    const covers = new Map<string, Set<string>>();
+    const current = nodes.filter((n) => n.digest !== undefined && live(n));
+    for (const d of current) covers.set(d.id, ancestors(d.id));
+    for (const n of nodes) {
+      const c = n.confirms ? covers.get(n.confirms) : undefined;
+      if (c) for (const id of ancestors(n.id)) c.add(id);
+    }
+
+    const members = new Map<string, Node[]>();
+    for (const [c, m] of joins) members.set(c, nodes.filter((n) => m.has(n.id) && live(n)));
+    const digests: DigestInfo[] = current.map((d) => {
+      const cover = covers.get(d.id)!;
+      const m = joins.get(d.digest!)!;
+      const joined: Node[] = [];
+      const superseded: Node[] = [];
+      for (const n of nodes) {
+        const at = m.get(n.id);
+        if (at === undefined || n.chore || n.id === d.id) continue;
+        if (!cover.has(at)) {
+          if (!sup.has(n.id)) joined.push(n);
+        } else if (sup.has(n.id) && !cover.has(sup.get(n.id)!)) superseded.push(n);
+      }
+      return {
+        node: d,
+        of: d.digest!,
+        places: of.get(d.id) ?? [TOP],
+        nodes: members.get(d.digest!)!.filter((n) => n.id !== d.id).length,
+        joined,
+        superseded,
+        stale: joined.length > 0 || superseded.length > 0,
+      };
+    });
+    // A digest is stale while a digest living in its corpus is stale.
+    const direct = new Map(digests.map((d) => [d, d.stale]));
+    const deep = (d: DigestInfo, seen: Set<DigestInfo>): boolean => {
+      if (direct.get(d)) return true;
+      if (seen.has(d)) return false;
+      seen.add(d);
+      return digests.some((x) => x !== d && x.places.includes(d.of) && deep(x, seen));
+    };
+    for (const d of digests) d.stale = deep(d, new Set());
+
+    const hidden = new Set<string>();
+    for (const [id, cs] of of) {
+      const covered = cs.every((c) => {
+        if (unfold.includes(c)) return false;
+        const ds = digests.filter((d) => d.of === c);
+        return ds.length > 0 && ds.every((d) => covers.get(d.node.id)!.has(joins.get(c)!.get(id)!));
+      });
+      if (covered) hidden.add(id);
+    }
+    return { names: [...joins.keys()].filter((c) => c !== TOP).sort(), of, members, digests, hidden };
+  }
+
+  // Two current digests of one corpus living in the same place.
+  digestClashes(c: Corpora): { of: string; place: string; nodes: Node[] }[] {
+    const seen = new Map<string, { of: string; place: string; nodes: Node[] }>();
+    for (const d of c.digests) {
+      for (const place of d.places) {
+        const key = `${d.of} ${place}`;
+        const e = seen.get(key) ?? { of: d.of, place, nodes: [] };
+        e.nodes.push(d.node);
+        seen.set(key, e);
+      }
+    }
+    return [...seen.values()].filter((e) => e.nodes.length > 1);
+  }
+
+  // A corpus that sits under itself, directly or through other corpora.
+  corpusLoop(c: Corpora): string | undefined {
+    const under = new Map<string, Set<string>>();
+    for (const d of c.digests) {
+      for (const place of d.places) {
+        if (place === TOP) continue;
+        // The top is above everything, so its digest can live nowhere else.
+        if (d.of === TOP) return place;
+        under.set(d.of, (under.get(d.of) ?? new Set()).add(place));
+      }
+    }
+    for (const start of under.keys()) {
+      const seen = new Set<string>();
+      const stack = [...under.get(start)!];
+      while (stack.length) {
+        const at = stack.pop()!;
+        if (at === start) return start;
+        if (seen.has(at)) continue;
+        seen.add(at);
+        stack.push(...(under.get(at) ?? []));
+      }
+    }
+    return undefined;
   }
 
   // Statements on `a`'s path that are not on `b`'s, minus chores and what that

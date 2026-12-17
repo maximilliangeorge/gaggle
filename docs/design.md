@@ -74,7 +74,7 @@ A graph of reasoning modelled on git. Each node builds on its parent, a branch n
 
 ### Corpora and digests
 
-Agreed 2026-12-17. Nothing is built. [spec.md](spec.md) names the options and header lines and says how the gaps below are filled. The graph so far has one dimension, time. This adds a second, abstraction, so that a session can read a part of the reasoning through one node instead of through all of its nodes.
+Agreed and built 2026-12-17. [spec.md](spec.md) says how the gaps below are filled. The graph so far has one dimension, time. This adds a second, abstraction, so that a session can read a part of the reasoning through one node instead of through all of its nodes.
 
 - **A corpus** is a named part of the reasoning that nodes belong to. A node can be in several corpora: a rough sort of this graph's 200 statements found about one in five with two homes, and with exactly one corpus those would all end up at the top. A corpus exists only because nodes name it; no list of corpora is kept.
 - **A corpus is not a label and not a branch.** A label is a free-form mark the CLI attaches no meaning to, while the tool acts on a corpus. A branch says which version of the reasoning a session is in; a corpus says which part. With a corpus as a branch, one alternative that touches three corpora would need three branches kept together, superseding could not cross corpora, and a merge would run once per corpus. As a place on one path, a branch forks every corpus at once. The cost: two agents in different corpora still commit to the same tip.
@@ -125,7 +125,7 @@ Agreed 2026-12-17. Nothing is built. [spec.md](spec.md) names the options and he
 - `gaggle push` writes the graph onto a dedicated `gaggle` git branch, without checking that branch out, and pushes it. `gaggle pull` fetches it and takes in its nodes. There is no separate local save, because `.git/gaggle/` and the branch sit in the same `.git` folder.
 - Git repositories come first. Plain folders come later, with everything in `.gaggle/`.
 - **One seam for both kinds of project.** Everything that differs sits behind one interface: setting up the store at `init`, where the graph is stored, hiding `.gaggle/`, how a reference is pinned, how drift is detected, and syncing. The rest of gaggle never asks which kind of project it is in.
-- A node is a plain-text file in the style of a git commit: header lines, a blank line, the statement, then the body. Header lines: `parent` (two on a merge), `supersedes`, `chore`, `from` (on a cherry-pick), `documents`, `code`, `ref` (with `dirty` where it applies), `content` (the copy of a dirty file), `label`, `author`, `date`. Branch pointers and the head are one-line files holding a node ID.
+- A node is a plain-text file in the style of a git commit: header lines, a blank line, the statement, then the body. Header lines: `parent` (two on a merge), `supersedes`, `chore`, `from` (on a cherry-pick), `documents`, `code`, `ref` (with `dirty` where it applies), `content` (the copy of a dirty file), `corpus`, `digest`, `takes`, `confirms`, `label`, `author`, `date`. Branch pointers and the head are one-line files holding a node ID.
 - A node's ID is the SHA-256 hash of its file. Commands print and accept the shortest unique prefix, never fewer than 4 characters.
 
 ```
@@ -210,7 +210,7 @@ Where a command means the same as in git, it takes git's name. Every command has
 | `gaggle init` | Creates an empty graph with one branch, `main`; the first commit is the root. In a clone whose remote has a `gaggle` branch, pulls it instead (asks first at a terminal; `--empty` starts fresh). Outside git it stops and says to run `git init`, until plain folders are built. |
 | `gaggle push [remote]` | Writes the graph onto the `gaggle` branch and pushes it to `origin` or the named remote. |
 | `gaggle pull [remote]` | Fetches the `gaggle` branch and adds its nodes. A branch that moved on both sides keeps the local pointer, and the other is reported. |
-| `gaggle status` | Branch and head with its statement, changed working documents, code branch and commit (and the code commits made since the head node), drifted references and the files they are in, the number of statements in the context and whether a bake covers them, the number of open statements, and how far the graph is ahead of the last push. Warns when a newer gaggle is available. |
+| `gaggle status` | Branch and head with its statement, changed working documents, code branch and commit (and the code commits made since the head node), drifted references and the files they are in, the number of statements the context shows and whether a bake covers them, digests and which are stale, the number of open statements, and how far the graph is ahead of the last push. Warns when a newer gaggle is available. |
 | `gaggle update` | Updates gaggle and its plugin from the source clone. Says when the conventions for statements changed. |
 | `gaggle --version` | The commit this binary was built from. |
 
@@ -218,7 +218,7 @@ Where a command means the same as in git, it takes git's name. Every command has
 
 | Command | What it does |
 |---|---|
-| `gaggle commit -m "<statement>"` | Makes a node from the head and moves the branch on. Refuses when the head is not a branch's tip, and asks for `gaggle branch <name>` first, so no node is left that no branch reaches. It saves every changed working document. Options: `--body`, `--ref <file or URL>` (repeatable), `--supersedes <node>` (repeatable), `--chore`, `--label` (repeatable), `--author`; on a merge commit also `--keep <node>` (repeatable) and `--keep-rest`. Prints the new node's ID, and the statements that rest on the same files. |
+| `gaggle commit -m "<statement>"` | Makes a node from the head and moves the branch on. Refuses when the head is not a branch's tip, and asks for `gaggle branch <name>` first, so no node is left that no branch reaches. It saves every changed working document. Options: `--body`, `--ref <file or URL>` (repeatable), `--supersedes <node>` (repeatable), `--chore`, `--label` (repeatable), `--author`, `--corpus <name>` (repeatable); for a digest `--digest-of <corpus>` with `--take <node>` (repeatable), or `--digest` for the top; `--confirm <digest>` for a chore saying a digest still holds; on a merge commit also `--keep <node>` (repeatable) and `--keep-rest`. Prints the new node's ID, and the statements that rest on the same files. |
 | `gaggle cherry-pick <node>` | Copies a node from another branch: same statement, body and references, plus a `from` line. Says so if the original also edited documents, which are not copied. |
 
 ### Branches and moving
@@ -237,9 +237,10 @@ All of these look only at the head's path unless given `--all` or a branch name.
 
 | Command | What it gives |
 |---|---|
-| `gaggle context` | Every statement and body on the path, superseded nodes and chores left out. `--brief` gives statements only; `--expand <node>` gives bodies only from that node on; `--with <node>` (repeatable) adds nodes named from elsewhere; `--label <l>` and `--without-label <l>` (repeatable) narrow it by label. |
+| `gaggle context` | Every statement and body on the path, superseded nodes and chores left out, and each corpus that has a digest shown as that digest's one line. `--unfold <corpus>` (repeatable) shows a corpus in full; `--brief` gives statements only; `--expand <node>` gives bodies only from that node on; `--with <node>` (repeatable) adds nodes named from elsewhere; `--label <l>` and `--without-label <l>` (repeatable) narrow it by label. |
 | `gaggle log` | The path, one statement per line. Newest first. Filters: `--label`, `--without-label`, `--author`, `--since <node>` (nodes on the path that are not on that node's path), `--after <date>`, `--before <date>`, `--no-chores`. |
-| `gaggle show <node>…` | Nodes in full, with body and references. |
+| `gaggle show <node>…` | Nodes in full, with body and references; for a digest also the nodes it takes and whether it is stale. |
+| `gaggle corpus [name]` | Every corpus with its digest, its number of nodes and what it sits under; with a name, the statements of that corpus. |
 | `gaggle grep <text>` | Nodes whose statement or body matches. |
 | `gaggle diff <a> <b>` | Statements on one branch or node but not the other. |
 | `gaggle refs <file>` | Nodes that reference the file. |
@@ -251,6 +252,7 @@ The first set of skills bundled with gaggle, shipped as the gaggle Claude Code p
 
 - **gaggle:** the basics: what to do with each line of `status` at the start of a session, when to commit, supersede and mark a chore, what not to record, how to set the author, and how to build context with the commands. It ships the session-start hook.
 - **bake:** writes and refreshes summaries, and ships the staleness hook.
+- **digest:** writes and rewrites digests, from the lowest stale one upward, and says when a digest is worth writing.
 - **merge:** walks through a manual merge: reading both sides, writing the documents, settling every statement.
 - **drift review:** works through `gaggle drift` and settles each drifted reference with a superseding or confirming node.
 - **setup:** gets a project ready to use a graph (see Setup).

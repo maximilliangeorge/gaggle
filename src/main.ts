@@ -30,8 +30,13 @@ const COMMANDS: Record<string, { options: Options; usage: string }> = {
       author: { type: "string" },
       keep: { type: "string", multiple: true },
       "keep-rest": { type: "boolean" },
+      corpus: { type: "string", multiple: true },
+      "digest-of": { type: "string" },
+      digest: { type: "boolean" },
+      take: { type: "string", multiple: true },
+      confirm: { type: "string" },
     },
-    usage: `gaggle commit -m "<statement>" [--body <text>] [--ref <file or URL>]… [--supersedes <node>]… [--chore] [--label <label>] [--author <author>]`,
+    usage: `gaggle commit -m "<statement>" [--body <text>] [--ref <file or URL>]… [--supersedes <node>]… [--chore] [--label <label>] [--author <author>] [--corpus <name>]… [--digest-of <corpus> [--take <node>]… | --digest | --confirm <digest>]`,
   },
   "cherry-pick": { options: {}, usage: "gaggle cherry-pick <node>" },
   branch: {
@@ -47,8 +52,9 @@ const COMMANDS: Record<string, { options: Options; usage: string }> = {
       brief: { type: "boolean" },
       expand: { type: "string" },
       with: { type: "string", multiple: true },
+      unfold: { type: "string", multiple: true },
     },
-    usage: "gaggle context [branch or node] [--all] [--brief] [--expand <node>] [--with <node>]… [--label <l>]… [--without-label <l>]…",
+    usage: "gaggle context [branch or node] [--all] [--brief] [--expand <node>] [--with <node>]… [--unfold <corpus>]… [--label <l>]… [--without-label <l>]…",
   },
   log: {
     options: {
@@ -63,6 +69,7 @@ const COMMANDS: Record<string, { options: Options; usage: string }> = {
     usage: "gaggle log [branch or node] [--all] [--label <l>]… [--without-label <l>]… [--author <a>] [--since <node>] [--after <date>] [--before <date>] [--no-chores]",
   },
   show: { options: {}, usage: "gaggle show <node>…" },
+  corpus: { options: {}, usage: "gaggle corpus [name]" },
   grep: { options: SCOPE, usage: "gaggle grep <text> [branch or node] [--all]" },
   diff: { options: {}, usage: "gaggle diff <a> [b]" },
   refs: { options: SCOPE, usage: "gaggle refs <file> [branch or node] [--all]" },
@@ -159,6 +166,8 @@ async function run(argv: string[], env: NodeJS.ProcessEnv): Promise<Result | "he
       return C.log(app, pos[0], o);
     case "show":
       return C.show(app, pos);
+    case "corpus":
+      return C.corpus(app, pos[0]);
     case "grep":
       return C.grep(app, pos[0], pos[1], o);
     case "diff":
