@@ -83,6 +83,7 @@ The CLI is deterministic and runs no model. Everything that needs judgement, suc
 45a. As an agent, I want a file I read before it was committed to count as drifted only when it is later committed with other content, so that committing my own work does not make my own nodes drift.
 46. As an agent, I want every command that prints a reference to mark it as drifted where it applies, so that I never read a stale reference without noticing.
 47. As an agent, I want a reference to stop counting as drifted once a later node on the path references the same file at a newer version, so that drift is settled by recording a decision, not by a flag.
+47a. As an agent, I want `gaggle drift` to mark a file that is gone from the project as deleted, and `--ref` to accept that file when a node on the path already rests on it and the deletion is committed, so that one more reference settles the drift of a deleted file like any other. A missing file that no node on the path rests on is refused as before, and so is one whose deletion is not committed.
 48. As a person, I want a code change alone never to change anything in the graph, so that the graph only moves when someone decides something.
 
 ### Status
@@ -140,6 +141,7 @@ The CLI is deterministic and runs no model. Everything that needs judgement, suc
 80. As a person, I want the project's `CLAUDE.md` to point agents at the graph and the gaggle skill, which reads the bake first, so that new sessions find the summary without searching.
 81. As a person adopting gaggle in an existing project, I want a **retrofit** skill that reads the project's docs, proposes one statement per decision with a reference to its source, calls out open questions and contradictions, and commits only what I approve into an empty graph, so that the graph starts from the project's real state.
 81a. As a person whose graph was written under older conventions, I want a **restate** skill that finds the statements breaking a current convention, proposes restated ones in a plan I approve by group, and supersedes the old ones, so that a graph follows a change to gaggle though its nodes are never rewritten. I want `gaggle update` to say when the conventions changed, so that I know to ask for it.
+81b. As a person whose docs live in the gaggle graph, I want the **setup** skill to offer, once, a generated copy of the working documents and digests kept in git, written by a recipe the project owns and named in a `Readable docs:` paragraph of the `CLAUDE.md` section, so that people who browse the repository without gaggle can read them. The CLI has no command for it.
 
 ### Corpora and digests
 
@@ -182,6 +184,7 @@ The digest skill:
 113. As an agent, I want the skill to rewrite stale digests from the lowest one upward, at the start of a session or when asked, and to confirm the first digest whose wording still holds and stop there, so that one new node costs as little rewriting as the change deserves.
 114. As an agent, I want the skill to take the naked nodes that belong to a corpus into the rewritten digest, and to place digests under a higher digest when the top fills with them, so that the levels grow as the project does.
 115. As an agent, I want the **gaggle** skill to say how to read at three depths (the digest's line in the context, `gaggle show` for its body, `--unfold` or `gaggle corpus <name>` for the nodes), so that a session opens a corpus only when its task reaches into it.
+115a. As an agent, I want the digest skill to write an index digest for a corpus whose nodes are entries looked up by name, with every entry named in the line and a paragraph per entry in the body, so that a session knows from the context which entries exist.
 
 ## Implementation Decisions
 
@@ -286,6 +289,7 @@ The first version's tests set the pattern: a small helper (`test/helpers.ts`) ma
 ## Further Notes
 
 - Installation is settled (2026-12-07; details in `design.md`, Installation and updates, and Setup): one `curl … install.sh | sh` line builds the CLI from a source clone and installs the repository as a Claude Code plugin; `gaggle update` reruns it; `gaggle status` mentions a newer version once a day at most; a **setup** skill gets a project ready.
+- `gaggle update` records the commit it reached as the latest known one, so `gaggle status` does not call a build newer than the last check out of date (2026-12-17).
 - The exact layout of the read-only copies a merge puts beside the working documents is left to the implementation, as long as they are clearly separate from the working documents and never saved by `commit`.
 - The tool's name is `gaggle` (assumed final on 2026-12-09); the store folder `.gaggle/` and the `gaggle` git branch follow it.
 - No issue tracker was set up when this spec was written, so it lives in the repository instead of an issue. If one is added, this spec can be posted there with the `ready-for-agent` label.
