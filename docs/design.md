@@ -74,7 +74,7 @@ A graph of reasoning modelled on git. Each node builds on its parent, a branch n
 
 ### Corpora and digests
 
-Agreed 2026-12-17. Nothing is built, and the commands are not designed. The graph so far has one dimension, time. This adds a second, abstraction, so that a session can read a part of the reasoning through one node instead of through all of its nodes.
+Agreed 2026-12-17. Nothing is built. [spec.md](spec.md) names the options and header lines and says how the gaps below are filled. The graph so far has one dimension, time. This adds a second, abstraction, so that a session can read a part of the reasoning through one node instead of through all of its nodes.
 
 - **A corpus** is a named part of the reasoning that nodes belong to. A node can be in several corpora: a rough sort of this graph's 200 statements found about one in five with two homes, and with exactly one corpus those would all end up at the top. A corpus exists only because nodes name it; no list of corpora is kept.
 - **A corpus is not a label and not a branch.** A label is a free-form mark the CLI attaches no meaning to, while the tool acts on a corpus. A branch says which version of the reasoning a session is in; a corpus says which part. With a corpus as a branch, one alternative that touches three corpora would need three branches kept together, superseding could not cross corpora, and a merge would run once per corpus. As a place on one path, a branch forks every corpus at once. The cost: two agents in different corpora still commit to the same tip.
@@ -92,7 +92,7 @@ Agreed 2026-12-17. Nothing is built, and the commands are not designed. The grap
 - **Later nodes join a corpus through a new digest** that supersedes the old one and takes them in, so tidying up leaves no stale digest behind. When the top fills with digests, the same step places digests under a higher digest, and the levels grow upward.
 - **The CLI names no size at which to digest.** `status` says how many statements the context shows; the digest skill suggests digesting past about 40.
 - **`gaggle status` reports corpora on one line**, as in "Corpora: 3 digests, 1 stale (sync); 12 naked nodes".
-- **One new command, `gaggle corpus`,** lists each corpus with its digest, the number of nodes in it and what it sits under. Nothing else is added beside the options on `commit` and `context`.
+- **One new command, `gaggle corpus`,** lists each corpus with its digest, the number of nodes in it and what it sits under; `gaggle corpus sync` lists the nodes of sync alone, for a session that has already read the context. Nothing else is added beside the options on `commit` and `context`.
 - **A bake stays as it is:** prose over whatever `gaggle context` shows, so it gets shorter as corpora are folded.
 - **A folded corpus shows as its digest's one line.** `gaggle show <digest>` gives the body and `--unfold` the nodes, so there are three depths to read at.
 - **A digest points at what it leaves out**, as in "with rules for branches that were deleted", without giving the rules. In the first trial this is what made an agent open the right corpus.
@@ -102,7 +102,8 @@ Agreed 2026-12-17. Nothing is built, and the commands are not designed. The grap
 - **A digest is one line saying what its corpus comes to, with the full account in its body**, each paragraph citing the nodes it rests on, as in a bake, so that only the paragraphs citing a changed node are rewritten.
 - A chore never makes a digest stale.
 - `commit` refuses a digest that would make a loop, such as the digest of storage placed in sync while the digest of sync lives in storage: each would make the other stale forever.
-- A merge is refused while two digests of the same corpus remain in the same place; the merger supersedes both with a new one.
+- A merge is refused while two digests of the same corpus remain in the same place. Superseding one of each pair is enough: one merge node cannot be the new digest of two corpora, and nothing can be committed before the merge node. The digest left current is stale, and the digest skill rewrites it next.
+- **A digest that still holds is confirmed, not rewritten:** `gaggle commit --confirm <digest>` records, as a chore, that the digest still covers its corpus. Without it the tool would go on reporting that digest as stale, or the same text would be committed again.
 - **A digest skill** writes and rewrites digests, from the lowest stale one upward, and says when a digest is worth writing.
 - The nodes of one corpus, in path order, have no name of their own.
 

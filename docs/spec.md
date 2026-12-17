@@ -2,6 +2,8 @@
 
 Written 2026-12-05 from [design.md](design.md), [GLOSSARY.md](../GLOSSARY.md) and the ADRs in [adr/](adr/). The design document stays the source of truth for the command reference and the file formats; this spec says what to build and how to test it. Where the two disagree, the design wins and this spec should be corrected.
 
+Corpora and digests were added on 2026-12-17 from the design section of that name. That part is specified and not built.
+
 ## Problem Statement
 
 A person works with agents over many sessions on material that runs in several directions at once. Each session writes documents, but agents add text instead of revising it, each session sees only part of the material, and nothing records which direction of thinking a statement belongs to. After a few weeks the documents contradict each other, abandoned directions leak into current ones, and nobody, person or agent, can tell what is still agreed. Going back to an earlier point and trying another direction means copying files by hand and hoping nothing stale comes along.
@@ -11,6 +13,8 @@ A person works with agents over many sessions on material that runs in several d
 A command-line tool, `gaggle`, that keeps a graph of reasoning modelled on git. Each node holds a one-line statement, an optional body and references to files. A branch names one line of thinking; the head is the node a session works from. An agent working from a head sees only that head's path, so other directions stay out of view unless asked for. Backtracking is moving the head to an earlier node and branching from there; nothing is ever deleted or changed.
 
 Working documents live beside the graph and have their own content per branch, swapping when the head moves. References to project files are pinned to a version, so the tool can say when a file has drifted since a node was made. Merges are manual: the tool lays out both sides and refuses to finish until every statement from both sides is kept or superseded.
+
+A long path is read in parts. Nodes can belong to a corpus, a named part of the reasoning, and one node, the digest, stands for each corpus. The context then shows a corpus as its digest's one line, and the tool says when a digest no longer covers its corpus.
 
 The CLI is deterministic and runs no model. Everything that needs judgement, such as writing a prose summary of the context, lives in a small set of agent skills shipped with the tool.
 
@@ -136,6 +140,48 @@ The CLI is deterministic and runs no model. Everything that needs judgement, suc
 81. As a person adopting gaggle in an existing project, I want a **retrofit** skill that reads the project's docs, proposes one statement per decision with a reference to its source, calls out open questions and contradictions, and commits only what I approve into an empty graph, so that the graph starts from the project's real state.
 81a. As a person whose graph was written under older conventions, I want a **restate** skill that finds the statements breaking a current convention, proposes restated ones in a plan I approve by group, and supersedes the old ones, so that a graph follows a change to gaggle though its nodes are never rewritten. I want `gaggle update` to say when the conventions changed, so that I know to ask for it.
 
+### Corpora and digests
+
+Specified 2026-12-17, not built. The examples use a corpus named `sync`.
+
+82. As an agent, I want `gaggle commit` with no corpus named to work as it does today, so that I never have to decide where a node goes while I work. Such a node is naked and belongs to the top.
+83. As an agent, I want `--corpus <name>` on `commit`, repeatable, so that I can put a node in one or several corpora when I already know where it goes.
+84. As an agent, I want a corpus to exist as soon as a node names it, with no command that creates one, so that there is no list to keep in step.
+85. As an agent, I want `gaggle commit --digest-of sync --take a1b2 --take c3d4 -m "<statement>" --body "<account>"` to make the digest of sync and place the named nodes in sync, so that a group of naked nodes becomes a corpus in one step and no node is changed.
+86. As an agent, I want `--take` refused for a node that is not on the head's path, and refused without `--digest-of`, so that only a digest places nodes.
+87. As an agent, I want a later digest of sync to supersede the earlier one and take more nodes, with the nodes the earlier digests took still counted in sync, so that I name only the new nodes.
+88. As an agent, I want a digest to live where any node lives: in the corpora it names with `--corpus`, in a corpus whose digest takes it, or otherwise at the top, so that placing a digest is what puts its corpus under another.
+89. As an agent, I want `commit` to refuse a digest of sync when a current digest of sync already lives in the same place and is not named in `--supersedes`, and to print the line that supersedes it, so that "the digest of sync" in a given place is always one node.
+90. As an agent, I want a notice when a digest supersedes one that lived in another place ("a1b2 lived in storage; this digest is at the top"), so that a corpus does not move by accident. It never refuses.
+91. As an agent, I want `gaggle commit --digest` to make the digest of the top, which names no corpus on either side and takes no nodes, so that the whole path has one statement of what it comes to.
+92. As an agent, I want `commit` to refuse a node that would put a corpus under itself, directly or through other corpora, so that no two digests make each other stale forever.
+93. As an agent, I want `gaggle context` to show a digest as one line, marked with its corpus and the number of nodes it stands for, and to leave out the nodes that digest covers, so that I read a part of the reasoning through one node.
+94. As an agent, I want a node that is in several corpora left out only when every corpus it is in has a digest that covers it, so that folding one corpus never hides a node another corpus still shows in full.
+95. As an agent, I want a stale digest shown with a mark that says how many nodes joined its corpus and how many were superseded since, and the nodes that joined shown in full, so that I never read a digest as complete when it is not.
+96. As an agent, I want `gaggle context --unfold sync`, repeatable, to show the nodes of sync in full and keep every other corpus as its digest, so that I open only the part my task reaches into.
+97. As an agent, I want `gaggle show <digest>` to print the digest's body, the nodes it takes and whether it is stale, so that the full account is one step from the one line.
+98. As an agent, I want a digest to be stale once a node joins its corpus or a node of its corpus is superseded after the digest was written, and never because of a chore, so that the mark means the corpus changed.
+99. As an agent, I want a digest to be stale also while a digest living in its corpus is stale, so that a change at the bottom is reported at every level at once.
+100. As an agent, I want `gaggle commit --confirm <digest>` to record that a digest still covers its corpus, as a chore, so that rewriting can stop at the first level whose wording still holds without committing the same text again.
+101. As an agent, I want `gaggle status` to report corpora on one line ("Corpora: 3 digests, 1 stale (sync); 12 naked nodes"), and to leave the line out when the path has no corpus and no digest, so that a stale digest is seen at the start of every session.
+102. As an agent, I want the number of statements `status` gives to be the number `gaggle context` shows, and the number of open statements to count the whole path, so that the size tells me when to digest and no open statement is hidden by a fold.
+103. As an agent, I want `gaggle corpus` to list each corpus with its digest, whether the digest is stale, the number of nodes in it and what it sits under, so that I see the levels in one call.
+104. As an agent, I want `gaggle corpus sync` to list the nodes of sync one statement per line, so that I can open one corpus without reading the rest of the context again.
+105. As an agent, I want `log`, `grep`, `refs`, `drift`, `diff` and the statements `commit` lists as resting on a file to look at every node on the path, folded or not, so that folding changes what I read and never what the tool checks.
+106. As an agent merging, I want the merge commit refused while two current digests of the same corpus live in the same place, so that the merged path has one digest of each corpus in each place. Superseding one of the pair is enough; the other is then stale and is rewritten afterwards.
+107. As an agent, I want `gaggle cherry-pick` of a digest, or of a node that names a corpus, to copy the statement, body and references only, and to say that the corpus was not copied, so that a digest can be borrowed as a plain statement.
+108. As a person with a graph whose nodes name no corpus, I want every command to print what it prints today, so that corpora cost nothing until a digest is written.
+109. As a person with two worktrees or a fresh clone, I want corpora and digests to need nothing beyond the nodes, so that they follow the graph wherever it goes.
+
+The digest skill:
+
+110. As an agent, I want a **digest** skill that says when a digest is worth writing (the context shows more than about 40 statements, and a group of them belongs together), so that the top is tidied as a project grows and not before.
+111. As an agent, I want the skill to write a digest as one line saying what the corpus comes to and a body whose paragraphs each cite the nodes they rest on, so that a rewrite changes only the paragraphs citing a changed node.
+112. As an agent, I want the skill to make a digest point at what it leaves out without giving it, and keep the reason for each rejected direction, so that a reader knows when to open the corpus and seldom has to for "why not".
+113. As an agent, I want the skill to rewrite stale digests from the lowest one upward, at the start of a session or when asked, and to confirm the first digest whose wording still holds and stop there, so that one new node costs as little rewriting as the change deserves.
+114. As an agent, I want the skill to take the naked nodes that belong to a corpus into the rewritten digest, and to place digests under a higher digest when the top fills with them, so that the levels grow as the project does.
+115. As an agent, I want the **gaggle** skill to say how to read at three depths (the digest's line in the context, `gaggle show` for its body, `--unfold` or `gaggle corpus <name>` for the nodes), so that a session opens a corpus only when its task reaches into it.
+
 ## Implementation Decisions
 
 ### Language and packaging
@@ -148,7 +194,7 @@ The CLI is deterministic and runs no model. Everything that needs judgement, suc
 The CLI is split into a few deep modules, each with a small interface hiding a lot of behaviour.
 
 1. **Command layer.** Parses arguments, decides whether it is at a terminal, and renders every result as plain text or JSON. Commands return plain data; rendering is the only place output formats live. A refusal is a typed result with a reason and a suggested command, rendered as a message and a non-zero exit.
-2. **Graph.** Everything about nodes and branches that does not depend on the kind of project: the node file format (header lines, blank line, statement, body, as in design.md), hashing a node with SHA-256 to get its ID, shortest-unique-prefix lookup with a minimum of 4 characters, walking a path, assembling the context (dropping superseded nodes and chores), the `log`, `grep`, `diff` and `refs` queries, the merge list (statements since the last shared node, minus chores and already superseded ones), and cherry-pick. It reads and writes through the store interface and never touches git.
+2. **Graph.** Everything about nodes and branches that does not depend on the kind of project: the node file format (header lines, blank line, statement, body, as in design.md), hashing a node with SHA-256 to get its ID, shortest-unique-prefix lookup with a minimum of 4 characters, walking a path, assembling the context (dropping superseded nodes and chores), the `log`, `grep`, `diff` and `refs` queries, the merge list (statements since the last shared node, minus chores and already superseded ones), cherry-pick, and corpora: which nodes are in a corpus, which digests are current, where each lives, what each covers and whether it is stale. All of it is worked out from the nodes on the path each time; nothing about corpora is stored beside them. It reads and writes through the store interface and never touches git.
 3. **Store.** Content-addressed, add-only storage of nodes and document versions, plus branch pointers as one-line files. Moving a branch pointer is a compare-and-swap: it succeeds only if the pointer still holds the node the caller expected. This is what implements the "second agent's node sits off the branch" rule without locks held across commands.
 4. **Worktree.** The per-worktree state: the head, the working documents, detecting which documents changed since the head, swapping documents on checkout, and the in-progress merge (the read-only other-side and pre-split copies, the list to settle, and enough saved state for `--abort`).
 5. **Project kind (the seam).** One interface that hides every difference between a git project and a plain folder, as design.md requires. The rest of gaggle never asks which kind it is in. Its operations:
@@ -160,7 +206,7 @@ The CLI is split into a few deep modules, each with a small interface hiding a l
    - count the code versions recorded since an earlier one;
    - push and pull the graph (git: write the graph onto the `gaggle` branch with git's low-level commands without checking it out, then push; fetch and unpack on pull); report whether a remote already has a graph, for `init`.
    The git implementation is built now. The plain-folder implementation comes later and must pass the same contract tests.
-6. **Skills.** Seven skills (gaggle, bake, merge, drift review, setup, retrofit, restate) and two hooks. The staleness hook is a small deterministic script that runs `gaggle log --since <baked-at node>` for each bake it finds and prints a staleness notice. The session-start hook prints `gaggle status` in a project that holds a graph. Neither holds model logic; the judgement lives in the skill text.
+6. **Skills.** Seven skills (gaggle, bake, merge, drift review, setup, retrofit, restate) and two hooks; the digest skill will be the eighth and adds no hook, since `gaggle status` carries the notice. The staleness hook is a small deterministic script that runs `gaggle log --since <baked-at node>` for each bake it finds and prints a staleness notice. The session-start hook prints `gaggle status` in a project that holds a graph. Neither holds model logic; the judgement lives in the skill text.
 
 ### Behaviour decided beyond design.md
 
@@ -171,6 +217,21 @@ These fill gaps the design leaves open. Each is the loosest choice that works an
 - **JSON output** goes to standard output, one JSON document per command. Warnings (such as a dirty reference) appear in the JSON as a list and on standard error in plain-text mode.
 - **Exit codes:** 0 on success, non-zero on a refusal or error. A commit whose node ended up off the branch is a success with a warning, since the node is saved.
 - **Bakes are found by their first line.** The hook treats any working document whose first line is a `baked at` marker as a bake. No list of bakes is kept.
+
+### Corpora and digests: choices beyond design.md
+
+Made 2026-12-17 while writing the stories above. The design names the rules; these are the names and the gaps.
+
+- **Header lines.** `corpus <name>` (repeatable) says where a node lives. `digest <name>` says which corpus it stands for; a bare `digest` line marks the digest of the top. `takes <node>` (repeatable) names the nodes a digest places in its corpus. `confirms <node>` names the digest a chore confirms. The parser skips lines it does not know, so a gaggle from before these lines reads such a graph as it reads one today: every node in full, digests as ordinary statements.
+- **Options on `commit`:** `--corpus <name>`, `--digest-of <name>`, `--digest`, `--take <node>`, `--confirm <digest>`. A corpus name is one word of letters, digits, `-` and `_`.
+- **Membership adds up.** A node is in a corpus when it names it, or when any digest of that corpus on the path takes it, superseded digests included. A new digest names only the nodes it adds. A node leaves a corpus only by being superseded.
+- **When a node joins.** A node that names a corpus joins at its own commit. A node a digest takes joins at that digest's commit.
+- **What a digest covers.** The path up to the digest, or up to the latest chore on the path that confirms it. A digest is stale when, after that point, a node that is not a chore joined its corpus or a node of its corpus was superseded, or when a current digest living in its corpus is stale.
+- **Which nodes the context leaves out.** A node that is in at least one corpus, where every corpus it is in has a current digest and every current digest of each covers the point at which the node joined. Everything else is shown, so a doubt always shows more, never less.
+- **The top is never folded.** The digest of the top is shown as its one line and hides nothing.
+- **Superseding a digest with a node that is not a digest** is allowed and unfolds the corpus for good: its nodes show in full again.
+- **Marks in the output.** A digest line reads `a1b2  [digest of sync, 22 nodes]  <statement>`, and a stale one `[digest of sync, 22 nodes, stale: 2 joined, 1 superseded]`. A node shown from a corpus carries `[sync]`. In `--json`, a node has `corpora`, `digestOf` and `takes`, and a digest has `stale`, `joined` and `superseded`.
+- **Naked nodes in `status`** are counted without digests.
 
 ### Q95, settled after the first version
 
@@ -190,6 +251,7 @@ A test checks what a user of gaggle can observe: command output, JSON fields, ex
 - Interactive paths are tested by forcing terminal mode and feeding the answer on standard input.
 - The staleness hook is tested the same way: run it after `commit`, `checkout` and `merge` and check its notice.
 - Key scenarios to cover end to end: branching from an earlier node and checking out back and forth with documents swapping; superseding and chores dropping out of the context; a full merge with refusal until settled, `--keep-rest` and `--abort`; two worktrees committing on one branch; drift appearing after a code commit and being settled by a later node; init after a clone at a terminal and from an agent; push and pull with a branch moved on both sides.
+- Corpora and digests, end to end: a path whose nodes name no corpus prints the same `context` and `status` as before; a digest taking nodes folds them to one line; a node in two corpora stays shown until both are digested; a node added to a corpus marks its digest stale, and every digest above, and is shown after it; superseding a node of a corpus marks the digest stale, and a chore does not; `--confirm` clears the mark on one level and on those above it; a second digest in the same place is refused until it supersedes the first; a loop of corpora is refused; `--unfold` opens one corpus and leaves the others folded; a merge with a digest of the same corpus on both sides is refused until one is superseded; `cherry-pick` of a digest copies no corpus; two worktrees and a clone after `pull` see the same folds.
 
 ### Seam 2: the project kind
 
@@ -215,6 +277,9 @@ The first version's tests set the pattern: a small helper (`test/helpers.ts`) ma
 - A `bake` command in the CLI, a stored list of bakes, or a separate summary cache.
 - Any model running inside the CLI.
 - Fixed schemas, fixed sets of files, or an enforced list of labels.
+- A stored list of corpora, a command that creates or renames one, and any size at which the CLI asks for a digest.
+- Writing or rewriting a digest in the CLI; that is the digest skill.
+- A separate line of reasoning that only borrows digests as premises without being a part of anything. It is open in the design.
 
 ## Further Notes
 
