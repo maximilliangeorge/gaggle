@@ -139,3 +139,18 @@ test("update refuses with a hint when there is no clone or the clone has local c
   expect(r.json.error.hint).toBe(`git -C ${src} status`);
   expect(readFileSync(join(src, "install.sh"), "utf8")).toBe("echo edited\n");
 });
+
+test("after an update, status does not call the new build out of date from an older check", () => {
+  const { o, env } = sourceClone();
+  const p = gaggleProject();
+  // A check from before main moved left the earlier commit as the latest.
+  const cache = join(env.XDG_DATA_HOME, "gaggle", "update-check");
+  sh(tempDir(), ["mkdir", "-p", join(env.XDG_DATA_HOME, "gaggle")]);
+  writeFileSync(cache, o.head() + "\n");
+  o.work.write("new.txt", "x\n");
+  o.work.codeCommit("one");
+  o.work.git("push", "-q", "origin", "main");
+  expect(runGaggle(tempDir(), ["update"], { env }).code).toBe(0);
+  expect(readFileSync(cache, "utf8").trim()).toBe(o.head());
+  expect(p.ok(["status"], { env: { ...env, GAGGLE_TEST_VERSION: o.head() } }).warnings).toEqual([]);
+});

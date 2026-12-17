@@ -61,6 +61,15 @@ function startCheck(cache: string, latest: string, repo: string): void {
   }
 }
 
+function noteLatest(env: Env, commit: string): void {
+  try {
+    mkdirSync(dataDir(env), { recursive: true });
+    writeFileSync(join(dataDir(env), "update-check"), commit + "\n");
+  } catch {
+    // Only the notice depends on it.
+  }
+}
+
 function git(src: string, args: string[]): { ok: boolean; out: string } {
   const r = Bun.spawnSync(["git", "-C", src, ...args], { stdio: ["ignore", "pipe", "pipe"] });
   return { ok: r.exitCode === 0, out: r.stdout.toString().trim() };
@@ -79,6 +88,9 @@ export function update(env: Env) {
   }
   const after = git(src, ["rev-parse", "HEAD"]).out;
   const from = version(env);
+  // The clone is now at main, so the last check's result is out of date: a
+  // build newer than it would be told it is behind.
+  noteLatest(env, after);
   if (from === after) return { type: "update" as const, from, to: after, commits: 0, upToDate: true, conventionsChanged: false };
   const r = Bun.spawnSync(["sh", join(src, "install.sh")], {
     cwd: src,
