@@ -279,7 +279,7 @@ export function renderText(r: Result): string {
       for (const d of r.drifted) files.set(d.target, [...(files.get(d.target) ?? []), d]);
       return [...files.entries()]
         .map(([target, entries]) => {
-          const lines = [target];
+          const lines = [entries.every((d) => d.deleted) ? `${target} (deleted)` : target];
           const diffs = new Map<string, string[]>();
           for (const d of entries) {
             const from = d.content ? "as read" : short(d.from);

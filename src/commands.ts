@@ -406,8 +406,15 @@ function resolveRefs(app: App, inputs: string[], warnings: string[]): Ref[] {
   return inputs.map((input) => {
     if (isUrl(input)) return { target: input };
     const path = app.projectPath(input);
-    if (!app.fileExists(path)) refuse(`no such file: ${input}`, "check the path, relative to the current folder");
     const pin = app.kind.pin(path);
+    if (!app.fileExists(path)) {
+      // A file that nodes rest on and that is gone: one more reference, pinned
+      // to a version of the project without it, settles the earlier ones.
+      const known = app.wt.head() !== undefined && app.graph.path(app.wt.head()!).some((n) => n.refs.some((r) => r.target === path));
+      if (!known) refuse(`no such file: ${input}`, "check the path, relative to the current folder");
+      if (pin.dirty) refuse(`${path} is deleted, but the deletion is not committed in the project yet`, "commit the deletion, then run this again");
+      return { target: path, pin: pin.pin };
+    }
     if (!pin.dirty) return { target: path, pin: pin.pin };
     // No code commit holds what was read, so a copy is kept and drift is
     // checked against that. A folder or a very large file has no copy.
@@ -967,6 +974,8 @@ export type DriftEntry = {
   removed: number | null;
   // A command that shows the change.
   diff?: string;
+  // Set when the file is gone from the project.
+  deleted?: boolean;
   dirty?: boolean;
   // Set when the change is counted from the content that was read, not from the pinned commit.
   content?: string;
@@ -991,6 +1000,7 @@ function driftEntries(app: App, nodes: Node[]): DriftEntry[] {
         target: r.target,
         from: r.pin,
         ...d,
+        ...(d.added === 0 && !app.fileExists(r.target) ? { deleted: true } : {}),
         ...(r.dirty ? { dirty: true } : {}),
         ...(r.content ? { content: r.content } : {}),
       });

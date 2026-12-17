@@ -31,6 +31,8 @@ A reference is **drifted** when its file has changed since the node pinned it. D
    - **A statement no longer holds:** `gaggle commit -m "<what holds now>" --supersedes <node> --ref <file>`. The same node settles the file's other references, so say in its body that the others were checked and still hold.
    - **They still hold, with something worth saying:** a statement node (no `--chore`) with `--ref <file>` and the new statement.
 
+   - **The file is gone** (`<file> (deleted)` in the list): decide the same way, and reference the file all the same, as in `gaggle commit --chore -m "<file> was deleted; <nodes> still hold" --ref <file>`. A deleted file can be referenced as long as a node on the path rests on it and the deletion is committed. A statement that was only about the file's content no longer holds: supersede it, saying where the content went if it moved.
+
    Ask the person when the change alters a decision they made.
 
 4. Run `gaggle drift` again. A reference stops counting once a later node on the path references the same file at a newer version.

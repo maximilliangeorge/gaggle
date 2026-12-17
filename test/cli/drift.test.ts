@@ -206,3 +206,35 @@ test("status counts the statements, the open ones, and says whether a bake cover
   p.commit("Three");
   expect(p.ok(["status"], { text: true })).toContain(`CONTEXT.md baked at ${at}, 1 statement since`);
 });
+
+test("a deleted file shows as deleted, and a node that references it once more settles its drift", () => {
+  const { p, node } = projectWithRef();
+  const other = p.commit("a.ts starts with one", "--ref", "src/a.ts");
+  p.remove("src/a.ts");
+  // The deletion is not committed yet: no drift, and no reference to the missing file.
+  expect(p.ok(["drift"]).drifted).toEqual([]);
+  const early = p.run(["commit", "-m", "a.ts is gone", "--ref", "src/a.ts"]);
+  expect(early.code).toBe(1);
+  expect(early.json.error.reason).toContain("not committed");
+  p.codeCommit("delete a.ts");
+  const d = p.ok(["drift"]).drifted;
+  expect(d.map((x: any) => [x.node, x.deleted])).toEqual([
+    [node, true],
+    [other, true],
+  ]);
+  expect(p.ok(["drift"], { text: true }).split("\n")[0]).toBe("src/a.ts (deleted)");
+  // A file no node on the path references is still refused.
+  const never = p.run(["commit", "-m", "x", "--ref", "src/never.ts"]);
+  expect(never.code).toBe(1);
+  expect(never.json.error.reason).toBe("no such file: src/never.ts");
+  // One node settles every reference to the deleted file.
+  p.commit("a.ts was deleted; what it did still holds", "--chore", "--ref", "src/a.ts");
+  expect(p.ok(["drift"]).drifted).toEqual([]);
+  expect(p.ok(["status"]).drifted).toBe(0);
+  // The file coming back is drift again, for the node that said it was gone.
+  p.write("src/a.ts", "back\n");
+  p.codeCommit("bring a.ts back");
+  const again = p.ok(["drift"]).drifted;
+  expect(again.length).toBe(1);
+  expect(again[0].deleted).toBeUndefined();
+});
