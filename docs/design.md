@@ -52,6 +52,7 @@ A graph of reasoning modelled on git. Each node builds on its parent, a branch n
 - **Drift** is a reference whose file has changed since it was pinned. `gaggle drift` lists the drifted references by file: the file, one line per node resting on it (`a1b2  "<statement>"  77c0b2 → e41a90  (+12 −3)`, with `as read` in place of the old version when a copy was kept), then the command that shows the change. One read of one change then settles every reference to the file; a flat list had put one file referenced by ten nodes on ten lines (2026-12-15). `gaggle status` gives both counts on one line ("100 drifted references in 43 files"), and every command that prints a reference marks it: `ref <file> 77c0b2 [drifted → e41a90]`.
 - Drift can warrant a review of the graph, but a code change alone never changes anything in the graph.
 - Drift is settled only by a new node that references the file at its current version. That node supersedes the old one if the decision changed, or confirms it (as a chore if it adds nothing) if it still holds. A reference stops counting as drifted once a later node on the path references the same file at a newer version.
+- A deleted file is drift like any other change, and `gaggle drift` marks it `(deleted)`. It is settled the same way: `--ref` accepts a missing file when a node on the path already rests on it and the deletion is committed in the project, and pins the reference to that commit. If the file comes back, that reference drifts (built 2026-12-17).
 
 ### Context
 
