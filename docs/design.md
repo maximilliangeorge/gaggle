@@ -72,6 +72,40 @@ A graph of reasoning modelled on git. Each node builds on its parent, a branch n
 - A baked reference shows only its pinned version, with no drift marker, so code commits never alter the file. Every change to the file makes an agent read it again, so it changes only when the graph moves.
 - **No separate cache.** Each branch keeps its own summary, so switching back restores it without a model call. Checking out an older node restores the summary as it was then, and the freshness check shows whether it still fits.
 
+### Corpora and digests
+
+Agreed 2026-12-17. Nothing is built, and the commands are not designed. The graph so far has one dimension, time. This adds a second, abstraction, so that a session can read a part of the reasoning through one node instead of through all of its nodes.
+
+- **A corpus** is a named part of the reasoning that nodes belong to. A node can be in several corpora: a rough sort of this graph's 200 statements found about one in five with two homes, and with exactly one corpus those would all end up at the top. A corpus exists only because nodes name it; no list of corpora is kept.
+- **A corpus is not a label and not a branch.** A label is a free-form mark the CLI attaches no meaning to, while the tool acts on a corpus. A branch says which version of the reasoning a session is in; a corpus says which part. With a corpus as a branch, one alternative that touches three corpora would need three branches kept together, superseding could not cross corpora, and a merge would run once per corpus. As a place on one path, a branch forks every corpus at once. The cost: two agents in different corpora still commit to the same tip.
+- **A digest** is the node that stands for a corpus. It is a concept of its own: the surface through which the rest of the graph reads that corpus's reasoning, and the premise other reasoning rests on.
+- **A digest lives in another corpus, and that is the only thing that puts its own corpus under that one.** No naming scheme fixes the levels. A corpus can sit under several corpora, so the levels need not form a strict pyramid. An upper level is the whole of which the lower levels are parts.
+- **A node added to a corpus makes its digest stale, and every digest above it.** The CLI reports this at once at every level, as a lookup. A skill rewrites stale digests at the start of a session or when asked, and stops at the first level whose wording still holds.
+- **Until a stale digest is rewritten, the context shows it followed by the nodes added to its corpus since**, so a session never reads something wrong and no commit waits on a model.
+- **A node that names no corpus belongs to the top**, so a forgotten name still makes the top digest stale.
+- **A digest says two things separately:** the corpus it lives in, as any node does, and the corpus it stands for. With one way to say both, a digest of sync would count as one more node in sync and make itself stale. The digest of the top names no corpus on either side.
+- **A corpus has at most one current digest in each corpus it sits under.** A second one has to supersede the first, so "the digest of sync" in a given corpus always means one node.
+- **`gaggle context` folds a corpus only once a digest stands for it**, and shows that digest in place of the corpus's nodes. In a graph where no node names a corpus every node belongs to the top, so the output is what it is today and shrinks only as digests are written. `gaggle context --unfold sync` gives the nodes of sync in full and keeps every other corpus as its digest.
+- **A digest also goes stale when a node of its corpus is superseded**, including by a node that lives elsewhere, as when a statement is moved to another corpus.
+- **Nodes are committed naked, in no corpus, as the normal case.** Naming a corpus at commit is allowed and never asked for, so no session has to decide where a node goes while it works. A naked node belongs to the top and is shown in full, so it is never hidden and makes no digest but the top one stale.
+- **The digest is the node that places nodes in its corpus**, listing them itself. A corpus therefore begins with its first digest, written when a group at the top has grown too big, and the link from a digest to the nodes it stands for is in the node, not only in its prose. This is also how a graph whose nodes name no corpus takes corpora on: nodes are never changed, and restating every node would double the graph.
+- **Later nodes join a corpus through a new digest** that supersedes the old one and takes them in, so tidying up leaves no stale digest behind. When the top fills with digests, the same step places digests under a higher digest, and the levels grow upward.
+- **The CLI names no size at which to digest.** `status` says how many statements the context shows; the digest skill suggests digesting past about 40.
+- **`gaggle status` reports corpora on one line**, as in "Corpora: 3 digests, 1 stale (sync); 12 naked nodes".
+- **One new command, `gaggle corpus`,** lists each corpus with its digest, the number of nodes in it and what it sits under. Nothing else is added beside the options on `commit` and `context`.
+- **A bake stays as it is:** prose over whatever `gaggle context` shows, so it gets shorter as corpora are folded.
+- **A folded corpus shows as its digest's one line.** `gaggle show <digest>` gives the body and `--unfold` the nodes, so there are three depths to read at.
+- **A digest points at what it leaves out**, as in "with rules for branches that were deleted", without giving the rules. In the first trial this is what made an agent open the right corpus.
+- **A digest keeps the reason for each rejected direction**, since "why not X" otherwise needs an unfold.
+- **First trial, by hand** (2026-12-17): three corpora of this graph (storage, drift, merge; 50 of 239 statements) were digested on the gaggle branch `digest-trial`, and two fresh agents answered the same eight questions, one from the folded context and one from every statement. Both answered all eight correctly. The agent with the folded context opened all three corpora, each time because the digest said something was there without saying what ("with a few exceptions", "rules for branches that moved or were deleted"). So a digest worked as a signpost and misled nobody, but it saved nothing on questions that reach into every corpus. A digest's body was a little over half the size of the one-line statements it stood for (3,528 characters against 6,253); the saving is in the one line. One run, with digests and questions by the same author, and four of the eight questions aimed at details.
+- **Second trial** (2026-12-17): the same three corpora folded to one line each, and seven questions about bakes, which sit in none of them. Both agents answered all seven correctly, and the one with the folded context opened no corpus. It read 20,965 characters against 26,444, a fifth less, with 50 of 239 statements folded. Same limits as the first trial.
+- **A digest is one line saying what its corpus comes to, with the full account in its body**, each paragraph citing the nodes it rests on, as in a bake, so that only the paragraphs citing a changed node are rewritten.
+- A chore never makes a digest stale.
+- `commit` refuses a digest that would make a loop, such as the digest of storage placed in sync while the digest of sync lives in storage: each would make the other stale forever.
+- A merge is refused while two digests of the same corpus remain in the same place; the merger supersedes both with a new one.
+- **A digest skill** writes and rewrites digests, from the lowest stale one upward, and says when a digest is worth writing.
+- The nodes of one corpus, in path order, have no name of their own.
+
 ### Conflicts
 
 - **Merging is manual.** These are ideas, not code, so the tool never combines documents. A merge ends when the merger commits documents they wrote themselves, in a node with two parents.
@@ -242,6 +276,7 @@ Choices made while building the first version (2026-12-05), where the design abo
 ## Open
 
 - **Branches in real use:** the first week of real use ran on one path. Proposals were written onto the main line as statements, not explored on gaggle branches, so branching and merging are still untested outside the test suite (2026-12-15).
+- **Corpora and digests, not yet designed** (2026-12-17): a separate space that only borrows digests as premises without being a part of anything.
 - **A fairer test of the graph:** give a fresh agent a task with the graph and without it, instead of asking it to describe the project.
 
 ## Rejected directions

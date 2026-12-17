@@ -5,7 +5,7 @@ A personal command-line tool: a git-style graph of reasoning that keeps document
 ## Read first
 
 - `docs/design.md`: what is agreed, the command reference, and what is still open. Update it as decisions land; don't restate it elsewhere.
-- `GLOSSARY.md`: the fixed vocabulary. Use its terms and avoid the listed alternatives.
+- `GLOSSARY.md`: the fixed vocabulary. Use its terms and avoid the listed alternatives. An entry lists words to avoid only where a similar word risks confusion or drift; a rejected word that would not come up by itself is left out, since naming it keeps it in play.
 - `docs/adr/`: decision records. Ask before writing a new one.
 - `docs/spec.md`: what to build and how to test it, derived from the design. The design wins where they disagree.
 

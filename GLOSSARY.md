@@ -46,7 +46,21 @@ _Avoid_: Doc, note, attachment
 
 **Bake**:
 A prose summary of the context, kept as a working document and written by an agent through the bake skill. Each paragraph cites the nodes it rests on.
-_Avoid_: Digest, snapshot, cache
+_Avoid_: Snapshot, cache
+
+**Corpus**:
+A named part of the reasoning that nodes belong to. A node can be in several corpora, and a corpus exists only because nodes name it. The plural is corpora.
+
+**Naked**:
+A node that is in no corpus. It belongs to the top and is shown in full.
+
+**Digest**:
+The node that stands for a corpus: a statement of what the corpus's reasoning comes to, written so that other reasoning can rest on it without reading the corpus. A digest lives in another corpus, which puts its own corpus under that one. Say a corpus is summarised in its digest, as in "sync is summarised in the digest node a1b2".
+_Avoid_: Summary (as a name for the node)
+
+**Stale**:
+The state of a digest or a bake that no longer covers what it stands for, because the nodes under it have changed since it was written.
+_Avoid_: Drifted (for a digest or a bake)
 
 **Drift**:
 The state of a reference whose target has changed since the node was made.
