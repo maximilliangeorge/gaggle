@@ -1,0 +1,16 @@
+parent ae6efb99dfccef979c1035df791df9d0ef8c3abefb8593ce7b1bfab5bd85b845
+documents bffdf22315a88d9349e282234c1d7431ac7c6b387aba9c9f2ef247f7ae1f2b8e
+code main 6bfaa93a8230cdc594e857ef21c912d44ab75c41
+ref https://github.com/pgasawa/continual-learning-bench
+author claude with Maximillian
+date 2026-12-17T15:10:48Z
+
+CL-Bench can take gaggle as a subclass of its Claude Code system, about 100 to 150 lines, with nothing else changed.
+
+Read 2026-12-17 from a shallow clone of github.com/pgasawa/continual-learning-bench (code read, nothing run). A system is a package under src/systems/ implementing respond/reset/name (src/interface.py); the Claude Code system (src/systems/claude/system.py) runs claude -p in a node:22-slim container with /workspace persisting through a rollout. The gaggle arm would install git and gaggle in the container, place the plugin, and add a plugin flag. Open points: Claude Code is pinned at 2.1.119 and plugin loading in that version is unchecked; the system needs ANTHROPIC_API_KEY, a subscription is not supported; the default prompt points the agent at Claude Code's own memory file, which competes with gaggle; the agent's own tools run in a container apart from the task's, and one published rollout scored 0 by working in the wrong one.
+
+By default the Claude Code arm keeps ONE conversation for the whole task sequence (claude -p --resume), so a memory tool has little to add; --system.single-conversation false gives a fresh session per instance with only files persisting, which is the setting gaggle is for. Old transcripts stay on disk in that mode and would need deleting to keep it clean.
+
+Published per-rollout cost for Claude Code on Sonnet 4.6: 2 to 10 dollars, 9 to 36 minutes. database_exploration (40 questions, silent schema change at question 20, 3.34 dollars a rollout, score 0.551 against 0.205 stateless) is the cheapest task with a designed stale-knowledge point. Rollout spread about 0.07, so 5 rollouts per arm for a result.
+
+The 'full context beats memory systems' finding is an aggregate: Mem0 and ACE were run only on GPT-5.4 and beat full context on the software task (0.584 and 0.609 against 0.534); Claude Code beat full context on database exploration.

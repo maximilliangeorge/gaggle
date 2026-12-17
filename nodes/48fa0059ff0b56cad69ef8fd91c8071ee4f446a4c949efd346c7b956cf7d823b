@@ -1,0 +1,11 @@
+parent 7c5a45e6cc1724b27c17041898feceb2c7b830dceedbdd1d55e03d074b30ec8f
+documents 6524bae0b745a5b8182d4ea174b22632c4d36d0db2fe1690ddee2dd33c065159
+code main 6bfaa93a8230cdc594e857ef21c912d44ab75c41
+ref skills/gaggle/SKILL.md 6bfaa93a8230cdc594e857ef21c912d44ab75c41 dirty
+content 7eebd44ac2390cfe97f483fb4451a94b1b75230f882539cbaebf863adda2e81b skills/gaggle/SKILL.md
+author claude with Max
+date 2026-12-17T16:17:46Z
+
+A node does not reference a generated file, such as a readable copy in `docs/`; its body names the working document it rests on.
+
+Found 2026-12-17: the chore be64 referenced docs/design.md, and regenerating docs/ made it drift with nothing decided. Holds until a node can reference a working document itself (59e3).

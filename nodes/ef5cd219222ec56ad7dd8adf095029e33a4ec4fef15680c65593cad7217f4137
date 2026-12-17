@@ -1,0 +1,12 @@
+parent 7e3bfa79c74ac5652f0597902bc91fd13a52282e0050ac27b8fd63d607267d9d
+supersedes 7e3bfa79c74ac5652f0597902bc91fd13a52282e0050ac27b8fd63d607267d9d
+documents bffdf22315a88d9349e282234c1d7431ac7c6b387aba9c9f2ef247f7ae1f2b8e
+code main 6bfaa93a8230cdc594e857ef21c912d44ab75c41
+ref https://github.com/GiulioDER/agent-memory-bench
+ref https://arxiv.org/abs/2602.16313
+author claude with Maximillian
+date 2026-12-17T14:46:56Z
+
+gaggle's claims are tested on public benchmarks, and no suite of its own is built.
+
+The person said on 2026-12-17: 'I only want outside checks right now.' This replaces the recommendation in 7e3b of a scripted suite of our own as the main evidence; the survey of benchmarks in 7e3b's body still holds. Consequence stated to the person: no public benchmark found tests keeping lines of work apart on gaggle branches, so that claim stays untested. Which public benchmarks, and in what order, is not settled.

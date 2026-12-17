@@ -1,0 +1,11 @@
+parent 905b022a5ed31252b226eafece156c1d52a0d66f25241622ff43a4facb991b0b
+documents bffdf22315a88d9349e282234c1d7431ac7c6b387aba9c9f2ef247f7ae1f2b8e
+code main 6bfaa93a8230cdc594e857ef21c912d44ab75c41
+ref https://support.claude.com/en/articles/15036540-use-the-claude-agent-sdk-with-your-plan
+ref https://www.anthropic.com/legal/consumer-terms
+author claude with Maximillian
+date 2026-12-17T15:44:24Z
+
+The CL-Bench runs are planned for a quiet period around Christmas 2026, on the person's Claude subscription if the terms allow it and on an API key otherwise.
+
+Said by the person 2026-12-17: they are on a Claude subscription and can schedule the runs for a day or week with little work, such as Christmas. Checked the same day in Anthropic's docs: headless claude -p can sign in with a token from 'claude setup-token' passed as CLAUDE_CODE_OAUTH_TOKEN, with ANTHROPIC_API_KEY unset; such use draws on the plan's 5-hour and weekly limits, shared with interactive use (support article dated 2026-10-30); total_cost_usd is an estimate at API prices, not a charge. Not settled: the Consumer Terms bar automated access except by API key or where Anthropic permits it, while the docs present setup-token as meant for scripts and CI. CL-Bench's Claude system refuses to start without ANTHROPIC_API_KEY, so subscription use needs a small change there. The dollar figures in c19d therefore say how much usage a run takes, not what it costs on a plan. No headless command was found that shows remaining plan usage.

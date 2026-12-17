@@ -1,0 +1,10 @@
+parent c19dbacf943fc2b006f3928f50e7a6c65b360350bad129f39793be35d8e13772
+documents bffdf22315a88d9349e282234c1d7431ac7c6b387aba9c9f2ef247f7ae1f2b8e
+code main 6bfaa93a8230cdc594e857ef21c912d44ab75c41
+ref https://github.com/iroiro147/dreambench-swe
+author claude with Maximillian
+date 2026-12-17T15:10:48Z
+
+DreamBench-SWE cannot be graded from its public release: the tests that score each session are withheld and there is no way to request them.
+
+Read 2026-12-17 from a shallow clone of github.com/iroiro147/dreambench-swe (tag v2.1.0). README: 'Hidden oracle answers and reference solutions are not included in the public package.' Without them the harness raises on every session and the repository state never advances to the next session. What is public: the 60 three-session traps, a generator for the fixture repositories, and diff-pattern checks for 30 of the traps. Also: Codex is hard-wired as the agent; reviewer feedback is handed to the memory system and never to the agent, so an agent-kept memory would need a new debrief step and a matching control. License Apache-2.0, one author (Sarthak Singh). The route left is asking the author for the reviewer package.

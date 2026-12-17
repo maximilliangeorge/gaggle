@@ -1,0 +1,26 @@
+parent ef5cd219222ec56ad7dd8adf095029e33a4ec4fef15680c65593cad7217f4137
+documents bffdf22315a88d9349e282234c1d7431ac7c6b387aba9c9f2ef247f7ae1f2b8e
+code main 6bfaa93a8230cdc594e857ef21c912d44ab75c41
+ref https://github.com/pgasawa/continual-learning-bench
+ref https://arxiv.org/abs/2610.27524
+ref https://arxiv.org/abs/2608.20664
+ref https://arxiv.org/abs/2610.30571
+ref https://github.com/hindsightai/agent-memory-benchmark
+author claude with Maximillian
+date 2026-12-17T14:56:40Z
+
+Five public benchmarks take a coding agent with a plugin as the memory system, with no ingest-and-retrieve adapter: agent-memory-bench, MemDev-Bench, CL-Bench, DreamBench-SWE and the stale-instruction-file study.
+
+Survey of 2026-12-17, from paper abstracts, partial HTML and repo landing pages read by a fetch agent; no harness code was read, so each 'fits' is unverified.
+
+Fit by shape (agent writes its own memory while working, Claude Code or a headless CLI as harness):
+- GiulioDER/agent-memory-bench: Claude Code, plugin arms, superseded/contradictory/adjacent conditions, executable checkers, Apache-2.0. Main run bulk-ingests a corpus; 3 cross-session tasks. One seed, one star, built by authors of the 'recall' arm.
+- CL-Bench (Berkeley, arXiv 2606.05661, github.com/pgasawa/continual-learning-bench, Apache-2.0, NeurIPS 2026): online memory, Claude Code and Codex run headless, custom systems in src/systems/, one task has a mid-sequence change that makes earlier knowledge stale. One of six tasks is software. Finding: plain full context beats dedicated memory systems. Rollouts cost roughly 8 to 63 dollars each.
+- MemDev-Bench (arXiv 2610.27524): Claude Code with memory as plugin/MCP, memory built from earlier tasks in the same repository then frozen, executable tests, 344 tasks. Release of code not confirmed.
+- DreamBench-SWE (arXiv 2608.20664, github.com/iroiro147/dreambench-swe): three sessions, the third needs what the first two established, stale and contradiction strata, StaleUseRate metric. Codex harness; hidden oracles are not in the release, so the final session cannot be graded from it; no license.
+- Stale instruction files (arXiv 2610.30571, github.com/WenJing95/stale-docs-data): 40 projects where CLAUDE.md contradicts the code; Claude Code followed the stale file in about 90% of choices. Not a memory benchmark; released; no license stated.
+
+Need an ingest/retrieve adapter, so score gaggle as a search index: MemEval (LoCoMo, LongMemEval), Hindsight's AMB (hindsightai/agent-memory-benchmark, MemoryProvider.ingest/retrieve; it does carry CL-Bench and a claude_memory provider, unread), VibeMemBench (add/search around mini-swe-agent), LongMemEval-V2 (Insert/Query), MemoryArena (retrieve/update functions).
+Not memory benchmarks or no plug-in point: SWE-Bench-CL, No Reset, SWE-EVO, RoadmapBench. CompactionBench (Microsoft) could not be read. DejaVuBench code not released.
+
+None tests keeping alternative lines of work apart; SWE-Bench-CL names branching as out of scope.

@@ -1,0 +1,9 @@
+parent d7777df66d0ea6d9238acaf31bf2027b21ed66bc15031dac6a4349c8a8470d69
+documents bffdf22315a88d9349e282234c1d7431ac7c6b387aba9c9f2ef247f7ae1f2b8e
+code main 6bfaa93a8230cdc594e857ef21c912d44ab75c41
+author claude with Maximillian
+date 2026-12-17T15:03:54Z
+
+The public benchmarks to run gaggle on are CL-Bench, DreamBench-SWE and the stale-instruction-file study.
+
+Chosen by the person on 2026-12-17 from the survey in d777. CL-Bench because its own finding is that plain full context beats dedicated memory systems, so it is the hard test. Order and size of runs are not settled; whether each harness can take gaggle is not yet checked in code.

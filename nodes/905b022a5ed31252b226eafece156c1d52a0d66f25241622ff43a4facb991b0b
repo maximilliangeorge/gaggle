@@ -1,0 +1,10 @@
+parent 9dd913eda84c7afe4c70b75eeaa395ddc3c8f238350a05f645db316214206fd9
+documents bffdf22315a88d9349e282234c1d7431ac7c6b387aba9c9f2ef247f7ae1f2b8e
+code main 6bfaa93a8230cdc594e857ef21c912d44ab75c41
+ref https://github.com/WenJing95/stale-docs-data
+author claude with Maximillian
+date 2026-12-17T15:10:49Z
+
+The stale-instruction-file study's release has no runner and its projects have no git history, so a gaggle condition would mean writing the runner and inventing the history.
+
+Read 2026-12-17 from a clone of github.com/WenJing95/stale-docs-data. Present: 40 tasks, the two condition files, the regex choice judge, the test scorer, analysis scripts, 320 stored runs. Missing: the script that launches the agent, the LLM conflict judge, any licence. Staleness is a hand-written contradiction between CLAUDE.md and the code, not a file that changed after a note was made, so gaggle's drift check has nothing to detect unless a 'before' version of each project is built by us. That is rolling our own in all but name. Also a ceiling: one sentence in the user-level file already takes stale-following from 86.4% to 1.4% for Claude Code.
