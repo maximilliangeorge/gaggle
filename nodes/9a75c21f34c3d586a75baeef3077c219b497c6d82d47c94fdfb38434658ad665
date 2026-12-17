@@ -1,0 +1,9 @@
+parent c9939644ad4de8e878d607214fda06c59326b7e1d9ab9a7040a98f02c62cc0f3
+code main 15c4482af9677e25848c46aeb6c7d33b53028e09
+ref GLOSSARY.md 15c4482af9677e25848c46aeb6c7d33b53028e09 dirty
+author claude with Max
+date 2026-12-17T10:44:17Z
+
+Call a digest or a bake that no longer covers what it stands for stale, not out of date or drifted.
+
+Decided by Max on 2026-12-17. Nodes eebe, d749 and 2073 say out of date and summary and are not yet restated.

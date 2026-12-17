@@ -1,0 +1,9 @@
+parent f7f09af2170dc7b186ca136c8c5941604a83f9d29358cdc57fb615e5c77e04bd
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:00:59Z
+
+Superseding is set when the node is made, with `--supersedes`; the tool never infers it from wording, and the superseded node drops out of the context.
+
+From docs/design.md, Nodes.

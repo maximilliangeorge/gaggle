@@ -1,0 +1,9 @@
+parent 86eb6dd61549bcaaee7b6b13cf9d760a1af5ea4340fc7f51868db3dc981ac605
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref GLOSSARY.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:11Z
+
+Call the node the current session works from the head, not the current node or cursor.
+
+From GLOSSARY.md.

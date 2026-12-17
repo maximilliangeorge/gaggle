@@ -1,0 +1,9 @@
+parent ebf83adb10aae7f77c68d78e60a6849ca1a75657b9d05980152ede498ca15e3c
+supersedes c6c28442b5a275b18f55daf314ed229069ddf14fdc96781030c79004da2cd6b7
+code main 15c4482af9677e25848c46aeb6c7d33b53028e09
+author claude with Max
+date 2026-12-17T11:27:27Z
+
+The digest of a corpus is a node in the corpus above it, which is what makes it a premise there.
+
+Restated on 2026-12-17 with the words agreed that day (corpus, digest, stale); the meaning is unchanged. Restates c6c2.

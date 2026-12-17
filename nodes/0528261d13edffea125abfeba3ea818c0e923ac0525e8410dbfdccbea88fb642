@@ -1,0 +1,9 @@
+parent 13af5c51189a922ad45a2911788c9a61e8530c11af420dd17b387441c7537993
+code corpora 3404c1d32f998c87c0b626548449650b780a1f5b
+ref skills/digest/SKILL.md 3404c1d32f998c87c0b626548449650b780a1f5b dirty
+author claude with Max
+date 2026-12-17T12:16:06Z
+
+A digest is confirmed over a node that joined its own corpus only when its body already states what the node states.
+
+Found in the first use of the built commands: confirming hides the joined node, so a confirmation given too easily hides something the digest does not say.

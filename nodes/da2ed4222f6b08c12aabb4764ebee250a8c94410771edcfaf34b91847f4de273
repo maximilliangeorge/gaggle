@@ -1,0 +1,9 @@
+parent 0b3754f143902f23e94567249ed88aff87c730d9a593eb146a6e0be6f0726e88
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:00:57Z
+
+The graph of reasoning is modelled on git: each node builds on its parent and a branch names one line of thinking.
+
+From docs/design.md, Problem and Idea.

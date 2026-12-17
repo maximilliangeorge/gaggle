@@ -1,0 +1,13 @@
+parent 0f9cba96f2d45683a34bb542e6dce4264c3a2d7c887e66bea9e2c9e43582bcdc
+supersedes 6a6ad93c698900ac8b7ea723e0f56b74d6255d1cb24b3b24c23d27008544fd3c
+code main 2c0c6ac4572073782f390912871a462c55de403a
+ref src/commands.ts 2c0c6ac4572073782f390912871a462c55de403a dirty
+ref test/cli/commit.test.ts 2c0c6ac4572073782f390912871a462c55de403a dirty
+content 60da8ae918d820615145c883249f4255eb26967bbc9895b57ecc3ba277f08f19 src/commands.ts
+content a0a21764964c75ca8ebf49a591a3ec77e427b0ad10201e713bd08adf79fd7105 test/cli/commit.test.ts
+author claude with Maximillian
+date 2026-12-15T18:46:26Z
+
+After a commit with references, `gaggle commit` lists the statements in the context that reference the same files, and infers nothing.
+
+Up to five statements per file are listed; past that only their number is given, with gaggle refs. Listing the newest five of 119 for docs/design.md was noise when this was tried on this graph. Nodes cannot be changed, so the fix after the fact is a chore that supersedes the old node; commit prints that line. A chore lists nothing.

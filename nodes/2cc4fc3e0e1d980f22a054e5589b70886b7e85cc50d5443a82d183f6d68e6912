@@ -1,0 +1,9 @@
+parent fe7c09060361ba1789987fa0a34ac46cfdf745722c9087ac893a207ca637898f
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:02Z
+
+No list of bakes is kept; a bake is found by its first line.
+
+From docs/design.md, Baked summaries.

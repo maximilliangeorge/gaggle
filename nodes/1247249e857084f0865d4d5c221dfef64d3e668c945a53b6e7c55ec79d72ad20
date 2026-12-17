@@ -1,0 +1,10 @@
+parent 677d9660cd8fed51de8e6a56fa8825b5650b94d856ec3c030f6688c32f68a27f
+code main 2c0c6ac4572073782f390912871a462c55de403a
+ref src/app.ts 2c0c6ac4572073782f390912871a462c55de403a dirty
+content 97f7335fd2dca063b95cee58a7009f150b4d0a73ce99bbf0413190c20e287192 src/app.ts
+author claude with Maximillian
+date 2026-12-15T18:44:38Z
+
+A dirty reference prints a warning only when no copy can be kept: for a folder, or a file over 1 MB.
+
+The 1 MB limit is my choice, to keep large files off the gaggle git branch. Such a reference drifts the old way, compared from the pinned commit.

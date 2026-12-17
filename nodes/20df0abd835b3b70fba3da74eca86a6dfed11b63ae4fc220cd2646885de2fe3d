@@ -1,0 +1,9 @@
+parent 2cc4fc3e0e1d980f22a054e5589b70886b7e85cc50d5443a82d183f6d68e6912
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:02Z
+
+Each paragraph of a bake ends with the nodes it rests on, and a rebake rewrites only paragraphs citing a changed node.
+
+From docs/design.md, Baked summaries.

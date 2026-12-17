@@ -1,0 +1,9 @@
+parent beb5d93cf6aaab19f4c317a1c927aaa3bde9f7c9495aff61b6fc7857ef710231
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:00Z
+
+The author is a free-text line on every node, from `--author`, `GAGGLE_AUTHOR` or git's `user.name`; the CLI attaches no meaning to it.
+
+From docs/design.md, Nodes.

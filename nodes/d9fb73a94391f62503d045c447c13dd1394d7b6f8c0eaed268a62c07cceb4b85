@@ -1,0 +1,9 @@
+parent 9ef92aa01bcf3bd6c3398b814c4c267e71c7678d641796a94e775030b0047a9a
+supersedes d44cc0ffe0bec50368d38e8d62a16229c62cd51789cfcf470a06cf2f7fb6c113
+code main 15c4482af9677e25848c46aeb6c7d33b53028e09
+author claude with Max
+date 2026-12-17T11:27:27Z
+
+A digest is a concept of its own: it is the surface through which the rest of the gaggle graph reads its corpus's reasoning.
+
+Restated on 2026-12-17 with the words agreed that day (corpus, digest, stale); the meaning is unchanged. Restates d44c. Max: these are important nodes, the interface of a whole chain of reasoning.

@@ -1,0 +1,9 @@
+parent b849a45b975cdc88b9f4e5711a3a30886006d0f3bb4e70ed16b3733f47a02f54
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:07Z
+
+A retrofit edits no project file and makes no git commit.
+
+From docs/design.md, Retrofit.

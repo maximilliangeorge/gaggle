@@ -1,0 +1,9 @@
+parent fd08d64e268dc8e2a41f2924b42f1e65212f0d7042d4adff9818ecb0101c70b7
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:09Z
+
+A merge node on one side that already took in part of the other side is that side's new shared point; `diff` does not apply this rule.
+
+From docs/design.md, Implementation choices.

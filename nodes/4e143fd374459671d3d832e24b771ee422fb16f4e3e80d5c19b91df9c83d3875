@@ -1,0 +1,9 @@
+parent 9603f07d2f6bb465719d30365f6037e05450e75c551cbcdc95ed3fb963069835
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:09Z
+
+The branch a worktree is on is kept in `.gaggle/BRANCH` beside `HEAD`, and `checkout <node>` detaches.
+
+From docs/design.md, Implementation choices.

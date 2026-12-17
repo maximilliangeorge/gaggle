@@ -1,0 +1,9 @@
+parent 74118c9cbdf79e8b0ab71eb08506cb930318d9bf9fe47efd896274becb1c0d90
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref GLOSSARY.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:12Z
+
+Say supersede for marking an earlier node as replaced, not override, retract or delete.
+
+From GLOSSARY.md.

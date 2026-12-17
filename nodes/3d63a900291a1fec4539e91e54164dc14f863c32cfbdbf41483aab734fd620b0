@@ -1,0 +1,9 @@
+parent 0f8ab7d4e4345a3db7ebd0e76371f8c548276066517fa04d36dd6698f1697341
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:08Z
+
+In a clone whose remote has a `gaggle` branch, `init` pulls it; it asks first at a terminal, and `--empty` starts fresh.
+
+From docs/design.md, Command reference.

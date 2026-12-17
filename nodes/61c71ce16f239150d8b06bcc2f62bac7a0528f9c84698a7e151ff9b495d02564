@@ -1,0 +1,8 @@
+parent 981ce5d5fce45428ba2ca8f6577747d5cf4a7fa4cd8c8b76805182a2e2a9eab4
+code main 15c4482af9677e25848c46aeb6c7d33b53028e09
+author claude with Max
+date 2026-12-17T10:57:55Z
+
+Digests are tried by hand on three corpora of this gaggle graph, with a fresh agent working from the digests alone, once the design is done and before anything is built.
+
+Agreed by Max on 2026-12-17.

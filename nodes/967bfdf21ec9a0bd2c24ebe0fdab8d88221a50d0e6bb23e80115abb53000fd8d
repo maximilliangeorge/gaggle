@@ -1,0 +1,9 @@
+parent 4c685f3e92503eac440643b36fe2c0cfbb89ac8d719bb621a3f5f64b66e10dcf
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:00:59Z
+
+The statement is a required one-line text, and a node can be a statement alone with no document changed.
+
+From docs/design.md, Nodes.

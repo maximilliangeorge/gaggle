@@ -1,0 +1,9 @@
+parent 5bde8f8505d5944b398889044f016593a8f955e88be10616bb491ef83e8833ce
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/spec.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:13Z
+
+The CLI is split into five modules: command layer, graph, store, worktree and project kind.
+
+From docs/spec.md.

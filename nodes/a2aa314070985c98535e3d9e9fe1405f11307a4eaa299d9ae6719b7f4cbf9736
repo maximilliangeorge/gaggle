@@ -1,0 +1,8 @@
+parent e25c0d7b3f69015f8fe8aadf4a87b791438c3a67088219ad48242c206448b0a0
+code main 15c4482af9677e25848c46aeb6c7d33b53028e09
+author claude with Max
+date 2026-12-17T11:02:54Z
+
+A corpus has at most one current digest in each corpus it sits under; a second one has to supersede the first.
+
+Agreed by Max on 2026-12-17. So the digest of a corpus, in a given corpus, always means one node.

@@ -1,0 +1,9 @@
+parent 6846c3a51c61a68a98135020d6b36f66fef2496995627aced826f36365f3be9b
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:04Z
+
+Everything that differs between a git project and a plain folder sits behind one interface; the rest of gaggle never asks which kind of project it is in.
+
+From docs/design.md, Storage.

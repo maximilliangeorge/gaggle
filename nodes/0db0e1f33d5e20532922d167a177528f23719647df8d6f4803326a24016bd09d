@@ -1,0 +1,9 @@
+parent 21cb46fe39bb4ca1866d26e868e763caf7c54e2d9c14a87bc5d04217c9750ae0
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:06Z
+
+Setup runs only when a person asks; the gaggle skill suggests it when a command finds no graph.
+
+From docs/design.md, Setup.

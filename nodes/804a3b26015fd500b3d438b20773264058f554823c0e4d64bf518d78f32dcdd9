@@ -1,0 +1,9 @@
+parent 9cb8ca7ec9353f0f87016b0ee875e6896898252f6bee5523f0839ad48254d07d
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/adr/0002-store-on-a-dedicated-git-branch.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:00:57Z
+
+Nodes never appear in code pull requests; a node links to code by recording the project's commit hash and branch.
+
+From docs/adr/0002-store-on-a-dedicated-git-branch.md.

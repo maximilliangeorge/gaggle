@@ -1,0 +1,9 @@
+parent ca3f3b7613b7244ea52cefbe2f75019ed6ba8e96b4b6fc1120e98ddebc3c6330
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:10Z
+
+Not committing the graph on the code branches, nor checking the `gaggle` branch out at `.gaggle/`.
+
+From docs/design.md, Rejected directions.

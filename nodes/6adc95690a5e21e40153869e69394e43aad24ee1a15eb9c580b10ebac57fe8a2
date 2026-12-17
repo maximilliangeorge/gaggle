@@ -1,0 +1,9 @@
+parent 03c0b391d790b11738e6c294fc27f1a5672d3493dc5db39748dc797cdd56c1be
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:04Z
+
+When two agents commit on one branch, the second agent's node is kept, the branch stays with the first agent's node, and the second is told its node sits off the branch.
+
+From docs/design.md, Conflicts.

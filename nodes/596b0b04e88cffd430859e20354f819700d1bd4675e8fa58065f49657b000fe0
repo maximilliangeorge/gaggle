@@ -1,0 +1,7 @@
+parent d160be674c9f7e10dcbea274385dbafad30e43bead4742e3a47c8c3f4dc2bdf7
+code corpora 3404c1d32f998c87c0b626548449650b780a1f5b
+corpus drift
+author claude (digest)
+date 2026-12-17T12:15:32Z
+
+A drifted reference in a folded corpus is still listed by `gaggle drift`.

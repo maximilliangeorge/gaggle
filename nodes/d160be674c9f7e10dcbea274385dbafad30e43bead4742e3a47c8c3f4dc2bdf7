@@ -1,0 +1,26 @@
+parent 54b3a041750562e2a09e4ea8f8483ad93377a1aa46ba40b917cd80f4e18fb42f
+code corpora 3404c1d32f998c87c0b626548449650b780a1f5b
+digest merge
+takes 5f770200e51e24d3a025d53765a30c8a6bd483008ec1821c306d03f52ef0d593
+takes dab0850a7ac3a9c3264596f90669dc9e631cf503d660012526d0337c477bf363
+takes c8134df013e8d6b08bbafd2d76d4a11b25362fed416da572dd269a84a052c8fb
+takes 7f8ee2ee85b1c09d51842b56824dc8141695de5ff28b9aa0a079010ee390f2dd
+takes 2f07a6ef719dec6ce62844d12b1db8e214475c01a8f6c1651cde4f99f5d82603
+takes 4b77b8ee126f4a3c1637899a04e242ee5928dfcf96faa1a5ed2f39a7ad35a81c
+takes 9a891fed02f789ef93c1442fafe5071bc8e15bdecd7391e68e1c399a54f51692
+takes 03c0b391d790b11738e6c294fc27f1a5672d3493dc5db39748dc797cdd56c1be
+takes 6adc95690a5e21e40153869e69394e43aad24ee1a15eb9c580b10ebac57fe8a2
+takes 08887b6443455d78f0ee214b2a9982752d8f2ce653c1bac406be45a51d289158
+takes 1086a4541721c42f33cb8b14bc097de3c91d20ba1cdc6776a6b19f051e9e8125
+takes ab7684679c911dd7aa52482a6a1b9f5ce795d4577eb87b4811fd568d67986a9c
+takes fd08d64e268dc8e2a41f2924b42f1e65212f0d7042d4adff9818ecb0101c70b7
+author claude (digest)
+date 2026-12-17T12:15:14Z
+
+A merge is done by hand: the merger writes the documents and settles every statement from both sides in a two-parent node.
+
+The tool never combines documents. A merge leaves the working documents at the current branch's versions and puts the other side's versions, and those from before the split, beside them to read; it ends with a two-parent node holding documents the merger wrote. It will not start over unsaved documents and can be aborted. [5f77 dab0 c813 03c0]
+
+A merge lists the statements each side added since the last shared node, and the merge commit is refused until every one is kept or superseded. The tool cannot see contradictions: it shows both sides, the merger supersedes the losers, and the agent asks the person where the judgement is theirs. Afterwards the merge node is the new shared point, so settled statements do not return. [7f8e 4b77 9a89 ab76 2f07 1086]
+
+When two agents commit on one branch, the second node is always saved but left off the branch, and that agent is told so. `cherry-pick` copies a node across branches without its document edits. [fd08 6adc 0888]

@@ -1,0 +1,39 @@
+parent 6494356f1dc886658e54cab3d4b64741aaade269ec9ed30fe3919aa7943fedce
+code corpora 3404c1d32f998c87c0b626548449650b780a1f5b
+digest storage
+takes 8d88cd58d52c4fec350c939e6b3fc9f62a88b9590609a419241626fd1c38e278
+takes 774b619a1e60deb69132d5c58e6ed3aa07e9e35f61cf5edb26795e52de76b1e1
+takes da9e4da3bbba97d261853c5b84e1d4e68460dfde624da305d05b1efc40488f58
+takes e06184e3ccbf32fb385e861287f59d76487559c99c06df08c9bc92d77364deaf
+takes 9cb8ca7ec9353f0f87016b0ee875e6896898252f6bee5523f0839ad48254d07d
+takes 804a3b26015fd500b3d438b20773264058f554823c0e4d64bf518d78f32dcdd9
+takes 97a2861cef7baa31e6d9029b8647a2d69d8fd76d881f7e624282b2ca1031cab1
+takes 29ce2decb5947b0bb4379ae49617e39fb56aed9b08d22c4b72f76e0fa1274519
+takes 2dca9bdc1c99fc2e777fe0d69366747e6240810fd8f1b7ac703cc6bdedd67341
+takes b9cbce9d26ff5e64f87a3816f230a7147e6a3deb90fd331f502162e1a0c34f99
+takes c717f52786e63cb077ba5670d4006dca06f3408e2b364e032cdefb841f7004ec
+takes f4482fade627d0e8f26db41cbfe424844e0d23e785d537ccf0f0869114dea2e1
+takes 6846c3a51c61a68a98135020d6b36f66fef2496995627aced826f36365f3be9b
+takes b46b05cca0b405e1b97c9de21af639ac42f42013c2c98e9d0d96b71647d3eb11
+takes 04b064f98e1e0771e7d81ae12963c6016a20c96959205f02479fbd3139802764
+takes ce062d98fe7cf2a473e59437bfb1d73fbd07078d778bc9e8ef540d88cf2cd82e
+takes 7b13dff3c86c94fb989b101ca3650efbeafa0530de171eaf6381c7cf414ff222
+takes feccde66f623a669935f82a946852f787fab749c6abeb54975384047f79edbd2
+takes 139354d18dbc9d7db16e17efdb19eadf9df9774eeee6339918800f0e2cbe51d9
+takes e443f901f1982ff9fc69bc3536b123a2a552c8e34c6d369a59ed56896346aefd
+takes 9ed396504a6dc695f0f88043c9161846d2ff2bcc866a0c09d5002ff36000f766
+takes e729e719db90101b8831cd437bff7f81602c513c6b425a6134fca2ac53929205
+author claude (digest)
+date 2026-12-17T12:15:14Z
+
+The gaggle graph is a store of plain, add-only files kept in the shared git folder, and it travels on a git branch of its own.
+
+The store is plain files in git's style: every node and every saved document version is a file named by the hash of its content, and files are only ever added. A node file reads like a git commit, its ID is the hash of the file, and branch pointers and the head are one-line files. [8d88 04b0 ce06 7b13]
+
+The store never depends on git; git is used around it, to share it, to pin references and to hide `.gaggle/`. Making the store a nested git repository, or making nodes commits in the project's own history, were both rejected. [e061 774b da9e]
+
+In a git project the graph sits in `.git/gaggle/`, shared by every worktree; each worktree keeps only its own head and working documents in a hidden `.gaggle/`. [29ce e729 2dca b9cb]
+
+The graph travels on a git branch of its own that shares no history with the code, so switching the code branch never changes it and nodes never show up in code pull requests. `gaggle push` and `gaggle pull` move it, with rules for a remote that is ahead and for branches that moved or were deleted; there is no other local save. Keeping the graph on the code branches was rejected. [9cb8 804a c717 1393 e443 9ed3 f448 fecc]
+
+Git projects come first and plain folders later; whatever differs between the two sits behind one interface. A store kept fully apart from the repository is an opt-out, not the default. [6846 b46b 97a2]

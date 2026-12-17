@@ -1,0 +1,12 @@
+parent 10e495a3197018da667d71efbb5858dbb4bd5440343b4f4f24a5abf35bb07437
+code main 2c0c6ac4572073782f390912871a462c55de403a
+ref src/render.ts 2c0c6ac4572073782f390912871a462c55de403a dirty
+ref docs/design.md 2c0c6ac4572073782f390912871a462c55de403a dirty
+content a186f8afd454149b685063fafd0b8590c48997075f77e8e17f1d792b3f097284 src/render.ts
+content 5222340497b4912e91f35d4e9e40e77cb22379a97ce0a52b123921bb100b8f09 docs/design.md
+author claude with Maximillian
+date 2026-12-15T18:44:39Z
+
+`gaggle drift` lists drifted references by file: the nodes resting on each file, then the command that shows the change.
+
+Was one line per reference, so a file referenced by ten nodes took ten lines. The JSON keeps the flat list and adds a count of files. 4bfd still holds: it only says that drift lists them.

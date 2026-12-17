@@ -1,0 +1,10 @@
+parent 9e9c03734fe81a01357611fe8cc7b6736cb03dae204544157ecbc0602f7a303e
+code main 2c0c6ac4572073782f390912871a462c55de403a
+ref src/commands.ts 2c0c6ac4572073782f390912871a462c55de403a dirty
+content f2b3f5968acc3ce48e43c23f70480b0827da53e6694bb7036d6012029ded2c08 src/commands.ts
+author claude with Maximillian
+date 2026-12-15T18:44:39Z
+
+`gaggle status` says how many code commits were made since the head node, with the git log range.
+
+This is how a session that recorded nothing is noticed (gap 4). A node made just before its own code is committed leaves a count of 1, so the skill tells the agent to read the range, not to backfill blindly.

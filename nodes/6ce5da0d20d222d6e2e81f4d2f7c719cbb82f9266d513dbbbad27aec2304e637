@@ -1,0 +1,10 @@
+parent 262a6369aa6653f5291cbe0f4975ed49dda59e567b208a9337268c3db212166d
+code main 15c4482af9677e25848c46aeb6c7d33b53028e09
+ref GLOSSARY.md 15c4482af9677e25848c46aeb6c7d33b53028e09 dirty
+ref CLAUDE.md 15c4482af9677e25848c46aeb6c7d33b53028e09 dirty
+author claude with Max
+date 2026-12-17T10:48:53Z
+
+The glossary, and a statement that names a term, give the term alone and list no words to avoid.
+
+Decided by Max on 2026-12-17: a rejected word will not come up in a new context unless something names it. Every Avoid line was taken out of GLOSSARY.md, and CLAUDE.md says so. The 17 older statements of the form 'Call X a Y, not Z' are not restated yet.

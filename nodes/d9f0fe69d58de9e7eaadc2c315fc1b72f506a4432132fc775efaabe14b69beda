@@ -1,0 +1,9 @@
+parent dd7959a3994fdfeb51c42829b473dedfb73fc649d2cde969feb3284dcf09425c
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:06Z
+
+`gaggle update` fast-forwards the source clone and reruns `install.sh`; with no clone or local changes it refuses, and never resets or stashes.
+
+From docs/design.md, Installation and updates.

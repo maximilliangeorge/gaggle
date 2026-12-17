@@ -1,0 +1,9 @@
+parent 28e257ad1b706a2093d59ce6f5e11d92ef28c548f22f5f4f08ff10792773fbd4
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:00Z
+
+Working documents live in the worktree's `.gaggle/files/`, are edited in place and have their own content on each branch.
+
+From docs/design.md, Working documents.

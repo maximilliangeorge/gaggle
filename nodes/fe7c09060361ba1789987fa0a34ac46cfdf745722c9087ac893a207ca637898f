@@ -1,0 +1,9 @@
+parent 42f7379b272c4e255ce1b2832f6001488ed0d75d1a10087215eff4435d9faa75
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:02Z
+
+A bake is a working document whose first line names the node it was baked at, committed as a chore.
+
+From docs/design.md, Baked summaries.

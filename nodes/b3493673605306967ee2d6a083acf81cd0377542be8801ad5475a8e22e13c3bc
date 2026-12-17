@@ -1,0 +1,9 @@
+parent 97b4c997cc56bb7ec486669e7b0d1d0448e3f72ebbbf8b1638b4dd6fefb302f7
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref skills/gaggle/SKILL.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:14Z
+
+An agent tells the person when gaggle is out of date and runs `gaggle update` only when they ask.
+
+From skills/gaggle/SKILL.md.

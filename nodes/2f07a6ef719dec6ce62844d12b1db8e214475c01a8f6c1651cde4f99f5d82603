@@ -1,0 +1,9 @@
+parent 7f8ee2ee85b1c09d51842b56824dc8141695de5ff28b9aa0a079010ee390f2dd
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:03Z
+
+After a merge the merge node is the new shared point, so settled statements do not come back.
+
+From docs/design.md, Conflicts.

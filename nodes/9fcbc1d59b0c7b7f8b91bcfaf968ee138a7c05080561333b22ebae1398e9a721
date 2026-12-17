@@ -1,0 +1,9 @@
+parent 57cb9322289d38f6eadb5364fdd554e599d6afdea345c43546df1b1bf7473d59
+code main fa3864a85a2d2e23813295f828296cf8b0ed81c0
+ref skills/restate/SKILL.md fa3864a85a2d2e23813295f828296cf8b0ed81c0
+author claude with Maximillian
+date 2026-12-16T09:11:04Z
+
+A restate pass covers the current gaggle branch, or every gaggle branch when the person asks or the pass follows an update.
+
+Agreed 2026-12-16: the person asked for a full pass over all branches after an update. Superseding holds only on the path of the node that does it, so a statement on several branches is restated on each with the same wording, and a later merge lists both copies. No CLI flag was needed: the skill reads each branch with `gaggle context <branch>`.

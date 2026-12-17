@@ -1,0 +1,9 @@
+parent e443f901f1982ff9fc69bc3536b123a2a552c8e34c6d369a59ed56896346aefd
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:09Z
+
+A remote branch whose tip this graph already had but whose name is gone here counts as deleted and is not recreated by `pull`.
+
+From docs/design.md, Implementation choices.

@@ -1,0 +1,8 @@
+parent 61c71ce16f239150d8b06bcc2f62bac7a0528f9c84698a7e151ff9b495d02564
+code main 15c4482af9677e25848c46aeb6c7d33b53028e09
+author claude with Max
+date 2026-12-17T11:02:54Z
+
+A digest says what it stands for separately from where it lives.
+
+Agreed by Max on 2026-12-17. Sketched as --corpus storage --digest-of sync: the node lives in storage and is the digest of sync, which puts sync under storage. With one way to say both, a digest of sync would count as one more node in sync and make itself stale. The flag names are a sketch, not agreed.

@@ -1,0 +1,11 @@
+parent 9991db2aeefcb1e31564e6ed53bfa97766c5448d22a111a263a3020288bf5900
+supersedes 9991db2aeefcb1e31564e6ed53bfa97766c5448d22a111a263a3020288bf5900
+code main fa3864a85a2d2e23813295f828296cf8b0ed81c0
+ref skills/restate/SKILL.md fa3864a85a2d2e23813295f828296cf8b0ed81c0
+ref docs/design.md fa3864a85a2d2e23813295f828296cf8b0ed81c0
+author claude with Maximillian
+date 2026-12-16T09:11:03Z
+
+A restate skill brings the statements in an existing gaggle graph in line with the current conventions, by superseding those that break one with restated ones.
+
+Agreed 2026-12-16; the person accepted the name restate. Nodes cannot be rewritten, since a node's ID is the hash of its file, so the migration is done by an agent and by superseding. Plan first and approval by group, as in a retrofit; decisions go to the person one by one. Restates the open 9991.

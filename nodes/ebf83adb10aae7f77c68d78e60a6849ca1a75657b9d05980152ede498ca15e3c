@@ -1,0 +1,9 @@
+parent 93a8f63a78fe1479abfa21a1df0d97db72d9997ce0b1e2e866c265121a0ae12d
+supersedes 3af6511e8c88ec700449940a4873589585606b5faadc6198777a4e822a9d5997
+code main 15c4482af9677e25848c46aeb6c7d33b53028e09
+author claude with Max
+date 2026-12-17T11:27:27Z
+
+A corpus says which part of the reasoning a node belongs to, and is a different thing from a gaggle branch, which says which version of the reasoning it is.
+
+Restated on 2026-12-17 with the words agreed that day (corpus, digest, stale); the meaning is unchanged. Restates 3af6. Played out: with a corpus as a gaggle branch, one alternative that touches three corpora needs three branches kept together, superseding cannot cross corpora, and a merge runs once per corpus. As a place on one path, a gaggle branch forks every corpus at once. Cost accepted: two agents in different corpora still commit to the same tip.

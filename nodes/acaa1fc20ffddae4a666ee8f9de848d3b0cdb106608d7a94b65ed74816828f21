@@ -1,0 +1,10 @@
+parent 609e5667bbf694eb149ceab2fc3722f40cf1e775ba28f780b809f551e48e23ec
+code main dd42d1c74d225bc6780124f6a7dd1cc1f1b10d7a
+ref docs/spec.md dd42d1c74d225bc6780124f6a7dd1cc1f1b10d7a dirty
+label open
+author claude with Max
+date 2026-12-17T11:51:18Z
+
+A merge with digests of the same corpus on both sides is refused until one of each pair is superseded.
+
+Differs from 8627, which has the merger supersede both with a new one. One merge node cannot be the new digest of two corpora, and nothing can be committed before the merge node. The digest left current is stale and is rewritten next.

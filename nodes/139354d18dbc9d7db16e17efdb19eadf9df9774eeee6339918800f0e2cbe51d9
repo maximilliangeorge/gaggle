@@ -1,0 +1,9 @@
+parent 9ed396504a6dc695f0f88043c9161846d2ff2bcc866a0c09d5002ff36000f766
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:09Z
+
+`push` fetches first and refuses when the remote has nodes this graph lacks.
+
+From docs/design.md, Implementation choices.

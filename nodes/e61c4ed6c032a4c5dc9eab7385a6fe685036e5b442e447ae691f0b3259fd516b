@@ -1,0 +1,10 @@
+parent 43d89e4a9ecdf4a83637345c8972cee76d2ebddb06556fba21c91ad24e93474e
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+ref skills/gaggle/SKILL.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:00:58Z
+
+Agents put gaggle's output in plain words for the person: they say it is about gaggle and what it means, and do not pass on terms such as pinned, dirty or drifted.
+
+From docs/design.md, Scope.

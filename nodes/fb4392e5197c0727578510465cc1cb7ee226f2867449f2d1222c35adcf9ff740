@@ -1,0 +1,9 @@
+parent 04ad67c48da14e8cf9fd5502b1a9c530cd3792cae5fd830e45bffaa6603f2eb8
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref GLOSSARY.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:12Z
+
+Call the state of a reference whose target has changed drift, not a stale link or rot.
+
+From GLOSSARY.md.

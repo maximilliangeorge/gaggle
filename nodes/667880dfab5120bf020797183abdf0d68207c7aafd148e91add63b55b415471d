@@ -1,0 +1,9 @@
+parent 4e143fd374459671d3d832e24b771ee422fb16f4e3e80d5c19b91df9c83d3875
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:09Z
+
+A commit from a detached head is allowed only when exactly one branch has that head as its tip.
+
+From docs/design.md, Implementation choices.

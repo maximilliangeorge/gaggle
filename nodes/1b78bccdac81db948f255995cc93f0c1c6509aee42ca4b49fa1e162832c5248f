@@ -1,0 +1,9 @@
+parent eb5fcf9f24c5cf02a17b8bccc50f219ffcec7a0937ab9bb984b71ed314376d50
+code main 15c4482af9677e25848c46aeb6c7d33b53028e09
+label open
+author claude with Max
+date 2026-12-17T11:14:34Z
+
+Nodes are committed without a corpus and placed in one later, when a group has grown too big, and the digest is written as they are placed.
+
+Raised by Max on 2026-12-17 as a perhaps: it allows working with naked nodes and organising as the project goes, which may suit a project's life. Not yet agreed. It would take the choice of a corpus out of every commit, and could make the digest the node that places the nodes, which would also answer his question about a link outside the prose.

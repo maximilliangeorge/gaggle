@@ -1,0 +1,8 @@
+parent 8ba6cef8c3f79920243622051ee511a858fdf23cdf6c4d07f444680565ffc850
+code main 15c4482af9677e25848c46aeb6c7d33b53028e09
+author claude with Max
+date 2026-12-17T10:34:36Z
+
+An area is a concept of its own and not a label.
+
+Decided by Max on 2026-12-17, against the proposal to reuse labels. The tool acts on an area (membership decides what goes out of date), an area has a summarising node and a place under others; a label is a free-form mark the CLI attaches no meaning to.

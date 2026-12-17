@@ -1,0 +1,11 @@
+parent 62ae54cd98274acf209e6523c1992a58eb0286d49650a9c56b2f847df1ebb803
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+ref GLOSSARY.md a2ef05dd309050c33980fdcab1524964a533de6f
+ref skills/gaggle/SKILL.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:07Z
+
+Agents say "the gaggle graph" and "a gaggle branch" to the person, since "the graph" alone left a person guessing.
+
+From docs/design.md, Setup.

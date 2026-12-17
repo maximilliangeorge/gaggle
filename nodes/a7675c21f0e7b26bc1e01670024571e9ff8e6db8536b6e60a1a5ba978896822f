@@ -1,0 +1,9 @@
+parent d9f0fe69d58de9e7eaadc2c315fc1b72f506a4432132fc775efaabe14b69beda
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:06Z
+
+The update notice appears only in `gaggle status`, from a background check at most once a day; `GAGGLE_NO_UPDATE_CHECK=1` turns it off.
+
+From docs/design.md, Installation and updates.

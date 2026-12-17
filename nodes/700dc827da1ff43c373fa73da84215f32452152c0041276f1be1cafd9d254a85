@@ -1,0 +1,9 @@
+parent 9d1bd6b8da33d84fdb43a716956b520c2c1e435b41f2258e6080c8685fd95ea4
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/spec.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:13Z
+
+The graph module reads and writes through the store and never touches git.
+
+From docs/spec.md.

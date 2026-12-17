@@ -1,0 +1,9 @@
+parent 8196c62b3bdad5f21094c6c2f6b9067597a9d1f6422b85783c1b0c9baee84587
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:02Z
+
+A baked reference shows only its pinned version, with no drift marker, so code commits never alter the file.
+
+From docs/design.md, Baked summaries.

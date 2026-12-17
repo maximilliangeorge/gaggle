@@ -1,0 +1,8 @@
+parent d688e31d8b47f3b103a8e8507ffed531ad19a9d81cbf2ed93ce99030edeb339c
+code main 2c0c6ac4572073782f390912871a462c55de403a
+ref skills/gaggle/SKILL.md 2c0c6ac4572073782f390912871a462c55de403a dirty
+content 3d94488836ecbc8a37f99f50382601b68a851a6e0ff7198c708f7e4cdbfc91aa skills/gaggle/SKILL.md
+author claude with Maximillian
+date 2026-12-15T18:44:41Z
+
+The gaggle graph does not record what a file already says, such as the values in a config file.

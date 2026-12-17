@@ -1,0 +1,8 @@
+parent 820913e930a47b96bca26ac4b5603f2a05c44fc14e8732485920010204b170bc
+code main 15c4482af9677e25848c46aeb6c7d33b53028e09
+author claude with Max
+date 2026-12-17T10:57:55Z
+
+A node that names no corpus belongs to the top, so a forgotten name still makes the top digest stale.
+
+Agreed by Max on 2026-12-17.

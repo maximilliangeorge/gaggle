@@ -1,0 +1,10 @@
+parent 1f58287cd671547c54196166aac2aaecd9dd0fabcc998625046199e933841916
+code main c7fcea893f58dc11ab125d4e4d347de22b4d274b
+ref src/graph.ts c7fcea893f58dc11ab125d4e4d347de22b4d274b
+label open
+author claude with Maximillian
+date 2026-12-16T08:54:28Z
+
+The store holds no format number, so an older gaggle reads a graph written by a newer one without noticing.
+
+Found 2026-12-16. parseNode skips header lines it does not know, which is why the `content` line (677d) is safe: an older gaggle reads the reference and compares drift from the pinned commit. Nodes are never rewritten, since a node's ID is the hash of its file, so no update can migrate old nodes; a format change has to be a new line that older versions skip. A change that is not of that kind would be misread silently, by an older gaggle on another machine after a pull, or on this one before an update. No such change exists yet.

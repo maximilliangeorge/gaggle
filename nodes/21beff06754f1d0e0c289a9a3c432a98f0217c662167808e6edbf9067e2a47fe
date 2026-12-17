@@ -1,0 +1,9 @@
+parent 660c267890f676b2faa66914130d90bd47badd3f33bb5c701cc329be4e0f4361
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:00:57Z
+
+gaggle is a personal, single-user tool for now.
+
+From docs/design.md, Scope.

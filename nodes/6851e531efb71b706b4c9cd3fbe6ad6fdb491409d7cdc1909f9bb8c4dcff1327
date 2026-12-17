@@ -1,0 +1,17 @@
+parent 4df078ed37d4fcad70a9d041cc2eff33271f9a53b41e2f33a51e4c76019e4e4c
+code main 15c4482af9677e25848c46aeb6c7d33b53028e09
+label digest
+author claude (digest trial)
+date 2026-12-17T11:29:02Z
+
+A reference pins a file as it was read; drift reports the files that changed since, and only a new node settles it.
+
+Digest of the corpus drift, written by hand for the trial agreed in 61c7. Takes: ca57 b8b0 4bfd 83f7 7584 a0e1 368b 677d 1247 10e4 9515 9e9c 09b9 c772 d944.
+
+A reference pins a project file as it was when the node was made: to the code commit in git, to a hash of the content in a plain folder. The node also records the code branch and commit. When the file had uncommitted changes the reference is marked dirty and, with a few exceptions, a copy of what was read is kept. [ca57 b8b0 677d 1247]
+
+Drift is a reference whose file has changed since it was pinned. It is judged against the project's current commit, so uncommitted code edits are never drift; where a copy was kept, the file has drifted only if a later code commit left it other than as it was read. [4bfd 368b 10e4]
+
+A code change alone never changes the graph. Drift is settled only by a new node that references the file at its current version: it supersedes the old node if the decision changed and confirms it otherwise. One node can settle several references to a file, and the agent asks the person when the change alters a decision they made. [83f7 7584 a0e1 09b9 c772]
+
+`gaggle drift` lists drifted references by file, `gaggle status` counts them, and `gaggle commit` lists the other statements resting on the files just referenced, without inferring anything. [9515 9e9c d944]

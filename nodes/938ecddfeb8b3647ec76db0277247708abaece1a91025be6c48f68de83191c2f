@@ -1,0 +1,10 @@
+parent ebfa40b2a7d9ee1fcf6291b92d55a757ad3989c2b27d316d4f50bc43033dcb20
+supersedes 8fbf6319cbd98071bad072d4ecce9e6b96572730e05352a36abcc9af242f86a1
+code main 15c4482af9677e25848c46aeb6c7d33b53028e09
+ref GLOSSARY.md 15c4482af9677e25848c46aeb6c7d33b53028e09 dirty
+author claude with Max
+date 2026-12-17T10:46:22Z
+
+Call a named part of the reasoning that nodes belong to a corpus, plural corpora, not a pool, area, topic, tag or thread.
+
+Decided by Max on 2026-12-17, over pool, which the agent had taken earlier the same day: corpus carries the idea of levels of ideas and abstraction. Nodes c993 and 9a75 say pool where corpus is meant, and 3af6, 01b6, c6c2, 4bc2, 07e4, 8ba6, 894d and d44c say area; none is restated yet. GLOSSARY.md was read with uncommitted changes, holding the entries Corpus, Digest and Stale.

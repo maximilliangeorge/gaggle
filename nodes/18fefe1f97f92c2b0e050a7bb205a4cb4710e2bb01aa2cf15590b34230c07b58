@@ -1,0 +1,9 @@
+parent 96baf1989abb63a6b7bd1667937150d12d9a5c2fa6af325b926c1c2e9300417c
+supersedes d749282785dd26f0db22114f741f10b62485c4b69a651104ca067ab2092c52e0
+code main 15c4482af9677e25848c46aeb6c7d33b53028e09
+author claude with Max
+date 2026-12-17T11:27:27Z
+
+A stale digest is reported at once at every level by the CLI, and rewritten by the digest skill at the start of a session or when asked.
+
+Restated on 2026-12-17 with the words agreed that day (corpus, digest, stale); the meaning is unchanged. Restates d749. No model runs in the CLI, so the flag is a lookup. The rewriting stops at the first level whose wording still holds, which the skill confirms instead of rewriting.

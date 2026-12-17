@@ -1,0 +1,19 @@
+parent 72cee73a29aaf165f5cd41a5d75a6a9384049dff9f15a48f046a6de76db62ee2
+code main 15c4482af9677e25848c46aeb6c7d33b53028e09
+label digest
+author claude (digest trial)
+date 2026-12-17T11:29:02Z
+
+The gaggle graph is a store of plain, add-only files kept in the shared git folder, and it travels on a git branch of its own.
+
+Digest of the corpus storage, written by hand for the trial agreed in 61c7. Takes: 8d88 774b da9e e061 9cb8 804a 97a2 29ce 2dca b9cb c717 f448 6846 b46b 04b0 ce06 7b13 fecc 1393 e443 9ed3 e729.
+
+The store is plain files in git's style: every node and every saved document version is a file named by the hash of its content, and files are only ever added. A node file reads like a git commit, its ID is the hash of the file, and branch pointers and the head are one-line files. [8d88 04b0 ce06 7b13]
+
+The store never depends on git; git is used around it, to share it, to pin references and to hide `.gaggle/`. Making the store a nested git repository, or making nodes commits in the project's own history, were both rejected. [e061 774b da9e]
+
+In a git project the graph sits in `.git/gaggle/`, shared by every worktree; each worktree keeps only its own head and working documents in a hidden `.gaggle/`. [29ce e729 2dca b9cb]
+
+The graph travels on a git branch of its own that shares no history with the code, so switching the code branch never changes it and nodes never show up in code pull requests. `gaggle push` and `gaggle pull` move it, with rules for a remote that is ahead and for branches that moved or were deleted; there is no other local save. Keeping the graph on the code branches was rejected. [9cb8 804a c717 1393 e443 9ed3 f448 fecc]
+
+Git projects come first and plain folders later; whatever differs between the two sits behind one interface. A store kept fully apart from the repository is an opt-out, not the default. [6846 b46b 97a2]

@@ -1,0 +1,8 @@
+parent a2d6209e94064e16d036356bc359aa34509a76ac3636fa0441946d72991df3bd
+code main 15c4482af9677e25848c46aeb6c7d33b53028e09
+author claude with Max
+date 2026-12-17T11:45:06Z
+
+A digest points at what it leaves out, without giving it.
+
+Agreed by Max on 2026-12-17, after the first trial (a396). Example: 'with rules for branches that were deleted'. It is what made the agent in the trial open the right corpus. A rule for the digest skill.

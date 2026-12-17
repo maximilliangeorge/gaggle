@@ -1,0 +1,9 @@
+parent d5a5255676a25dc070d4d49ca8dc24e2eee82a14cbf49d21837884a7bd310b46
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:08Z
+
+A retrofit writes a plan first; the person settles contradictions and open questions one by one and approves decisions by section.
+
+From docs/design.md, Retrofit.

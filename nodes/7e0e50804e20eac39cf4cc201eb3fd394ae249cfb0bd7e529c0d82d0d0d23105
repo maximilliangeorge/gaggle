@@ -1,0 +1,9 @@
+parent e518eebe5c4a286dec54fbc9e2d804b10a4ef18a57331ea2e8b6ee749d26b7eb
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/spec.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:14Z
+
+More than one user, permissions, any server, and detecting that two statements contradict are out of scope.
+
+From docs/spec.md.

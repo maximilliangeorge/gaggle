@@ -1,0 +1,9 @@
+parent 5bf3c50db8d8e2c1c3b77b68073d747b08d3580b0c986bc72d66777470898ba2
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref GLOSSARY.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:10Z
+
+Call one unit in the graph a node, not a commit, entry or record.
+
+From GLOSSARY.md.

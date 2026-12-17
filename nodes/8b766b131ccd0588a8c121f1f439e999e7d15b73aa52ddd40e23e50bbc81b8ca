@@ -1,0 +1,8 @@
+parent d23849c65d4834c3cd129eb76e560b9aa14040948f33324584a0c53719dc45ef
+code main 15c4482af9677e25848c46aeb6c7d33b53028e09
+author claude with Max
+date 2026-12-17T11:20:17Z
+
+The CLI names no size at which to digest; the digest skill suggests digesting when the context shows more than about 40 statements.
+
+Agreed by Max on 2026-12-17. As for a bake. `status` already says how many statements the context shows.

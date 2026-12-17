@@ -1,0 +1,8 @@
+parent 1aa8e229c60d64f2b3b2ccdfcbbfe41f6312cc385529f3bfff6bc282d49e4a24
+code main 15c4482af9677e25848c46aeb6c7d33b53028e09
+author claude with Max
+date 2026-12-17T11:07:58Z
+
+A digest also goes stale when a node of its corpus is superseded, including by a node that lives in another corpus.
+
+Agreed by Max on 2026-12-17. Example: a statement moved from one corpus to another by superseding it flags the digest of the corpus that lost it. Adds to eebe, which covers a node added.

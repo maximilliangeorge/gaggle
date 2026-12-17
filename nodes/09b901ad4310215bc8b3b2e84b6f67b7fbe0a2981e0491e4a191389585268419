@@ -1,0 +1,9 @@
+parent ab7684679c911dd7aa52482a6a1b9f5ce795d4577eb87b4811fd568d67986a9c
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref skills/drift-review/SKILL.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:15Z
+
+Several drifted references to one file can be settled by one node.
+
+From skills/drift-review/SKILL.md.

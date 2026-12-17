@@ -1,0 +1,9 @@
+parent 2e7a0dae9e54efabc97944584375a68a683c348554f4d967d0836b72def0b697
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:00:58Z
+
+The person green-lights every node by reading the agent's reply: no objection counts as approval, and an objection is settled by a node that supersedes the one objected to.
+
+From docs/design.md, Scope. Settles contradiction C2 of the retrofit plan, decided by the person on 2026-12-09.

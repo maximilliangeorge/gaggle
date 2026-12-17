@@ -1,0 +1,9 @@
+parent ca577a673bb0908f6dac6f8d4e4ca776863801571435cf12e2c2602f7be9e68e
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:00Z
+
+A reference to a file with uncommitted code changes is recorded, marked `dirty`, and a warning is printed.
+
+From docs/design.md, References and drift.

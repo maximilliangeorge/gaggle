@@ -1,0 +1,9 @@
+parent 5f770200e51e24d3a025d53765a30c8a6bd483008ec1821c306d03f52ef0d593
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:03Z
+
+A merge leaves the working documents at the current branch's versions and puts the other branch's and the pre-split versions beside them, read-only.
+
+From docs/design.md, Conflicts.

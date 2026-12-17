@@ -1,0 +1,9 @@
+parent 98f8a6737c88e756236b0a64ff5d72acc0a5737ff3d773c4f581ed31d44519fb
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:00:59Z
+
+A node without `--chore` counts as a statement; making statements opt-in was rejected because a forgotten flag would let a decision slip past merges.
+
+From docs/design.md, Nodes.

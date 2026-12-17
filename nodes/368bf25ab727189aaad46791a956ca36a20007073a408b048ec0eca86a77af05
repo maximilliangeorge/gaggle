@@ -1,0 +1,9 @@
+parent a0e1b092dd2bd0ee6c249411185e57027a34c7bd5d951fcf2a22eb5614158944
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:01Z
+
+Drift compares the pinned commit with the project's current commit; uncommitted code edits are not drift, and superseded nodes are skipped.
+
+From docs/design.md, References and drift.

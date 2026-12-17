@@ -1,0 +1,8 @@
+parent 6a6ad93c698900ac8b7ea723e0f56b74d6255d1cb24b3b24c23d27008544fd3c
+code main 2c0c6ac4572073782f390912871a462c55de403a
+ref src/commands.ts 2c0c6ac4572073782f390912871a462c55de403a dirty
+content f2b3f5968acc3ce48e43c23f70480b0827da53e6694bb7036d6012029ded2c08 src/commands.ts
+author claude with Maximillian
+date 2026-12-15T18:44:40Z
+
+`context` and `log` take `--label` and `--without-label`, both repeatable.

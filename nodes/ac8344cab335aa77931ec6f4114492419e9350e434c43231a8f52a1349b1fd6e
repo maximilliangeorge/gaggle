@@ -1,0 +1,9 @@
+parent 286243dc589524aedb51b4fad75e5e3e512ea760dba24914df25075573e605e3
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref GLOSSARY.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:11Z
+
+Call the plain files that hold one project's graph the store, not a repository or database.
+
+From GLOSSARY.md.

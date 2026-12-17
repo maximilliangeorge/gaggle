@@ -1,0 +1,8 @@
+parent d749282785dd26f0db22114f741f10b62485c4b69a651104ca067ab2092c52e0
+code main 15c4482af9677e25848c46aeb6c7d33b53028e09
+author claude with Max
+date 2026-12-17T10:18:13Z
+
+Until an out-of-date summary is rewritten, the context shows the old summary followed by the nodes added below it since.
+
+Agreed by Max on 2026-12-17. Follows eebe. A session then never reads something wrong, and no commit waits on a model.

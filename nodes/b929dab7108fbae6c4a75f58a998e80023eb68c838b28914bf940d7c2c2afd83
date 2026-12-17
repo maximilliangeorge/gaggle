@@ -1,0 +1,14 @@
+parent bbb7a593027623e5aeeb134f11567cdec259dc02d43dad6fb6074b078cfe921f
+supersedes fd529b914705b4a8324718345ebffd17a24462a33790716b8dd145351cb7b812
+code main 2c0c6ac4572073782f390912871a462c55de403a
+ref skills/gaggle/hooks/session-start.sh 2c0c6ac4572073782f390912871a462c55de403a dirty
+ref hooks/hooks.json 2c0c6ac4572073782f390912871a462c55de403a dirty
+ref https://github.com/maximilliangeorge/gaggle/issues/1
+content 83a7ca99ba92427af055343fb508c65c6b33b53a0a49bc4035f8f69452bb6803 skills/gaggle/hooks/session-start.sh
+content 35d7b6f627ea9a94f36debe3fb3863a1d3f4bf305aeee925c0fa535f896ef6c2 hooks/hooks.json
+author claude with Maximillian
+date 2026-12-15T18:44:40Z
+
+A session-start hook prints `gaggle status` in any project whose repository holds a gaggle graph, and is silent elsewhere.
+
+The test fd52 asked for failed: one day had 6 code commits and no node. The line in CLAUDE.md stays for agents that do not load the plugin.

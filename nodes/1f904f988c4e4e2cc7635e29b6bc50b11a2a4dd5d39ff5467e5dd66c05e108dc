@@ -1,0 +1,9 @@
+parent 01c0488a14f3e34d4bb833ca0e9697f91c31bf64c0e1115bb34ffb1548f5a159
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:00:58Z
+
+gaggle is interactive only at a terminal; called by an agent it takes the default, prints what it did, and offers a flag for the other choice.
+
+From docs/design.md, Scope.

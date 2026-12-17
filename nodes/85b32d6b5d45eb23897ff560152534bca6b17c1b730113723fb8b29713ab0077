@@ -1,0 +1,10 @@
+parent 1cb1e5da8efee43935328ff9bfc90d8e8faafdc9690aa8b43e7eee6c3157409e
+code main fa3864a85a2d2e23813295f828296cf8b0ed81c0
+ref skills/restate/SKILL.md fa3864a85a2d2e23813295f828296cf8b0ed81c0
+ref skills/gaggle/SKILL.md fa3864a85a2d2e23813295f828296cf8b0ed81c0
+author claude with Maximillian
+date 2026-12-16T09:11:04Z
+
+A restate pass runs when a person asks, and is offered after a `gaggle update` that changed the conventions.
+
+Agreed 2026-12-16. Nothing prompts a pass in a project that was not open when the update ran; the gaggle skill tells the person it holds for each other project.

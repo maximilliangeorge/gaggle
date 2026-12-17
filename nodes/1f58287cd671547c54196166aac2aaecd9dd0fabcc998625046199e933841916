@@ -1,0 +1,10 @@
+parent d9447c4fe113059531eb64e2b4729cdada6f208a4f47fac80d6db96e43acf21f
+code main c7fcea893f58dc11ab125d4e4d347de22b4d274b
+ref skills/setup/SKILL.md c7fcea893f58dc11ab125d4e4d347de22b4d274b
+label open
+author claude with Maximillian
+date 2026-12-16T08:54:28Z
+
+Nothing tells a project that its `CLAUDE.md` section is older than the text in the setup skill.
+
+Found 2026-12-16 while looking at how existing projects follow a change to gaggle. `gaggle update` refreshes the binary, the skills and the hooks for the whole machine. The section between the gaggle markers in a project's CLAUDE.md is the one thing gaggle writes into a project file, and it changes only when a person asks for setup again. A second project on this machine still holds the section without the line on saying "the gaggle graph", added on 2026-12-09. Conflicts with nothing; 21cb and 62ae hold.

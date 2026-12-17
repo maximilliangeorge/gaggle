@@ -1,0 +1,9 @@
+parent 7584a8749b38c314492f0d1332b3d682884c4aa81ae88874325ffb00069f0879
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:01Z
+
+A reference stops counting as drifted once a later node on the path references the same file at a newer version.
+
+From docs/design.md, References and drift.

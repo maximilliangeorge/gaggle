@@ -1,0 +1,9 @@
+parent b929dab7108fbae6c4a75f58a998e80023eb68c838b28914bf940d7c2c2afd83
+supersedes c43e45e7d2374a22e7c92d1fec233fbfb9880cf14060fb62908e0d4027f59547
+code main 2c0c6ac4572073782f390912871a462c55de403a
+ref hooks/hooks.json 2c0c6ac4572073782f390912871a462c55de403a dirty
+content 35d7b6f627ea9a94f36debe3fb3863a1d3f4bf305aeee925c0fa535f896ef6c2 hooks/hooks.json
+author claude with Maximillian
+date 2026-12-15T18:44:40Z
+
+The repository is a Claude Code plugin that brings all skills and registers two hooks, so no project's settings are edited.

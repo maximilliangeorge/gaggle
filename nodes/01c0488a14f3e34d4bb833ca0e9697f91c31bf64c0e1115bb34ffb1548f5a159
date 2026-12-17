@@ -1,0 +1,9 @@
+parent d7766ca1c3301a91199b023ec6f57e0012bd836647e92c14e9e8b58ad1ce508b
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:00:58Z
+
+Every command prints plain text and has a `--json` option.
+
+From docs/design.md, Scope.

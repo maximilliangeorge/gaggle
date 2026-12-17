@@ -1,0 +1,8 @@
+parent f68a884ee4b32d427fc91a1eb17247f1029f5ed1653ecdd8fee73fe290a66830
+code main 2c0c6ac4572073782f390912871a462c55de403a
+ref src/commands.ts 2c0c6ac4572073782f390912871a462c55de403a dirty
+content f2b3f5968acc3ce48e43c23f70480b0827da53e6694bb7036d6012029ded2c08 src/commands.ts
+author claude with Maximillian
+date 2026-12-15T18:44:41Z
+
+Commands that do not load references leave `refs` out of their JSON.

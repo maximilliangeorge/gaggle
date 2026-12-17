@@ -1,0 +1,9 @@
+parent 804a3b26015fd500b3d438b20773264058f554823c0e4d64bf518d78f32dcdd9
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/adr/0002-store-on-a-dedicated-git-branch.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:00:57Z
+
+A store fully separate from the project's repository is kept as the choice outside git or on opt-out, not the default.
+
+From docs/adr/0002-store-on-a-dedicated-git-branch.md.

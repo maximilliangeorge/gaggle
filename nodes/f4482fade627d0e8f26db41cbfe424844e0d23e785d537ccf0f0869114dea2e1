@@ -1,0 +1,9 @@
+parent c717f52786e63cb077ba5670d4006dca06f3408e2b364e032cdefb841f7004ec
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:04Z
+
+There is no separate local save of the graph.
+
+From docs/design.md, Storage.

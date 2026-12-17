@@ -1,0 +1,9 @@
+parent 83e60dca641de95e483c3a042c06b02c6db4a8aa5714d67247762c64ae75dd48
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:07Z
+
+A retrofit skill seeds an empty graph from a project's existing docs; it runs only when a person asks and needs the person to approve its plan.
+
+From docs/design.md, Retrofit.

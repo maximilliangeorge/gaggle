@@ -1,0 +1,9 @@
+parent 343226da4537239726d6364c6296d16bf1c4bcfc35d91314597db560f6f3f781
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:01Z
+
+There is no single fixed context and no model decides relevance; the CLI gives the agent commands for putting the context together.
+
+From docs/design.md, Context.

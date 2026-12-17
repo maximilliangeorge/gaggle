@@ -1,0 +1,9 @@
+parent 03b2b9bbff2e8d16c2f7a1f9d9f2fb35553389f54d03f7c8b255475d984842b0
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:03Z
+
+Merging is manual: the tool never combines documents, and a merge ends with a two-parent node holding documents the merger wrote.
+
+From docs/design.md, Conflicts.

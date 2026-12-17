@@ -1,0 +1,11 @@
+parent ea3ac99eff4b792963b76ec50312b3b13345894b648e75cc519eb87fcdcc406a
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+ref CLAUDE.md a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/spec.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:05Z
+
+gaggle is written in TypeScript on Bun and compiled into a single file that runs without anything else installed.
+
+From docs/design.md, Implementation.

@@ -1,0 +1,8 @@
+parent 0b9eecd524ce689a65a6a0f8fbf633b5fb5e9e675273be39cd79d7ca484cb14b
+code main 15c4482af9677e25848c46aeb6c7d33b53028e09
+author claude with Max
+date 2026-12-17T11:14:33Z
+
+A digest is one line saying what its corpus comes to, with the full account in its body, each paragraph citing the nodes it rests on.
+
+Agreed by Max on 2026-12-17. It is how a bake is built, so only the paragraphs citing a changed node are rewritten. Max asked whether the link to the summarised nodes also exists outside the prose; not settled here.

@@ -1,0 +1,9 @@
+parent 3401c4ce2f39a0aac21a3f8e37b95fdabe3b30ba71c6de9b4d3802f415ebff38
+code main 8e30aae82a0d94e46e95840a929d75fc4ca08c6a
+label open
+author claude with Max
+date 2026-12-17T12:24:30Z
+
+Recording the question each context call was run for would let the digest skill judge which groups of nodes recent questions did not need.
+
+Raised by Max on 2026-12-17 against the claim that reads before a digest are invisible. A context call shows every naked node, so a count of showings is the same for every node; the question is what differs between calls. Not designed.

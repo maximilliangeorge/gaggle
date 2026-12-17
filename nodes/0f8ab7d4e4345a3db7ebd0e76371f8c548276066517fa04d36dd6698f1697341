@@ -1,0 +1,9 @@
+parent 8eefaea500ec1e3bb0da05c0543aadb0900202bf2c8cbced2c80d9b392df8bf8
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:08Z
+
+`gaggle init` creates an empty graph with one branch, `main`, and the first commit is the root.
+
+From docs/design.md, Command reference.

@@ -1,0 +1,9 @@
+parent e729e719db90101b8831cd437bff7f81602c513c6b425a6134fca2ac53929205
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:05Z
+
+Two worktrees may work from the same graph branch at once.
+
+From docs/design.md, Worktrees and parallel agents.

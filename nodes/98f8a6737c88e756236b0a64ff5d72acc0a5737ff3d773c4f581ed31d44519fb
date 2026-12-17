@@ -1,0 +1,9 @@
+parent 7749e81685c9d3eaadb0c2f6d97934fab362aef354be1a0c6da69e9c81bd23e3
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:00:59Z
+
+`--chore` marks a node as tidy-up only: it is left out of merge lists and the context, but its document changes still apply.
+
+From docs/design.md, Nodes.

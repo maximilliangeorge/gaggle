@@ -1,0 +1,9 @@
+parent 5fe32dd822e20cfabdb19a349c8ba4eb808bd15bbb24f71a84e2e32d9dc6220f
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/adr/0001-plain-file-store-not-a-git-repository.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:00:56Z
+
+The store never depends on git; git, when present, is used around it: to back up and share the store, to pin references and detect drift, and to hide `.gaggle/`.
+
+From docs/adr/0001-plain-file-store-not-a-git-repository.md. Settles contradiction C3 of the retrofit plan, decided by the person on 2026-12-09.

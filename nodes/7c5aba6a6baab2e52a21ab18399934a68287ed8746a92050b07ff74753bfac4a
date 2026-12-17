@@ -1,0 +1,9 @@
+parent 1f904f988c4e4e2cc7635e29b6bc50b11a2a4dd5d39ff5467e5dd66c05e108dc
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:00:58Z
+
+The CLI is deterministic and runs no model; work that needs a model lives in agent skills shipped with gaggle.
+
+From docs/design.md, Scope.

@@ -1,0 +1,9 @@
+parent 83f7b0471381b30f2a270292df2891e0aacc22018b6077f77503b010d168af02
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:01Z
+
+Drift is settled only by a new node that references the file at its current version: it supersedes the old node if the decision changed, or confirms it, as a chore if it adds nothing.
+
+From docs/design.md, References and drift.

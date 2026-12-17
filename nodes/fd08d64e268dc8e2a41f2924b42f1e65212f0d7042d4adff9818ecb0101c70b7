@@ -1,0 +1,9 @@
+parent 667880dfab5120bf020797183abdf0d68207c7aafd148e91add63b55b415471d
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:09Z
+
+A commit always writes its node, then moves the branch only if it still points at the node the worktree started from.
+
+From docs/design.md, Implementation choices.

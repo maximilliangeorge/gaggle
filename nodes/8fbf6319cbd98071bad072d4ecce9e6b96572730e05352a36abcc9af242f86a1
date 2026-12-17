@@ -1,0 +1,10 @@
+parent 72490e2617fee63ee81ec3e0b6b742d4e189e4cbcc652048b10afac1562fc1fc
+supersedes 72490e2617fee63ee81ec3e0b6b742d4e189e4cbcc652048b10afac1562fc1fc
+code main 15c4482af9677e25848c46aeb6c7d33b53028e09
+ref GLOSSARY.md 15c4482af9677e25848c46aeb6c7d33b53028e09 dirty
+author claude with Max
+date 2026-12-17T10:44:17Z
+
+Call a named part of the reasoning that nodes belong to a pool, not an area, topic, tag, thread or corpus.
+
+Decided by Max on 2026-12-17. Max offered pool or corpus; pool was taken on the agent's recommendation: corpus reads as the whole collection and has an awkward plural. Nodes 3af6, 01b6, c6c2, 4bc2, 07e4, 8ba6, 894d and d44c say area and are not yet restated. Supersedes the open naming question 7249 together with the next two nodes.

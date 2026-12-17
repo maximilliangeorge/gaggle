@@ -1,0 +1,9 @@
+parent 8fbf6319cbd98071bad072d4ecce9e6b96572730e05352a36abcc9af242f86a1
+code main 15c4482af9677e25848c46aeb6c7d33b53028e09
+ref GLOSSARY.md 15c4482af9677e25848c46aeb6c7d33b53028e09 dirty
+author claude with Max
+date 2026-12-17T10:44:17Z
+
+Call the node that stands for a pool its digest, not a summary, abstract, surface or interface.
+
+Decided by Max on 2026-12-17. Chosen over the agent's proposal, abstract. Digest was until now a word to avoid for a bake.

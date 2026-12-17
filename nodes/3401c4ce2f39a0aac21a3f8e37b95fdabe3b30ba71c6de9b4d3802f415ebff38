@@ -1,0 +1,9 @@
+parent 0b4d5b22af6a262fa430897f865fdf5c818e68c77bf334658184101069145524
+code main 8e30aae82a0d94e46e95840a929d75fc4ca08c6a
+label open
+author claude with Max
+date 2026-12-17T12:22:10Z
+
+A record of which nodes and corpora sessions open, and why, could show where a digest is warranted and what a digest leaves out.
+
+Raised by Max on 2026-12-17. Not designed. Questions: what counts as a read when the context already prints every naked statement; where the record lives; who supplies the reason.

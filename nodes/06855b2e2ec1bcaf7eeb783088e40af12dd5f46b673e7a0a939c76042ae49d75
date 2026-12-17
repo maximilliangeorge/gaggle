@@ -1,0 +1,9 @@
+parent 63352cda9444038aea6285ce981d87f1f72ad3b2d84e88e4cee0ec088158cb9d
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:00:59Z
+
+A node written after the fact carries the label `backfill`, and its body says when the work happened and what was read.
+
+From docs/design.md, Nodes.

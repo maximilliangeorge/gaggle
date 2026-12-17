@@ -1,0 +1,13 @@
+parent 1247249e857084f0865d4d5c221dfef64d3e668c945a53b6e7c55ec79d72ad20
+supersedes 23c084563f70152445254af753e1ac43e3a128acc80da4322cbf9625ce3b20c0
+code main 2c0c6ac4572073782f390912871a462c55de403a
+ref src/kind/git.ts 2c0c6ac4572073782f390912871a462c55de403a dirty
+ref test/cli/drift.test.ts 2c0c6ac4572073782f390912871a462c55de403a dirty
+content 8d7d1793be80f4d0dc61172c825e2a45bbc12325d26471a48b0e2aeffc377b3c src/kind/git.ts
+content b6b2ef1ba21ac131db9ddd8260144546155e0aafa3e1329f358b7a10988f10a8 test/cli/drift.test.ts
+author claude with Maximillian
+date 2026-12-15T18:44:39Z
+
+A reference with a copy has drifted when a code commit since the pinned one touched the file and left it other than as it was read.
+
+Committing the file exactly as read is not drift, and neither is leaving it uncommitted while other files are committed. Walked through: a code branch switch compares against that branch's commit, as for any reference; two worktrees share the copies through the store; a clone gets them with gaggle pull. Dropped: comparing with the working file, because uncommitted edits are never drift (368b).

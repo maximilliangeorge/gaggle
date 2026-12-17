@@ -1,0 +1,10 @@
+parent 8a7c80fa643976055b817210fd24ac3930abbf7ac544bb318a0602a81a744724
+code corpora 3404c1d32f998c87c0b626548449650b780a1f5b
+ref skills/digest/SKILL.md 3404c1d32f998c87c0b626548449650b780a1f5b
+ref skills/gaggle/SKILL.md 3404c1d32f998c87c0b626548449650b780a1f5b
+author claude with Max
+date 2026-12-17T12:01:04Z
+
+The digest skill is `skills/digest/SKILL.md`.
+
+It covers reading at three depths, when a digest is worth writing, writing one, rewriting stale ones from the lowest upward with --confirm to stop, and the refusals. It sets the author to claude (digest). The gaggle skill points to it from the status lines and tells sessions to commit in no corpus.

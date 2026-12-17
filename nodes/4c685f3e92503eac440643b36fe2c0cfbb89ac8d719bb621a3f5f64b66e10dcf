@@ -1,0 +1,9 @@
+parent 58c5dad03f1fe303c848ef938379bb20350c7ba035784b43cc5366db280302e1
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:00:59Z
+
+The tool enforces no list of labels.
+
+From docs/design.md, Nodes.

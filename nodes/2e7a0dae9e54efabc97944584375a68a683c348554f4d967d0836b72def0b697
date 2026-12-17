@@ -1,0 +1,9 @@
+parent 7c5aba6a6baab2e52a21ab18399934a68287ed8746a92050b07ff74753bfac4a
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:00:58Z
+
+Agents write the nodes: an agent commits without asking and names each node it made in its reply; a project's own instructions win (Q95, decided 2026-12-09).
+
+From docs/design.md, Scope.

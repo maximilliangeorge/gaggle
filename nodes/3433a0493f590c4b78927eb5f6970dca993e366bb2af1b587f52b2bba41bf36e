@@ -1,0 +1,9 @@
+parent 4adb7a903cf66b2aa7587f5cfdcc1a2ade30ab871101fe749fe7cb6a9271254f
+code main dd42d1c74d225bc6780124f6a7dd1cc1f1b10d7a
+ref docs/spec.md dd42d1c74d225bc6780124f6a7dd1cc1f1b10d7a dirty
+author claude with Max
+date 2026-12-17T11:51:17Z
+
+A node says where it lives on `corpus` lines, what it stands for on a `digest` line, and the nodes it places on `takes` lines.
+
+Options on commit: --corpus <name>, --digest-of <name>, --digest for the top, --take <node>. The parser in src/graph.ts skips header lines it does not know, so an older gaggle reads such a graph as it reads one today.

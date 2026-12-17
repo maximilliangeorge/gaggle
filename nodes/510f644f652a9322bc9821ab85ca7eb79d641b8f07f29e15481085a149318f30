@@ -1,0 +1,9 @@
+parent 6935330dfb72426feec71b21f8d0f969d94900106ea56f2491d82aa1b2de62e0
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:07Z
+
+A retrofit makes one node per decision, not per document.
+
+From docs/design.md, Retrofit.

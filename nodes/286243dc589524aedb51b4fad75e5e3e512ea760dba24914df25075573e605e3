@@ -1,0 +1,9 @@
+parent cf1ac966ab73b99a5311d732dd1b624cd62298cbf46cfebe77bc150ec1dac695
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref GLOSSARY.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:11Z
+
+Call a pointer from a node to a file or external resource a reference, not an attachment or link.
+
+From GLOSSARY.md.

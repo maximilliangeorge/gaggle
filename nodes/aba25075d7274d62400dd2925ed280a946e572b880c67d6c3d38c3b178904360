@@ -1,0 +1,9 @@
+parent d9a37aebb93ecf59becaf21a6c6eb1b0dfa05ea667bc99af7df2d6af5a9c8bae
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:02Z
+
+A baked file is a summary of the context in readable prose, not a listing.
+
+From docs/design.md, Baked summaries.

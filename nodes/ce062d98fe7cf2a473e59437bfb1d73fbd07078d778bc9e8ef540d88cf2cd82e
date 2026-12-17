@@ -1,0 +1,9 @@
+parent 04b064f98e1e0771e7d81ae12963c6016a20c96959205f02479fbd3139802764
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:05Z
+
+A node's ID is the SHA-256 hash of its file; commands print and accept the shortest unique prefix, never fewer than 4 characters.
+
+From docs/design.md, Storage.

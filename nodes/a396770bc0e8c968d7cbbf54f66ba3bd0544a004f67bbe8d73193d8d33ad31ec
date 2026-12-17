@@ -1,0 +1,9 @@
+parent 72cee73a29aaf165f5cd41a5d75a6a9384049dff9f15a48f046a6de76db62ee2
+code main 15c4482af9677e25848c46aeb6c7d33b53028e09
+ref docs/design.md 15c4482af9677e25848c46aeb6c7d33b53028e09 dirty
+author claude with Max
+date 2026-12-17T11:30:30Z
+
+In a first trial by hand, an agent working from three digests answered eight questions as well as one reading every statement, but unfolded all three corpora to do it.
+
+Run on 2026-12-17, as agreed in 61c7. Corpora storage, drift and merge, 50 of the 239 statements in the context, were digested by hand on the gaggle branch digest-trial (digests 4df0, 6851, 918d). Two fresh agents got the same eight questions: one the folded context with the corpora to open on need, one every statement. Both were right on all eight. The folded agent opened each corpus because its digest said something was there without saying what: the reason a direction was rejected, a rule for deleted branches, the exceptions to keeping a copy, a document on one side of a merge. So a digest works as a signpost and misled nobody; it saves reading only for a task that leaves its corpus alone, which these questions did not test. Sizes: the 50 statements are 6253 characters as one-liners, the three digest bodies 3528; the full context is 26444 characters and the folded one with bodies 24515. Limits: one run; the same author wrote digests and questions; four of eight questions aimed at details; a quiz, not a real task. docs/design.md was read with uncommitted changes.

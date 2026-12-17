@@ -1,0 +1,9 @@
+parent 20df0abd835b3b70fba3da74eca86a6dfed11b63ae4fc220cd2646885de2fe3d
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:02Z
+
+A bake is stale once a non-chore node is added to the path or the head moves; other branches, uncommitted edits and code changes never make it stale.
+
+From docs/design.md, Baked summaries.

@@ -1,0 +1,9 @@
+parent a7675c21f0e7b26bc1e01670024571e9ff8e6db8536b6e60a1a5ba978896822f
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:06Z
+
+The hook is silent in a project without `.gaggle/`; where `.gaggle/` exists and `gaggle` is not on PATH, it tells the agent with the install line.
+
+From docs/design.md, Installation and updates.

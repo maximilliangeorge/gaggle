@@ -1,0 +1,9 @@
+parent 8ffd61c86979895cc26119d171ea90db58f0f7c98478a38d31a0fc1bcb398eed
+code main 15c4482af9677e25848c46aeb6c7d33b53028e09
+ref GLOSSARY.md 15c4482af9677e25848c46aeb6c7d33b53028e09 dirty
+author claude with Max
+date 2026-12-17T10:53:37Z
+
+A corpus is said to be summarised in its digest; only summary as a name for the node is avoided.
+
+Said by Max on 2026-12-17, with the example 'X is summarised in the digest node <hash>'. The Digest entry in GLOSSARY.md gives the phrase and narrows its word to avoid. GLOSSARY.md was read with uncommitted changes.

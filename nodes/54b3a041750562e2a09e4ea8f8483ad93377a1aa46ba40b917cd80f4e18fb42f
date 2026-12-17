@@ -1,0 +1,30 @@
+parent 04d295c751eed5c29dfd5c907340e84300a632dc2b3dd8de8aa431ac6c69ff1e
+code corpora 3404c1d32f998c87c0b626548449650b780a1f5b
+digest drift
+takes ca577a673bb0908f6dac6f8d4e4ca776863801571435cf12e2c2602f7be9e68e
+takes b8b0f9b18a23956f780db687a88a82df1b438e1ad08dca5d6a9228636914eef6
+takes 4bfd97d6c860ee611eb87ebd8d5bdaadef74627e24f3f3632bfed3c56f227719
+takes 83f7b0471381b30f2a270292df2891e0aacc22018b6077f77503b010d168af02
+takes 7584a8749b38c314492f0d1332b3d682884c4aa81ae88874325ffb00069f0879
+takes a0e1b092dd2bd0ee6c249411185e57027a34c7bd5d951fcf2a22eb5614158944
+takes 368bf25ab727189aaad46791a956ca36a20007073a408b048ec0eca86a77af05
+takes 677d9660cd8fed51de8e6a56fa8825b5650b94d856ec3c030f6688c32f68a27f
+takes 1247249e857084f0865d4d5c221dfef64d3e668c945a53b6e7c55ec79d72ad20
+takes 10e495a3197018da667d71efbb5858dbb4bd5440343b4f4f24a5abf35bb07437
+takes 95155d9830aa2219b55a715ad873c84f56f0d58d0fb3066692dbd25d6576df88
+takes 9e9c03734fe81a01357611fe8cc7b6736cb03dae204544157ecbc0602f7a303e
+takes 09b901ad4310215bc8b3b2e84b6f67b7fbe0a2981e0491e4a191389585268419
+takes c772dd40d0a665fe5821f6e3db691e9bed84183cb8c90e3e0431732319dd0df2
+takes d9447c4fe113059531eb64e2b4729cdada6f208a4f47fac80d6db96e43acf21f
+author claude (digest)
+date 2026-12-17T12:15:14Z
+
+A reference pins a file as it was read; drift reports the files that changed since, and only a new node settles it.
+
+A reference pins a project file as it was when the node was made: to the code commit in git, to a hash of the content in a plain folder. The node also records the code branch and commit. When the file had uncommitted changes the reference is marked dirty and, with a few exceptions, a copy of what was read is kept. [ca57 b8b0 677d 1247]
+
+Drift is a reference whose file has changed since it was pinned. It is judged against the project's current commit, so uncommitted code edits are never drift; where a copy was kept, the file has drifted only if a later code commit left it other than as it was read. [4bfd 368b 10e4]
+
+A code change alone never changes the graph. Drift is settled only by a new node that references the file at its current version: it supersedes the old node if the decision changed and confirms it otherwise. One node can settle several references to a file, and the agent asks the person when the change alters a decision they made. [83f7 7584 a0e1 09b9 c772]
+
+`gaggle drift` lists drifted references by file, `gaggle status` counts them, and `gaggle commit` lists the other statements resting on the files just referenced, without inferring anything. [9515 9e9c d944]

@@ -1,0 +1,8 @@
+parent 8627a616eb65042690ab3d45ad988e9409410a314c039ba846a70d3d05d34286
+code main 15c4482af9677e25848c46aeb6c7d33b53028e09
+author claude with Max
+date 2026-12-17T11:14:34Z
+
+A digest skill writes and rewrites digests, from the lowest stale one upward, and says when a digest is worth writing.
+
+Agreed by Max on 2026-12-17. Max: the skill needs to define when and how digests are made; they are only needed when a group of nodes becomes too big.

@@ -1,0 +1,9 @@
+parent aba25075d7274d62400dd2925ed280a946e572b880c67d6c3d38c3b178904360
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:02Z
+
+Baking exists only as a skill; the CLI has no `bake` command.
+
+From docs/design.md, Baked summaries.

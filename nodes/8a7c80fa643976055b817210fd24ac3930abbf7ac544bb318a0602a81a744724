@@ -1,0 +1,12 @@
+parent eed5f21f9ce90b8b293a0aba13b204671b210dfb3ef56717be2f73e9741cb14d
+code corpora 3404c1d32f998c87c0b626548449650b780a1f5b
+ref src/graph.ts 3404c1d32f998c87c0b626548449650b780a1f5b
+ref src/commands.ts 3404c1d32f998c87c0b626548449650b780a1f5b
+ref test/cli/corpus.test.ts 3404c1d32f998c87c0b626548449650b780a1f5b
+ref docs/spec.md 3404c1d32f998c87c0b626548449650b780a1f5b
+author claude with Max
+date 2026-12-17T12:01:04Z
+
+Corpora and digests are built in the CLI: the options on `commit`, folding and `--unfold` in `context`, the `Corpora:` line in `status`, and `gaggle corpus`.
+
+Built 2026-12-17 on the git branch corpora, which is not merged into main. test/cli/corpus.test.ts holds 16 tests; the whole suite passed with 105. Nothing about corpora is stored beside the nodes: src/graph.ts works it out from the path each time. In --json a node carries corpora, digestOf and takes only where they are set, so a graph that names no corpus prints as before.

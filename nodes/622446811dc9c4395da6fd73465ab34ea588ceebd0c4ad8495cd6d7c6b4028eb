@@ -1,0 +1,28 @@
+parent e83708640da64503322c065dc0c2433e814d8ced202502b6bb279ad4c8712884
+code main 8e30aae82a0d94e46e95840a929d75fc4ca08c6a
+digest install
+takes 4d39c1c419e80b16d5b72d36e20e13a1b2ce74effe3746950b244e4cfe1bf4ca
+takes cb0edb68cb4563cf8affa67930ae3be5d70267959fcfc5d22e7507392714318f
+takes 466e73cba54f5970b2aafff4cfd281133f2324b59ca4fd62616614dd30870d89
+takes ca31a405925c2905260fb45802c0b45ba57186e1519c9a03d9f459df3bf8e071
+takes dd7959a3994fdfeb51c42829b473dedfb73fc649d2cde969feb3284dcf09425c
+takes d9f0fe69d58de9e7eaadc2c315fc1b72f506a4432132fc775efaabe14b69beda
+takes a7675c21f0e7b26bc1e01670024571e9ff8e6db8536b6e60a1a5ba978896822f
+takes 1a1b0baf1ea9c46c6bdab10c5b5dd3d69b85a514d7ead3c7c5b606a653c8526c
+takes b3493673605306967ee2d6a083acf81cd0377542be8801ad5475a8e22e13c3bc
+takes f5f20b865266dd4133037dd90d223ad47344ca488c59d32fb00e9642cc99df23
+takes b929dab7108fbae6c4a75f58a998e80023eb68c838b28914bf940d7c2c2afd83
+author claude (digest)
+date 2026-12-17T13:56:11Z
+
+One install line builds gaggle from a source clone, and gaggle update fast-forwards that clone and never resets it.
+
+gaggle is written in TypeScript on Bun and compiled into a single file that runs without anything else installed. gaggle --version prints the commit the binary was built from, or dev when run from source. [4d39 dd79]
+
+One curl … install.sh | sh line installs everything, and running it again updates. The script keeps a source clone in ~/.local/share/gaggle/src, builds it with Bun and puts the binary in ~/.local/bin. It warns when that folder is not on PATH and never edits shell files. [cb0e 466e ca31]
+
+gaggle update fast-forwards the source clone and reruns install.sh; with no clone, or with local changes in it, it refuses, and it never resets or stashes. The update notice appears only in gaggle status, from a background check at most once a day; GAGGLE_NO_UPDATE_CHECK=1 turns it off. An agent tells the person when gaggle is out of date and runs gaggle update only when they ask. [d9f0 a767 b349]
+
+The repository is a Claude Code plugin that brings all skills and registers two hooks, so no project's settings are edited. A session-start hook prints gaggle status in any project whose repository holds a gaggle graph, and is silent elsewhere; the test that led to it is in its node. The hook is silent in a project without .gaggle/; where .gaggle/ exists and gaggle is not on PATH, it tells the agent, with the install line. [f5f2 b929 1a1b]
+
+Kept outside this corpus: what gaggle update says about the restate skill, and the rule that a push to main ships to everyone who installs or updates.

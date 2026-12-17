@@ -1,0 +1,9 @@
+parent 29ce2decb5947b0bb4379ae49617e39fb56aed9b08d22c4b72f76e0fa1274519
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:04Z
+
+Each worktree's `.gaggle/` holds only its head and working documents, and is hidden from git through `.git/info/exclude`.
+
+From docs/design.md, Storage.

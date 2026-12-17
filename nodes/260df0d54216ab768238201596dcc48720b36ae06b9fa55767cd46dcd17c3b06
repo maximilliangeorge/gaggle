@@ -1,0 +1,9 @@
+parent fb4a0add005a16e6edbc3e69f5eba480afe9592686df5def5bf706fe377f378f
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:00Z
+
+A reference to a file git does not track is marked `dirty` with a warning that no code commit holds it; its drift cannot be checked until it is committed.
+
+From docs/design.md, References and drift.

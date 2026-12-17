@@ -1,0 +1,10 @@
+parent acaa1fc20ffddae4a666ee8f9de848d3b0cdb106608d7a94b65ed74816828f21
+code main dd42d1c74d225bc6780124f6a7dd1cc1f1b10d7a
+ref docs/spec.md dd42d1c74d225bc6780124f6a7dd1cc1f1b10d7a dirty
+label open
+author claude with Max
+date 2026-12-17T11:51:18Z
+
+`gaggle corpus <name>` lists the nodes of one corpus, one statement per line.
+
+An addition to 2178. In the first trial the agent opened corpora after it had read the context; --unfold would print the whole context again.

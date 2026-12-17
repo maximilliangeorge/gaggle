@@ -1,0 +1,9 @@
+parent cb812a883a30b050ce989b7923ab48d03cfaf0d90935432259c959cbfb3c99fb
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref skills/bake/SKILL.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:15Z
+
+Rebake when the summary is about to be relied on, not after every node.
+
+From skills/bake/SKILL.md.

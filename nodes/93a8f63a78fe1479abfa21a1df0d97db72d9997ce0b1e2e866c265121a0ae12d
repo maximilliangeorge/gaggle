@@ -1,0 +1,9 @@
+parent 18fefe1f97f92c2b0e050a7bb205a4cb4710e2bb01aa2cf15590b34230c07b58
+supersedes 20734d5187c61816ff65408aa8efbecb5cdaf01a11d3b06bd539e7262de81c49
+code main 15c4482af9677e25848c46aeb6c7d33b53028e09
+author claude with Max
+date 2026-12-17T11:27:27Z
+
+Until a stale digest is rewritten, the context shows it followed by the nodes added to its corpus since.
+
+Restated on 2026-12-17 with the words agreed that day (corpus, digest, stale); the meaning is unchanged. Restates 2073. A session then never reads something wrong, and no commit waits on a model.

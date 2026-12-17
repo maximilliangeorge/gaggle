@@ -1,0 +1,8 @@
+parent 85b32d6b5d45eb23897ff560152534bca6b17c1b730113723fb8b29713ab0077
+code main fa3864a85a2d2e23813295f828296cf8b0ed81c0
+ref src/update.ts fa3864a85a2d2e23813295f828296cf8b0ed81c0
+ref test/cli/update.test.ts fa3864a85a2d2e23813295f828296cf8b0ed81c0
+author claude with Maximillian
+date 2026-12-16T09:11:04Z
+
+`gaggle update` says when the update changed the restate skill's file, and does not read the table.

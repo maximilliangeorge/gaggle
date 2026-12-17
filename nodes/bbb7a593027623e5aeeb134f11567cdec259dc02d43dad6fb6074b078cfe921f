@@ -1,0 +1,10 @@
+parent cf9a418931bdc264c7f54290c347b5d4c85a75bb7495f5adeb7d1089e39a83e2
+code main 2c0c6ac4572073782f390912871a462c55de403a
+ref src/commands.ts 2c0c6ac4572073782f390912871a462c55de403a dirty
+content f2b3f5968acc3ce48e43c23f70480b0827da53e6694bb7036d6012029ded2c08 src/commands.ts
+author claude with Maximillian
+date 2026-12-15T18:44:39Z
+
+`gaggle status` counts the open statements in the context; this is the only place the CLI knows a label.
+
+4c68 still holds: no list of labels is enforced.

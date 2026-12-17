@@ -1,0 +1,8 @@
+parent cd0f3144934ba05ce3090060e644611da653b3fa5b756eaa796ae33d241a9b06
+code main 15c4482af9677e25848c46aeb6c7d33b53028e09
+author claude with Max
+date 2026-12-17T10:13:24Z
+
+A node added below a summary makes that summary, and every summary above it, out of date until it is summarised again.
+
+Decided by Max on 2026-12-17, in answer to the proposal that only a superseded node should flag a summary, with additions left to the agent. It follows that the tool must know which summary a new node falls under, so membership of an area is part of the model and not left to a list of covered nodes. Open under cd0f: how a node gets its place, and whether out of date is a notice or an action.

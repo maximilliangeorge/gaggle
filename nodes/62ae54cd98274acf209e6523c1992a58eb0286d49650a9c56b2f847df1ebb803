@@ -1,0 +1,9 @@
+parent aac79458d6f17713c4aa02bc79d5a4241397eda0213fa74ea900a58a25ab60c4
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:07Z
+
+Setup keeps a marked section in `CLAUDE.md`, and in `AGENTS.md` when that exists, pointing agents at the graph.
+
+From docs/design.md, Setup.

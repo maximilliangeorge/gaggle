@@ -1,0 +1,9 @@
+parent 967bfdf21ec9a0bd2c24ebe0fdab8d88221a50d0e6bb23e80115abb53000fd8d
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:00:59Z
+
+Nodes are never changed after they are made.
+
+From docs/design.md, Nodes.

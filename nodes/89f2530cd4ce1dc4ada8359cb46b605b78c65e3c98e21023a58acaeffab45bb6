@@ -1,0 +1,9 @@
+parent 3ffe1a470cb2b27d081e810ccacf93e0f5288174a97d71d5975f67d75d3bb094
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:01Z
+
+Every command looks only at the head's path unless given `--all` or a branch name.
+
+From docs/design.md, Context.

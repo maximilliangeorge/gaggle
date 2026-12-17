@@ -1,0 +1,10 @@
+parent 2cdd19732e42f728cb3f053b11e870ab0f1967a652cd35a082ee55cdc0607c95
+supersedes 609e5667bbf694eb149ceab2fc3722f40cf1e775ba28f780b809f551e48e23ec
+code main dd42d1c74d225bc6780124f6a7dd1cc1f1b10d7a
+ref docs/design.md dd42d1c74d225bc6780124f6a7dd1cc1f1b10d7a dirty
+author claude with Max
+date 2026-12-17T11:53:35Z
+
+`gaggle commit --confirm <digest>` records, as a chore, that a digest still covers its corpus.
+
+Agreed 2026-12-17. It lets rewriting stop at the first level whose wording still holds.

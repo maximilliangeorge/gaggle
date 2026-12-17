@@ -1,0 +1,9 @@
+parent 368bf25ab727189aaad46791a956ca36a20007073a408b048ec0eca86a77af05
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:01Z
+
+A reference to an uncommitted or untracked file will also record the content that was read, so its drift can be checked; not built yet.
+
+From docs/design.md, References and drift.

@@ -1,0 +1,38 @@
+parent 2496c61b723e8f504a0fca291a5f8bb6dc4c621151e8f115b0fd8649ea8e1672
+code main 8e30aae82a0d94e46e95840a929d75fc4ca08c6a
+digest storage
+takes 8d88cd58d52c4fec350c939e6b3fc9f62a88b9590609a419241626fd1c38e278
+takes 774b619a1e60deb69132d5c58e6ed3aa07e9e35f61cf5edb26795e52de76b1e1
+takes da9e4da3bbba97d261853c5b84e1d4e68460dfde624da305d05b1efc40488f58
+takes 5fe32dd822e20cfabdb19a349c8ba4eb808bd15bbb24f71a84e2e32d9dc6220f
+takes e06184e3ccbf32fb385e861287f59d76487559c99c06df08c9bc92d77364deaf
+takes 9cb8ca7ec9353f0f87016b0ee875e6896898252f6bee5523f0839ad48254d07d
+takes 804a3b26015fd500b3d438b20773264058f554823c0e4d64bf518d78f32dcdd9
+takes 97a2861cef7baa31e6d9029b8647a2d69d8fd76d881f7e624282b2ca1031cab1
+takes 29ce2decb5947b0bb4379ae49617e39fb56aed9b08d22c4b72f76e0fa1274519
+takes 2dca9bdc1c99fc2e777fe0d69366747e6240810fd8f1b7ac703cc6bdedd67341
+takes b9cbce9d26ff5e64f87a3816f230a7147e6a3deb90fd331f502162e1a0c34f99
+takes c717f52786e63cb077ba5670d4006dca06f3408e2b364e032cdefb841f7004ec
+takes f4482fade627d0e8f26db41cbfe424844e0d23e785d537ccf0f0869114dea2e1
+takes 6846c3a51c61a68a98135020d6b36f66fef2496995627aced826f36365f3be9b
+takes b46b05cca0b405e1b97c9de21af639ac42f42013c2c98e9d0d96b71647d3eb11
+takes 04b064f98e1e0771e7d81ae12963c6016a20c96959205f02479fbd3139802764
+takes ce062d98fe7cf2a473e59437bfb1d73fbd07078d778bc9e8ef540d88cf2cd82e
+takes 7b13dff3c86c94fb989b101ca3650efbeafa0530de171eaf6381c7cf414ff222
+takes e729e719db90101b8831cd437bff7f81602c513c6b425a6134fca2ac53929205
+takes ea3ac99eff4b792963b76ec50312b3b13345894b648e75cc519eb87fcdcc406a
+takes feccde66f623a669935f82a946852f787fab749c6abeb54975384047f79edbd2
+author claude (digest)
+date 2026-12-17T13:56:10Z
+
+The graph is plain files in git's style under .git/gaggle/, shared by every worktree and saved on its own git branch, and it never depends on git.
+
+The graph is stored as plain files in git's style: each node and each saved document version is a file named by a hash of its content, and files are only ever added. A node is a plain-text file like a git commit: header lines, a blank line, the statement, then the body. Its ID is the SHA-256 hash of that file, printed and accepted as the shortest unique prefix of at least 4 characters. Branch pointers and the head are one-line files holding a node ID. [8d88 04b0 ce06 7b13]
+
+Rejected ways to store it: a nested git repository with one node per commit, because git will not track it as ordinary files; nodes as commits in the project's own history, because thinking branches and code branches would become the same thing; committing the graph on the code branches, or checking the gaggle git branch out at .gaggle/ (the reasons for these two are in docs/design.md, Rejected directions). So gaggle implements the graph operations itself: walking a path, comparing nodes, copying a node and merging. [774b da9e fecc 5fe3]
+
+The store never depends on git. Where git is present it is used around the store: to back it up and share it, to pin references and detect drift, and to hide .gaggle/. A store fully separate from the project's repository stays the choice outside git or on opt-out, not the default. Git repositories come first and plain folders later, with everything in .gaggle/; whatever differs between the two kinds of project sits behind one interface. [e061 97a2 6846 b46b]
+
+In a git project the graph lives in .git/gaggle/, which every worktree sees. Each worktree's .gaggle/ holds only its head and working documents, is hidden from git through .git/info/exclude, and holds a short README.md that points to the store. All worktrees share one graph, and two may work from the same gaggle branch at once. [29ce 2dca b9cb e729 ea3a]
+
+The graph is saved on its own git branch, which shares no history with the code: a code branch switch does not change the graph, and the graph still clones and pushes with the project. gaggle push writes that branch without checking it out and pushes it; gaggle pull fetches it and takes in its nodes. There is no separate local save. Nodes never appear in code pull requests; a node links to code by recording the project's commit hash and branch. What pull and push do with branches that moved or were deleted is in the corpus commands. [9cb8 c717 f448 804a]

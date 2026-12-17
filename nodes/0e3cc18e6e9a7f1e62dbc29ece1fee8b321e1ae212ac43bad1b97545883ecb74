@@ -1,0 +1,9 @@
+parent 71d909aaeff1ba7804783c742bf5f0284619cb98d79715149621863a10c030c1
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/spec.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:14Z
+
+CLI tests run real commands in real temporary git repositories, with `GAGGLE_DATE` and `GAGGLE_AUTHOR` set so node IDs are stable.
+
+From docs/spec.md.

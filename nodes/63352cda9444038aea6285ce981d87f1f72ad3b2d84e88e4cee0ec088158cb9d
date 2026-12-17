@@ -1,0 +1,9 @@
+parent 6d989fd682bb15bedcb53df34d562161efef11dc3555c4635368246b10cfd3a3
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:00:59Z
+
+A statement that records something not agreed carries the label `open` and supersedes nothing; it stays in the context until a later node supersedes it.
+
+From docs/design.md, Nodes.

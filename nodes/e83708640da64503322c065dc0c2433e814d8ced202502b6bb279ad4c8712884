@@ -1,0 +1,30 @@
+parent 5fb7da4a58bb7970fea27b9509ca4568fd98354c9d18aad7de58043874f98e8f
+code main 8e30aae82a0d94e46e95840a929d75fc4ca08c6a
+digest bake
+takes aba25075d7274d62400dd2925ed280a946e572b880c67d6c3d38c3b178904360
+takes 42f7379b272c4e255ce1b2832f6001488ed0d75d1a10087215eff4435d9faa75
+takes fe7c09060361ba1789987fa0a34ac46cfdf745722c9087ac893a207ca637898f
+takes 2cc4fc3e0e1d980f22a054e5589b70886b7e85cc50d5443a82d183f6d68e6912
+takes 20df0abd835b3b70fba3da74eca86a6dfed11b63ae4fc220cd2646885de2fe3d
+takes a57f7bf05bb58170d133de5116e289529b900ec2415d8c65e5bcc8990b1add97
+takes 8196c62b3bdad5f21094c6c2f6b9067597a9d1f6422b85783c1b0c9baee84587
+takes 55f2d54e7f194a9703f385682ae4896f97e7f0bcc19605e2985c5a0dc2f7abbf
+takes 03b2b9bbff2e8d16c2f7a1f9d9f2fb35553389f54d03f7c8b255475d984842b0
+takes cb812a883a30b050ce989b7923ab48d03cfaf0d90935432259c959cbfb3c99fb
+takes 74d1d701deff07c86fe6fc277a2939a0a3e88c876cd09c96771f33b08f6a51df
+takes 5d051924badc49b0a7fdeaaa00eccda1f4def9b9f470ed4045ca7a40c63c2042
+takes 5a5a6e73257ecc70958e99a6ffc60dc1b50d33636ad837241637dd0622914b0a
+author claude (digest)
+date 2026-12-17T13:56:11Z
+
+A bake is a prose summary of the context, kept as a working document by a skill, and goes stale when the path gains a statement.
+
+A bake is a summary of the context in readable prose, not a listing, and bake is the word for it. Baking exists only as a skill; the CLI has no bake command. [aba2 5a5a 42f7]
+
+A bake is a working document whose first line names the node it was baked at, committed as a chore. No list of bakes is kept; a bake is found by its first line. Each branch keeps its own bake, and there is no separate summary cache. [fe7c 2cc4 03b2]
+
+Each paragraph ends with the nodes it rests on, every statement in the context is covered by at least one paragraph's citation, and a rebake rewrites only the paragraphs that cite a changed node. A reference in a bake shows only its pinned version, with no drift marker, so code commits never alter the file. [20df cb81 55f2]
+
+A bake is stale once a non-chore node is added to the path or the head moves; other branches, uncommitted edits and code changes never make it stale. Staleness is a notice, not an action: a hook reports it after commit, checkout, merge, cherry-pick and pull, and the agent rebakes when the summary is about to be relied on, not after every node. [a57f 8196 74d1]
+
+Corpora leave a bake unchanged: it is prose over whatever gaggle context shows, so it shortens as corpora are folded. [5d05]

@@ -1,0 +1,9 @@
+parent 514dda943d82a881aa62fbfac4b6d5e11bc512cd74c576af649eb5f44c951630
+supersedes 8ba6cef8c3f79920243622051ee511a858fdf23cdf6c4d07f444680565ffc850
+code main 15c4482af9677e25848c46aeb6c7d33b53028e09
+author claude with Max
+date 2026-12-17T11:27:27Z
+
+A corpus sits under another only because its digest lives there, so it can sit under several and the levels need not form a strict pyramid.
+
+Restated on 2026-12-17 with the words agreed that day (corpus, digest, stale); the meaning is unchanged. Restates 8ba6. No naming scheme fixes the levels.

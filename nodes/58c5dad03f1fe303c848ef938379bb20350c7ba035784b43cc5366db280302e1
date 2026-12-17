@@ -1,0 +1,9 @@
+parent 2099d6403061f058d038ae45d90da217d037ee3b6f0fc991de6d66a8a816bee4
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:00:58Z
+
+A node has a statement, an optional body, a list of references, optional free-form labels and an author.
+
+From docs/design.md, Nodes.

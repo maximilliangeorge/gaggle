@@ -1,0 +1,9 @@
+parent aa15150bf0885ef18dac3abdc9d412e7f5d48e76ff70c4a93d0f85971b388a94
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:09Z
+
+`branch -d` removes only the pointer; nodes are never deleted and stay reachable by ID.
+
+From docs/design.md, Command reference.

@@ -1,0 +1,9 @@
+parent d6b470b18c7183ac3474585abb1f214ea2048da6674cbc4d7edf5172248eb012
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:09Z
+
+`checkout` refuses while working documents have uncommitted changes and never touches the code branch.
+
+From docs/design.md, Command reference.

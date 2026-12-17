@@ -1,0 +1,10 @@
+parent df936f9dc6d44c7015e3fc20ba49e2cb3b2ca69b596dadecdf0b7a0b67b0790e
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+label open
+author claude (retrofit)
+date 2026-12-09T12:01:15Z
+
+How drift is compared for a reference that records its content is not designed.
+
+From docs/design.md, References and drift.

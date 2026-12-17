@@ -1,0 +1,9 @@
+parent 6aa2b2e326dd2375a67f193fd793133d6e13e817d982743f295b653cb91bd155
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:00:57Z
+
+Backtracking is moving the head to an earlier node and branching from there; nothing is deleted.
+
+From docs/design.md, Problem and Idea.

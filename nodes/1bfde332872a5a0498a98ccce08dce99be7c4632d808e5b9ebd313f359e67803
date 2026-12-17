@@ -1,0 +1,7 @@
+parent 2f9215f76a6065c69d1cd91df2ad14455dd5813635748a6256cb756e2059c8a9
+code main dd42d1c74d225bc6780124f6a7dd1cc1f1b10d7a
+ref docs/spec.md dd42d1c74d225bc6780124f6a7dd1cc1f1b10d7a dirty
+author claude with Max
+date 2026-12-17T11:51:18Z
+
+The top is never folded: its digest is shown as one line and hides nothing.

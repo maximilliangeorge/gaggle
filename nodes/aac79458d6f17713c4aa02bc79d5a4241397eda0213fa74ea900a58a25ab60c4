@@ -1,0 +1,9 @@
+parent a1aee542ec3351b9f05940ded057e9656aa8e76c1456887944a16711be7a4ba1
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:06Z
+
+Setup runs `gaggle init`, which pulls the remote's graph when there is one, and never deletes `.git/gaggle/`.
+
+From docs/design.md, Setup.

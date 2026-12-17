@@ -1,0 +1,8 @@
+parent 20734d5187c61816ff65408aa8efbecb5cdaf01a11d3b06bd539e7262de81c49
+code main 15c4482af9677e25848c46aeb6c7d33b53028e09
+author claude with Max
+date 2026-12-17T10:24:25Z
+
+An area says which part of the reasoning a node belongs to, and is a different thing from a gaggle branch, which says which version of the reasoning it is.
+
+Agreed by Max on 2026-12-17, under cd0f. Played out: with an area as a gaggle branch, one alternative that touches three areas needs three branches kept together, superseding cannot cross areas, and a merge runs once per area. As a place on one path, a gaggle branch forks every area at once. Cost accepted: two agents in different areas still commit to the same tip.

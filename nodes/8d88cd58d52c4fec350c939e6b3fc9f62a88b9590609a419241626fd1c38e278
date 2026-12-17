@@ -1,0 +1,8 @@
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/adr/0001-plain-file-store-not-a-git-repository.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:00:56Z
+
+Store the graph as plain files in git's style: each node and saved document version is a file named by a hash of its content, and files are only ever added.
+
+From docs/adr/0001-plain-file-store-not-a-git-repository.md.

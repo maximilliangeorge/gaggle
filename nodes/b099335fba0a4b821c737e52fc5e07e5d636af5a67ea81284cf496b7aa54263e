@@ -1,0 +1,9 @@
+parent 3d63a900291a1fec4539e91e54164dc14f863c32cfbdbf41483aab734fd620b0
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:08Z
+
+`commit` is refused when the head is not a branch's tip, so no node is left that no branch reaches.
+
+From docs/design.md, Command reference.

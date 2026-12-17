@@ -1,0 +1,9 @@
+parent 82dd96a5b01618a1c4313f895cc6d25594c4d6b4f247dca513aa30143e38320a
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:00Z
+
+Moving the head swaps the working documents to that head's versions.
+
+From docs/design.md, Working documents.

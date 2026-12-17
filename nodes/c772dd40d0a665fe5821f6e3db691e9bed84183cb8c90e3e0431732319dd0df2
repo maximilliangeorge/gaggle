@@ -1,0 +1,9 @@
+parent 09b901ad4310215bc8b3b2e84b6f67b7fbe0a2981e0491e4a191389585268419
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref skills/drift-review/SKILL.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:15Z
+
+In a drift review, the agent asks the person when the change alters a decision they made.
+
+From skills/drift-review/SKILL.md.

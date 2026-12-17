@@ -1,0 +1,9 @@
+parent 03474f5fc1d1325c924ecbeced94c426ea9bb87890a2e1949154890c802a53f7
+code main dd42d1c74d225bc6780124f6a7dd1cc1f1b10d7a
+ref docs/spec.md dd42d1c74d225bc6780124f6a7dd1cc1f1b10d7a dirty
+author claude with Max
+date 2026-12-17T11:51:17Z
+
+`gaggle context` leaves a node out only when every corpus it is in has a current digest that covers it.
+
+A node in sync and storage stays shown while only sync is digested. A doubt always shows more, never less.

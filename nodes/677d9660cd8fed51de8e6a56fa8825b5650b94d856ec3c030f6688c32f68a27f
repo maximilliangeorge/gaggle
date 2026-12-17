@@ -1,0 +1,16 @@
+parent 3200056312f412c9e044084cad8e3cadddbc3a060c09c0170200b535d8af05e8
+supersedes fb4a0add005a16e6edbc3e69f5eba480afe9592686df5def5bf706fe377f378f
+supersedes 260df0d54216ab768238201596dcc48720b36ae06b9fa55767cd46dcd17c3b06
+supersedes 343226da4537239726d6364c6296d16bf1c4bcfc35d91314597db560f6f3f781
+code main 2c0c6ac4572073782f390912871a462c55de403a
+ref src/graph.ts 2c0c6ac4572073782f390912871a462c55de403a dirty
+ref src/commands.ts 2c0c6ac4572073782f390912871a462c55de403a dirty
+ref https://github.com/maximilliangeorge/gaggle/issues/1
+content 212fd1650516dcabed42d708eb974720eda685c5fd984386e97755ecaa75e400 src/graph.ts
+content f2b3f5968acc3ce48e43c23f70480b0827da53e6694bb7036d6012029ded2c08 src/commands.ts
+author claude with Maximillian
+date 2026-12-15T18:44:38Z
+
+A dirty reference keeps a copy of the file as it was read in `objects/`, named on a `content` line of the node.
+
+Built 2026-12-15 from gap 1 of the post-mortem. Dirty covers a file with uncommitted changes and a file git does not track. The line is separate from the ref line so that a gaggle from before it existed still reads the reference. No warning is printed any more, since nothing is left for the agent to do.

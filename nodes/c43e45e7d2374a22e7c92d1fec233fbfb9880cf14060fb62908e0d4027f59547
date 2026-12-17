@@ -1,0 +1,9 @@
+parent ca31a405925c2905260fb45802c0b45ba57186e1519c9a03d9f459df3bf8e071
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:06Z
+
+The repository is a Claude Code plugin that brings all skills and registers the staleness hook, so no project's settings are edited.
+
+From docs/design.md, Installation and updates.

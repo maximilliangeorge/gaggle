@@ -1,0 +1,9 @@
+parent 331595163b27536d218aed3467c58513a888b70ea5e19753a298c0655e7a1fc0
+code main 15c4482af9677e25848c46aeb6c7d33b53028e09
+ref docs/design.md 15c4482af9677e25848c46aeb6c7d33b53028e09 dirty
+author claude with Max
+date 2026-12-17T11:45:06Z
+
+In a second trial, an agent answered seven questions about bakes with three unrelated corpora folded, opened none of them, and read a fifth less.
+
+Run on 2026-12-17, agreed by Max after a396. Storage, drift and merge were folded to one line each; bakes sit in none of them. Both agents were right on all seven; the folded one read 20965 characters against 26444, with 50 of 239 statements folded. One question touched drift (does a code commit alter a bake) and was answered without unfolding. Same limits as the first trial: one run, same author for digests and questions, a quiz and not a real task. docs/design.md was read with uncommitted changes.

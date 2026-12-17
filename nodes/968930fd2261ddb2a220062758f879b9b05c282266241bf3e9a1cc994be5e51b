@@ -1,0 +1,9 @@
+parent a0e67aa8259c9366bd278977db84bdcfed0bf38f3ba02f47773beec92b58e960
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:10Z
+
+Not a single slot per question with one current answer overwritten in place.
+
+From docs/design.md, Rejected directions.

@@ -1,0 +1,9 @@
+parent cc4dba567780047f6aace8dca36b63871ac4a83c3a6b3dd9157f511dd3108590
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:10Z
+
+`GAGGLE_TTY` forces terminal detection and `GAGGLE_DATE` fixes the date written into nodes; both exist for tests.
+
+From docs/design.md, Implementation choices.

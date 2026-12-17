@@ -1,0 +1,9 @@
+parent b8b0f9b18a23956f780db687a88a82df1b438e1ad08dca5d6a9228636914eef6
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:01Z
+
+Drift is a reference whose file has changed since it was pinned; `gaggle drift` lists it, `gaggle status` counts it, and every command that prints a reference marks it.
+
+From docs/design.md, References and drift.

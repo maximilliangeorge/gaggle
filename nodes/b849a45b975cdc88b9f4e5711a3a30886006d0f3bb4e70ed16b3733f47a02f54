@@ -1,0 +1,9 @@
+parent 05a546f7c06497800c1c9eeedd46bfd118a0f9fc71cbd5b39d353239eace795d
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:07Z
+
+In a retrofit the docs stay where they are, and each node references the doc it came from.
+
+From docs/design.md, Retrofit.

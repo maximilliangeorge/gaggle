@@ -1,0 +1,9 @@
+parent 025b310a1fdf46e07bc223f9e9170066c232e3d680d141ae0f4ada988d6729c0
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:08Z
+
+Where a command means the same as in git, it takes git's name.
+
+From docs/design.md, Command reference.

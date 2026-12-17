@@ -1,0 +1,9 @@
+parent 2f07a6ef719dec6ce62844d12b1db8e214475c01a8f6c1651cde4f99f5d82603
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:03Z
+
+The merge commit is refused until every listed statement is kept or superseded; `--keep-rest` keeps the rest, and the merge node records only what it supersedes.
+
+From docs/design.md, Conflicts.

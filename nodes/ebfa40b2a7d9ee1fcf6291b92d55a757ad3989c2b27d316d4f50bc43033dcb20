@@ -1,0 +1,10 @@
+parent 9a75c21f34c3d586a75baeef3077c219b497c6d82d47c94fdfb38434658ad665
+supersedes 04ad67c48da14e8cf9fd5502b1a9c530cd3792cae5fd830e45bffaa6603f2eb8
+code main 15c4482af9677e25848c46aeb6c7d33b53028e09
+ref GLOSSARY.md 15c4482af9677e25848c46aeb6c7d33b53028e09 dirty
+author claude with Max
+date 2026-12-17T10:44:17Z
+
+Call a prose summary of the context a bake, not a snapshot or cache.
+
+Restates 04ad without digest in the list of words to avoid, since a digest is now a thing of its own.

@@ -1,0 +1,9 @@
+parent 23a5ed4ddcc4ed9ee1c84f29bcb5c7708e9128777a9506a1b2fe603b4bed13a7
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/spec.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:14Z
+
+Exit code 0 on success and non-zero on a refusal; a commit whose node ended up off the branch is a success with a warning.
+
+From docs/spec.md.

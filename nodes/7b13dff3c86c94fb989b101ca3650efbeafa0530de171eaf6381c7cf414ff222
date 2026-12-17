@@ -1,0 +1,9 @@
+parent ce062d98fe7cf2a473e59437bfb1d73fbd07078d778bc9e8ef540d88cf2cd82e
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:05Z
+
+Branch pointers and the head are one-line files holding a node ID.
+
+From docs/design.md, Storage.

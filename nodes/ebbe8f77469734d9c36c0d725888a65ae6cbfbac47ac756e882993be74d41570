@@ -1,0 +1,9 @@
+parent 4963c839dd08030ee04b928eeca7f7343b2cf469398b40000ca7de6d9cf79934
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:08Z
+
+A retrofit runs only into an empty graph; otherwise it refuses and prints the start-over line, which it never runs itself.
+
+From docs/design.md, Retrofit.

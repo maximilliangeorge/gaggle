@@ -1,0 +1,9 @@
+parent 45bf374ff9079053a55a4f35f608402d3208a1732c2f748273137cd665648b30
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:07Z
+
+Setup writes no bake, sets no author and does not push.
+
+From docs/design.md, Setup.

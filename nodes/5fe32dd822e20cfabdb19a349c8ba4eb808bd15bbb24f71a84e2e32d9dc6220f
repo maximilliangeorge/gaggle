@@ -1,0 +1,9 @@
+parent da9e4da3bbba97d261853c5b84e1d4e68460dfde624da305d05b1efc40488f58
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/adr/0001-plain-file-store-not-a-git-repository.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:00:56Z
+
+gaggle implements the graph operations itself: walking a path, comparing nodes, copying a node across branches and merging.
+
+From docs/adr/0001-plain-file-store-not-a-git-repository.md.

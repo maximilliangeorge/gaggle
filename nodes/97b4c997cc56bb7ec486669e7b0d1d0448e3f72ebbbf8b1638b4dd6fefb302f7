@@ -1,0 +1,9 @@
+parent d544461605f65a2e9a8a49361587a4831ecec62097420210b157a2b11c59ac1a
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref skills/gaggle/SKILL.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:14Z
+
+`gaggle push` and `gaggle pull` run when the person asks, or as the project's instructions say.
+
+From skills/gaggle/SKILL.md.

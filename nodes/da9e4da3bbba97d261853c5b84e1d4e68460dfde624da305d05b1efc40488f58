@@ -1,0 +1,9 @@
+parent 774b619a1e60deb69132d5c58e6ed3aa07e9e35f61cf5edb26795e52de76b1e1
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/adr/0001-plain-file-store-not-a-git-repository.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:00:56Z
+
+Not nodes as commits in the project's own history: thinking branches and code branches would become the same thing.
+
+From docs/adr/0001-plain-file-store-not-a-git-repository.md.

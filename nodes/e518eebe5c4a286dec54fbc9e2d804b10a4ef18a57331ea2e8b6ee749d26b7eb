@@ -1,0 +1,9 @@
+parent 0e3cc18e6e9a7f1e62dbc29ece1fee8b321e1ae212ac43bad1b97545883ecb74
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/spec.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:14Z
+
+The graph, store and worktree modules have no tests of their own, and the skills' prose is not unit-tested.
+
+From docs/spec.md.

@@ -1,0 +1,9 @@
+parent d4acf3d46937bd358ca77cb6506f141303d620ff4301994703b4d83076b9971b
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref CLAUDE.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:13Z
+
+Before recommending a design, walk through real use: inside a git repository, on a code branch switch, with two worktrees, after a clone.
+
+From CLAUDE.md.

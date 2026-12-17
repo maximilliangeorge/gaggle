@@ -1,0 +1,9 @@
+parent ac8344cab335aa77931ec6f4114492419e9350e434c43231a8f52a1349b1fd6e
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref GLOSSARY.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:11Z
+
+Call a file in `.gaggle/files/` a working document, not a doc, note or attachment.
+
+From GLOSSARY.md.

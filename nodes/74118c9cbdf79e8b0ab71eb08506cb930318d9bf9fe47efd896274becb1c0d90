@@ -1,0 +1,9 @@
+parent fb4392e5197c0727578510465cc1cb7ee226f2867449f2d1222c35adcf9ff740
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref GLOSSARY.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:12Z
+
+Call what an agent works from in a session the context, not the prompt.
+
+From GLOSSARY.md.

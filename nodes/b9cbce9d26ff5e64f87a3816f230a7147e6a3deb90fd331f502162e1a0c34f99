@@ -1,0 +1,9 @@
+parent 2dca9bdc1c99fc2e777fe0d69366747e6240810fd8f1b7ac703cc6bdedd67341
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:04Z
+
+gaggle keeps a short `README.md` in `.gaggle/` that points to `.git/gaggle/` and to `gaggle log`, because the folder looks empty to a person.
+
+From docs/design.md, Storage.

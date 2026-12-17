@@ -1,0 +1,15 @@
+parent 6851e531efb71b706b4c9cd3fbe6ad6fdb491409d7cdc1909f9bb8c4dcff1327
+code main 15c4482af9677e25848c46aeb6c7d33b53028e09
+label digest
+author claude (digest trial)
+date 2026-12-17T11:29:02Z
+
+A merge is done by hand: the merger writes the documents and settles every statement from both sides in a two-parent node.
+
+Digest of the corpus merge, written by hand for the trial agreed in 61c7. Takes: 5f77 dab0 c813 7f8e 2f07 4b77 9a89 03c0 6adc 0888 1086 ab76 fd08.
+
+The tool never combines documents. A merge leaves the working documents at the current branch's versions and puts the other side's versions, and those from before the split, beside them to read; it ends with a two-parent node holding documents the merger wrote. It will not start over unsaved documents and can be aborted. [5f77 dab0 c813 03c0]
+
+A merge lists the statements each side added since the last shared node, and the merge commit is refused until every one is kept or superseded. The tool cannot see contradictions: it shows both sides, the merger supersedes the losers, and the agent asks the person where the judgement is theirs. Afterwards the merge node is the new shared point, so settled statements do not return. [7f8e 4b77 9a89 ab76 2f07 1086]
+
+When two agents commit on one branch, the second node is always saved but left off the branch, and that agent is told so. `cherry-pick` copies a node across branches without its document edits. [fd08 6adc 0888]

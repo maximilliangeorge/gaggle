@@ -1,0 +1,9 @@
+parent c43e45e7d2374a22e7c92d1fec233fbfb9880cf14060fb62908e0d4027f59547
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:06Z
+
+`gaggle --version` prints the commit the binary was built from, or `dev` when run from source.
+
+From docs/design.md, Installation and updates.

@@ -1,0 +1,10 @@
+parent 521aec0d80bebfcd04a3c6c02ebb64e8341aa9ddaf0ae56c1a1b2c3ecd256521
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref CLAUDE.md a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/spec.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:12Z
+
+`docs/design.md` is the authority on what is agreed; the spec is derived from it, and the design wins where they disagree.
+
+From CLAUDE.md.

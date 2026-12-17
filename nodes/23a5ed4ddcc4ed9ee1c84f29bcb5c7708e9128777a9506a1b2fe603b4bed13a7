@@ -1,0 +1,9 @@
+parent 700dc827da1ff43c373fa73da84215f32452152c0041276f1be1cafd9d254a85
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/spec.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:14Z
+
+JSON output goes to standard output, one document per command; warnings are a list in the JSON and go to standard error in plain text.
+
+From docs/spec.md.

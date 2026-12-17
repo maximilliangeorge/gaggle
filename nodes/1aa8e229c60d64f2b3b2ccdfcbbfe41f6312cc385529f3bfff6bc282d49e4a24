@@ -1,0 +1,8 @@
+parent fb800df35d2b0ac62fca56fcd1cfe948a0fbb81c0eb05362ae3babaeb5385106
+code main 15c4482af9677e25848c46aeb6c7d33b53028e09
+author claude with Max
+date 2026-12-17T11:07:58Z
+
+`gaggle context --unfold <corpus>` gives that corpus's nodes in full and keeps every other corpus as its digest.
+
+Agreed by Max on 2026-12-17. The flag name is Max's, in place of the proposed --open.

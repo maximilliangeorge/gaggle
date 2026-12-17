@@ -1,0 +1,9 @@
+parent 4d39c1c419e80b16d5b72d36e20e13a1b2ce74effe3746950b244e4cfe1bf4ca
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:05Z
+
+One `curl … install.sh | sh` line installs everything; running it again updates.
+
+From docs/design.md, Installation and updates.

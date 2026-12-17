@@ -1,0 +1,9 @@
+parent 5d907a68e3b7f4cd8b920c67d3e35e36d426be241e94f8e1079657d5265af4f8
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:08Z
+
+A retrofit never picks between contradicting sources, and unattended it stops at the plan.
+
+From docs/design.md, Retrofit.

@@ -1,0 +1,10 @@
+parent 8881f385c6555e54cc4d03b0c4f14eba1988b5d34fd596af67a3fb3de6c30ef0
+supersedes 9a75c21f34c3d586a75baeef3077c219b497c6d82d47c94fdfb38434658ad665
+code main 15c4482af9677e25848c46aeb6c7d33b53028e09
+ref GLOSSARY.md 15c4482af9677e25848c46aeb6c7d33b53028e09 dirty
+author claude with Max
+date 2026-12-17T10:48:54Z
+
+Call a digest or a bake that no longer covers what it stands for stale.
+
+Restated without the words to avoid, as Max asked on 2026-12-17. GLOSSARY.md was read with uncommitted changes.

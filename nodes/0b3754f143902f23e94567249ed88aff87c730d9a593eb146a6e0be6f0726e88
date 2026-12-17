@@ -1,0 +1,11 @@
+parent 97a2861cef7baa31e6d9029b8647a2d69d8fd76d881f7e624282b2ca1031cab1
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+ref README.md a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/spec.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:00:57Z
+
+gaggle exists because documents written across many agent sessions pile up and contradict each other.
+
+From docs/design.md, Problem and Idea.

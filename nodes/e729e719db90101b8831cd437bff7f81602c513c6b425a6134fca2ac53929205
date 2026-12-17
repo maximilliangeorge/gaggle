@@ -1,0 +1,9 @@
+parent 7b13dff3c86c94fb989b101ca3650efbeafa0530de171eaf6381c7cf414ff222
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:05Z
+
+All worktrees of a repository share one graph; each has its own head and its own working documents.
+
+From docs/design.md, Worktrees and parallel agents.

@@ -1,0 +1,32 @@
+parent 450e2aa08b7574e79a613420a440d7c31349a79df6bcac9dca42d04d3d105152
+code main 8e30aae82a0d94e46e95840a929d75fc4ca08c6a
+digest drift
+takes ca577a673bb0908f6dac6f8d4e4ca776863801571435cf12e2c2602f7be9e68e
+takes b8b0f9b18a23956f780db687a88a82df1b438e1ad08dca5d6a9228636914eef6
+takes 4bfd97d6c860ee611eb87ebd8d5bdaadef74627e24f3f3632bfed3c56f227719
+takes 83f7b0471381b30f2a270292df2891e0aacc22018b6077f77503b010d168af02
+takes 7584a8749b38c314492f0d1332b3d682884c4aa81ae88874325ffb00069f0879
+takes a0e1b092dd2bd0ee6c249411185e57027a34c7bd5d951fcf2a22eb5614158944
+takes 368bf25ab727189aaad46791a956ca36a20007073a408b048ec0eca86a77af05
+takes 09b901ad4310215bc8b3b2e84b6f67b7fbe0a2981e0491e4a191389585268419
+takes c772dd40d0a665fe5821f6e3db691e9bed84183cb8c90e3e0431732319dd0df2
+takes 677d9660cd8fed51de8e6a56fa8825b5650b94d856ec3c030f6688c32f68a27f
+takes 1247249e857084f0865d4d5c221dfef64d3e668c945a53b6e7c55ec79d72ad20
+takes 10e495a3197018da667d71efbb5858dbb4bd5440343b4f4f24a5abf35bb07437
+takes 95155d9830aa2219b55a715ad873c84f56f0d58d0fb3066692dbd25d6576df88
+takes 9e9c03734fe81a01357611fe8cc7b6736cb03dae204544157ecbc0602f7a303e
+takes d9447c4fe113059531eb64e2b4729cdada6f208a4f47fac80d6db96e43acf21f
+author claude (digest)
+date 2026-12-17T13:56:10Z
+
+A reference is pinned to the file as it was read, and drift is settled only by a new node that references the file again.
+
+A reference to a project file is pinned: in git to the project's commit hash, in a plain folder to a hash of the file's content with a copy kept in objects/. A node also records the code branch and commit it was made on, and moving the head never switches the code branch. [ca57 b8b0]
+
+Drift is a reference whose file has changed since it was pinned. It compares the pinned commit with the project's current commit; uncommitted code edits are not drift, and superseded nodes are skipped. A code change alone never changes anything in the graph. [4bfd 368b 83f7]
+
+A reference to a file with uncommitted changes, or to a file git does not track, keeps a copy of the file as it was read, named on a content line of the node. It has drifted when a code commit since the pinned one touched the file and left it other than as it was read. A warning is printed only when no copy can be kept, for a folder or a file over 1 MB; such a reference is compared from the pinned commit. The cases walked through, and why comparing with the working file was dropped, are in the nodes. [677d 10e4 1247]
+
+Drift is settled only by a new node that references the file at its current version: it supersedes the old node if the decision changed, or confirms it, as a chore if it adds nothing. A reference stops counting as drifted once a later node on the path references the same file at a newer version. One node can settle several drifted references to one file, and the agent asks the person when the change alters a decision they made. [7584 a0e1 09b9 c772]
+
+gaggle drift lists drifted references by file: the nodes resting on each file, then the command that shows the change. gaggle status gives the drifted references and the number of files they are in, and every command that prints a reference marks drift. After a commit with references, gaggle commit lists the statements in the context that reference the same files, up to five per file, and infers nothing. [9515 9e9c 4bfd d944]

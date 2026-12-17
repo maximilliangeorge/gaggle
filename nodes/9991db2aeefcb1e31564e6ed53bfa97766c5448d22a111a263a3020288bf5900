@@ -1,0 +1,11 @@
+parent 4d7b6fe0083313a22d4b1f8cdb48f9a2dfca25978c82e5c56506b7d0901639a7
+code main c7fcea893f58dc11ab125d4e4d347de22b4d274b
+ref skills/restate/SKILL.md c7fcea893f58dc11ab125d4e4d347de22b4d274b dirty
+content 8236d764c30b8daf0e8138eb9580d748e7169c083965641ce53bf4a8a075d536 skills/restate/SKILL.md
+label open
+author claude with Maximillian
+date 2026-12-16T09:01:12Z
+
+A restate skill brings an existing gaggle graph in line with the current conventions by superseding the statements that break one with restated ones.
+
+Drafted 2026-12-16 after the person said that migrating nodes and getting rid of bad habits matters, and asked for a skill that does it softly with a model, since nodes cannot be rewritten. The skill holds a dated table of conventions; a new row is the migration. A pass ends with a chore labelled restate that names the date it is current to, so the next pass reads only what is new. Plan first and approval by group, as in the retrofit skill; drift review runs first so carried references are honest. The undo line was tried in a throwaway repository. Not agreed: the name, the marker chore, whether anything prompts a pass. design.md, spec.md, README.md and the glossary do not mention it yet. Goes past df93 (six skills).

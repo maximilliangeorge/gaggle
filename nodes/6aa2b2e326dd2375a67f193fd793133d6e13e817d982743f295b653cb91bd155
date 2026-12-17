@@ -1,0 +1,9 @@
+parent da2ed4222f6b08c12aabb4764ebee250a8c94410771edcfaf34b91847f4de273
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:00:57Z
+
+An agent working from a node sees only that node's path; other directions stay out of view unless asked for.
+
+From docs/design.md, Problem and Idea.

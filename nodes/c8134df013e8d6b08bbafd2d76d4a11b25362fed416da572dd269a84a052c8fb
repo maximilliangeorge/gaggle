@@ -1,0 +1,9 @@
+parent dab0850a7ac3a9c3264596f90669dc9e631cf503d660012526d0337c477bf363
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:03Z
+
+A document that exists on only one side of a merge is put beside the working documents, not copied in.
+
+From docs/design.md, Conflicts.

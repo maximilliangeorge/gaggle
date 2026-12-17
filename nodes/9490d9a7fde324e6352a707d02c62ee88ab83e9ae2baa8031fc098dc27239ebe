@@ -1,0 +1,8 @@
+parent 0a4e7faade1721a9b30816917a00f4b9ba5d5caefe188b437f486e99e1c12d69
+code main 15c4482af9677e25848c46aeb6c7d33b53028e09
+author claude with Max
+date 2026-12-17T11:27:26Z
+
+`gaggle status` reports corpora on one line: the digests, the stale ones by name, and the number of naked nodes.
+
+Agreed by Max on 2026-12-17. Example: Corpora: 3 digests, 1 stale (sync); 12 naked nodes.

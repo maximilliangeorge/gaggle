@@ -1,0 +1,9 @@
+parent 9a891fed02f789ef93c1442fafe5071bc8e15bdecd7391e68e1c399a54f51692
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:03Z
+
+`merge` refuses to start while working documents have uncommitted changes, and `merge --abort` restores everything.
+
+From docs/design.md, Conflicts.

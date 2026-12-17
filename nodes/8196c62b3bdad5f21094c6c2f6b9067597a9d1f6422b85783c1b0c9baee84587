@@ -1,0 +1,9 @@
+parent a57f7bf05bb58170d133de5116e289529b900ec2415d8c65e5bcc8990b1add97
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:02Z
+
+Staleness is a notice, not an action: a hook reports it after `commit`, `checkout`, `merge`, `cherry-pick` and `pull`, and the agent decides when to rebake.
+
+From docs/design.md, Baked summaries.

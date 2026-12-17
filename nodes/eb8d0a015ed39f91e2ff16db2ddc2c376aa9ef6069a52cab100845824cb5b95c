@@ -1,0 +1,9 @@
+parent 510f644f652a9322bc9821ab85ca7eb79d641b8f07f29e15481085a149318f30
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:07Z
+
+A retrofit records today's state only; no earlier nodes are invented to be superseded.
+
+From docs/design.md, Retrofit.

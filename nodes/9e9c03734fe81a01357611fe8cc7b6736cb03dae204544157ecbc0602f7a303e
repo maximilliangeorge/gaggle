@@ -1,0 +1,8 @@
+parent 95155d9830aa2219b55a715ad873c84f56f0d58d0fb3066692dbd25d6576df88
+code main 2c0c6ac4572073782f390912871a462c55de403a
+ref src/render.ts 2c0c6ac4572073782f390912871a462c55de403a dirty
+content a186f8afd454149b685063fafd0b8590c48997075f77e8e17f1d792b3f097284 src/render.ts
+author claude with Maximillian
+date 2026-12-15T18:44:39Z
+
+`gaggle status` gives the drifted references and the number of files they are in.

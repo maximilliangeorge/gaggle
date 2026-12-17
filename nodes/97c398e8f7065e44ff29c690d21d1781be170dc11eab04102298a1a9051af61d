@@ -1,0 +1,9 @@
+parent 9fcbc1d59b0c7b7f8b91bcfaf968ee138a7c05080561333b22ebae1398e9a721
+supersedes df936f9dc6d44c7015e3fc20ba49e2cb3b2ca69b596dadecdf0b7a0b67b0790e
+code main fa3864a85a2d2e23813295f828296cf8b0ed81c0
+ref README.md fa3864a85a2d2e23813295f828296cf8b0ed81c0
+ref docs/spec.md fa3864a85a2d2e23813295f828296cf8b0ed81c0
+author claude with Maximillian
+date 2026-12-16T09:11:05Z
+
+gaggle ships seven skills as a Claude Code plugin: gaggle, bake, merge, drift review, setup, retrofit and restate.

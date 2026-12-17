@@ -1,0 +1,9 @@
+parent b46b05cca0b405e1b97c9de21af639ac42f42013c2c98e9d0d96b71647d3eb11
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:05Z
+
+A node is a plain-text file in the style of a git commit: header lines, a blank line, the statement, then the body.
+
+From docs/design.md, Storage.

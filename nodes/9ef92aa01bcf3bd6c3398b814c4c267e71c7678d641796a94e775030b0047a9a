@@ -1,0 +1,9 @@
+parent dd44770001ffa042aec8cfc395f7fd5e5946968b32f58eb8de37a240a8f6d926
+supersedes 894deb9f26305c7f217cec9772efc82dc32abe3489575b6d05e4d324b0af6aa9
+code main 15c4482af9677e25848c46aeb6c7d33b53028e09
+author claude with Max
+date 2026-12-17T11:27:27Z
+
+A corpus is a concept of its own and not a label.
+
+Restated on 2026-12-17 with the words agreed that day (corpus, digest, stale); the meaning is unchanged. Restates 894d. The tool acts on a corpus, a corpus has a digest and a place under others; a label is a free-form mark the CLI attaches no meaning to.

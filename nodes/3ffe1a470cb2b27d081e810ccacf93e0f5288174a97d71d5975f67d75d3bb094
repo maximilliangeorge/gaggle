@@ -1,0 +1,9 @@
+parent f940bcded5092b474e041552918ee1e73a0b17b7b0f18acf2453fb2bd00c5388
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:01Z
+
+The starting context is the nodes on the head's path, in order, minus superseded nodes and chores, plus any nodes named by ID from other branches.
+
+From docs/design.md, Context.

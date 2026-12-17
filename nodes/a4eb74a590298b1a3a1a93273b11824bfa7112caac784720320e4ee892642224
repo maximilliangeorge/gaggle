@@ -1,0 +1,10 @@
+parent 6ce5da0d20d222d6e2e81f4d2f7c719cbb82f9266d513dbbbad27aec2304e637
+supersedes 262a6369aa6653f5291cbe0f4975ed49dda59e567b208a9337268c3db212166d
+code main 15c4482af9677e25848c46aeb6c7d33b53028e09
+ref GLOSSARY.md 15c4482af9677e25848c46aeb6c7d33b53028e09 dirty
+author claude with Max
+date 2026-12-17T10:48:53Z
+
+Call a named part of the reasoning that nodes belong to a corpus.
+
+Restated without the words to avoid, as Max asked on 2026-12-17. GLOSSARY.md was read with uncommitted changes. The plural is corpora. Chosen because it carries the idea of levels of ideas and abstraction.

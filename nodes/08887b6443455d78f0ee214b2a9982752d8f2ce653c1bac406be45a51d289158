@@ -1,0 +1,9 @@
+parent 6adc95690a5e21e40153869e69394e43aad24ee1a15eb9c580b10ebac57fe8a2
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:04Z
+
+`cherry-pick` copies a node's statement, body and references, never its document edits.
+
+From docs/design.md, Conflicts.

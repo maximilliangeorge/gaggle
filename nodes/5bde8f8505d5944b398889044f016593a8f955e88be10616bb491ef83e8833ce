@@ -1,0 +1,9 @@
+parent edeff12506b5a58b9c3e8bc9c3d56b798c867a113688bf5b2c55b99f2a988bcf
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref CLAUDE.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:13Z
+
+A push to `main` ships to everyone who installs or updates, so the full suite runs before pushing.
+
+From CLAUDE.md.

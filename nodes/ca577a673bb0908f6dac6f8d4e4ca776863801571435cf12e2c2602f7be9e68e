@@ -1,0 +1,9 @@
+parent e959f46486bcffd24183ea5e4377eca84dde8b3d923b2c8c617e9e136ea815af
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:00Z
+
+A reference to a project file is pinned: in git to the project's commit hash, in a plain folder to a hash of the file's content with a copy kept in `objects/`.
+
+From docs/design.md, References and drift.

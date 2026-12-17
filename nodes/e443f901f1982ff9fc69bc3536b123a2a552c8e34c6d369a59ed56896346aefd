@@ -1,0 +1,9 @@
+parent 1086a4541721c42f33cb8b14bc097de3c91d20ba1cdc6776a6b19f051e9e8125
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:09Z
+
+`pull` fast-forwards a branch that only moved on the remote, and moves a worktree's head along when it has no unsaved edits.
+
+From docs/design.md, Implementation choices.

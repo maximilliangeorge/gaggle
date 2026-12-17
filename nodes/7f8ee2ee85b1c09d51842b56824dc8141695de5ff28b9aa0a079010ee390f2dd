@@ -1,0 +1,9 @@
+parent c8134df013e8d6b08bbafd2d76d4a11b25362fed416da572dd269a84a052c8fb
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:03Z
+
+A merge lists, on each side, the nodes after the last shared node, minus chores and nodes that side already superseded.
+
+From docs/design.md, Conflicts.

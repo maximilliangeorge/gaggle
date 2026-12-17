@@ -1,0 +1,35 @@
+parent 622446811dc9c4395da6fd73465ab34ea588ceebd0c4ad8495cd6d7c6b4028eb
+code main 8e30aae82a0d94e46e95840a929d75fc4ca08c6a
+digest setup
+takes 21cb46fe39bb4ca1866d26e868e763caf7c54e2d9c14a87bc5d04217c9750ae0
+takes 0db0e1f33d5e20532922d167a177528f23719647df8d6f4803326a24016bd09d
+takes a1aee542ec3351b9f05940ded057e9656aa8e76c1456887944a16711be7a4ba1
+takes aac79458d6f17713c4aa02bc79d5a4241397eda0213fa74ea900a58a25ab60c4
+takes 62ae54cd98274acf209e6523c1992a58eb0286d49650a9c56b2f847df1ebb803
+takes 83e60dca641de95e483c3a042c06b02c6db4a8aa5714d67247762c64ae75dd48
+takes 05a546f7c06497800c1c9eeedd46bfd118a0f9fc71cbd5b39d353239eace795d
+takes b849a45b975cdc88b9f4e5711a3a30886006d0f3bb4e70ed16b3733f47a02f54
+takes 6935330dfb72426feec71b21f8d0f969d94900106ea56f2491d82aa1b2de62e0
+takes 510f644f652a9322bc9821ab85ca7eb79d641b8f07f29e15481085a149318f30
+takes eb8d0a015ed39f91e2ff16db2ddc2c376aa9ef6069a52cab100845824cb5b95c
+takes d5a5255676a25dc070d4d49ca8dc24e2eee82a14cbf49d21837884a7bd310b46
+takes 5d907a68e3b7f4cd8b920c67d3e35e36d426be241e94f8e1079657d5265af4f8
+takes 4963c839dd08030ee04b928eeca7f7343b2cf469398b40000ca7de6d9cf79934
+takes ebbe8f77469734d9c36c0d725888a65ae6cbfbac47ac756e882993be74d41570
+takes 025b310a1fdf46e07bc223f9e9170066c232e3d680d141ae0f4ada988d6729c0
+author claude (digest)
+date 2026-12-17T13:56:11Z
+
+Setup and retrofit run only when a person asks, edit no project file beyond a marked section, and never pick between contradicting sources.
+
+A setup skill gets a project ready whatever state it is in, and is safe to run again. It runs only when a person asks; the gaggle skill suggests it when a command finds no graph. [21cb 0db0]
+
+Setup stops when the folder is not a git repository and never runs git init. It runs gaggle init, which pulls the remote's graph when there is one, and never deletes .git/gaggle/. It keeps a marked section in CLAUDE.md, and in AGENTS.md when that exists, pointing agents at the graph. It writes no bake, sets no author and does not push. [a1ae aac7 62ae 83e6]
+
+A retrofit skill seeds an empty graph from a project's existing docs. It runs only when a person asks and needs the person to approve its plan. It runs only into an empty graph; otherwise it refuses and prints the start-over line, which it never runs itself. [05a5 ebbe]
+
+In a retrofit the docs stay where they are, and each node references the doc it came from. A retrofit edits no project file and makes no git commit. It makes one node per decision, not per document, and records today's state only: no earlier nodes are invented to be superseded. Its nodes carry the author claude (retrofit). [b849 6935 510f eb8d 025b]
+
+Code is a source of candidates only: a decision the code alone shows is committed only if the person keeps it, and descriptions of code are never proposed. The plan comes first; the person settles contradictions and open questions one by one and approves decisions by section. A retrofit never picks between contradicting sources, and unattended it stops at the plan. [d5a5 5d90 4963]
+
+Kept outside this corpus: the open statement that nothing tells a project its CLAUDE.md section is older than the text in the setup skill.

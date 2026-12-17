@@ -1,0 +1,9 @@
+parent b099335fba0a4b821c737e52fc5e07e5d636af5a67ea81284cf496b7aa54263e
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:08Z
+
+A branch made at the head takes the worktree along, so the next commit lands on it.
+
+From docs/design.md, Command reference.

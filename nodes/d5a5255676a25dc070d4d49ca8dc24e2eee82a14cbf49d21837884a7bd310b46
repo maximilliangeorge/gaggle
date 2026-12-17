@@ -1,0 +1,9 @@
+parent eb8d0a015ed39f91e2ff16db2ddc2c376aa9ef6069a52cab100845824cb5b95c
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:08Z
+
+In a retrofit, code is a source of candidates only: a decision the code alone shows is committed only if the person keeps it, and descriptions of code are never proposed.
+
+From docs/design.md, Retrofit.

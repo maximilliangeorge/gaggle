@@ -1,0 +1,9 @@
+parent d18a4424081852e9cf7413fbefa1239fddc22b57f575cf4948ee383d8cafce86
+code main fa3864a85a2d2e23813295f828296cf8b0ed81c0
+ref skills/restate/SKILL.md fa3864a85a2d2e23813295f828296cf8b0ed81c0
+author claude with Maximillian
+date 2026-12-16T09:11:04Z
+
+A restate pass ends with a chore labelled `restate` that names the date it is current to, and the next pass checks older nodes only against newer rows.
+
+Agreed 2026-12-16. A convention of the skill; the CLI attaches no meaning to the label.

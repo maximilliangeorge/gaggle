@@ -1,0 +1,9 @@
+parent 466e73cba54f5970b2aafff4cfd281133f2324b59ca4fd62616614dd30870d89
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:05Z
+
+The install script warns when the binary's folder is not on PATH and never edits shell files.
+
+From docs/design.md, Installation and updates.

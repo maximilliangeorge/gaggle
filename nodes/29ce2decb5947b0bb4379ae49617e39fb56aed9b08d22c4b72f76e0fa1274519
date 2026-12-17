@@ -1,0 +1,9 @@
+parent 08887b6443455d78f0ee214b2a9982752d8f2ce653c1bac406be45a51d289158
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:04Z
+
+In a git project the graph lives in the repository's shared git folder, `.git/gaggle/`, which every worktree sees.
+
+From docs/design.md, Storage.

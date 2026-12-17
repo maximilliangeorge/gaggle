@@ -1,0 +1,11 @@
+parent 5a5a6e73257ecc70958e99a6ffc60dc1b50d33636ad837241637dd0622914b0a
+supersedes 6ce5da0d20d222d6e2e81f4d2f7c719cbb82f9266d513dbbbad27aec2304e637
+code main 15c4482af9677e25848c46aeb6c7d33b53028e09
+ref GLOSSARY.md 15c4482af9677e25848c46aeb6c7d33b53028e09 dirty
+ref CLAUDE.md 15c4482af9677e25848c46aeb6c7d33b53028e09 dirty
+author claude with Max
+date 2026-12-17T10:51:30Z
+
+A glossary entry lists words to avoid only where a similar word risks confusion or drift, and leaves out a rejected word that would not come up by itself.
+
+Corrected by Max on 2026-12-17: 6ce5 took a remark about the corpus entry as a rule for the whole glossary. The Avoid lines of the older entries are back as they were; Corpus has none; Digest lists summary and Stale lists drifted, the agent's choice of the words most likely to creep in. Both files were read with uncommitted changes.

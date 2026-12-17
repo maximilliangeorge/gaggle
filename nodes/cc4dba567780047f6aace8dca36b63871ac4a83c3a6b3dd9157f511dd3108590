@@ -1,0 +1,9 @@
+parent 139354d18dbc9d7db16e17efdb19eadf9df9774eeee6339918800f0e2cbe51d9
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:10Z
+
+`status` says when the worktree's branch has moved on past its head.
+
+From docs/design.md, Implementation choices.

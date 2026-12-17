@@ -1,0 +1,8 @@
+parent eebe5e4780408d4101417462db49f7fb553a3f2d6cce337d47e58d99b0768e39
+code main 15c4482af9677e25848c46aeb6c7d33b53028e09
+author claude with Max
+date 2026-12-17T10:18:13Z
+
+An out-of-date summary is reported at once at every level by the CLI, and rewritten by a skill at the start of a session or when asked.
+
+Agreed by Max on 2026-12-17. Follows eebe. No model runs in the CLI, so the flag is a lookup and the rewriting is a skill's work. The rewriting stops at the first level whose wording still holds, which the skill confirms instead of rewriting.

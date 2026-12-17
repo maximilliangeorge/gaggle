@@ -1,0 +1,9 @@
+parent 5d051924badc49b0a7fdeaaa00eccda1f4def9b9f470ed4045ca7a40c63c2042
+supersedes eebe5e4780408d4101417462db49f7fb553a3f2d6cce337d47e58d99b0768e39
+code main 15c4482af9677e25848c46aeb6c7d33b53028e09
+author claude with Max
+date 2026-12-17T11:27:27Z
+
+A node added to a corpus makes its digest, and every digest above it, stale until it is rewritten.
+
+Restated on 2026-12-17 with the words agreed that day (corpus, digest, stale); the meaning is unchanged. Restates eebe. Decided by Max in answer to the proposal that only a superseded node should flag a digest.

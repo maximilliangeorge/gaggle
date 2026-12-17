@@ -1,0 +1,40 @@
+parent 7a420c5db56b70822e328cefade92f1ec2f7532a027cbef55b620d95a50301f2
+code main 8e30aae82a0d94e46e95840a929d75fc4ca08c6a
+digest commands
+takes 8eefaea500ec1e3bb0da05c0543aadb0900202bf2c8cbced2c80d9b392df8bf8
+takes 0f8ab7d4e4345a3db7ebd0e76371f8c548276066517fa04d36dd6698f1697341
+takes 3d63a900291a1fec4539e91e54164dc14f863c32cfbdbf41483aab734fd620b0
+takes b099335fba0a4b821c737e52fc5e07e5d636af5a67ea81284cf496b7aa54263e
+takes aa15150bf0885ef18dac3abdc9d412e7f5d48e76ff70c4a93d0f85971b388a94
+takes d6b470b18c7183ac3474585abb1f214ea2048da6674cbc4d7edf5172248eb012
+takes 9603f07d2f6bb465719d30365f6037e05450e75c551cbcdc95ed3fb963069835
+takes 4e143fd374459671d3d832e24b771ee422fb16f4e3e80d5c19b91df9c83d3875
+takes 667880dfab5120bf020797183abdf0d68207c7aafd148e91add63b55b415471d
+takes fd08d64e268dc8e2a41f2924b42f1e65212f0d7042d4adff9818ecb0101c70b7
+takes e443f901f1982ff9fc69bc3536b123a2a552c8e34c6d369a59ed56896346aefd
+takes 9ed396504a6dc695f0f88043c9161846d2ff2bcc866a0c09d5002ff36000f766
+takes 139354d18dbc9d7db16e17efdb19eadf9df9774eeee6339918800f0e2cbe51d9
+takes cc4dba567780047f6aace8dca36b63871ac4a83c3a6b3dd9157f511dd3108590
+takes a0e67aa8259c9366bd278977db84bdcfed0bf38f3ba02f47773beec92b58e960
+takes 6adc95690a5e21e40153869e69394e43aad24ee1a15eb9c580b10ebac57fe8a2
+takes 08887b6443455d78f0ee214b2a9982752d8f2ce653c1bac406be45a51d289158
+author claude (digest)
+date 2026-12-17T13:56:11Z
+
+Commands take git's names; a commit is never lost, and it never moves a branch that another session has already moved.
+
+Where a command means the same as in git, it takes git's name. [8eef]
+
+gaggle init creates an empty graph with one branch, main, and the first commit is the root. In a clone whose remote has a gaggle git branch, init pulls it; it asks first at a terminal, and --empty starts fresh. [0f8a 3d63]
+
+A branch made at the head takes the worktree along, so the next commit lands on it. branch -d removes only the pointer; nodes are never deleted and stay reachable by ID. checkout refuses while working documents have uncommitted changes and never touches the code branch. The branch a worktree is on is kept in .gaggle/BRANCH beside HEAD, and checkout <node> detaches. [aa15 d6b4 9603 4e14]
+
+commit is refused when the head is not a branch's tip, so no node is left that no branch reaches; from a detached head it is allowed only when exactly one branch has that head as its tip. A commit always writes its node, then moves the branch only if it still points at the node the worktree started from. So when two agents commit on one branch, the second agent's node is kept, the branch stays with the first agent's node, and the second is told its node sits off the branch. status says when the worktree's branch has moved on past its head. [b099 6678 fd08 6adc cc4d]
+
+cherry-pick copies a node's statement, body and references, never its document edits. [0888]
+
+pull fast-forwards a branch that only moved on the remote, and moves a worktree's head along when it has no unsaved edits. A remote branch whose tip this graph already had but whose name is gone here counts as deleted and is not recreated by pull. push fetches first and refuses when the remote has nodes this graph lacks. [e443 9ed3 1393]
+
+GAGGLE_TTY forces terminal detection and GAGGLE_DATE fixes the date written into nodes; both exist for tests. [a0e6]
+
+Kept outside this corpus: output formats and exit codes, merge, and the options of context and log.

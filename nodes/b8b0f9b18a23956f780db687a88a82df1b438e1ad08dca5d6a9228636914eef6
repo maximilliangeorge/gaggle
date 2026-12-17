@@ -1,0 +1,9 @@
+parent 260df0d54216ab768238201596dcc48720b36ae06b9fa55767cd46dcd17c3b06
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:01Z
+
+A node records the code branch and commit it was made on; moving the head never switches the code branch.
+
+From docs/design.md, References and drift.

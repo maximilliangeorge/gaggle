@@ -1,0 +1,10 @@
+parent c4b521698cfe922e5e6589bdcd40c98c0cbab61a821359b638c25a9efcfc885d
+supersedes 2cdd19732e42f728cb3f053b11e870ab0f1967a652cd35a082ee55cdc0607c95
+code main dd42d1c74d225bc6780124f6a7dd1cc1f1b10d7a
+ref docs/design.md dd42d1c74d225bc6780124f6a7dd1cc1f1b10d7a dirty
+author claude with Max
+date 2026-12-17T11:53:35Z
+
+`gaggle corpus <name>` lists the nodes of one corpus, one statement per line.
+
+Agreed 2026-12-17. `gaggle corpus` is still the only new command (2178).

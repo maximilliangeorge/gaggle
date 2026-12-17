@@ -1,0 +1,9 @@
+parent 1b78bccdac81db948f255995cc93f0c1c6509aee42ca4b49fa1e162832c5248f
+supersedes 1b78bccdac81db948f255995cc93f0c1c6509aee42ca4b49fa1e162832c5248f
+code main 15c4482af9677e25848c46aeb6c7d33b53028e09
+author claude with Max
+date 2026-12-17T11:20:17Z
+
+A node is normally committed in no corpus; naming one at commit is allowed and never asked for.
+
+Agreed by Max on 2026-12-17. Max's idea: work with naked nodes and organise as the project goes. No session has to decide where a node goes while it works. Accepted with it: a node not yet placed makes no digest but the top one stale; it is shown in full at the top, so nothing is read wrongly.

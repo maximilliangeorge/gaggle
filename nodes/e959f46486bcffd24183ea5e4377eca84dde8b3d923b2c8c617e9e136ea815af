@@ -1,0 +1,9 @@
+parent c07648e9dcd265a7db85625347a719fd879b49007a0d2878401ceb2d79667eb2
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:00Z
+
+No staging step: `gaggle commit` saves every changed working document; staging can be added later if it is missed.
+
+From docs/design.md, Working documents.

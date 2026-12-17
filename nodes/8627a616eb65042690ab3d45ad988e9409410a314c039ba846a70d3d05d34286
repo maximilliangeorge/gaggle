@@ -1,0 +1,8 @@
+parent 873cb84feaac1f5a04c74bea340000a2b69cc8b5a5f254ef41482ea268a98753
+code main 15c4482af9677e25848c46aeb6c7d33b53028e09
+author claude with Max
+date 2026-12-17T11:14:34Z
+
+A merge is refused while two digests of the same corpus remain in the same place.
+
+Agreed by Max on 2026-12-17. Follows a2aa. The merger supersedes both with a new one.

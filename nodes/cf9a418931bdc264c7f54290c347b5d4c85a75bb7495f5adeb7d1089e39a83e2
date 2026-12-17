@@ -1,0 +1,10 @@
+parent 6697b5b9235b7ea84902bef26c4154bdf395082161ffbb6af5bea5e3dccdac4a
+code main 2c0c6ac4572073782f390912871a462c55de403a
+ref src/commands.ts 2c0c6ac4572073782f390912871a462c55de403a dirty
+content f2b3f5968acc3ce48e43c23f70480b0827da53e6694bb7036d6012029ded2c08 src/commands.ts
+author claude with Maximillian
+date 2026-12-15T18:44:39Z
+
+`gaggle status` gives the number of statements in the context and names each bake with the statements added since, or says there is no bake.
+
+Gap 5: the first bake never happened because the hook is silent without one. The CLI names no size at which to bake; the gaggle skill says about 40 statements, which is my guess.

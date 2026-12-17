@@ -1,0 +1,10 @@
+parent fd529b914705b4a8324718345ebffd17a24462a33790716b8dd145351cb7b812
+code main 2c0c6ac4572073782f390912871a462c55de403a
+ref prototypes/dashboard/README.md 2c0c6ac4572073782f390912871a462c55de403a dirty
+label open
+author claude with Maximillian
+date 2026-12-09T13:32:38Z
+
+A read-only dashboard for exploring the gaggle graph is sketched in prototypes/dashboard/: a search-led index of statements beside a reader that shows one node whole; only the layout is accepted as a sketch, the rest is proposed.
+
+Sketched 2026-12-09. The person said the reader layout 'makes sense as a UX sketch' and that bodies may be much longer than in this graph, which ruled out opening a node inside the list. Branch handling, read-only behaviour and the open questions are listed in the README; none is agreed. The files are not committed to git yet, so the reference is to uncommitted files. Conflicts with no node.

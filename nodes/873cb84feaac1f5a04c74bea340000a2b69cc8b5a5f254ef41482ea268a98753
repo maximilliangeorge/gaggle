@@ -1,0 +1,8 @@
+parent 6ba5497dd0db75b878ba2783c12665f211199060015cc7564ca7b72e48bf56aa
+code main 15c4482af9677e25848c46aeb6c7d33b53028e09
+author claude with Max
+date 2026-12-17T11:14:34Z
+
+`commit` refuses a digest that would make a loop of corpora.
+
+Agreed by Max on 2026-12-17. Example: the digest of sync lives in storage, and the digest of storage is committed into sync. Each would make the other stale forever.

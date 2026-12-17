@@ -1,0 +1,8 @@
+parent 8c12a94a438bde8dcfdab04ae9028d27f482b2ef99fe3c9db0228d79846aba41
+code main 15c4482af9677e25848c46aeb6c7d33b53028e09
+author claude with Max
+date 2026-12-17T11:07:58Z
+
+A later node can place earlier nodes in a corpus.
+
+Agreed by Max on 2026-12-17. Example: one chore says that 14 nodes are in sync. It is how a gaggle graph whose nodes name no corpus takes corpora on: nodes are never changed, and restating 200 of them would double the graph.

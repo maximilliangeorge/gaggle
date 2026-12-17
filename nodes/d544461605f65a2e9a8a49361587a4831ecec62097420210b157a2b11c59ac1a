@@ -1,0 +1,9 @@
+parent 7e0e50804e20eac39cf4cc201eb3fd394ae249cfb0bd7e529c0d82d0d0d23105
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref skills/gaggle/SKILL.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:14Z
+
+Commit after each step of reasoning, not at the end of the session, and keep doing so while building.
+
+From skills/gaggle/SKILL.md.

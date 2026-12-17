@@ -1,0 +1,9 @@
+parent 55f2d54e7f194a9703f385682ae4896f97e7f0bcc19605e2985c5a0dc2f7abbf
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:03Z
+
+No separate summary cache: each branch keeps its own bake.
+
+From docs/design.md, Baked summaries.

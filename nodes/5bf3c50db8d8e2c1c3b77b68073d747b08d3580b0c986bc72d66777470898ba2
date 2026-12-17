@@ -1,0 +1,9 @@
+parent 67653ecd11b0ad703d4361540c8e4b5ab50c36d1c391789e07e368028919a6e7
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref GLOSSARY.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:10Z
+
+Describe gaggle as a graph of reasoning, not a decision graph; "context", "memory" and "decisions" are fine words to use around it.
+
+From GLOSSARY.md. Settles contradiction C1 of the retrofit plan, decided by the person on 2026-12-09.

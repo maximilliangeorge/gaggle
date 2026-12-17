@@ -1,0 +1,10 @@
+parent e61c4ed6c032a4c5dc9eab7385a6fe685036e5b442e447ae691f0b3259fd516b
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+ref CLAUDE.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:00:58Z
+
+The tool is called gaggle; it was a working name until 2026-12-09.
+
+From docs/design.md, Scope.

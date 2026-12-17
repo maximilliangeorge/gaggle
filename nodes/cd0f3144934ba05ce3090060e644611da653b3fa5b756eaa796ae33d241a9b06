@@ -1,0 +1,9 @@
+parent 0c76d67520ef240bea1d6cb2453fec4877d7b841378bae3fc7ba1b8260d76612
+code main 15c4482af9677e25848c46aeb6c7d33b53028e09
+label open
+author claude with Max
+date 2026-12-17T10:06:10Z
+
+A node can summarise other nodes, and such a summary can serve as a premise in a separate line of reasoning, giving the gaggle graph a second dimension of abstraction beside time.
+
+Raised by Max on 2026-12-17. The purpose widens from recording reasoning to managing context: lower nodes get summarised, summaries become premises of a new reasoning space, and a comparison runs in both dimensions (over time, as now, and between a summary and what it summarises) to catch drift. Nothing is designed. Near neighbours today: a bake cites the nodes each paragraph rests on but is a document, not a node; --supersedes hides nodes but means replaced, not summarised; cherry-pick records a from line that nothing checks afterwards. Rejected earlier and to be kept apart from this: a tree of questions and options, and fixed layers with a fixed file set.

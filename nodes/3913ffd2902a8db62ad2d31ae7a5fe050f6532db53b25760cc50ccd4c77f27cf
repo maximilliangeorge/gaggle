@@ -1,0 +1,9 @@
+parent 860a527c4e99818c004651de4b8dd2de5b3ff718ee914f69126d4ef814fe8db7
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/spec.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:14Z
+
+A refusal gives a reason and a command to run instead.
+
+From docs/spec.md.

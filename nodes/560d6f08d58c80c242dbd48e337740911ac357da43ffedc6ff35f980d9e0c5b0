@@ -1,0 +1,9 @@
+parent 4bc2ead1eae6e7625e848b33d906416f0ebe09b09cc38114c61f4acad44a6ded
+code main 15c4482af9677e25848c46aeb6c7d33b53028e09
+label open
+author claude with Max
+date 2026-12-17T10:24:25Z
+
+An area can sit under several upper areas, and a statement can concern several areas, so the levels may not form a strict pyramid.
+
+Raised by Max on 2026-12-17 as a doubt about whether an abstraction pyramid will work. A rough sort of the 200 statements in this graph's context, by statement alone: about four in five have one clear home; about one in five have two, either because a second way of cutting exists (the vocabulary, what status prints, rejected directions) or because the statement is about where two features meet (checkout refusing over unsaved working documents). Conflicts with nothing agreed yet; whether a node lives in exactly one area is undecided.

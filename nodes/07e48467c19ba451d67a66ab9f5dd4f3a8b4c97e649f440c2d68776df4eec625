@@ -1,0 +1,9 @@
+parent 560d6f08d58c80c242dbd48e337740911ac357da43ffedc6ff35f980d9e0c5b0
+supersedes 560d6f08d58c80c242dbd48e337740911ac357da43ffedc6ff35f980d9e0c5b0
+code main 15c4482af9677e25848c46aeb6c7d33b53028e09
+author claude with Max
+date 2026-12-17T10:34:36Z
+
+A node can belong to several areas.
+
+Agreed by Max on 2026-12-17 ("I like this model"), after a rough sort of this graph's 200 statements found about one in five with two homes. With exactly one area, statements about where two features meet would all go to a shared parent, mostly the top. Supersedes the open doubt 560d together with the next node.

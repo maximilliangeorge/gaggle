@@ -1,0 +1,9 @@
+parent b0e21c3e116feb88af7f1ddea05e4d5844554fd35147d2f70938feabf28648f0
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:00Z
+
+Only files inside `.gaggle/files/` are swapped; project files are never swapped, only referenced.
+
+From docs/design.md, Working documents.

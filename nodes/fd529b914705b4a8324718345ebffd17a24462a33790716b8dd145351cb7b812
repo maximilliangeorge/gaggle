@@ -1,0 +1,10 @@
+parent 23c084563f70152445254af753e1ac43e3a128acc80da4322cbf9625ce3b20c0
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+label open
+author claude (retrofit)
+date 2026-12-09T12:01:15Z
+
+The line in a project's CLAUDE.md is assumed to be enough to make an agent open the gaggle graph, so there is no session-start hook; subject to test.
+
+From docs/design.md, Open.

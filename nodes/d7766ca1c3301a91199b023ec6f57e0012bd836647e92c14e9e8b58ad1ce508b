@@ -1,0 +1,9 @@
+parent 21beff06754f1d0e0c289a9a3c432a98f0217c662167808e6edbf9067e2a47fe
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:00:57Z
+
+gaggle is a command-line tool written to feel like git, with an agent as the main caller.
+
+From docs/design.md, Scope.

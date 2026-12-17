@@ -1,0 +1,10 @@
+parent 1bfde332872a5a0498a98ccce08dce99be7c4632d808e5b9ebd313f359e67803
+code main dd42d1c74d225bc6780124f6a7dd1cc1f1b10d7a
+ref docs/spec.md dd42d1c74d225bc6780124f6a7dd1cc1f1b10d7a dirty
+label open
+author claude with Max
+date 2026-12-17T11:51:18Z
+
+`gaggle commit --confirm <digest>` records, as a chore, that a digest still covers its corpus.
+
+Not in the design. Without it, rewriting cannot stop at the first level whose wording still holds (18fe): the tool would go on reporting that digest as stale, or the same text would be committed again.

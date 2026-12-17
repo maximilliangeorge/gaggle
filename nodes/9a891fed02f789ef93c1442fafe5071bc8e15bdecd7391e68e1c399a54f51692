@@ -1,0 +1,9 @@
+parent 4b77b8ee126f4a3c1637899a04e242ee5928dfcf96faa1a5ed2f39a7ad35a81c
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:03Z
+
+The tool cannot see that two statements contradict each other; it shows both sides and the merger supersedes the losers.
+
+From docs/design.md, Conflicts.

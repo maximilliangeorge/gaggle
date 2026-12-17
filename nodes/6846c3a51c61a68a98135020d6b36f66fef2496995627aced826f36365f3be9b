@@ -1,0 +1,9 @@
+parent f4482fade627d0e8f26db41cbfe424844e0d23e785d537ccf0f0869114dea2e1
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:04Z
+
+Git repositories come first; plain folders come later, with everything in `.gaggle/`.
+
+From docs/design.md, Storage.

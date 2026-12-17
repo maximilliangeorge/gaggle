@@ -1,0 +1,9 @@
+parent 3433a0493f590c4b78927eb5f6970dca993e366bb2af1b587f52b2bba41bf36e
+code main dd42d1c74d225bc6780124f6a7dd1cc1f1b10d7a
+ref docs/spec.md dd42d1c74d225bc6780124f6a7dd1cc1f1b10d7a dirty
+author claude with Max
+date 2026-12-17T11:51:17Z
+
+A node is in a corpus when it names it or when any digest of that corpus on the path takes it, superseded digests included.
+
+A new digest therefore names only the nodes it adds. A node leaves a corpus only by being superseded.

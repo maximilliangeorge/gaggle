@@ -1,0 +1,9 @@
+parent 5a3752fca3fa84820dfc0202e15d82882659c5d84d66332a49770c64c7fbf8b8
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref CLAUDE.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:12Z
+
+A new project kind must pass the contract tests unchanged.
+
+From CLAUDE.md.

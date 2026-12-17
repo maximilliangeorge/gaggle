@@ -1,0 +1,9 @@
+parent 89f2530cd4ce1dc4ada8359cb46b605b78c65e3c98e21023a58acaeffab45bb6
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:02Z
+
+Whether the files behind references are loaded is left to the layer that uses the tool.
+
+From docs/design.md, Context.

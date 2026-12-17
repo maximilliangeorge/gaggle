@@ -1,0 +1,9 @@
+parent 968930fd2261ddb2a220062758f879b9b05c282266241bf3e9a1cc994be5e51b
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:10Z
+
+Not a tree of questions and options with a status on each option.
+
+From docs/design.md, Rejected directions.

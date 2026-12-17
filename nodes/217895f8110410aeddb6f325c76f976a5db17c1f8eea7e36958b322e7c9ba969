@@ -1,0 +1,8 @@
+parent 9490d9a7fde324e6352a707d02c62ee88ab83e9ae2baa8031fc098dc27239ebe
+code main 15c4482af9677e25848c46aeb6c7d33b53028e09
+author claude with Max
+date 2026-12-17T11:27:27Z
+
+`gaggle corpus` lists each corpus with its digest, the number of nodes in it and what it sits under, and is the only new command.
+
+Agreed by Max on 2026-12-17.

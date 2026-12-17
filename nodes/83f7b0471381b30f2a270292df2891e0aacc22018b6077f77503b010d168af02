@@ -1,0 +1,9 @@
+parent 4bfd97d6c860ee611eb87ebd8d5bdaadef74627e24f3f3632bfed3c56f227719
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/design.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:01:01Z
+
+A code change alone never changes anything in the graph.
+
+From docs/design.md, References and drift.

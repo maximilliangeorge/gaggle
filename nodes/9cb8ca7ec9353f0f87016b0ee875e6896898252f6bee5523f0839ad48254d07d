@@ -1,0 +1,9 @@
+parent e06184e3ccbf32fb385e861287f59d76487559c99c06df08c9bc92d77364deaf
+code main a2ef05dd309050c33980fdcab1524964a533de6f
+ref docs/adr/0002-store-on-a-dedicated-git-branch.md a2ef05dd309050c33980fdcab1524964a533de6f
+author claude (retrofit)
+date 2026-12-09T12:00:57Z
+
+In a git project the store is saved on its own git branch that shares no history with the code, so the graph does not change when the code branch is switched but still clones and pushes with the project.
+
+From docs/adr/0002-store-on-a-dedicated-git-branch.md.

@@ -1,0 +1,9 @@
+parent 77305310cf1fb72fc84697d302544dc83069c3519fe8ad5c13aaa13348960bde
+supersedes 0b9eecd524ce689a65a6a0f8fbf633b5fb5e9e675273be39cd79d7ca484cb14b
+code main 15c4482af9677e25848c46aeb6c7d33b53028e09
+author claude with Max
+date 2026-12-17T11:20:17Z
+
+The digest of a corpus is the node that places nodes in it, listing them itself.
+
+Agreed by Max on 2026-12-17. Sketched as --digest-of sync --take c717 --take 1393; the flag names are not agreed. A corpus begins with its first digest. The link from a digest to the nodes it stands for is then in the node and not only in its prose, which Max had asked about. Restates 0b9e: it is still how a gaggle graph whose nodes name no corpus takes corpora on.

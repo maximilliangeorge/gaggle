@@ -1,0 +1,9 @@
+parent 97c398e8f7065e44ff29c690d21d1781be170dc11eab04102298a1a9051af61d
+code main fa3864a85a2d2e23813295f828296cf8b0ed81c0
+ref GLOSSARY.md fa3864a85a2d2e23813295f828296cf8b0ed81c0
+author claude with Maximillian
+date 2026-12-16T09:11:23Z
+
+Say restate for superseding a statement with new ones in the form gaggle now asks for, not migrate, rewrite or clean up.
+
+Added 2026-12-16 with the restate skill. Drift review: the only change to GLOSSARY.md since a2ef05d is this term, so the 18 statements resting on the file were checked and still hold.
