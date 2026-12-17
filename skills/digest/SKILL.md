@@ -17,13 +17,33 @@ The CLI writes no digest and judges none. It records which nodes a digest takes 
 
 Open a corpus when the task reaches into it, or when the digest points at something it leaves out that the task needs. `gaggle corpus` lists every corpus with its digest and what it sits under.
 
-## When a digest is worth writing
+## When a digest is warranted
 
-Nodes are committed naked. Do not name a corpus while working, and do not digest a short path: every digest is one more node to keep right.
+Nodes are committed naked. Do not name a corpus while working, and do not digest because a group exists: a digest is a node somebody has to keep right.
 
-Write the first digest when `gaggle status` shows more than about 40 statements in the context and a group of at least about 8 of them belongs together: they are about one part of the thing, and a task elsewhere would not need them one by one. Tell the person which groups you see and digest the ones they agree to.
+**What it costs and what it saves.** A digest saves the reading of its corpus's statements in every session whose task lies elsewhere. It costs the writing, a rewrite or a confirmation each time the corpus changes (at every level above it too), and one more step for every session that does reach into the corpus. In one graph, folding 50 of 250 statements into three digests cut the brief context by a fifth. So a digest pays only when its corpus is read around far more often than it is read into or changed.
 
-Leave at the top what every session needs in full: the purpose, the scope, the rules for working, and anything labelled `open`. A node that belongs to two groups goes into both: name it in each digest.
+Digest a group when all of these hold:
+
+- **The context is too long to read at the start of a session.** `gaggle status` shows more than about 40 statements. Below that, nothing needs folding.
+- **The group is settled.** Its nodes have not been added to or superseded for some sessions, and no open statement sits among them. A part under active work makes its digest stale with every node, and a stale digest shows the new nodes anyway, so it saves nothing and costs a rewrite each time.
+- **Most sessions do not need it node by node.** Ask of the last few tasks: would each have opened this corpus? If most would, leave it in full. How the store lays out its files is read around; the rules for writing a statement are read by every session.
+- **It comes to something.** You can write one line that another line of reasoning could rest on. If the best line is "Various decisions about X", the group is a topic, not a whole, and a digest of it tells a reader nothing but to open it.
+- **It is big enough for the one line to matter:** about 8 statements or more. Folding three statements into one saves two lines and adds a node to maintain.
+- **Its edge is clear.** A node that belongs to two groups stays shown until both are digested. When a third of a group's nodes also belong elsewhere, the groups are cut wrong: cut again before digesting.
+
+Leave at the top, in full:
+
+- what every session needs: the purpose, the scope, the rules for working;
+- anything labelled `open`, and the statements it conflicts with;
+- the part being worked on now;
+- recent nodes in general. Group by what the nodes are about, never by when they were made or by a label such as `backfill`.
+
+**A bake or a digest?** A bake turns the whole context into prose and hides nothing; it suits a context that is long but all needed. A digest hides a part behind one line; it suits a context where parts are not needed. They combine: a bake is written over what the context shows, so it shortens as corpora are folded.
+
+**Start with the oldest settled part,** and stop when the context is readable again. Tell the person which groups you see, with the line each would come to and why it meets the points above, and digest the ones they agree to. A node that belongs to two groups goes into both: name it in each digest.
+
+**Undo a digest that does not pay.** If sessions keep unfolding a corpus, or its digest is stale more often than not, it was folded too early: unfold it for good (see Refusals) and say so to the person.
 
 ## Writing a digest
 
@@ -67,6 +87,8 @@ gaggle commit --confirm <digest> -m "<digest> still covers <corpus>"
 ```
 
 If it does not hold, rewrite it the same way and go up again.
+
+Confirm only a digest whose account already says what changed under it. A node that joined the digest's own corpus is hidden once the digest is confirmed, so confirm over it only when the body already states what the node states; otherwise rewrite.
 
 Done when `gaggle status` reports no stale digest.
 
