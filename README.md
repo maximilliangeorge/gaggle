@@ -38,4 +38,14 @@ bun run typecheck
 bun run gaggle …    # run from source
 ```
 
-The design lives in `docs/design.md`, the vocabulary in `GLOSSARY.md`.
+The design, the spec and the vocabulary live in this project's own gaggle graph, not in git. After cloning, `gaggle init` pulls the graph: the design and the spec appear as working documents in `.gaggle/files/`, and `gaggle corpus vocabulary` lists the terms. [docs/](docs/) is a generated copy for reading here; `bun run docs` rewrites it before a push.
+
+## A readable copy in git
+
+Working documents and digests live in the graph, so someone browsing a repository without gaggle sees none of them. A project can keep a generated copy in git for those readers. This is optional, and gaggle has no command for it, because how the copy is made differs from project to project:
+
+- **The material** is already readable: the working documents in `.gaggle/files/`, and every command's `--json`.
+- **The recipe** is one command the project owns that writes the copy: a script, a site build, or an agent step.
+- **The trigger** is whatever runs the recipe: a person, a line in the project's instructions for agents, a git hook, or CI.
+
+The **setup** skill offers to write a recipe that fits the project. This repository's own is [scripts/docs.ts](scripts/docs.ts), run with `bun run docs` before each push.

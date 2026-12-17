@@ -10,7 +10,8 @@
     "gaggle": "bun src/main.ts",
     "build": "bun build src/main.ts --compile --outfile dist/gaggle",
     "typecheck": "tsc --noEmit",
-    "test": "bun test"
+    "test": "bun test",
+    "docs": "bun scripts/docs.ts"
   },
   "devDependencies": {
     "@types/bun": "1.3.5",

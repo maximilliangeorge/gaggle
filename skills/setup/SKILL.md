@@ -39,13 +39,38 @@ Gets the project to the point where `gaggle status` works and agents are pointed
    - Markers missing: add the section at the end of the file.
    - No `CLAUDE.md`: create it with only this section.
 
+   - A `Readable docs:` paragraph between the markers (step 5 writes it) is the project's own: keep it as it is, after the text above.
+
    If an `AGENTS.md` exists at the root, give it the same section the same way. Do not create an `AGENTS.md`.
 
-5. **Report**, in a few lines: what was done (graph created, graph pulled, or already in place), the branch and head, and whether the pointer was added, updated or already current. End with these suggestions, as they apply:
+5. **A readable copy in git (optional).** Working documents and digests live in the graph, so a person browsing the repository without gaggle sees none of them. A project can keep a generated copy in git for those readers. Skip this step when the section already holds a `Readable docs:` paragraph, or when the graph has no working documents and no digests yet. Otherwise ask once: "Do you want a readable copy of the gaggle documents kept in git, for people who browse the repository?" If no, go on.
+
+   gaggle has no command for this, because how the copy is made differs from project to project. It has three parts, and the project owns the last two:
+
+   - **The material** is already readable: the working documents in `.gaggle/files/`, and `gaggle status --json`, `gaggle corpus --json`, `gaggle corpus <name> --json`, `gaggle show <digest> --json` and `gaggle context --brief --json`.
+   - **The recipe** is one command, kept in git, that writes the copy. Write it to fit the project: in the language the project already uses, into the folder its docs live in, run the way its other tasks are run (a package script, a make target, a plain shell script). It can copy the working documents, write a page per digest, feed a site generator, or include a bake. [scripts/docs.ts](https://github.com/maximilliangeorge/gaggle/blob/main/scripts/docs.ts) in gaggle's own repository is one to start from.
+   - **The trigger** is what runs the recipe: a person, an agent following the paragraph below, a git hook, or a CI job. Ask the person when it should run (before each git commit, before each push, in CI) and set up only that.
+
+   Every recipe follows these:
+
+   - Each generated text file starts with a line saying it is generated and which file to edit instead, so no agent edits the copy.
+   - It refuses while `gaggle status --json` lists unsaved working documents, so the copy always matches a node.
+   - Run twice, it changes nothing the second time.
+   - It removes only files it generated, and never overwrites a file it did not.
+
+   Then add the paragraph to the section in `CLAUDE.md`, between the markers, worded for this project:
+
+   ```
+   Readable docs: `<command>` writes `<folder>` from the gaggle graph. Run it <when>. Edit the working documents in `.gaggle/files/`, never the generated files.
+   ```
+
+   Done when the recipe has run once, a second run changes nothing, and the paragraph is in place. Do not commit the result.
+
+6. **Report**, in a few lines: what was done (graph created, graph pulled, or already in place), the branch and head, whether the pointer was added, updated or already current, and the recipe and its trigger if a readable copy was set up. End with these suggestions, as they apply:
    - "Run `gaggle push` to share the graph with origin": only when `gaggle status` reports the graph was never pushed and `git remote` lists a remote.
    - "Ask for a retrofit to seed the graph from the existing docs": when the graph has no nodes and the repository has docs (a `docs/` folder, decision records, or a README beyond a few lines).
    - "Ask for a bake once there are a few nodes": when the graph has nodes but no bake yet.
 
 ## Left out on purpose
 
-Setup does not write a bake, set an author (the gaggle skill covers authors per session), push, or commit the `CLAUDE.md` change. The person decides on those.
+Setup does not write a bake, set an author (the gaggle skill covers authors per session), push, or commit the `CLAUDE.md` change or the readable copy. The person decides on those.

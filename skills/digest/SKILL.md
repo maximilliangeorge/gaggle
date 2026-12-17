@@ -92,6 +92,20 @@ Confirm only a digest whose account already says what changed under it. A node t
 
 Done when `gaggle status` reports no stale digest.
 
+## An index digest
+
+Most digests say what a corpus comes to. Some corpora are instead a set of entries that sessions look up by name: the terms of a vocabulary, the options of a command, the fields of a format. A line that sums such a corpus up ("The vocabulary is fixed") hides the one thing every session needs from it, which is what entries exist.
+
+For such a corpus, write an **index digest**:
+
+- **The line names every entry,** as in "The fixed terms: node, statement, chore, path, branch." A session then knows from the context alone which words are defined, and opens the digest for a definition.
+- **The body gives each entry a paragraph of its own,** starting with the entry's name and ending with the node it rests on, so `gaggle show <digest>` reads as the reference page.
+- **A new entry makes the digest stale,** and the rewrite adds its name to the line and a paragraph to the body. Never confirm an index digest over a new entry.
+
+Use it only when both hold: the entries are parallel (each could be read without the others), and sessions need to know which entries exist far more often than they need any one in full. A corpus of reasoning that leads somewhere gets an ordinary digest; listing its nodes' topics in the line says nothing.
+
+`gaggle commit` warns when the line passes 160 characters, as an index line often does. Keep each name short and let the warning stand. When the line no longer fits one screen line or two, split the corpus.
+
 ## When the top fills with digests
 
 The same step works a level up: write a digest of a new corpus that takes the digests belonging together, as in `--digest-of infrastructure --take <digest of sync> --take <digest of storage>`. `gaggle commit --digest` writes the digest of the top itself, which names no corpus and takes no nodes: one line for the whole path.
