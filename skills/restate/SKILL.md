@@ -5,7 +5,7 @@ description: Bring the statements already in a gaggle graph in line with how gag
 
 # restate
 
-A node is never changed after it is made, so a graph written under older habits keeps them. This skill reads the context, finds the statements that break a convention in the list below, and replaces each with new nodes that **supersede** it. Nothing is deleted: the old nodes stay in the graph and drop out of the context.
+A node is never changed after it is made, so a graph written under older habits keeps them. This skill reads every statement on the path, also those folded behind a digest, finds the statements that break a convention in the list below, and replaces each with new nodes that **supersede** it. Nothing is deleted: the old nodes stay in the graph and drop out of the context.
 
 It changes wording and shape, never meaning. Where restating a statement would take a decision, the person decides.
 
@@ -35,6 +35,7 @@ When gaggle changes how statements are written, a row is added here. That row is
 1. **A clean start.** `gaggle status`.
    - No graph: stop and suggest the **setup** skill. Unsaved working documents or a merge in progress: stop and say so.
    - Drift: run the **drift review** skill first. A restated node references its files at their current version, which is only honest once every reference has been checked against the file as it is now.
+   - `gaggle corpus` lists the corpora and their digests. Note them: step 3 unfolds each one, and step 6 rewrites the digests this pass makes stale. A digest that is stale already is no reason to stop; it is rewritten once, at the end.
    - `gaggle branch` lists the branches. Covering the current branch only: say which branches the pass leaves alone. Covering every branch: note the current one, to come back to. Nodes that no branch reaches are left alone.
 
 2. **What is already done.** `gaggle log <branch> --label restate`, for each branch covered. Each earlier pass ended with a chore that names a date:
@@ -45,19 +46,21 @@ When gaggle changes how statements are written, a row is added here. That row is
 
    With such a node on the path, check the nodes before it only against conventions newer than its date, and the nodes after it (`gaggle log --since 7c1e --no-chores`) against all of them. With none, check everything.
 
-3. **Read.** `gaggle context <branch>` for the statements and bodies, and `gaggle log <branch>` for the chores, for each branch covered. Reading needs no checkout. Do not read with `--all`: it leaves out a statement that any one branch has superseded, though it still stands on the others. A statement on several branches is one finding; note the branches it stands on. For each statement, ask which rows of the table it breaks. Use the tools to find the other half of a pair: `gaggle refs <file>` for statements resting on the same file, `gaggle grep <word>` for an earlier statement on the same subject.
+3. **Read.** `gaggle context <branch> --unfold <corpus>…`, naming every corpus from step 1, for the statements and bodies, and `gaggle log <branch>` for the chores, for each branch covered. Without `--unfold` a corpus shows as its digest's one line, and the statements behind it, which still stand, are never checked. Reading needs no checkout. Do not read with `--all`: it leaves out a statement that any one branch has superseded, though it still stands on the others. A statement on several branches is one finding; note the branches it stands on. For each statement, ask which rows of the table it breaks. Use the tools to find the other half of a pair: `gaggle refs <file>` for statements resting on the same file, `gaggle grep <word>` for an earlier statement on the same subject.
 
    Leave alone:
    - a long statement that holds one fact;
    - wording you would have chosen differently that breaks no row;
-   - superseded nodes. They are already out of the context.
+   - superseded nodes. They are already out of the context;
+   - digests. A digest says what its corpus comes to, so its one line may hold several facts, and only the digest skill rewrites it.
 
-4. **The plan.** Write it to `.gaggle/restate-plan.md`, which git does not see and `commit` does not save, and show it to the person. Group by convention, each item with the old nodes and the new statements in full, and with the branches it stands on when the pass covers more than one:
+4. **The plan.** Write it to `.gaggle/restate-plan.md`, which git does not see and `commit` does not save, and show it to the person. Group by convention, each item with the old nodes and the new statements in full, with the corpora it is in, and with the branches it stands on when the pass covers more than one:
 
    ```
    # Restate plan
 
    193 statements read, 31 to restate, 4 for you to decide.
+   Digests that go stale and are rewritten at the end: storage, sync.
 
    ## For you to decide (4)
    - a1b2 "Proposed: a dashboard shows the graph"
@@ -66,7 +69,7 @@ When gaggle changes how statements are written, a row is added here. That row is
      e5f6 reads as replacing c3d4. Does c3d4 still hold in any part?
 
    ## One fact per statement (12)
-   - 8d88 (main, idea) "Store the graph as plain files in git's style: each node and saved document version is a file named by a hash of its content, and files are only ever added."
+   - 8d88 (main, idea; in storage) "Store the graph as plain files in git's style: each node and saved document version is a file named by a hash of its content, and files are only ever added."
      → "The store is plain files."
      → "A node and a saved document version are each a file named by the hash of its content."
      → "Files in the store are only ever added."
@@ -85,11 +88,13 @@ When gaggle changes how statements are written, a row is added here. That row is
    GAGGLE_AUTHOR="claude (restate)" gaggle commit -m "<statement>" \
      --supersedes <old node>… \
      --body "<the old node's reasoning that belongs to this fact>. Restates <old node> of <its date>." \
-     [--ref <the old node's references that this fact rests on>]… [--label <the old node's labels>]…
+     [--ref <the old node's references that this fact rests on>]… [--label <the old node's labels>]… \
+     [--corpus <each corpus the old node is in>]…
    ```
 
    - **Carry the reasoning.** The old body leaves the context with its node. Move each part of it to the new node it belongs to; do not shorten it to a pointer.
    - **Carry the references and labels** the fact rests on. When one node becomes several, each takes only its own.
+   - **Carry the corpora.** `gaggle show <old node>` gives them on its `corpus` line. A restated node committed without `--corpus` is naked: the fact leaves its corpus and is shown at the top for good. Put a node in no corpus the old one was not in, and name no new corpus; that is the digest skill's call.
    - **Several nodes for one old node:** every one names the old node with `--supersedes`.
    - **The date** on a restated node is today's, so the body gives the date of the node it restates.
 
@@ -103,8 +108,15 @@ When gaggle changes how statements are written, a row is added here. That row is
 
    Done when `gaggle context <branch> --brief` shows none of the old statements and every approved new one, for each branch covered.
 
-6. **Report**, in a few lines:
+6. **Digests.** Superseding a node makes the digest of each corpus it is in stale, and that digest's body still cites the old node. `gaggle status` names the stale ones. Until they are rewritten the context shows each digest followed by the restated nodes, so nothing is read wrongly. Rewrite them with the **digest** skill, from the lowest upward: each new digest supersedes the old one and cites the restated nodes in place of those they replaced. Its one line changes only if what the corpus comes to has changed, which a restate should never cause; if it seems to, a restated statement changed meaning, so stop and tell the person.
+
+   Covering every branch, do this on each branch before leaving it.
+
+   Done when `gaggle status` reports no stale digest and `gaggle context <branch> --brief` shows no restated node outside its digest.
+
+7. **Report**, in a few lines:
    - how many statements were read, how many were restated into how many, and how the person's decisions went;
+   - which digests were rewritten;
    - what was left alone and why, when the person might expect otherwise;
    - the undo, one line per branch covered, which moves the branch back and keeps the restated nodes under another name. It is for before anyone has built on the pass or pushed it:
 
@@ -112,8 +124,8 @@ When gaggle changes how statements are written, a row is added here. That row is
      gaggle branch -m <branch> <branch>-restated && gaggle branch <branch> <head before the pass> && gaggle checkout <branch>
      ```
 
-   - suggestions: a rebake when the graph has a bake (its citations now name superseded nodes), and `gaggle push` when there is a remote.
+   - suggestions: a rebake when the graph has a bake (its citations now name superseded nodes; do it after the digests, since a bake is written over what the context shows), and `gaggle push` when there is a remote.
 
 ## Left out on purpose
 
-Restate edits no project file and no working document, makes no git commit and does not push. Unless it covers every branch, it does not touch the others. It never decides whether a statement still holds: that is the drift review's job for code changes and the person's for everything else.
+Restate edits no project file and no working document, makes no git commit and does not push. Unless it covers every branch, it does not touch the others. It names no corpus, writes no first digest and moves no naked node into a corpus: whether a group is worth folding is the digest skill's judgement. It never decides whether a statement still holds: that is the drift review's job for code changes and the person's for everything else.
