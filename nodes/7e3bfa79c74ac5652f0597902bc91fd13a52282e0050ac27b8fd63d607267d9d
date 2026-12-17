@@ -1,0 +1,20 @@
+parent 59e3167f9d2929c883fd4f641a44e241be4ef4e9e483bfaeed7a81f600e11b4a
+documents bffdf22315a88d9349e282234c1d7431ac7c6b387aba9c9f2ef247f7ae1f2b8e
+code main 1fff471ac9af1a71c05f6001c82ac167aba02136
+ref https://github.com/ProsusAI/MemEval
+ref https://github.com/GiulioDER/agent-memory-bench
+ref https://arxiv.org/abs/2612.10884
+ref https://arxiv.org/abs/2602.16313
+label open
+author claude with Maximillian
+date 2026-12-17T14:43:12Z
+
+gaggle's claims are tested by a suite of scripted multi-session tasks, each run with gaggle, with a notes file the agent keeps, and with neither.
+
+Recommendation made 2026-12-17, not agreed. The person asked how to benchmark a model (Opus) with and without gaggle on: project-specific context, context bloat, memory across sessions, and several lines of thinking in parallel.
+
+What was read. MemEval (ProsusAI) is a harness that runs LoCoMo and LongMemEval: question answering over chat histories, through an adapter with ingest(conversation) and answer(question), scored by token F1, an LLM judge and total tokens. PropMem is not a benchmark: it is ProsusAI's own memory system, one of the nine MemEval compares. Only LongMemEval's knowledge-update category touches what gaggle claims; nothing in it has decisions, branches or documents. Fitting gaggle to it would measure how well an agent turns chat into nodes.
+
+No public benchmark found tests keeping alternative lines of work apart. Closest for the rest: GiulioDER/agent-memory-bench (Claude Code, memory enters as a plugin, executable checkers, conditions superseded / contradictory / absent / adjacent; one star, one seed per cell, built by the authors of a competing arm, no arm separated from the bare baseline); DejaVuBench's PolicyDesk (policies change mid-stream; code not released as of 2026-12-07); MemoryArena (multi-session dependent subtasks, released, no revisions).
+
+Why a suite of our own: the claims in 0b37, 7749, 6aa2 and the digests are about superseded decisions, paths and folded context, which only a scripted history of decisions exercises. The notes-file arm is the baseline that matters, since it is what a project does without gaggle. Open doubts: whoever writes the scenarios also wrote the skills, so scenarios and checks are fixed before any run; effects may be small against run-to-run noise, so several runs per cell. 0f9c (branching untested in real use) would get its first test here.

@@ -1,0 +1,13 @@
+parent 0ae49b00d022821d6e16ab55d76c73e3599d488ffb8626ef0695d490f67a15e3
+supersedes bffb75896ac36e57e66ebfbe128ed18b0e839b3da3fc0f1a93f7ea7326af62c7
+documents bffdf22315a88d9349e282234c1d7431ac7c6b387aba9c9f2ef247f7ae1f2b8e
+code main 1fff471ac9af1a71c05f6001c82ac167aba02136
+ref src/commands.ts 1fff471ac9af1a71c05f6001c82ac167aba02136
+ref skills/drift-review/SKILL.md 1fff471ac9af1a71c05f6001c82ac167aba02136
+ref test/cli/drift.test.ts 1fff471ac9af1a71c05f6001c82ac167aba02136
+author claude with Max
+date 2026-12-17T14:38:57Z
+
+A deleted file is drift that `gaggle drift` marks as deleted, and one more reference to it settles the earlier ones.
+
+Built 2026-12-17. --ref accepts a missing file when a node on the path already rests on it and the deletion is committed; the reference is pinned to that commit, so the file coming back is drift again. Changed from what was first proposed (a node without a reference): the existing rule, that a later reference settles earlier ones, already does the work.

@@ -1,0 +1,9 @@
+parent be64fba55bb80a9790dc9f4e1a5185090163ec4dc66eb7bad7c0ae0576375b30
+chore
+documents bffdf22315a88d9349e282234c1d7431ac7c6b387aba9c9f2ef247f7ae1f2b8e
+code main 1fff471ac9af1a71c05f6001c82ac167aba02136
+ref src/render.ts 1fff471ac9af1a71c05f6001c82ac167aba02136
+author claude with Max
+date 2026-12-17T14:38:58Z
+
+src/render.ts still matches 9515 and 9e9c after corpora and the deleted mark

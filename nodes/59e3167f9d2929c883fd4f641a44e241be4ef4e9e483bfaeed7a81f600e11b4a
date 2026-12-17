@@ -1,0 +1,10 @@
+parent c8d0369e15f4f1fda5a1e34cf7d34d2485ca0293de9b3ae613b27c37ba679f1a
+documents bffdf22315a88d9349e282234c1d7431ac7c6b387aba9c9f2ef247f7ae1f2b8e
+code main 1fff471ac9af1a71c05f6001c82ac167aba02136
+label open
+author claude with Max
+date 2026-12-17T14:39:26Z
+
+A reference to a working document pins the document's saved version at that node, and has drifted when the head's saved version differs.
+
+Proposed 2026-12-17 as the fix for 7c56. Walked through: unsaved edits are not drift, as for code; each gaggle branch compares with its own version of the document; a code branch switch changes nothing; a second worktree and a clone read the versions from the shared store. Settled like any reference, by a later node that references the document at another version. Only an explicit --ref counts: a node that merely edits a document does not rest on it, or a typo fix would settle every reference unread.

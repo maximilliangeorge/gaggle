@@ -1,0 +1,12 @@
+parent a7949118f7a440ebf92b9e5bcfb59a21d153cf4541d9896d7fd9f41af9075f52
+chore
+documents bffdf22315a88d9349e282234c1d7431ac7c6b387aba9c9f2ef247f7ae1f2b8e
+code main 1fff471ac9af1a71c05f6001c82ac167aba02136
+ref docs/design.md 1fff471ac9af1a71c05f6001c82ac167aba02136
+ref docs/spec.md 1fff471ac9af1a71c05f6001c82ac167aba02136
+ref docs/adr/0001-plain-file-store-not-a-git-repository.md 1fff471ac9af1a71c05f6001c82ac167aba02136
+ref docs/adr/0002-store-on-a-dedicated-git-branch.md 1fff471ac9af1a71c05f6001c82ac167aba02136
+author claude with Max
+date 2026-12-17T14:38:58Z
+
+docs/ is now a generated copy of the working documents; 8a7c, 0b4d and the nodes resting on the decision records still hold
