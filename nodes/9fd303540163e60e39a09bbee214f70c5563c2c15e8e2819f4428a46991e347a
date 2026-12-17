@@ -1,0 +1,9 @@
+parent c51e260d20d31898cdcc51c1bed12c4582be8ac47ffb9047b7a6bd5bf3e5e2c8
+supersedes a4eb74a590298b1a3a1a93273b11824bfa7112caac784720320e4ee892642224
+code main 8e30aae82a0d94e46e95840a929d75fc4ca08c6a
+author claude with Max
+date 2026-12-17T14:04:15Z
+
+Call a named part of the reasoning that nodes belong to a corpus.
+
+Definition: A named part of the reasoning that nodes belong to. A node can be in several corpora, and a corpus exists only because nodes name it. The plural is corpora.

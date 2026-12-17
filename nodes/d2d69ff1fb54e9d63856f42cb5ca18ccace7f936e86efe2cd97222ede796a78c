@@ -1,0 +1,9 @@
+parent 73961092592e41eb9379de7c7cf77434590cef17ead1da138ab5dfa5988b573d
+supersedes fc338fb73508b26bd919067b0477c1cbcff05db15a67f1b93232b17becf6de8f
+code main 8e30aae82a0d94e46e95840a929d75fc4ca08c6a
+author claude with Max
+date 2026-12-17T14:04:17Z
+
+Call joining two branches by hand a merge, not combining or reconciling.
+
+Definition: Joining two branches by hand. The merger writes the combined documents and settles the statements from both sides, then commits a node with two parents.

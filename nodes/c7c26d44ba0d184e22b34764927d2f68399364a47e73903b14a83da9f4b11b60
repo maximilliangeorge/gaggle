@@ -1,0 +1,13 @@
+parent 8b9eceb326977837352dd1132cf883f16d7e24ede0921b7abfd1bc5f50443733
+documents 360a8ff957adaf2db9e3899a2b07edb828c04cbe324b488018cb9662406b846c
+code main 8e30aae82a0d94e46e95840a929d75fc4ca08c6a
+ref CLAUDE.md 8e30aae82a0d94e46e95840a929d75fc4ca08c6a dirty
+ref README.md 8e30aae82a0d94e46e95840a929d75fc4ca08c6a dirty
+content 18710f5883a1704aea010fc70f0a111000e6ac1a3888723ea52c0b51d1d57be9 CLAUDE.md
+content 28ac673cdad2d41b2beb7d238293a27f5b6f4ef6303e821397307f5587768413 README.md
+author claude with Max
+date 2026-12-17T14:06:37Z
+
+This project's design, spec and decision records are working documents of its gaggle graph, in `.gaggle/files/`; git no longer holds them.
+
+Asked for by Max on 2026-12-17, to stress test gaggle on its own docs. Tried first in a scratch copy: a fresh clone gets the documents from gaggle init, a second worktree gets its own copies, and checkout swaps them.

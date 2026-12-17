@@ -1,0 +1,11 @@
+parent b70d04a4477aa9a692b4f0f3509e719d4838e0abafb477b7547cb299f327b658
+documents 360a8ff957adaf2db9e3899a2b07edb828c04cbe324b488018cb9662406b846c
+code main 8e30aae82a0d94e46e95840a929d75fc4ca08c6a
+ref skills/digest/SKILL.md 8e30aae82a0d94e46e95840a929d75fc4ca08c6a dirty
+content 585f510a36512dba9e47ad41c473e2680bbc3ad9bd03592ddf3553c3e73016e8 skills/digest/SKILL.md
+author claude with Max
+date 2026-12-17T14:06:38Z
+
+A corpus whose nodes are entries looked up by name gets an index digest: its line names every entry and its body gives each entry a paragraph.
+
+Agreed by Max on 2026-12-17, for corpora where an index is warranted and not for all. The rule lives in the digest skill; the CLI knows nothing of it. The line of the first one is 189 characters, so gaggle commit warned about its length.

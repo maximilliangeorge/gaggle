@@ -1,0 +1,11 @@
+parent fb3e0a231338903407ae0add9ad3481f524b0fb7a95bcd82367028e1ab0da8d1
+documents 360a8ff957adaf2db9e3899a2b07edb828c04cbe324b488018cb9662406b846c
+code main 8e30aae82a0d94e46e95840a929d75fc4ca08c6a
+ref src/update.ts 8e30aae82a0d94e46e95840a929d75fc4ca08c6a dirty
+ref test/cli/update.test.ts 8e30aae82a0d94e46e95840a929d75fc4ca08c6a dirty
+content 5b2acb8318fb52f61c7581f11c82cb9cd39419ce6676add556f2346f8e346128 src/update.ts
+content 3a7e1d2972cc3a7c65b0326c4fe24c2fffb0b5931fab354ba403bcf5faa30ee9 test/cli/update.test.ts
+author claude with Max
+date 2026-12-17T14:06:38Z
+
+`gaggle update` records the commit it reached, so `gaggle status` does not call a new build out of date from an older check.

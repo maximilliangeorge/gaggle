@@ -1,0 +1,9 @@
+parent 33d17566cef575cffa65a32f02bcdeaf41e63baf2f1d9f9aecf9c1a0bdded51b
+supersedes 32f02a719743ece04779de72785cbbb5fe65b0d436a49ea7030bcd1fe65a8968
+code main 8e30aae82a0d94e46e95840a929d75fc4ca08c6a
+author claude with Max
+date 2026-12-17T14:04:14Z
+
+Call a node's one-line text the statement, not a message, claim or title.
+
+Definition: The one-line text every node carries. It is required, and each node has exactly one.

@@ -1,0 +1,9 @@
+parent 4e1cf7cf01de0c9d9bc0010285eec12083038c51d2cc7a41719e39168f4bcd58
+supersedes 8881f385c6555e54cc4d03b0c4f14eba1988b5d34fd596af67a3fb3de6c30ef0
+code main 8e30aae82a0d94e46e95840a929d75fc4ca08c6a
+author claude with Max
+date 2026-12-17T14:04:16Z
+
+Call the node that stands for a corpus its digest.
+
+Definition: The node that stands for a corpus: a statement of what the corpus's reasoning comes to, written so that other reasoning can rest on it without reading the corpus. A digest lives in another corpus, which puts its own corpus under that one.

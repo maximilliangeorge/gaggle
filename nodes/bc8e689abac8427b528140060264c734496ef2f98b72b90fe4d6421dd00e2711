@@ -1,0 +1,9 @@
+parent c165a8992d742d5e1a2cb8e34d0c3d1020557b31dbe9659df7d271963fad1d12
+supersedes fb4392e5197c0727578510465cc1cb7ee226f2867449f2d1222c35adcf9ff740
+code main 8e30aae82a0d94e46e95840a929d75fc4ca08c6a
+author claude with Max
+date 2026-12-17T14:04:16Z
+
+Call the state of a reference whose target has changed drift, not a stale link or rot.
+
+Definition: The state of a reference whose target has changed since the node was made.

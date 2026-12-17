@@ -1,0 +1,9 @@
+parent f959a3caeca83563e8032540a1ad2f9f9cd684f69da73e38ea5bd632e71a0f9e
+supersedes 286243dc589524aedb51b4fad75e5e3e512ea760dba24914df25075573e605e3
+code main 8e30aae82a0d94e46e95840a929d75fc4ca08c6a
+author claude with Max
+date 2026-12-17T14:04:15Z
+
+Call a pointer from a node to a file or external resource a reference, not an attachment or link.
+
+Definition: A pointer from a node to a file as it was when the node was made, or to an external resource.

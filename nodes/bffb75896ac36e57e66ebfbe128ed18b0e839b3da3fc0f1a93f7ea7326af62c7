@@ -1,0 +1,10 @@
+parent b7c439e1de5cf137834da50049dab0e1dbb57a7415e3d50436a9ed4bc94829af
+documents 360a8ff957adaf2db9e3899a2b07edb828c04cbe324b488018cb9662406b846c
+code main 8e30aae82a0d94e46e95840a929d75fc4ca08c6a
+label open
+author claude with Max
+date 2026-12-17T14:06:38Z
+
+A drifted reference to a file that was deleted cannot be settled, because no node can reference the file again.
+
+Found on 2026-12-17 when the docs left git. gaggle drift shows the file with every line removed and no word that it is gone; gaggle commit --ref on it is refused with 'no such file'.

@@ -1,0 +1,9 @@
+parent f67952bc387ed24d36ea6d380a039e770498049277944755bce71341e361fc34
+supersedes ac8344cab335aa77931ec6f4114492419e9350e434c43231a8f52a1349b1fd6e
+code main 8e30aae82a0d94e46e95840a929d75fc4ca08c6a
+author claude with Max
+date 2026-12-17T14:04:15Z
+
+Call the plain files that hold one project's graph the store, not a repository or database.
+
+Definition: The plain files that hold one project's graph.

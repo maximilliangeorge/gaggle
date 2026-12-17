@@ -1,0 +1,9 @@
+parent 9fd303540163e60e39a09bbee214f70c5563c2c15e8e2819f4428a46991e347a
+supersedes 0a4e7faade1721a9b30816917a00f4b9ba5d5caefe188b437f486e99e1c12d69
+code main 8e30aae82a0d94e46e95840a929d75fc4ca08c6a
+author claude with Max
+date 2026-12-17T14:04:16Z
+
+Call a node that is in no corpus naked.
+
+Definition: A node that is in no corpus. It belongs to the top and is shown in full.

@@ -1,0 +1,13 @@
+parent e478e9fa6f3c858853a374c960d1910fde802242ae06fa04b9d554b33228f022
+documents 7f0c44bfa357c825e8be2a8ce9506042d79aac2033007863426d986c0e42c89c
+code main 94fcb617d2f32de69501004f2d103969809b2d8f
+ref scripts/docs.ts 94fcb617d2f32de69501004f2d103969809b2d8f dirty
+ref CLAUDE.md 94fcb617d2f32de69501004f2d103969809b2d8f dirty
+content 7e510dce3b642d3a73f7da389a7fa9a0aecadaba4895138272bcb6588238a0a8 scripts/docs.ts
+content 15fac80f1dadc5bf3fac8d79432e65c1bafbb044b472da3541537288ee1e35f5 CLAUDE.md
+author claude with Max
+date 2026-12-17T14:29:00Z
+
+This repository's recipe is `scripts/docs.ts`, run with `bun run docs` before a push of `main` and not at each commit.
+
+The push-only trigger is Max's choice. It writes the working documents, a page per digest under docs/corpora/ and an index of what the context shows.

@@ -1,0 +1,8 @@
+parent b7b7ca9baed1d8c1f2f4546140df3cb79cd031f7f5041ce66cc4a747c9c34064
+documents 360a8ff957adaf2db9e3899a2b07edb828c04cbe324b488018cb9662406b846c
+code main 94fcb617d2f32de69501004f2d103969809b2d8f
+ref skills/restate/SKILL.md 94fcb617d2f32de69501004f2d103969809b2d8f
+author claude with Maximillian
+date 2026-12-17T14:07:29Z
+
+A restate pass never restates a digest: its one line may hold several facts, and only the digest skill rewrites it.

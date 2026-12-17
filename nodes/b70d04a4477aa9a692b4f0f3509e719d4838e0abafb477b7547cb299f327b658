@@ -1,0 +1,9 @@
+parent e86f76576270c082cfd07e5bd75e7fb39aa00d60e080d2c6d5610b51d82fd91c
+documents 360a8ff957adaf2db9e3899a2b07edb828c04cbe324b488018cb9662406b846c
+code main 8e30aae82a0d94e46e95840a929d75fc4ca08c6a
+author claude with Max
+date 2026-12-17T14:06:38Z
+
+This project's vocabulary is the corpus vocabulary, read through its digest; there is no GLOSSARY.md.
+
+Agreed by Max on 2026-12-17. Each term's node carries the definition in its body.

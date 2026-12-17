@@ -1,0 +1,10 @@
+parent 1d3e3acc1ca553c1a68233ed942dd1a4570b17160ddca3728b2a4233f6eb7d69
+documents 360a8ff957adaf2db9e3899a2b07edb828c04cbe324b488018cb9662406b846c
+code main 94fcb617d2f32de69501004f2d103969809b2d8f
+label open
+author claude with Max
+date 2026-12-17T14:12:18Z
+
+A readable copy of a gaggle graph's documents and digests could be written for people browsing the repository on GitHub, without an agent.
+
+Raised by Max on 2026-12-17, after this project's docs left git. Not designed. Questions: where the copy lives, what writes it and when, and whether it is a bake, which today only an agent writes.

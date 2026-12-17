@@ -1,0 +1,9 @@
+parent 612c7bebb3a481ff0de530910f0b8394ca4ccf3a8385f5de1dbfc81874704b31
+supersedes cc3d51fddb9a92f32e133baeb323f8aadcb15a061f020561125121ddca6979f0
+code main 8e30aae82a0d94e46e95840a929d75fc4ca08c6a
+author claude with Max
+date 2026-12-17T14:04:16Z
+
+Call a digest or a bake that no longer covers what it stands for stale.
+
+Definition: The state of a digest or a bake that no longer covers what it stands for, because the nodes under it have changed since it was written. Drifted is not used for a digest or a bake.

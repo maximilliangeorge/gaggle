@@ -1,0 +1,9 @@
+parent 355229b7c923c9f8c8bb395a04ed6746742ebb69a04ed8d30c58ed15fb45dda2
+supersedes 6e150f4af7557ff49796547f05456e1341e818be0b1635d0ea21c9b46e598cf5
+code main 8e30aae82a0d94e46e95840a929d75fc4ca08c6a
+author claude with Max
+date 2026-12-17T14:04:14Z
+
+Call one unit in the graph a node, not a commit, entry or record.
+
+Definition: One unit in the graph: a one-line statement, an optional longer body and a list of references.

@@ -1,0 +1,8 @@
+parent c7c26d44ba0d184e22b34764927d2f68399364a47e73903b14a83da9f4b11b60
+supersedes 4541e2476e5338d2e6e9b91b742cdc0d0b39a620ea715a124caf9d6f373428fc
+documents 360a8ff957adaf2db9e3899a2b07edb828c04cbe324b488018cb9662406b846c
+code main 8e30aae82a0d94e46e95840a929d75fc4ca08c6a
+author claude with Max
+date 2026-12-17T14:06:38Z
+
+The working document `design.md` is the authority on what is agreed; the spec is derived from it, and the design wins where they disagree.

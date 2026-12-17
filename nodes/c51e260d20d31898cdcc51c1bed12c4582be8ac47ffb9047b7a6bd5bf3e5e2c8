@@ -1,0 +1,9 @@
+parent 22a6a3fe64dec7ec490f7fc189b5df5c10d2e8b20fbd7ac8cf8356db8c6f61df
+supersedes 379b178bbc42df629292b53dbe8f578becc46ecf0d13a6366d6834db74f06651
+code main 8e30aae82a0d94e46e95840a929d75fc4ca08c6a
+author claude with Max
+date 2026-12-17T14:04:15Z
+
+Call a file in `.gaggle/files/` a working document, not a doc, note or attachment.
+
+Definition: A file inside the worktree's `.gaggle/files/` that is edited in place and has its own content on each branch.

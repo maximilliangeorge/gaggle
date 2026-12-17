@@ -1,0 +1,10 @@
+parent e489fd2602932e9ecbe5e956aea217106d525d9da47689034294d8ddf62e92ac
+documents 360a8ff957adaf2db9e3899a2b07edb828c04cbe324b488018cb9662406b846c
+code main 94fcb617d2f32de69501004f2d103969809b2d8f
+ref skills/restate/SKILL.md 94fcb617d2f32de69501004f2d103969809b2d8f
+author claude with Maximillian
+date 2026-12-17T14:07:29Z
+
+A restate pass ends by having the digest skill rewrite the digests it made stale.
+
+2026-12-17. Superseding a node makes the digest of each corpus it is in stale, and the digest's body still cites the old node. Tried in a throwaway repository: after the rewrite the context shows the digest's one line and none of the restated nodes. The one line should not change; if it seems to, a restated statement changed meaning and the pass stops.

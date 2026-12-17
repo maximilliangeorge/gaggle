@@ -1,0 +1,10 @@
+parent 7772fb9b1d4e8d9a095b452e23cdaaa947edac73573dc4e3813306ecea173717
+supersedes 7772fb9b1d4e8d9a095b452e23cdaaa947edac73573dc4e3813306ecea173717
+documents 360a8ff957adaf2db9e3899a2b07edb828c04cbe324b488018cb9662406b846c
+code main 94fcb617d2f32de69501004f2d103969809b2d8f
+author claude with Max
+date 2026-12-17T14:18:48Z
+
+A readable copy of a project's gaggle documents and digests can be kept on `main` as generated files in `docs/`; it is optional, and the setup skill and the README propose it.
+
+Decided by Max on 2026-12-17. This repository does it first. Max chose main over the gaggle git branch, so that people find the docs where they look.

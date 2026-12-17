@@ -1,0 +1,14 @@
+parent d3e06a80535470b27b4ed524fe5d529d05486b456f2d3959e51676d87f77682a
+supersedes d3e06a80535470b27b4ed524fe5d529d05486b456f2d3959e51676d87f77682a
+documents 7f0c44bfa357c825e8be2a8ce9506042d79aac2033007863426d986c0e42c89c
+code main 94fcb617d2f32de69501004f2d103969809b2d8f
+ref skills/setup/SKILL.md 94fcb617d2f32de69501004f2d103969809b2d8f dirty
+ref README.md 94fcb617d2f32de69501004f2d103969809b2d8f dirty
+content 4f9d8be63fbcc7d1b0162b4b2358f53a2c1eb005c398d155186656d72b425761 skills/setup/SKILL.md
+content 777f287c581f057782cc51333d9fb5ddb48e0d4061fe333d6f8efb259796b284 README.md
+author claude with Max
+date 2026-12-17T14:29:00Z
+
+gaggle ships no command that generates the readable copy; each project owns a recipe, one command kept in git.
+
+Agreed by Max on 2026-12-17. Three parts: the material is the working documents and every command's --json; the recipe belongs to the project; the trigger is whatever the project chooses. If several projects end up with the same script it can become a command.

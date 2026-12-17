@@ -1,0 +1,9 @@
+parent d1a52c07f0343c1998bb7abafd59dd01a55da515a0c926f160863fb69efb6d0d
+supersedes 86eb6dd61549bcaaee7b6b13cf9d760a1af5ea4340fc7f51868db3dc981ac605
+code main 8e30aae82a0d94e46e95840a929d75fc4ca08c6a
+author claude with Max
+date 2026-12-17T14:04:14Z
+
+Call a named pointer to a node a branch, not a thesis, direction or track.
+
+Definition: A named pointer to a node.

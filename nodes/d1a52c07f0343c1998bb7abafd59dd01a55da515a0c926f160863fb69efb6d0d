@@ -1,0 +1,9 @@
+parent d30a3b6ee43821bbd9a4a4cbee27c628910e530b080a0195f01e2962a3a04ad7
+supersedes 9b076ed6680520ed25cecb014e72a5cb290ba889a6f1c0bd549f53c802b76e51
+code main 8e30aae82a0d94e46e95840a929d75fc4ca08c6a
+author claude with Max
+date 2026-12-17T14:04:14Z
+
+Call a node's ancestry its path, not history, lineage or trail.
+
+Definition: A node's ancestry, from the root down to that node.

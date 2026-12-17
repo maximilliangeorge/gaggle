@@ -1,0 +1,9 @@
+parent 92c1acdbd5b2f6f8625aa728e20d70afd8795e4ec26054619588427e91ae7f03
+supersedes 70a160fd1c924741b55d2a9739977ff99d4d7042154337fec291da8cc292f0d0
+code main 8e30aae82a0d94e46e95840a929d75fc4ca08c6a
+author claude with Max
+date 2026-12-17T14:04:14Z
+
+Call a tidy-up node a chore, not a hygiene commit or minor edit.
+
+Definition: A node marked as tidy-up only, such as "fix typo". It is left out of merge lists and out of the context.

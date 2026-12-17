@@ -1,0 +1,10 @@
+parent 149ce7dbbf0714a4de798b55c339de08d0a94790fe4c2ce037c35e8076685b6e
+documents 360a8ff957adaf2db9e3899a2b07edb828c04cbe324b488018cb9662406b846c
+code main 94fcb617d2f32de69501004f2d103969809b2d8f
+ref skills/restate/SKILL.md 94fcb617d2f32de69501004f2d103969809b2d8f
+author claude with Maximillian
+date 2026-12-17T14:07:29Z
+
+A restated node is committed in each corpus that the node it restates is in.
+
+2026-12-17. Tried in a throwaway repository: a restated node committed without `--corpus` is naked and stays at the top after the digest is rewritten, so the fact leaves its corpus. A pass names no new corpus and moves no naked node into one; that stays the digest skill's judgement (03e3).

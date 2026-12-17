@@ -1,0 +1,9 @@
+parent d50fd71d2cdb9960ba1a5910cbb02dfdc5bd6d5146fe4a247603fe0818e20169
+supersedes d4cfbd840dc13e02bf1f4a806e6092d6f6e8562ab744edd5849bb609c1f449f8
+code main 8e30aae82a0d94e46e95840a929d75fc4ca08c6a
+author claude with Max
+date 2026-12-17T14:04:17Z
+
+Say restate for superseding a statement with new ones in the form gaggle now asks for, not migrate, rewrite or clean up.
+
+Definition: To supersede a statement with one or more new statements that say the same thing in the form gaggle now asks for. It is how a graph follows a change to the conventions, since nodes are never rewritten.

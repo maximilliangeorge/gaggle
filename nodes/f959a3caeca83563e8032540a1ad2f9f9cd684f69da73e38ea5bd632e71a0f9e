@@ -1,0 +1,9 @@
+parent 3f8a877dad2cb39e207548c1a0b3dfd33880012d19bac6f626bba2de5b731c38
+supersedes cf1ac966ab73b99a5311d732dd1b624cd62298cbf46cfebe77bc150ec1dac695
+code main 8e30aae82a0d94e46e95840a929d75fc4ca08c6a
+author claude with Max
+date 2026-12-17T14:04:15Z
+
+Call the node the current session works from the head, not the current node or cursor.
+
+Definition: The node the current session works from.

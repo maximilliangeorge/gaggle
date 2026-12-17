@@ -1,0 +1,9 @@
+parent bc8e689abac8427b528140060264c734496ef2f98b72b90fe4d6421dd00e2711
+supersedes 74118c9cbdf79e8b0ab71eb08506cb930318d9bf9fe47efd896274becb1c0d90
+code main 8e30aae82a0d94e46e95840a929d75fc4ca08c6a
+author claude with Max
+date 2026-12-17T14:04:17Z
+
+Call what an agent works from in a session the context, not the prompt.
+
+Definition: What an agent works from in a session, put together with gaggle's commands. The starting point is the nodes on the head's path, in order, minus superseded nodes and chores, plus any nodes named explicitly from other branches.

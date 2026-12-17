@@ -1,0 +1,10 @@
+parent bffb75896ac36e57e66ebfbe128ed18b0e839b3da3fc0f1a93f7ea7326af62c7
+documents 360a8ff957adaf2db9e3899a2b07edb828c04cbe324b488018cb9662406b846c
+code main 8e30aae82a0d94e46e95840a929d75fc4ca08c6a
+label open
+author claude with Max
+date 2026-12-17T14:06:38Z
+
+A reference to a working document is recorded as a pin to a code commit, which says nothing about the document's content.
+
+Found on 2026-12-17 in a scratch copy: --ref .gaggle/files/design.md is accepted and pinned to the code commit, though git does not hold the file; --ref design.md is refused. So a node cannot say which part of a working document it rests on, and drift and the list of statements resting on the same file do not work for working documents.

@@ -1,0 +1,10 @@
+parent c48598a65394b44842d092411bc0b0acea4bb791891bb2df95ef3c3a1906ba2f
+documents 360a8ff957adaf2db9e3899a2b07edb828c04cbe324b488018cb9662406b846c
+code main 94fcb617d2f32de69501004f2d103969809b2d8f
+label open
+author claude with Max
+date 2026-12-17T14:18:48Z
+
+How the readable copy is generated differs from one environment to another, and the structure for that is not designed.
+
+Raised by Max on 2026-12-17, while a fixed gaggle export command was being built; that work stopped with only its tests written.

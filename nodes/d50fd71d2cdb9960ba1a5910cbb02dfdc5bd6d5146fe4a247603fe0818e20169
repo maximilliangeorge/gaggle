@@ -1,0 +1,9 @@
+parent b44cb93694af6db145bec3b50548ae01abe8ddcf1ca8e60fb23da8507fca2b34
+supersedes 0b1f77014881685a060f6ee038af2d77f20d2a9b6be528364e591f581ccae037
+code main 8e30aae82a0d94e46e95840a929d75fc4ca08c6a
+author claude with Max
+date 2026-12-17T14:04:17Z
+
+Say supersede for marking an earlier node as replaced, not override, retract or delete.
+
+Definition: To mark an earlier node as replaced by a new one. It is set when the new node is made, and the replaced node then drops out of the context.
