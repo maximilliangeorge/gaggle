@@ -150,7 +150,7 @@ export function renderText(r: Result): string {
           : []),
       ].join("\n");
     case "status": {
-      const lines: string[] = [];
+      const lines: string[] = [`Project: ${r.project}`];
       const at = r.head ? `at ${r.head.id}: ${r.head.statement}` : "with no nodes yet";
       lines.push(r.branch ? `On branch ${r.branch} ${at}` : `Head detached ${at}`);
       if (r.branchTip) {
@@ -205,6 +205,7 @@ export function renderText(r: Result): string {
           );
         }
       } else lines.push(`  from ${r.from}`);
+      lines.push(`Project: ${r.project}`);
       return lines.join("\n");
     }
     case "branch-list":

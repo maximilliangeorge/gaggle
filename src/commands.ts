@@ -292,6 +292,9 @@ export function status(app: App) {
   const tip = branch ? app.store.getBranch(branch) || undefined : undefined;
   return {
     type: "status" as const,
+    // The folder whose graph this is, so an agent working across two
+    // repositories can see which graph it is reading.
+    project: app.kind.root,
     branch: branch ?? null,
     // Set when the branch has moved on under this worktree (another worktree or a pull).
     branchTip: tip && tip !== head?.id ? app.graph.short(tip) : null,
@@ -598,6 +601,7 @@ export function commit(app: App, o: CommitOpts) {
   if (merge) app.wt.endMerge();
   return {
     type: "commit" as const,
+    project: app.kind.root,
     node: view(app, r.node, { body: true }),
     branch: r.branch,
     onBranch: r.onBranch,
@@ -635,6 +639,7 @@ export function cherryPick(app: App, target: string) {
   );
   return {
     type: "cherry-pick" as const,
+    project: app.kind.root,
     node: view(app, r.node),
     from: app.graph.short(src.id),
     branch: r.branch,

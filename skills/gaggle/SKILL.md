@@ -30,6 +30,8 @@ The person does not read gaggle's output and may not know its terms. When you te
 
 Done when you can name the head and the statements your task rests on.
 
+**One graph per repository.** gaggle uses the graph of the git repository you run it from, and `status` and `commit` print that repository's folder on their `Project:` line. In a session that spans two repositories, each has its own graph: run gaggle from inside the repository the work belongs to, and check the `Project:` line before you commit. A reference cannot reach into the other repository; name it with a URL or in the body.
+
 ## Building context
 
 Every command looks only at the head's path. Reach wider on purpose:

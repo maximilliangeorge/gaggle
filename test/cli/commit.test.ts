@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { readdirSync, readFileSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, realpathSync } from "node:fs";
 import { join } from "node:path";
 import { gaggleProject } from "../helpers";
 
@@ -206,4 +206,19 @@ test("a commit lists the live statements resting on the same file, and infers no
   // A chore, and a node with no reference in common, list nothing.
   expect(p.ok(["commit", "--chore", "-m", "tidy", "--ref", "config.json"]).alsoResting).toEqual([]);
   expect(p.ok(["commit", "-m", "No references"]).alsoResting).toEqual([]);
+});
+
+test("status and commit name the project whose graph they use, from a subfolder too", () => {
+  const p = gaggleProject();
+  const other = gaggleProject();
+  const root = realpathSync(p.dir);
+  mkdirSync(join(p.dir, "sub"));
+  const sub = { cwd: join(p.dir, "sub") };
+  expect(p.ok(["status"], sub).project).toBe(root);
+  expect(p.ok(["status"], { ...sub, text: true }).split("\n")[0]).toBe(`Project: ${root}`);
+  const out = p.ok(["commit", "-m", "Here"], { ...sub, text: true });
+  expect(out.trimEnd().split("\n").at(-1)).toBe(`Project: ${root}`);
+  // Another repository has its own graph, and says so.
+  expect(other.ok(["status"]).project).toBe(realpathSync(other.dir));
+  expect(other.ok(["context", "--brief"]).nodes).toEqual([]);
 });
