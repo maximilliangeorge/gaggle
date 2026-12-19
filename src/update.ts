@@ -44,8 +44,22 @@ export function updateNotice(env: Env): string | undefined {
     age = Date.now() - statSync(cache).mtimeMs;
   }
   if (age > DAY_MS) startCheck(cache, latest, env.GAGGLE_REPO || DEFAULT_REPO);
-  if (latest && latest !== current) return `gaggle ${short(current)} is out of date (latest ${short(latest)}); run \`gaggle update\``;
+  if (latest && latest !== current && isBehind(sourceDir(env), current, latest)) {
+    return `gaggle ${short(current)} is out of date (latest ${short(latest)}); run \`gaggle update\``;
+  }
   return undefined;
+}
+
+// Whether main at `latest` is ahead of the build at `current`, as far as the
+// source clone can tell. The clone must hold the build's commit: without it the
+// build was not made from main by install.sh (a build from an unpushed commit,
+// say), and `gaggle update` could not help. A clone that has not fetched
+// `latest` yet is behind it; one that has can say whether the build is older.
+function isBehind(src: string, current: string, latest: string): boolean {
+  if (!existsSync(join(src, ".git"))) return false;
+  if (!git(src, ["cat-file", "-e", `${current}^{commit}`]).ok) return false;
+  if (!git(src, ["cat-file", "-e", `${latest}^{commit}`]).ok) return true;
+  return git(src, ["merge-base", "--is-ancestor", current, latest]).ok;
 }
 
 function startCheck(cache: string, latest: string, repo: string): void {

@@ -29,18 +29,46 @@ test("--version prints the stamped commit, or dev when run from source", () => {
 
 test("status says once a day, without waiting, when a newer gaggle is on main", async () => {
   const o = origin();
+  const built = o.head();
+  // The source clone the build came from, before main moved on.
+  const src = join(tempDir(), "src");
+  sh(tempDir(), ["git", "clone", "-q", o.url, src]);
+  o.work.write("new.txt", "x\n");
+  o.work.codeCommit("newer");
+  o.work.git("push", "-q", "origin", "main");
   const p = gaggleProject();
-  const env = updateEnv({ GAGGLE_REPO: o.url, GAGGLE_TEST_VERSION: OLD });
+  const env = updateEnv({ GAGGLE_REPO: o.url, GAGGLE_SRC: src, GAGGLE_TEST_VERSION: built });
   const cache = join(env.XDG_DATA_HOME, "gaggle", "update-check");
   // The first status starts the check in the background and shows nothing.
   expect(p.ok(["status"], { env }).warnings).toEqual([]);
   for (let i = 0; i < 100 && !(existsSync(cache) && readFileSync(cache, "utf8").trim()); i++) await Bun.sleep(50);
   expect(readFileSync(cache, "utf8").trim()).toBe(o.head());
-  const warnings = p.ok(["status"], { env }).warnings;
-  expect(warnings).toEqual([`gaggle ${OLD.slice(0, 7)} is out of date (latest ${o.head().slice(0, 7)}); run \`gaggle update\``]);
+  const notice = `gaggle ${built.slice(0, 7)} is out of date (latest ${o.head().slice(0, 7)}); run \`gaggle update\``;
+  expect(p.ok(["status"], { env }).warnings).toEqual([notice]);
   expect(p.ok(["status"], { env, text: true })).toBeDefined();
+  // Once the clone has fetched main, it still knows the build is older.
+  sh(src, ["git", "fetch", "-q", "origin"]);
+  expect(p.ok(["status"], { env }).warnings).toEqual([notice]);
   // The same commit as main: nothing to say.
   expect(p.ok(["status"], { env: { ...env, GAGGLE_TEST_VERSION: o.head() } }).warnings).toEqual([]);
+});
+
+test("status does not call a build out of date when it is ahead of main or main cannot tell", () => {
+  const o = origin();
+  const src = join(tempDir(), "src");
+  sh(tempDir(), ["git", "clone", "-q", o.url, src]);
+  // A build from a commit main does not have yet.
+  sh(src, ["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", "commit", "-q", "--allow-empty", "-m", "unpushed"]);
+  const ahead = sh(src, ["git", "rev-parse", "HEAD"]).trim();
+  const p = gaggleProject();
+  const base = updateEnv({ GAGGLE_REPO: o.url });
+  const cache = join(base.XDG_DATA_HOME, "gaggle", "update-check");
+  sh(tempDir(), ["mkdir", "-p", join(base.XDG_DATA_HOME, "gaggle")]);
+  writeFileSync(cache, o.head() + "\n");
+  expect(p.ok(["status"], { env: { ...base, GAGGLE_SRC: src, GAGGLE_TEST_VERSION: ahead } }).warnings).toEqual([]);
+  // A build whose commit no source clone holds, or with no clone at all.
+  expect(p.ok(["status"], { env: { ...base, GAGGLE_SRC: src, GAGGLE_TEST_VERSION: OLD } }).warnings).toEqual([]);
+  expect(p.ok(["status"], { env: { ...base, GAGGLE_SRC: join(tempDir(), "none"), GAGGLE_TEST_VERSION: OLD } }).warnings).toEqual([]);
 });
 
 test("an offline check keeps the old result and does not retry within the day", async () => {
