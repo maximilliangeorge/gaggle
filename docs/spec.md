@@ -90,7 +90,7 @@ The CLI is deterministic and runs no model. Everything that needs judgement, suc
 
 49. As an agent, I want `gaggle status` to show the branch, head and its statement, changed working documents, code branch and commit, a drift count with the number of files, and how far the graph is ahead of the last push, so that I can orient myself in one call.
 49a. As an agent, I want `gaggle status` to say how many code commits were made since the head node, so that work a session did without recording it is noticed and backfilled.
-49b. As an agent, I want `gaggle status` to give the number of statements in the context, whether a bake covers them, and how many are open, so that a missing bake and unsettled questions are seen at the start of every session.
+49b. As an agent, I want `gaggle status` to give the number of statements in the context, each report with how far it is behind (where one exists), and how many are open, so that a report that is behind and unsettled questions are seen at the start of every session.
 49c. As an agent, I want `gaggle commit` to warn about a long statement and to list the statements resting on the files my node references, so that a revision that should supersede an earlier statement is caught. Neither ever refuses the commit.
 49d. As an agent, I want `gaggle context` and `gaggle log` to take `--label` and `--without-label`, so that a long path can be read in part.
 
@@ -129,16 +129,19 @@ The CLI is deterministic and runs no model. Everything that needs judgement, suc
 ### Skills
 
 70. As an agent, I want a **gaggle** skill that tells me when to commit, when to supersede, when to mark a chore, how to set the author, and how to build context with the commands, so that I use the graph well without being told each time.
-71. As an agent, I want a **bake** skill that writes a prose summary of the context into a working document such as `CONTEXT.md`, whose first line names the node it was baked at, so that later sessions can read the state in one file.
-72. As an agent rebaking, I want each paragraph to cite the nodes it rests on, and only paragraphs citing a changed node rewritten, so that the wording of the summary stays stable and every change is meaningful.
-73. As an agent, I want the bake skill to check afterwards that untouched paragraphs are exactly as they were, so that a rebake never drifts in wording.
-74. As an agent, I want the bake committed as a chore, so that it has its own version per branch and swaps on checkout without entering the context.
-75. As an agent, I want a hook shipped with the skills that runs after `commit`, `checkout` and `merge` and tells me when a bake is stale ("CONTEXT.md is stale: 2 new nodes since p7"), so that I decide when to rebake.
-76. As an agent, I want a bake to go stale only when a non-chore node is added to the path or the head moves, never because of other branches, uncommitted edits or code changes, so that the notice means something.
-77. As an agent, I want a bake to show references only at their pinned versions, without drift markers, so that code commits never change the baked file.
+71. As a person, I want a **report** skill that writes a prose summary of the context into a working document such as `CONTEXT.md`, whose first line names the node it was written at, so that I can read where the project stands without running gaggle. (Called a bake until 2026-12-20.)
+71a. As an agent, I want the gaggle skill to have me start from `gaggle status` and `gaggle context` and never from a report, so that I do not work from a copy that can be behind.
+71b. As a person, I want a report written only when I ask for one, so that no session spends effort on a summary nobody reads.
+72. As an agent updating a report, I want each paragraph to cite the nodes it rests on, and only paragraphs citing a changed node rewritten, so that the wording of the summary stays stable and every change is meaningful.
+73. As an agent, I want the report skill to check afterwards that untouched paragraphs are exactly as they were, so that an update never drifts in wording.
+74. As an agent, I want the report committed as a chore, so that it has its own version per branch and swaps on checkout without entering the context.
+75. As a person, I want a hook shipped with the skills that runs after `commit`, `checkout` and `merge` and tells the agent when a report is behind ("The report CONTEXT.md is 2 statements behind (written at p7)"), so that the agent offers me an update at a natural stop.
+76. As an agent, I want a report to fall behind only when a non-chore node is added to the path or the head moves, never because of other branches, uncommitted edits or code changes, so that the notice means something.
+77. As an agent, I want a report to show references only at their pinned versions, without drift markers, so that code commits never change the file.
+77a. As a person with a report written under the earlier name, I want its first line `<!-- baked at <node> -->` still recognised beside `<!-- report at <node> -->`, so that it keeps working.
 78. As an agent, I want a **merge** skill that walks me through reading both sides, writing the combined documents and settling every statement, so that merges are done consistently.
 79. As an agent, I want a **drift review** skill that works through `gaggle drift` and settles each drifted reference with a node that supersedes or confirms the old one, so that drift gets resolved rather than ignored.
-80. As a person, I want the project's `CLAUDE.md` to point agents at the graph and the gaggle skill, which reads the bake first, so that new sessions find the summary without searching.
+80. As a person, I want the project's `CLAUDE.md` to point agents at the graph and the gaggle skill, so that new sessions start from the context history without searching.
 81. As a person adopting gaggle in an existing project, I want a **retrofit** skill that reads the project's docs, proposes one statement per decision with a reference to its source, calls out open questions and contradictions, and commits only what I approve into an empty graph, so that the graph starts from the project's real state. I want it to offer, with the scope of work measured first, to replay the git history of the docs I pick as earlier statements superseded in order, so that the graph keeps how the docs changed their mind.
 81a. As a person whose graph was written under older conventions, I want a **restate** skill that finds the statements breaking a current convention, proposes restated ones in a plan I approve by group, and supersedes the old ones, so that a graph follows a change to gaggle though its nodes are never rewritten. I want `gaggle update` to say when the conventions changed, so that I know to ask for it.
 81b. As a person whose docs live in the context history, I want the **setup** skill to offer, once, a generated copy of the working documents and digests kept in git, written by a recipe the project owns and named in a `Readable docs:` paragraph of the `CLAUDE.md` section, so that people who browse the repository without gaggle can read them. The CLI has no command for it.
@@ -210,7 +213,7 @@ The CLI is split into a few deep modules, each with a small interface hiding a l
    - count the code versions recorded since an earlier one;
    - push and pull the graph (git: write the graph onto the `gaggle` branch with git's low-level commands without checking it out, then push; fetch and unpack on pull); report whether a remote already has a graph, for `init`.
    The git implementation is built now. The plain-folder implementation comes later and must pass the same contract tests.
-6. **Skills.** Eight skills (gaggle, bake, digest, merge, drift review, setup, retrofit, restate) and two hooks. The digest skill adds no hook, since `gaggle status` carries the notice. The staleness hook is a small deterministic script that runs `gaggle log --since <baked-at node>` for each bake it finds and prints a staleness notice. The session-start hook prints `gaggle status` in a project that holds a graph. Neither holds model logic; the judgement lives in the skill text.
+6. **Skills.** Eight skills (gaggle, report, digest, merge, drift review, setup, retrofit, restate) and two hooks. The digest skill adds no hook, since `gaggle status` carries the notice. The report hook is a small deterministic script that runs `gaggle log --since <node>` for each report it finds and prints a notice when one is behind. The session-start hook prints `gaggle status` in a project that holds a graph. Neither holds model logic; the judgement lives in the skill text.
 
 ### Behaviour decided beyond design.md
 
@@ -220,7 +223,7 @@ These fill gaps the design leaves open. Each is the loosest choice that works an
 - **Forcing terminal mode.** Terminal detection can be overridden by an environment variable, so tests can drive the interactive paths (such as the `init` prompt after a clone) and agents can never be forced into them by accident.
 - **JSON output** goes to standard output, one JSON document per command. Warnings (such as a dirty reference) appear in the JSON as a list and on standard error in plain-text mode.
 - **Exit codes:** 0 on success, non-zero on a refusal or error. A commit whose node ended up off the branch is a success with a warning, since the node is saved.
-- **Bakes are found by their first line.** The hook treats any working document whose first line is a `baked at` marker as a bake. No list of bakes is kept.
+- **Reports are found by their first line.** The hook and `status` treat any working document whose first line is a `report at` marker (or the earlier `baked at`) as a report. No list of reports is kept.
 
 ### Corpora and digests: choices beyond design.md
 
@@ -279,7 +282,7 @@ The first version's tests set the pattern: a small helper (`test/helpers.ts`) ma
 - More than one user, permissions, or any server.
 - A staging step. It can be added later if it is missed.
 - Any automatic combining of documents during a merge, and any detection that two statements contradict each other.
-- A `bake` command in the CLI, a stored list of bakes, or a separate summary cache.
+- A `report` command in the CLI, a stored list of reports, or a separate summary cache.
 - Any model running inside the CLI.
 - Fixed schemas, fixed sets of files, or an enforced list of labels.
 - A stored list of corpora, a command that creates or renames one, and any size at which the CLI asks for a digest.

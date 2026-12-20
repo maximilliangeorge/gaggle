@@ -24,7 +24,7 @@ The graph is saved on its own git branch, which shares no history with the code:
 - `e061` The store never depends on git; git, when present, is used around it: to back up and share the store, to pin references and detect drift, and to hide `.gaggle/`.
 - `9cb8` In a git project the store is saved on its own git branch that shares no history with the code, so the graph does not change when the code branch is switched but still clones and pushes with the project.
 - `804a` Nodes never appear in code pull requests; a node links to code by recording the project's commit hash and branch.
-- `97a2` A store fully separate from the project's repository is kept as the choice outside git or on opt-out, not the default.
+- `97a28` A store fully separate from the project's repository is kept as the choice outside git or on opt-out, not the default.
 - `29ce` In a git project the graph lives in the repository's shared git folder, `.git/gaggle/`, which every worktree sees.
 - `2dca` Each worktree's `.gaggle/` holds only its head and working documents, and is hidden from git through `.git/info/exclude`.
 - `b9cb` gaggle keeps a short `README.md` in `.gaggle/` that points to `.git/gaggle/` and to `gaggle log`, because the folder looks empty to a person.
