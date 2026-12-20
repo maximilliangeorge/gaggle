@@ -1,18 +1,18 @@
 ---
 name: gaggle
-description: Record and read reasoning in a gaggle graph. Use when a project has a `.gaggle/` folder or a gaggle graph, when starting a session that should build on earlier sessions' decisions, when a decision is made, revised or abandoned, or when asked to branch, backtrack or compare branches.
+description: Record and read reasoning in a project's context history, kept by gaggle. Use when a project has a `.gaggle/` folder or a context history, when starting a session that should build on earlier sessions' decisions, when a decision is made, revised or abandoned, or when asked to branch, backtrack or compare branches.
 ---
 
 # gaggle
 
-`gaggle` keeps a git-style graph of reasoning. Each **node** carries a one-line **statement**, an optional body and **references** to files. A **branch** names one line of thinking; the **head** is the node you work from. The **path** is the head's ancestry. Working documents live in `.gaggle/files/` and swap when the head moves. `gaggle help` lists every command; add `--json` to any command for structured output.
+`gaggle` keeps a project's **context history**: its decisions and what they rest on, session after session. Technically it is a git-style graph of reasoning, the **context graph**, and these instructions call it "the graph" where they describe how it works. Each **node** carries a one-line **statement**, an optional body and **references** to files. A **branch** names one line of thinking; the **head** is the node you work from. The **path** is the head's ancestry. Working documents live in `.gaggle/files/` and swap when the head moves. `gaggle help` lists every command; add `--json` to any command for structured output.
 
 ## Talking to the person
 
 The person does not read gaggle's output and may not know its terms. When you tell them something about it:
 
-- Say "the gaggle graph", not "the graph", and "a gaggle branch" where a git branch could be meant. A project has other graphs and other branches, and the short forms leave the person guessing.
-- Say that it is about gaggle, and what it means for them. Do not pass on a warning in gaggle's own words (pinned, dirty, drifted, detached, superseded). Not "the references are pinned to ebd6cbd and marked dirty", but "I recorded this in the gaggle graph. `prototypes/` is not committed to git yet, so gaggle cannot tell me later if those files change. If you commit the folder, I will record the files again so it can."
+- Say "the context history", not "the graph" or "the context graph", and "a gaggle branch" where a git branch could be meant. "Graph" is the technical word, as "commit graph" is for git; use it only when the person asks how gaggle works. A project has other branches, and the short form leaves the person guessing. For git, say "push the context history onto the `gaggle` git branch".
+- Say that it is about gaggle, and what it means for them. Do not pass on a warning in gaggle's own words (pinned, dirty, drifted, detached, superseded). Not "the references are pinned to ebd6cbd and marked dirty", but "I recorded this in the context history. `prototypes/` is not committed to git yet, so gaggle cannot tell me later if those files change. If you commit the folder, I will record the files again so it can."
 - When you report a problem, say what would fix it and who does it. A problem with no next step leaves the person to work it out.
 - Leave out what they cannot act on. A warning that changes nothing for them belongs in the node's body, not in your reply.
 
@@ -121,7 +121,7 @@ Nothing is deleted: `gaggle branch -d` removes only the pointer.
 
 ## When a command refuses
 
-A refusal exits non-zero with a reason and a `try:` line (JSON: `error.reason`, `error.hint`). Run the hint. When the refusal says the project has no gaggle graph yet, suggest the **setup** skill to the person instead of creating a graph yourself. If `commit` reports your node "sits off the branch", another agent moved the branch first: your node is saved; run `gaggle branch <name>` and then `gaggle merge <their branch>`.
+A refusal exits non-zero with a reason and a `try:` line (JSON: `error.reason`, `error.hint`). Run the hint. When the refusal says the project has no context history yet, suggest the **setup** skill to the person instead of creating a graph yourself. If `commit` reports your node "sits off the branch", another agent moved the branch first: your node is saved; run `gaggle branch <name>` and then `gaggle merge <their branch>`.
 
 ## Syncing
 
@@ -133,4 +133,4 @@ Until it is pushed the graph exists on one machine only. At the end of a session
 
 When `gaggle status` warns that gaggle is out of date, tell the person; `gaggle update` updates the tool and these skills. Run it only when they ask.
 
-After an update, tell the person to restart the session so the new skills load. When the update's output says the conventions for statements changed (`conventionsChanged` in JSON), the statements already in a project's graph may break the new ones: tell the person, and in the new session offer the **restate** skill over every branch. The same holds for each other project with a gaggle graph.
+After an update, tell the person to restart the session so the new skills load. When the update's output says the conventions for statements changed (`conventionsChanged` in JSON), the statements already in a project's graph may break the new ones: tell the person, and in the new session offer the **restate** skill over every branch. The same holds for each other project with a context history.

@@ -1,17 +1,17 @@
 # gaggle
 
-A personal command-line tool: a git-style graph of reasoning that keeps documents written across many agent sessions from contradicting each other. The design is settled and a first version is built: the CLI in `src/`, its tests in `test/`, the agent skills and the staleness hook in `skills/`. The repository is also the Claude Code plugin (`.claude-plugin/`, `hooks/hooks.json`), installed with the CLI by `install.sh`.
+A personal command-line tool: a context history, kept as a git-style graph of reasoning, that keeps documents written across many agent sessions from contradicting each other. The design is settled and a first version is built: the CLI in `src/`, its tests in `test/`, the agent skills and the staleness hook in `skills/`. The repository is also the Claude Code plugin (`.claude-plugin/`, `hooks/hooks.json`), installed with the CLI by `install.sh`.
 
 ## Read first
 
-The docs live in this project's gaggle graph, not in git. `gaggle init` pulls the graph in a fresh clone.
+The docs live in this project's context history, not in git. `gaggle init` pulls it in a fresh clone.
 
 - `.gaggle/files/design.md`: what is agreed, the command reference, and what is still open. Update it as decisions land; don't restate it elsewhere.
 - `.gaggle/files/spec.md`: what to build and how to test it, derived from the design. The design wins where they disagree.
 - `.gaggle/files/adr/`: decision records. Ask before writing a new one.
-- The vocabulary is the corpus `vocabulary` in the gaggle graph: `gaggle corpus` names its digest, and `gaggle show <digest>` prints every term with its definition and the words to avoid. Use its terms. A new term is a node in the graph, and the digest is rewritten to take it in. An entry lists words to avoid only where a similar word risks confusion or drift; a rejected word that would not come up by itself is left out, since naming it keeps it in play.
+- The vocabulary is the corpus `vocabulary` in the context history: `gaggle corpus` names its digest, and `gaggle show <digest>` prints every term with its definition and the words to avoid. Use its terms. A new term is a node in the graph, and the digest is rewritten to take it in. An entry lists words to avoid only where a similar word risks confusion or drift; a rejected word that would not come up by itself is left out, since naming it keeps it in play.
 
-`docs/` in git is a generated copy of all of this for people who browse the repository: never edit it, and do not read it in place of the gaggle graph.
+`docs/` in git is a generated copy of all of this for people who browse the repository: never edit it, and do not read it in place of the context history.
 
 These files are working documents: `git status` does not show them, and an edit is saved by the next `gaggle commit`, which saves every changed working document. Check `gaggle status` for unsaved edits before ending a session.
 
@@ -34,12 +34,12 @@ The tool's name is `gaggle`. It was a working name until 2026-12-09, when the us
 
 - The repository is public (github.com/maximilliangeorge/gaggle). Commits use the GitHub no-reply address, set in this repository's git config; never commit with a personal email address.
 - `install.sh` on `main` is what the one-line install runs, so a push to `main` ships to everyone who installs or runs `gaggle update`. Run the full suite before pushing.
-- Readable docs: `bun run docs` writes `docs/` from the gaggle graph (the recipe is `scripts/docs.ts`). Run it before a `git push` of `main`, not at each commit, and commit what it changed as a commit of its own. It refuses while working documents have unsaved edits.
+- Readable docs: `bun run docs` writes `docs/` from the context history (the recipe is `scripts/docs.ts`). Run it before a `git push` of `main`, not at each commit, and commit what it changed as a commit of its own. It refuses while working documents have unsaved edits.
 
 <!-- gaggle:start -->
-## Reasoning graph
+## Context history
 
-This project records its reasoning in a gaggle graph. Start each session with the gaggle skill (`gaggle status`, then the context).
+This project records its reasoning in a context history, kept by gaggle. Start each session with the gaggle skill (`gaggle status`, then the context).
 
-When you mention it to the person, say "the gaggle graph", not "the graph", and "a gaggle branch" where a git branch could be meant.
+When you mention it to the person, say "the context history", not "the graph", and "a gaggle branch" where a git branch could be meant.
 <!-- gaggle:end -->

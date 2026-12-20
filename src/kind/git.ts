@@ -176,7 +176,7 @@ export class GitKind implements ProjectKind {
     if (ls.code !== 0) throw new Refusal(`could not reach remote ${remote}: ${ls.err.trim()}`, "git remote -v (check the remote and your access)");
     if (ls.out.trim() === "") return false;
     const r = git(this.root, ["fetch", "-q", "--no-tags", remote, `+${GRAPH_REF}:${this.trackingRef(remote)}`]);
-    if (r.code !== 0) throw new Refusal(`could not fetch the graph from ${remote}: ${r.err.trim()}`, `git fetch ${remote} (to see the full error)`);
+    if (r.code !== 0) throw new Refusal(`could not fetch the context history from ${remote}: ${r.err.trim()}`, `git fetch ${remote} (to see the full error)`);
     return true;
   }
 
@@ -216,7 +216,7 @@ export class GitKind implements ProjectKind {
       const missing = [...remoteNodes].filter((id) => !existsSync(join(this.storeDir, "nodes", id)));
       if (missing.length > 0) {
         throw new Refusal(
-          `${remote} has ${missing.length} node${missing.length === 1 ? "" : "s"} this graph does not`,
+          `${remote} has ${missing.length} node${missing.length === 1 ? "" : "s"} this context history does not`,
           `gaggle pull ${remote}`,
         );
       }
@@ -234,7 +234,7 @@ export class GitKind implements ProjectKind {
     const localTree = local ? gitOk(this.root, ["rev-parse", `${local}^{tree}`]).trim() : null;
     let commit = local;
     if (!local || localTree !== tree || parents.length > 1) {
-      const args = ["commit-tree", tree, ...parents.flatMap((p) => ["-p", p]), "-m", "gaggle graph"];
+      const args = ["commit-tree", tree, ...parents.flatMap((p) => ["-p", p]), "-m", "context history"];
       commit = gitOk(this.root, args).trim();
       gitOk(this.root, ["update-ref", GRAPH_REF, commit]);
     }

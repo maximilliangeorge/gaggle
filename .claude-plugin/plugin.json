@@ -1,6 +1,6 @@
 {
   "name": "gaggle",
-  "description": "Skills and hooks for gaggle, a git-style graph of reasoning that keeps documents written across agent sessions consistent.",
+  "description": "Skills and hooks for gaggle, a context history kept as a git-style graph of reasoning that keeps documents written across agent sessions consistent.",
   "author": { "name": "Maximillian George" },
   "repository": "https://github.com/maximilliangeorge/gaggle"
 }

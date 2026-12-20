@@ -1,6 +1,6 @@
 # gaggle
 
-A git-style graph of reasoning. Agents record each step of the reasoning as a **node**, and tell the person what they recorded so the person can object: a one-line statement, an optional body, and references to the files it rests on. Branches hold alternative lines of thinking, working documents travel with the graph, and every session starts from the agreed context instead of rereading everything. The point is that documents written across many agent sessions stop contradicting each other.
+A context history for a project: a git-style graph of the reasoning behind it. Agents record each step of the reasoning as a **node**, and tell the person what they recorded so the person can object: a one-line statement, an optional body, and references to the files it rests on. Branches hold alternative lines of thinking, working documents travel with the graph, and every session starts from the agreed context instead of rereading everything. The point is that documents written across many agent sessions stop contradicting each other.
 
 ## Install
 
@@ -20,7 +20,7 @@ gaggle commit -m "Use one store per project" --body "Why…" --ref src/store.ts
 gaggle context --brief                 # the agreed statements on this branch
 gaggle branch idea && gaggle commit -m "Try two stores"
 gaggle merge idea                      # a manual merge, guided by the merge skill
-gaggle push                            # share the graph on the `gaggle` git branch
+gaggle push                            # push the context history onto the `gaggle` git branch
 ```
 
 `gaggle help` lists every command; every command takes `--json`.
@@ -38,11 +38,11 @@ bun run typecheck
 bun run gaggle …    # run from source
 ```
 
-The design, the spec and the vocabulary live in this project's own gaggle graph, not in git. After cloning, `gaggle init` pulls the graph: the design and the spec appear as working documents in `.gaggle/files/`, and `gaggle corpus vocabulary` lists the terms. [docs/](docs/) is a generated copy for reading here; `bun run docs` rewrites it before a push.
+The design, the spec and the vocabulary live in this project's own context history, not in git. After cloning, `gaggle init` pulls it: the design and the spec appear as working documents in `.gaggle/files/`, and `gaggle corpus vocabulary` lists the terms. [docs/](docs/) is a generated copy for reading here; `bun run docs` rewrites it before a push.
 
 ## A readable copy in git
 
-Working documents and digests live in the graph, so someone browsing a repository without gaggle sees none of them. A project can keep a generated copy in git for those readers. This is optional, and gaggle has no command for it, because how the copy is made differs from project to project:
+Working documents and digests live in the context history, so someone browsing a repository without gaggle sees none of them. A project can keep a generated copy in git for those readers. This is optional, and gaggle has no command for it, because how the copy is made differs from project to project:
 
 - **The material** is already readable: the working documents in `.gaggle/files/`, and every command's `--json`.
 - **The recipe** is one command the project owns that writes the copy: a script, a site build, or an agent step.

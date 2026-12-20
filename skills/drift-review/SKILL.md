@@ -1,6 +1,6 @@
 ---
 name: drift-review
-description: Settle drifted references in a gaggle graph, where a file a node rests on has changed since it was pinned. Use when `gaggle status` reports drift, when a reference prints as `[drifted → …]`, or when asked to review the graph against code changes.
+description: Settle drifted references in gaggle's context history, where a file a node rests on has changed since it was pinned. Use when `gaggle status` reports drift, when a reference prints as `[drifted → …]`, or when asked to review the context history against code changes.
 ---
 
 # drift review

@@ -1,6 +1,6 @@
 ---
 name: digest
-description: Write or rewrite a digest, the node that stands for a corpus (a named part of a gaggle graph's reasoning), so the context shows that part as one line. Use when `gaggle status` reports a stale digest, when the context has grown past about 40 statements and a group of them belongs together, or when asked to digest, fold, group or tidy a gaggle graph.
+description: Write or rewrite a digest, the node that stands for a corpus (a named part of the reasoning in gaggle's context history), so the context shows that part as one line. Use when `gaggle status` reports a stale digest, when the context has grown past about 40 statements and a group of them belongs together, or when asked to digest, fold, group or tidy a context history.
 ---
 
 # digest

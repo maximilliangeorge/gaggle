@@ -115,18 +115,18 @@ export function renderText(r: Result): string {
     case "init": {
       if ("already" in r && r.already) {
         return r.worktreeCreated
-          ? `This project already has a graph; this worktree is set up on ${r.branch ?? "a detached head"}.`
-          : `This project already has a graph (${r.store}).`;
+          ? `This project already has a context history; this worktree is set up on ${r.branch ?? "a detached head"}.`
+          : `This project already has a context history (${r.store}).`;
       }
       if ("pulled" in r && r.pulled) {
-        const lines = [`Pulled ${r.pulled.remote}'s graph: ${r.pulled.nodes} nodes, ${r.pulled.branches} branches. On branch ${r.branch}.`];
+        const lines = [`Pulled ${r.pulled.remote}'s context history: ${r.pulled.nodes} nodes, ${r.pulled.branches} branches. On branch ${r.branch}.`];
         if (r.hint) lines.push(r.hint.replace(/^./, (c) => c.toUpperCase()) + ".");
         return lines.join("\n");
       }
-      return `Made an empty graph in ${r.store} with branch ${r.branch}. The first commit becomes the root.`;
+      return `Made an empty context history in ${r.store} with branch ${r.branch}. The first commit becomes the root.`;
     }
     case "push":
-      return `Pushed the graph (${r.nodes} nodes, ${r.branches} branches) to ${r.remote}'s gaggle branch.`;
+      return `Pushed the context history (${r.nodes} nodes, ${r.branches} branches) to ${r.remote}'s gaggle branch.`;
     case "pull": {
       const lines = [`Pulled from ${r.remote}: ${r.newNodes} new node${r.newNodes === 1 ? "" : "s"}.`];
       if (r.created.length) lines.push(`New branches: ${r.created.join(", ")}`);
@@ -146,7 +146,7 @@ export function renderText(r: Result): string {
         `Updated gaggle ${short(r.from)} → ${short(r.to)}${r.commits === undefined ? "" : ` (${r.commits} commit${r.commits === 1 ? "" : "s"})`}.`,
         "Plugin refreshed; restart Claude Code sessions to load the new skills.",
         ...(r.conventionsChanged
-          ? ["The conventions for statements changed; ask your agent to restate each project's gaggle graph."]
+          ? ["The conventions for statements changed; ask your agent to restate each project's context history."]
           : []),
       ].join("\n");
     case "status": {
@@ -171,7 +171,7 @@ export function renderText(r: Result): string {
       );
       const baked = r.bakes.map((b) =>
         b.since === null
-          ? `${b.path} baked at ${b.at}, which is not in this graph`
+          ? `${b.path} baked at ${b.at}, which is not in this context history`
           : `${b.path} baked at ${b.at}${b.since ? `, ${plural(b.since, "statement")} since` : ""}`,
       );
       lines.push(`Context: ${plural(r.statements, "statement")}${baked.length ? `; ${baked.join("; ")}` : ", no bake"}`);

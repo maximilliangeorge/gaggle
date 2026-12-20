@@ -1,6 +1,6 @@
 ---
 name: restate
-description: Bring the statements already in a gaggle graph in line with how gaggle asks for them to be written now, by superseding the ones that break a convention with restated ones. Use only when a person asks to restate, clean up, tidy or migrate an existing gaggle graph, for example after `gaggle update` changed the conventions. Needs the person present to approve the plan.
+description: Bring the statements already in gaggle's context history in line with how gaggle asks for them to be written now, by superseding the ones that break a convention with restated ones. Use only when a person asks to restate, clean up, tidy or migrate an existing context history, for example after `gaggle update` changed the conventions. Needs the person present to approve the plan.
 ---
 
 # restate

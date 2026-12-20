@@ -1,6 +1,6 @@
 ---
 name: bake
-description: Write or refresh a bake, a prose summary of a gaggle graph's context kept as a working document such as CONTEXT.md. Use when asked to bake or summarise the graph, when the stale-bake hook reports a bake is stale, or when a session needs the agreed state in one readable file.
+description: Write or refresh a bake, a prose summary of the context in gaggle's context history, kept as a working document such as CONTEXT.md. Use when asked to bake or summarise the context history, when the stale-bake hook reports a bake is stale, or when a session needs the agreed state in one readable file.
 ---
 
 # bake

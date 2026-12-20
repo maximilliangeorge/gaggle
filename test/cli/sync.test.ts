@@ -33,7 +33,7 @@ test("push writes the graph onto a gaggle branch without checking it out, and ne
   expect(files.some((f) => f.startsWith("nodes/"))).toBe(true);
   expect(files.some((f) => f.startsWith("objects/"))).toBe(true);
   // Code history never contains nodes.
-  expect(p.git("log", "--format=%s", "main")).not.toContain("gaggle graph");
+  expect(p.git("log", "--format=%s", "main")).not.toContain("context history");
 });
 
 test("init after a clone pulls the remote graph when an agent runs it, and says so", () => {
@@ -57,7 +57,7 @@ test("init after a clone asks at a terminal, and --empty starts fresh", () => {
   const yes = clone(bare);
   const r = yes.run(["init"], { env: { GAGGLE_TTY: "1" }, stdin: "\n", text: true });
   expect(r.code).toBe(0);
-  expect(r.stderr).toContain("origin has a gaggle graph: 1 nodes, 1 branches. Pull it? [Y/n]");
+  expect(r.stderr).toContain("origin has a context history: 1 nodes, 1 branches. Pull it? [Y/n]");
   expect(yes.ok(["log"]).nodes).toHaveLength(1);
 
   const no = clone(bare);

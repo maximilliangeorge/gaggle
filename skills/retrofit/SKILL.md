@@ -1,6 +1,6 @@
 ---
 name: retrofit
-description: Seed an empty gaggle graph from a project's existing docs, one node per decision, each referencing its source. Use only when a person asks to retrofit, import or migrate an existing project's context into gaggle. Needs the person present to approve the plan.
+description: Seed gaggle's empty context history from a project's existing docs, one node per decision, each referencing its source. Use only when a person asks to retrofit, import or migrate an existing project's context into gaggle. Needs the person present to approve the plan.
 ---
 
 # retrofit
@@ -13,7 +13,7 @@ The project's docs stay where they are and are not edited. Each node **reference
 
 1. **An empty graph.** `gaggle log --all --json`. If `gaggle status` says there is no graph, stop and suggest the **setup** skill. If `nodes` is not empty, stop and say:
 
-   > The graph already has <n> nodes. Retrofit only starts from an empty graph. To start over, run this yourself; it deletes the graph for every worktree and cannot be undone:
+   > The context history already has <n> nodes. Retrofit only starts from an empty one. To start over, run this yourself; it deletes the context history for every worktree and cannot be undone:
    > `rm -rf .git/gaggle && gaggle init --empty`
 
    Never run that line yourself. Docs added after a retrofit go in by hand, as ordinary commits with `--ref` (the gaggle skill).
@@ -32,7 +32,7 @@ The project's docs stay where they are and are not edited. Each node **reference
 
    **The overview.** The person may not know what a retrofit is. Before extracting, show them one overview, in this order and in plain words, with every example taken from their own docs:
 
-   > **What a retrofit does.** I read your docs and write each decision in them as one short statement in the gaggle graph, linked to the doc it came from. Your docs are not changed, and nothing is saved until you approve it.
+   > **What a retrofit does.** I read your docs and write each decision in them as one short statement in the context history, linked to the doc it came from. Your docs are not changed, and nothing is saved until you approve it.
    >
    > An example from your docs. docs/design.md says:
    >
@@ -67,12 +67,13 @@ The project's docs stay where they are and are not edited. Each node **reference
    > | 2026-12-07 | No rule yet; follow the person's or the project's instructions. |
    > | 2026-12-09 (today's) | Record without asking, and name each statement in the reply. |
    >
-   > The earlier decisions go into the gaggle graph marked as replaced, and add 11 statements for you to approve. I'd include them for docs/design.md and skills/, where the changes are real decisions. You may leave them out, which saves only the current state of the docs.
+   > The earlier decisions go into the context history marked as replaced, and add 11 statements for you to approve. I'd include them for docs/design.md and skills/, where the changes are real decisions. You may leave them out, which saves only the current state of the docs.
 
    Sort the table by decisions. Give counts of answers and groups, never a time estimate. Sources with nothing to read share a row, and a source whose changes another row already counts says so. Keep commit and line counts out of the overview: they go in the plan's Decision history part. Leave the decision-history question out when no source has a change of mind. The person picks the sources whose history to include, or none, which is the default; without an answer it is none. Suggest the sources whose changes are real decisions.
 
 3. **Extract.** Turn each source into candidate statements, written as the gaggle skill asks: one line that stands alone and states what is agreed.
    - **One node per decision**, not per document. A doc of 30 points gives about 30 statements.
+   - **One fact per statement.** A sentence or bullet in a doc often holds several rules, joined by "and", a semicolon or a list. Split them: "`merge` refuses to start while documents have unsaved edits, and `merge --abort` restores everything" is two statements. A fact keeps its reason, its condition and its exception: "Branch names have no length limit, since a limit would refuse names agents already use" is one. Never join facts to keep the plan short: the person approves by section, so the count costs them little, and a statement of three facts has to be restated whole when one changes.
    - **Today's state only**, unless the person chose a source's history. Do not invent earlier nodes in order to supersede them. A rejected direction is a statement of its own: "Not a `bake` command in the CLI; baking is a skill."
    - **History, for the sources the person chose.** Walk the source's diffs oldest first (`git log -p --reverse --follow -- <file>`). Where a commit changes what a statement says, the old wording and the new one are two versions in a **chain**, which ends in today's statement. A statement the doc dropped with no replacement ends its chain in a statement of the rejected direction ("Not X"). Take only what the doc said at some commit, never a step between two commits, and leave out changes of wording alone, and lists or counts that only grew. A statement that never changed has no chain.
    - **Agreeing histories:** a change of mind that several chosen sources show is one chain, listed under the source that shows it most fully, with the others in parentheses. Its nodes reference every one of them, and a version's body names the commit in each source where it changed.
@@ -149,7 +150,7 @@ The project's docs stay where they are and are not edited. Each node **reference
    - how many nodes were committed, from how many sources;
    - the open questions again, each with its node ID, and `gaggle log --label open` to find them later;
    - how each contradiction was settled;
-   - the undo line from step 1, saying it deletes the whole graph;
+   - the undo line from step 1, saying it deletes the whole context history;
    - suggestions: a bake (the **bake** skill) now that there is enough to summarise, and `gaggle push` when there is a remote.
 
 ## Left out on purpose

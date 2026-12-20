@@ -134,7 +134,7 @@ test("a session in a project with a graph starts with gaggle status; other proje
   p.write("a.txt", "a\n");
   p.codeCommit();
   const out = sessionStart(p.dir);
-  expect(out).toContain("records its reasoning in a gaggle graph");
+  expect(out).toContain("records its reasoning in a context history");
   expect(out).toContain("On branch main at");
   expect(out).toContain("1 commit since the head node was made");
   expect(out).toContain("Context: 1 statement, no bake");

@@ -78,7 +78,7 @@ const COMMANDS: Record<string, { options: Options; usage: string }> = {
   "--version": { options: {}, usage: "gaggle --version" },
 };
 
-const HELP = `gaggle: a git-style graph of reasoning.
+const HELP = `gaggle: a context history, kept as a git-style graph of reasoning.
 
 ${Object.values(COMMANDS)
   .map((c) => `  ${c.usage}`)

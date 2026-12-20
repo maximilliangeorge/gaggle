@@ -203,7 +203,7 @@ export async function init(cwd: string, env: Record<string, string | undefined>,
     if (files) {
       const nodes = [...files.keys()].filter((f) => f.startsWith("nodes/")).length;
       const branches = [...files.keys()].filter((f) => f.startsWith("branches/")).length;
-      const question = `${remote} has a gaggle graph: ${nodes} nodes, ${branches} branches. Pull it?`;
+      const question = `${remote} has a context history: ${nodes} nodes, ${branches} branches. Pull it?`;
       const pull = ask ? await ask(question) : true;
       if (pull) {
         store.create();
@@ -217,7 +217,7 @@ export async function init(cwd: string, env: Record<string, string | undefined>,
           summary,
           branch: wt.branch() ?? null,
           store: store.dir,
-          hint: ask ? undefined : `started from ${remote}'s graph; run gaggle init --empty in a fresh clone to start a new graph instead`,
+          hint: ask ? undefined : `started from ${remote}'s context history; run gaggle init --empty in a fresh clone to start a new one instead`,
         };
       }
     }
@@ -241,7 +241,7 @@ export function pull(app: App, remoteArg: string | undefined) {
   const remote = remoteArg ?? app.kind.defaultRemote();
   if (!remote) refuse("this project has no remote", "git remote add origin <url>");
   const files = app.kind.fetchGraph(remote);
-  if (!files) refuse(`${remote} has no gaggle graph`, `gaggle push ${remote}`);
+  if (!files) refuse(`${remote} has no context history`, `gaggle push ${remote}`);
   const summary = importGraph(app, remote, files);
   // A worktree on a branch that was fast-forwarded follows it if it has no edits.
   const branch = app.wt.branch();

@@ -39,7 +39,7 @@ export class App {
   // Opens a project that has a graph, setting up this worktree on first use.
   static open(cwd: string, env: Env): App {
     const app = App.detect(cwd, env);
-    if (!app.store.exists()) refuse("this project has no gaggle graph yet", "gaggle init");
+    if (!app.store.exists()) refuse("this project has no context history yet", "gaggle init");
     if (!app.wt.exists()) {
       app.kind.hideWorktreeDir();
       app.wt.create();

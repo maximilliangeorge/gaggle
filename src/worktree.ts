@@ -19,7 +19,7 @@ export type MergeState = {
 // Tells a person browsing the worktree folder where the graph is.
 const README = `# gaggle
 
-This folder belongs to gaggle, which keeps this project's graph of reasoning.
+This folder belongs to gaggle, which keeps this project's context history: a graph of the reasoning behind it.
 
 The nodes are not stored here. They are in the repository's shared git folder
 (\`.git/gaggle/\`), which every worktree sees. To read them, run in the project:

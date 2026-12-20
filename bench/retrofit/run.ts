@@ -1,5 +1,5 @@
 // A local benchmark of the retrofit skill. It copies a project, starts an empty
-// gaggle graph in the copy, plants a few items with a known answer, runs the
+// context history in the copy, plants a few items with a known answer, runs the
 // skill unattended (it stops at the plan) and checks the plan.
 //
 //   bun bench/retrofit/run.ts <path to project> [--model <m>] [--seed <n>] [--passages <n>] [--no-plant]
@@ -8,7 +8,7 @@
 //
 // Everything a run reads or writes about the project stays in the run folder,
 // under ~/.gaggle-bench/retrofit/ (or $GAGGLE_BENCH_DIR). Nothing is written to
-// this repository or to its gaggle graph, and the project itself is not touched.
+// this repository or to its context history, and the project itself is not touched.
 import { existsSync, mkdirSync, readFileSync, writeFileSync, copyFileSync } from "node:fs";
 import { basename, join, resolve } from "node:path";
 import { homedir } from "node:os";
@@ -125,12 +125,12 @@ async function retrofit(run: string, meta: Meta) {
   if (existsSync(plan)) return;
   const copy = join(run, "copy");
   const overview = await agent(run, "retrofit", copy, `
-Retrofit this project into its gaggle graph. Follow the retrofit skill in ${join(repo, "skills", "retrofit", "SKILL.md")}
+Retrofit this project into its context history. Follow the retrofit skill in ${join(repo, "skills", "retrofit", "SKILL.md")}
 exactly; statements are written as ${join(repo, "skills", "gaggle", "SKILL.md")} asks.
 
 No person is present. For decision history, act as if the person chose every source that has a change of mind.
 Work through the skill up to and including the plan: write it to .gaggle/retrofit-plan.md, commit nothing to the
-gaggle graph, and stop there. As your last reply, give the overview exactly as you would show it to the person,
+context history, and stop there. As your last reply, give the overview exactly as you would show it to the person,
 and nothing else.
 `, meta.model);
   const written = join(copy, ".gaggle", "retrofit-plan.md");
@@ -153,7 +153,8 @@ For each, open the source and give one verdict:
   "partly"       the source says something close, but the statement adds, drops or changes meaning
   "unsupported"  the source does not say this
 Also judge the form: "standsAlone" is false when the statement cannot be understood without its neighbours, and
-"oneFact" is false when it holds several facts that could change separately.
+"oneFact" is false when it holds several facts that could change separately. A fact with its reason, its condition or its
+exception is one fact, and so are a definition and the same fact said twice.
 
 Change nothing in copy/. Write ${out} as JSON:
   { "statements": [ { "n": "<its number, or the commit for an earlier statement>", "kind": "decision" | "earlier",

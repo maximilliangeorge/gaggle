@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Get a project ready to use a gaggle graph, whatever state it is in (no graph yet, a fresh clone, a second worktree, already set up). Use only when a person asks to set up gaggle in a project; safe to run again.
+description: Get a project ready to keep a context history with gaggle, whatever state it is in (none yet, a fresh clone, a second worktree, already set up). Use only when a person asks to set up gaggle in a project; safe to run again.
 ---
 
 # setup
@@ -18,7 +18,7 @@ Gets the project to the point where `gaggle status` works and agents are pointed
 2. **A git repository.** `git rev-parse --show-toplevel`. If this is not a git repository, stop and say: "This folder is not a git repository. gaggle needs one for now; run `git init` if you want this folder to be one." Do not run `git init` yourself.
 
 3. **The graph.** `gaggle status`.
-   - **Refused with "no gaggle graph yet":** run `gaggle init`. In a fresh clone it pulls the graph from the remote's `gaggle` branch; otherwise it starts an empty one. If the person wants a new, empty graph although the remote has one, explain `gaggle init --empty`, which refuses once a graph has been pulled until `.git/gaggle/` is deleted. Never delete `.git/gaggle/` yourself.
+   - **Refused with "no context history yet":** run `gaggle init`. In a fresh clone it pulls the graph from the remote's `gaggle` branch; otherwise it starts an empty one. If the person wants a new, empty graph although the remote has one, explain `gaggle init --empty`, which refuses once a graph has been pulled until `.git/gaggle/` is deleted. Never delete `.git/gaggle/` yourself.
    - **Works:** the graph is already there. In a new worktree this first command has put the worktree on `main` with its documents; nothing more is needed.
 
    Done when `gaggle status` succeeds. Note the branch, the head and how many nodes it reports.
@@ -27,11 +27,11 @@ Gets the project to the point where `gaggle status` works and agents are pointed
 
    ```
    <!-- gaggle:start -->
-   ## Reasoning graph
+   ## Context history
 
-   This project records its reasoning in a gaggle graph. Start each session with the gaggle skill (`gaggle status`, then the context).
+   This project records its reasoning in a context history, kept by gaggle. Start each session with the gaggle skill (`gaggle status`, then the context).
 
-   When you mention it to the person, say "the gaggle graph", not "the graph", and "a gaggle branch" where a git branch could be meant.
+   When you mention it to the person, say "the context history", not "the graph", and "a gaggle branch" where a git branch could be meant.
    <!-- gaggle:end -->
    ```
 
@@ -61,14 +61,14 @@ Gets the project to the point where `gaggle status` works and agents are pointed
    Then add the paragraph to the section in `CLAUDE.md`, between the markers, worded for this project:
 
    ```
-   Readable docs: `<command>` writes `<folder>` from the gaggle graph. Run it <when>. Edit the working documents in `.gaggle/files/`, never the generated files.
+   Readable docs: `<command>` writes `<folder>` from the context history. Run it <when>. Edit the working documents in `.gaggle/files/`, never the generated files.
    ```
 
    Done when the recipe has run once, a second run changes nothing, and the paragraph is in place. Do not commit the result.
 
 6. **Report**, in a few lines: what was done (graph created, graph pulled, or already in place), the branch and head, whether the pointer was added, updated or already current, and the recipe and its trigger if a readable copy was set up. End with these suggestions, as they apply:
-   - "Run `gaggle push` to share the graph with origin": only when `gaggle status` reports the graph was never pushed and `git remote` lists a remote.
-   - "Ask for a retrofit to seed the graph from the existing docs": when the graph has no nodes and the repository has docs (a `docs/` folder, decision records, or a README beyond a few lines).
+   - "Run `gaggle push` to push the context history onto origin's `gaggle` git branch": only when `gaggle status` reports the graph was never pushed and `git remote` lists a remote.
+   - "Ask for a retrofit to seed the context history from the existing docs": when the graph has no nodes and the repository has docs (a `docs/` folder, decision records, or a README beyond a few lines).
    - "Ask for a bake once there are a few nodes": when the graph has nodes but no bake yet.
 
 ## Left out on purpose
