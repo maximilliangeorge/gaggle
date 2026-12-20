@@ -1,0 +1,11 @@
+parent 1982681d320dcd03519f3712d1ee54fbd1b5c71bd13e4283419286c53dd390cd
+chore
+documents dca90a1840db7a3bd6f90a8e6cd80d5c1090cd833948d33f13bafda2e490418d
+code main 8d7cc3a6bdf02e62210555f6c3d2c03ac9bf4201
+ref skills/digest/SKILL.md 8d7cc3a6bdf02e62210555f6c3d2c03ac9bf4201
+author claude with Maximillian
+date 2026-12-20T17:18:57Z
+
+skills/digest/SKILL.md still matches fb3e after the bake became a report
+
+The commit of 2026-12-20 that turned the bake into a report changed only wording here; read against git diff.

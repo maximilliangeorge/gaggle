@@ -1,0 +1,11 @@
+parent 3fc8fea1425034fdc5885d1483c545418c6bbca564880b56c67ae84080188703
+supersedes a0e1b092dd2bd0ee6c249411185e57027a34c7bd5d951fcf2a22eb5614158944
+documents 6e2e8178e705e7adf24d526f2370dfe657ae17b9c59dbc2b7f69a08dae1629de
+code main 8d7cc3a6bdf02e62210555f6c3d2c03ac9bf4201
+corpus drift
+author claude with Maximillian
+date 2026-12-20T17:19:50Z
+
+A reference stops counting as drifted once a later chore on the path references the same file at a newer version.
+
+Agreed by Maximillian on 2026-12-20. Built on git branch drift-settle (b23a5c8), with tests; not merged into main yet, because the rename of bake to report is uncommitted in the same files. Rests on design.md and spec.md.

@@ -1,0 +1,11 @@
+parent f6c0cc4e78ebbac179039703aceaf4e81217935a130b1a09c4a2ed04c443fcb2
+chore
+documents 6e2e8178e705e7adf24d526f2370dfe657ae17b9c59dbc2b7f69a08dae1629de
+code main 19bfc9b611055d8fe6da026cc95f7a552657123e
+ref CLAUDE.md 19bfc9b611055d8fe6da026cc95f7a552657123e
+author claude with Maximillian
+date 2026-12-20T17:27:09Z
+
+CLAUDE.md still matches 2099, 4d39, 5a37, 341b, 4974, 80e6, d4ac, 9be9, 799b, edef, 5bde, 8ffd, c7c2 and 0ae4
+
+Drift review of 2026-12-20, the first under the rule that only a chore settles (3fc8). Each statement was read against the change. The file's first paragraph still names one staleness hook where the README names two hooks; no statement rests on that line.

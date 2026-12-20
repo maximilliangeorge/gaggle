@@ -1,0 +1,11 @@
+parent e581ddca402325e1e95d39a0037b3c04b6cfa3b3d168cb493de223579af9f7b8
+chore
+documents dca90a1840db7a3bd6f90a8e6cd80d5c1090cd833948d33f13bafda2e490418d
+code main 8d7cc3a6bdf02e62210555f6c3d2c03ac9bf4201
+ref hooks/hooks.json 8d7cc3a6bdf02e62210555f6c3d2c03ac9bf4201
+author claude with Maximillian
+date 2026-12-20T17:18:56Z
+
+hooks/hooks.json still matches b929 and f5f2 after the bake skill became the report skill
+
+Only the path of the report hook changed, to skills/report/hooks/.

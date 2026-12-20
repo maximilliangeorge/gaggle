@@ -1,0 +1,11 @@
+parent 1d9fafe998cfb48e9ba0c59b1110aa0f290e7ba47a8502af6e11d60939cf79bb
+chore
+documents 6e2e8178e705e7adf24d526f2370dfe657ae17b9c59dbc2b7f69a08dae1629de
+code main 19bfc9b611055d8fe6da026cc95f7a552657123e
+ref test/cli/commit.test.ts 19bfc9b611055d8fe6da026cc95f7a552657123e
+author claude with Maximillian
+date 2026-12-20T17:27:09Z
+
+test/cli/commit.test.ts still matches d944 after the test of the open list was added
+
+Drift review of 2026-12-20, the first under the rule that only a chore settles (3fc8). Each statement was read against the change.

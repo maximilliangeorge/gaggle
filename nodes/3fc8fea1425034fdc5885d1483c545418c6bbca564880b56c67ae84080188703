@@ -1,0 +1,12 @@
+parent 3fdf1d01cc426b959e4830041c2e21bb57b07c429b9364e02bf248606c4f35cb
+supersedes 7584a8749b38c314492f0d1332b3d682884c4aa81ae88874325ffb00069f0879
+supersedes 4b412caceb705edb907c91a9d9c300efeeb65f9960b11fa87f837498e4ab89c8
+documents 6e2e8178e705e7adf24d526f2370dfe657ae17b9c59dbc2b7f69a08dae1629de
+code main 8d7cc3a6bdf02e62210555f6c3d2c03ac9bf4201
+corpus drift
+author claude with Maximillian
+date 2026-12-20T17:19:50Z
+
+Drift is settled only by a chore that references the file at its current version; a statement that references the file settles nothing.
+
+Agreed by Maximillian on 2026-12-20. Built on git branch drift-settle (b23a5c8), with tests; not merged into main yet, because the rename of bake to report is uncommitted in the same files. Rests on design.md and spec.md. A statement that rested on a file for its own reasons had hidden the drift of earlier statements nobody read against the change (4b41). No new flag: the confirmation a drift review already writes is a chore with a reference, so old reviews keep settling. About 60 references in 9 files of this project show as drifted once the build is installed; they were never checked.

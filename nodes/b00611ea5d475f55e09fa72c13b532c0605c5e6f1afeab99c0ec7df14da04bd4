@@ -1,0 +1,11 @@
+parent da7a069811f7e0735861d6ccacc75293ed167267094cd8db5cbdd70369315c8b
+supersedes 45bf374ff9079053a55a4f35f608402d3208a1732c2f748273137cd665648b30
+documents 6e2e8178e705e7adf24d526f2370dfe657ae17b9c59dbc2b7f69a08dae1629de
+code main 19bfc9b611055d8fe6da026cc95f7a552657123e
+ref skills/gaggle/SKILL.md 19bfc9b611055d8fe6da026cc95f7a552657123e
+author claude with Maximillian
+date 2026-12-20T17:27:08Z
+
+Agents say "the context history" and "a gaggle branch" to the person, since "the graph" alone left a person guessing.
+
+Restates 45bf, which still said "the gaggle graph", after the rename of 2026-12-20 (8bc3). Found in the drift review of skills/gaggle/SKILL.md.

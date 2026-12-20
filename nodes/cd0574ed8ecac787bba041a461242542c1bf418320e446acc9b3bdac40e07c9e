@@ -1,0 +1,11 @@
+parent be9be30c7db43b75ac2fe090e737b83655c2ae503a2da5fb688d82ca4a5125b6
+chore
+documents 6e2e8178e705e7adf24d526f2370dfe657ae17b9c59dbc2b7f69a08dae1629de
+code main 19bfc9b611055d8fe6da026cc95f7a552657123e
+ref skills/setup/SKILL.md 19bfc9b611055d8fe6da026cc95f7a552657123e
+author claude with Maximillian
+date 2026-12-20T17:27:09Z
+
+skills/setup/SKILL.md still matches d078, 97ce and e478 after bake became report
+
+Drift review of 2026-12-20, the first under the rule that only a chore settles (3fc8). Each statement was read against the change.

@@ -1,0 +1,11 @@
+parent dc3a263488e44f9c0cf87266a420378d5700b802d7033ea1d4db1d31e15c47c4
+chore
+documents dca90a1840db7a3bd6f90a8e6cd80d5c1090cd833948d33f13bafda2e490418d
+code main 8d7cc3a6bdf02e62210555f6c3d2c03ac9bf4201
+ref test/cli/drift.test.ts 8d7cc3a6bdf02e62210555f6c3d2c03ac9bf4201
+author claude with Maximillian
+date 2026-12-20T17:18:56Z
+
+test/cli/drift.test.ts still matches 7de2 after status gained its Report line
+
+The changed test is the one about status and reports; the deleted-file tests are untouched.

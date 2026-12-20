@@ -1,0 +1,11 @@
+parent 8ddefd3b1d34bf4388701dc450de656bffc0ba1ede931f57a84139d6e64d821c
+chore
+documents dca90a1840db7a3bd6f90a8e6cd80d5c1090cd833948d33f13bafda2e490418d
+code main 8d7cc3a6bdf02e62210555f6c3d2c03ac9bf4201
+ref src/commands.ts 8d7cc3a6bdf02e62210555f6c3d2c03ac9bf4201
+author claude with Maximillian
+date 2026-12-20T17:18:57Z
+
+src/commands.ts still matches 7de2 after bakes became reports in status
+
+A function and a field were renamed.

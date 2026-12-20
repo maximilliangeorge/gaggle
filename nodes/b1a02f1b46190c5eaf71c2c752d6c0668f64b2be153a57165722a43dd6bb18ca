@@ -1,0 +1,11 @@
+parent d4b57923b89174232c1d700d49cab525412ca688cb11caa124b64467083ca5bf
+supersedes 7de2de203c1d48ab49e990c5d2a69a3e91fd6724b6a9f96967bbfc559ed2c9ca
+documents 6e2e8178e705e7adf24d526f2370dfe657ae17b9c59dbc2b7f69a08dae1629de
+code main 8d7cc3a6bdf02e62210555f6c3d2c03ac9bf4201
+corpus drift
+author claude with Maximillian
+date 2026-12-20T17:19:50Z
+
+A deleted file is drift that `gaggle drift` marks as deleted, and a chore that references it once more settles the earlier references.
+
+Restates 7de2 for the rule that only a chore settles. Agreed by Maximillian on 2026-12-20. Built on git branch drift-settle (b23a5c8), with tests; not merged into main yet, because the rename of bake to report is uncommitted in the same files. Rests on design.md and spec.md.

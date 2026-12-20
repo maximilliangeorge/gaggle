@@ -1,0 +1,11 @@
+parent 66d64c0b70f75e4ed3f240dfce69df3efe0b258e7607075580e8199ef4cbfe3e
+chore
+documents 6e2e8178e705e7adf24d526f2370dfe657ae17b9c59dbc2b7f69a08dae1629de
+code main 19bfc9b611055d8fe6da026cc95f7a552657123e
+ref src/update.ts 19bfc9b611055d8fe6da026cc95f7a552657123e
+author claude with Maximillian
+date 2026-12-20T17:27:09Z
+
+src/update.ts still matches 57cb and b7c4
+
+Drift review of 2026-12-20, the first under the rule that only a chore settles (3fc8). Each statement was read against the change.

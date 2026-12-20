@@ -1,0 +1,12 @@
+parent 932396631bde196b86f26f313fda901b6559e2b7773a42096750d9a24f335ba3
+supersedes dc96447e5526b3063595e8a5ddd20fc0e1e7da8b211f625bf9d645e5a91711eb
+documents 6e2e8178e705e7adf24d526f2370dfe657ae17b9c59dbc2b7f69a08dae1629de
+code main 19bfc9b611055d8fe6da026cc95f7a552657123e
+ref bench/retrofit/run.ts 19bfc9b611055d8fe6da026cc95f7a552657123e
+label open
+author claude with Maximillian
+date 2026-12-20T17:36:00Z
+
+Three smoke tests of the retrofit benchmark do not show that the one-fact rule reduces bundled statements: a run without the rule made 678 decisions with 55 bundled, and a run with it made 393 with 93.
+
+All on this repository on 2026-12-20 with Sonnet. Run 1, no rule, first check: 387 decisions, 194 of 403 flagged (about 145 real by a reading of 25). Run 2, rule and narrower check: 393 decisions, 93 of 410 flagged. Run 3, skill text without the rule, narrower check: 678 decisions, 55 of 692 flagged, 17.1 minutes, $11.45. How finely a run splits the docs varies far more between runs (387 to 678 decisions from the same docs) than the rule could explain, so one run per setting says nothing about the rule. Open: the rule stays in the skill, since the gaggle skill has the same one, but its effect is unmeasured, and the size of a plan is unstable from run to run. The stability check that was left out of the benchmark would measure that.

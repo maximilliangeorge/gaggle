@@ -1,0 +1,10 @@
+parent 71ec3574647ad425ab2218c954f947c43341b779183220c28d752181b3152f2a
+documents 6e2e8178e705e7adf24d526f2370dfe657ae17b9c59dbc2b7f69a08dae1629de
+code main 8d7cc3a6bdf02e62210555f6c3d2c03ac9bf4201
+corpus drift
+author claude with Maximillian
+date 2026-12-20T17:19:50Z
+
+A drift review supersedes a statement that no longer holds with one node and confirms the file's other statements with a separate chore.
+
+Agreed by Maximillian on 2026-12-20. Built on git branch drift-settle (b23a5c8), with tests; not merged into main yet, because the rename of bake to report is uncommitted in the same files. Rests on design.md and spec.md. Before, the superseding node settled the whole file. In skills/drift-review/SKILL.md on that branch.

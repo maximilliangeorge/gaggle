@@ -1,0 +1,11 @@
+parent f5ad0a56586913086dd67101f34697334aa56539b876ce82bcf6ef674f9061f4
+chore
+documents dca90a1840db7a3bd6f90a8e6cd80d5c1090cd833948d33f13bafda2e490418d
+code main 8d7cc3a6bdf02e62210555f6c3d2c03ac9bf4201
+ref skills/restate/SKILL.md 8d7cc3a6bdf02e62210555f6c3d2c03ac9bf4201
+author claude with Maximillian
+date 2026-12-20T17:18:57Z
+
+skills/restate/SKILL.md still matches 149c, e489, b7b7 and 1d3e after the bake became a report
+
+The commit of 2026-12-20 that turned the bake into a report changed only wording here; read against git diff.

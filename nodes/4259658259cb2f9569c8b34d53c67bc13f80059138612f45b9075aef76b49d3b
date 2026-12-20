@@ -1,0 +1,11 @@
+parent b00611ea5d475f55e09fa72c13b532c0605c5e6f1afeab99c0ec7df14da04bd4
+chore
+documents 6e2e8178e705e7adf24d526f2370dfe657ae17b9c59dbc2b7f69a08dae1629de
+code main 19bfc9b611055d8fe6da026cc95f7a552657123e
+ref README.md 19bfc9b611055d8fe6da026cc95f7a552657123e
+author claude with Maximillian
+date 2026-12-20T17:27:08Z
+
+README.md still matches 0b37, c7c2, d078, ec76 and d855
+
+Drift review of 2026-12-20, the first under the rule that only a chore settles (3fc8). Each statement was read against the change. The file gained the context history wording, eight skills, two hooks and the section on a readable copy.
