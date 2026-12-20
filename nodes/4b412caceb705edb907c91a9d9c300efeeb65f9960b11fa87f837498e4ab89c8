@@ -1,0 +1,10 @@
+parent dc96447e5526b3063595e8a5ddd20fc0e1e7da8b211f625bf9d645e5a91711eb
+documents dca90a1840db7a3bd6f90a8e6cd80d5c1090cd833948d33f13bafda2e490418d
+code main b91f8713e5a7b3fd5d5378c78ae2667da6cb2980
+label open
+author claude with Maximillian
+date 2026-12-20T17:09:06Z
+
+A node that references a file hides the drift of every earlier statement resting on that file, whether or not anyone read those statements against the change.
+
+Found 2026-12-20. The rule is in design.md (a reference stops counting as drifted once a later node on the path references the same file at a newer version) and in settledRefs in src/commands.ts. It was meant for drift reviews, where one read settles a file. It also fires for a node that rests on the file for its own reasons. Case: 97c3 (seven skills) rested on README.md; the README line changed to eight skills, and c7c2 and later nodes referenced README.md for other reasons, so status showed no drift. Measured on this path: 252 references of live statements point at a file that changed since and show no drift; for 217 of them no later node on that file supersedes or names the statement (an upper bound: a review may have checked some without naming them). If only a chore's reference settled, 60 references in 9 files would show as drifted. Conflicts with the settling rule as agreed; nothing is changed yet.

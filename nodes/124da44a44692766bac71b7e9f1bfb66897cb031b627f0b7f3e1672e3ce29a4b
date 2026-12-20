@@ -1,0 +1,12 @@
+parent 1cced48ca630e5f5a1023056aba713873cf5019069ee09a62cfb7b58fc899b45
+documents dca90a1840db7a3bd6f90a8e6cd80d5c1090cd833948d33f13bafda2e490418d
+code main b91f8713e5a7b3fd5d5378c78ae2667da6cb2980
+ref skills/report/SKILL.md b91f8713e5a7b3fd5d5378c78ae2667da6cb2980 dirty
+content e176a55b65408ba62f0ef58213520cbabf16d9bd486ccf3147109f8cc2c2c6e4 skills/report/SKILL.md
+corpus bake
+author claude with Maximillian
+date 2026-12-20T17:06:35Z
+
+A report is not in git, so a person browsing the repository reads it only through the project's readable copy.
+
+Nothing new was built for this: the readable-copy recipe copies working documents, a report with them. The report skill says so and offers the readable copy when the person wants the report on GitHub.

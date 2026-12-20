@@ -1,0 +1,11 @@
+parent 46cbae194541074b721e6ef4d884fcec626b49921ce867863d7c5d8cf72c1522
+chore
+documents 2544ee4a38e72bcb3458e0519073052026c479497beb4ec210e9fc780daafa88
+code main b91f8713e5a7b3fd5d5378c78ae2667da6cb2980
+ref skills/drift-review/SKILL.md b91f8713e5a7b3fd5d5378c78ae2667da6cb2980
+author claude with Maximillian
+date 2026-12-20T16:55:05Z
+
+skills/drift-review/SKILL.md still matches 7de2 after the rename to context history
+
+The change of 2026-12-20 only replaced the words "gaggle graph" with "context history" in this file.

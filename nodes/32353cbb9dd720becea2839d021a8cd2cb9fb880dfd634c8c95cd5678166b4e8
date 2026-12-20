@@ -1,0 +1,12 @@
+parent c55dec9e3d23f8d687c84bdbea0c81cab0be1fcede990ef4ca8c8432bba6e540
+supersedes b97dde125371fc70184bff21492ac89db845e8827e6a8bdd4edf56271b1d443a
+documents dca90a1840db7a3bd6f90a8e6cd80d5c1090cd833948d33f13bafda2e490418d
+code main b91f8713e5a7b3fd5d5378c78ae2667da6cb2980
+ref skills/gaggle/SKILL.md b91f8713e5a7b3fd5d5378c78ae2667da6cb2980 dirty
+content bd3c3d1317f7de4c39dbd598320745f866be5502c635f4d96e164ecbfa1246db skills/gaggle/SKILL.md
+author claude with Maximillian
+date 2026-12-20T17:06:36Z
+
+Agents do not use gaggle's own names (digest, corpus, drift, chore) as if the person knew them: they say what the thing is and what it does for the person.
+
+Restated without "bake", which is now "report", a word a person knows. The example in the gaggle skill is a stale digest.

@@ -1,0 +1,12 @@
+parent da2037aefdef40c6d62f945dfa5092070d400fa2c237638cb0d8929db5d47e34
+documents dca90a1840db7a3bd6f90a8e6cd80d5c1090cd833948d33f13bafda2e490418d
+code main b91f8713e5a7b3fd5d5378c78ae2667da6cb2980
+ref skills/report/SKILL.md b91f8713e5a7b3fd5d5378c78ae2667da6cb2980 dirty
+content e176a55b65408ba62f0ef58213520cbabf16d9bd486ccf3147109f8cc2c2c6e4 skills/report/SKILL.md
+corpus bake
+author claude with Maximillian
+date 2026-12-20T17:06:35Z
+
+A report is written only when a person asks; neither `gaggle status` nor the gaggle skill suggests one because the context is long.
+
+Decided 2026-12-20. From 2026-12-15 status said "no bake" until one existed and the skill suggested one at about 40 statements; with agents no longer reading it, a report shortens no session.

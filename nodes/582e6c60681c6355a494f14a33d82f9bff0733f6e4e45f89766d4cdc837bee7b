@@ -1,0 +1,11 @@
+parent 124da44a44692766bac71b7e9f1bfb66897cb031b627f0b7f3e1672e3ce29a4b
+supersedes c165a8992d742d5e1a2cb8e34d0c3d1020557b31dbe9659df7d271963fad1d12
+documents dca90a1840db7a3bd6f90a8e6cd80d5c1090cd833948d33f13bafda2e490418d
+code main b91f8713e5a7b3fd5d5378c78ae2667da6cb2980
+corpus vocabulary
+author claude with Maximillian
+date 2026-12-20T17:06:36Z
+
+Call a digest that no longer covers its corpus stale; a report that has fallen out of date is "behind".
+
+Follows the change of 2026-12-20: status and the hook say a report is "N statements behind". Avoid: drifted (for a digest or a report).

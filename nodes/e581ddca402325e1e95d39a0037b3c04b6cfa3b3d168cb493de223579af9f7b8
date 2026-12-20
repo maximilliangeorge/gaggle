@@ -1,0 +1,10 @@
+parent 4b412caceb705edb907c91a9d9c300efeeb65f9960b11fa87f837498e4ab89c8
+documents dca90a1840db7a3bd6f90a8e6cd80d5c1090cd833948d33f13bafda2e490418d
+code main b91f8713e5a7b3fd5d5378c78ae2667da6cb2980
+label open
+author claude with Maximillian
+date 2026-12-20T17:09:06Z
+
+Nothing at commit time reminds an agent of open statements, so a proposal stays open after its result is recorded.
+
+Found 2026-12-20. Case: 6097 (task 21 as the first run) stayed open after e4a0 recorded the run. The reminder that commit prints lists only statements resting on the same file, and neither node has a file reference. Of 30 open statements made on this path, 21 were superseded and 9 are open.

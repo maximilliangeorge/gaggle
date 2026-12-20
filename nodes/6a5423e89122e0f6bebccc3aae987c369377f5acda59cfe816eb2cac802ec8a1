@@ -1,0 +1,13 @@
+parent 76c46981d4d37926b9f21264e34d6eaaee942a1c5f3ecc17eb582687d4babdb7
+supersedes 8196c62b3bdad5f21094c6c2f6b9067597a9d1f6422b85783c1b0c9baee84587
+documents dca90a1840db7a3bd6f90a8e6cd80d5c1090cd833948d33f13bafda2e490418d
+code main b91f8713e5a7b3fd5d5378c78ae2667da6cb2980
+ref skills/report/hooks/stale-check.sh b91f8713e5a7b3fd5d5378c78ae2667da6cb2980 dirty
+content 13c1db6f66ce3ad1f9292d09002e170207ee89b42846d5f31601dfbdafc41c53 skills/report/hooks/stale-check.sh
+corpus bake
+author claude with Maximillian
+date 2026-12-20T17:06:35Z
+
+A report that is behind is a notice, not an action: a hook says so after `commit`, `checkout`, `merge`, `cherry-pick` and `pull`.
+
+The notice reads "The report CONTEXT.md is 2 statements behind (written at p7)". The hook moved to skills/report/hooks/ with the skill.

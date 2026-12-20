@@ -1,0 +1,14 @@
+parent b97dde125371fc70184bff21492ac89db845e8827e6a8bdd4edf56271b1d443a
+supersedes 5a5a6e73257ecc70958e99a6ffc60dc1b50d33636ad837241637dd0622914b0a
+documents dca90a1840db7a3bd6f90a8e6cd80d5c1090cd833948d33f13bafda2e490418d
+code main b91f8713e5a7b3fd5d5378c78ae2667da6cb2980
+ref skills/report/SKILL.md b91f8713e5a7b3fd5d5378c78ae2667da6cb2980 dirty
+content e176a55b65408ba62f0ef58213520cbabf16d9bd486ccf3147109f8cc2c2c6e4 skills/report/SKILL.md
+corpus vocabulary
+corpus bake
+author claude with Maximillian
+date 2026-12-20T17:06:35Z
+
+Call a prose summary of the context, written for people, a report; "bake" is the earlier name.
+
+Definition: a prose summary of what the context agrees on, kept as a working document such as CONTEXT.md and written by an agent through the report skill when a person asks. Noun and verb: a report, write a report, update a report. Decided by Maximillian on 2026-12-20: he had introduced the feature mostly so that people could read a summary, for example on GitHub, and "bake" was obscure to a person. The skill moved from skills/bake/ to skills/report/. The design and the spec are edited with this node. Avoid: bake, snapshot, cache.

@@ -1,0 +1,12 @@
+parent 0c2e0bac40f71951252f0a1832b485963a29df69e2c4f05188100661b6445ddd
+documents dca90a1840db7a3bd6f90a8e6cd80d5c1090cd833948d33f13bafda2e490418d
+code main b91f8713e5a7b3fd5d5378c78ae2667da6cb2980
+ref skills/gaggle/SKILL.md b91f8713e5a7b3fd5d5378c78ae2667da6cb2980 dirty
+content bd3c3d1317f7de4c39dbd598320745f866be5502c635f4d96e164ecbfa1246db skills/gaggle/SKILL.md
+corpus bake
+author claude with Maximillian
+date 2026-12-20T17:06:35Z
+
+Agents do not work from a report: a session starts from `gaggle status` and `gaggle context`.
+
+Decided by Maximillian on 2026-12-20, who worried that a separate document confuses agents. Until then the gaggle skill had each session read the bake first and then only the statements after it, so agents worked from a second copy of the context that could be behind. What shortens a long context for agents is a digest.

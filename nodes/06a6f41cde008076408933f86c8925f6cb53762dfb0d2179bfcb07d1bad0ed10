@@ -1,0 +1,11 @@
+parent b716025e3783cabb551acd53ab9330206384c6289977e3d69c7f4c2a18da3b71
+chore
+documents 2544ee4a38e72bcb3458e0519073052026c479497beb4ec210e9fc780daafa88
+code main b91f8713e5a7b3fd5d5378c78ae2667da6cb2980
+ref skills/restate/SKILL.md b91f8713e5a7b3fd5d5378c78ae2667da6cb2980
+author claude with Maximillian
+date 2026-12-20T16:55:05Z
+
+skills/restate/SKILL.md still matches 149c, e489, b7b7 and 1d3e after the rename to context history
+
+The change of 2026-12-20 only replaced the words "gaggle graph" with "context history" in this file.

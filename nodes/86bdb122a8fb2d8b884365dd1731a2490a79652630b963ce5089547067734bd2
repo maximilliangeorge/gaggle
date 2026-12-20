@@ -1,0 +1,11 @@
+parent ad7812a3f92468ee8eaf72e153099a44d827cfc87d84f1b4484f6ec89f3f3d89
+chore
+documents 2544ee4a38e72bcb3458e0519073052026c479497beb4ec210e9fc780daafa88
+code main b91f8713e5a7b3fd5d5378c78ae2667da6cb2980
+ref bench/retrofit/README.md b91f8713e5a7b3fd5d5378c78ae2667da6cb2980
+author claude with Maximillian
+date 2026-12-20T16:55:05Z
+
+bench/retrofit/README.md still matches 4c03 after the rename to context history
+
+The change of 2026-12-20 only replaced the words "gaggle graph" with "context history" in this file.

@@ -1,0 +1,11 @@
+parent 47b65abbb058f9badca3d65da1f33d2470b0d68f75e6704053eb314fff580d08
+documents dca90a1840db7a3bd6f90a8e6cd80d5c1090cd833948d33f13bafda2e490418d
+code main b91f8713e5a7b3fd5d5378c78ae2667da6cb2980
+ref bench/retrofit/run.ts b91f8713e5a7b3fd5d5378c78ae2667da6cb2980
+label open
+author claude with Maximillian
+date 2026-12-20T17:08:59Z
+
+A second smoke test of the retrofit benchmark, with the one-fact rule in the skill, flagged 93 of 410 statements as holding several facts, against 194 of 403 before.
+
+Run on this repository on 2026-12-20 with Sonnet, 12.1 minutes, $4.89. The rule and the narrower check changed together, so the drop cannot be split between them: by a reading of 25 flagged statements, about 145 of the first run really bundled facts. The number of decisions barely moved (393 against 387), so the skill did not split much. Other figures: 385 of 410 supported by their source (94%, was 97%), 36 do not stand alone (was 14), 21 of 22 sampled passages covered, 4 of 4 planted items found (was 3 of 4). Open because the effect of the rule alone is not known; a run with the old skill text and the new check would tell.

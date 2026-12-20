@@ -1,0 +1,11 @@
+parent 0dce8f70be7723217108b4253b7a09169ce783fd70673d2476a07604514ded02
+chore
+documents 2544ee4a38e72bcb3458e0519073052026c479497beb4ec210e9fc780daafa88
+code main b91f8713e5a7b3fd5d5378c78ae2667da6cb2980
+ref skills/digest/SKILL.md b91f8713e5a7b3fd5d5378c78ae2667da6cb2980
+author claude with Maximillian
+date 2026-12-20T16:55:05Z
+
+skills/digest/SKILL.md still matches fb3e after the rename to context history
+
+The change of 2026-12-20 only replaced the words "gaggle graph" with "context history" in this file.

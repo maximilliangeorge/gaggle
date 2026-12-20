@@ -1,0 +1,12 @@
+parent 582e6c60681c6355a494f14a33d82f9bff0733f6e4e45f89766d4cdc837bee7b
+supersedes 97c398e8f7065e44ff29c690d21d1781be170dc11eab04102298a1a9051af61d
+documents dca90a1840db7a3bd6f90a8e6cd80d5c1090cd833948d33f13bafda2e490418d
+code main b91f8713e5a7b3fd5d5378c78ae2667da6cb2980
+ref README.md b91f8713e5a7b3fd5d5378c78ae2667da6cb2980 dirty
+content d9472718252e0138f50954daf30320e27df4c8b7f43dbc6e0f5c042be4eea44e README.md
+author claude with Maximillian
+date 2026-12-20T17:06:36Z
+
+gaggle ships eight skills as a Claude Code plugin: gaggle, report, digest, merge, drift review, setup, retrofit and restate.
+
+The bake skill became the report skill on 2026-12-20; the digest skill was missing from the earlier list.

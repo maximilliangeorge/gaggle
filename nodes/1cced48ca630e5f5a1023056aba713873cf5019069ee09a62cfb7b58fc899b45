@@ -1,0 +1,12 @@
+parent 4373158da54dd39bea647cedf49f62623c6a6a8b010098a838a1e7628242f64f
+documents dca90a1840db7a3bd6f90a8e6cd80d5c1090cd833948d33f13bafda2e490418d
+code main b91f8713e5a7b3fd5d5378c78ae2667da6cb2980
+ref src/worktree.ts b91f8713e5a7b3fd5d5378c78ae2667da6cb2980 dirty
+content ebb67099efb13a0562903615a90852dc84166fd8d83d9ca346d48fb578a9628f src/worktree.ts
+corpus bake
+author claude with Maximillian
+date 2026-12-20T17:06:35Z
+
+A new report starts with `<!-- report at <node> -->`, and the earlier `<!-- baked at <node> -->` is still recognised by status and the hook.
+
+So a project that already has one keeps working. The skill changes the line to the new form at the next update.

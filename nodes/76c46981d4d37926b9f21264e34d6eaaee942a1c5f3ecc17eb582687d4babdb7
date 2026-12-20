@@ -1,0 +1,12 @@
+parent da85adb13c7338b0d14b03d811201eb530cfe551983ceff169682ce453e2852b
+supersedes cf9a418931bdc264c7f54290c347b5d4c85a75bb7495f5adeb7d1089e39a83e2
+documents dca90a1840db7a3bd6f90a8e6cd80d5c1090cd833948d33f13bafda2e490418d
+code main b91f8713e5a7b3fd5d5378c78ae2667da6cb2980
+ref src/render.ts b91f8713e5a7b3fd5d5378c78ae2667da6cb2980 dirty
+content 17d3f8588ade15ae32f91f3587a78888becca536625f709d1390fb21771f7d72 src/render.ts
+author claude with Maximillian
+date 2026-12-20T17:06:35Z
+
+`gaggle status` gives the number of statements in the context, and names a report on a `Report:` line only where one exists, with how many statements it is behind.
+
+Example: "Report: CONTEXT.md is 2 statements behind (written at p7)". The JSON field is `reports` (was `bakes`). Decided 2026-12-20.

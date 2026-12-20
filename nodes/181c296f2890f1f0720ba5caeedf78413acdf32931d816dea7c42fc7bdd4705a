@@ -1,0 +1,29 @@
+parent 71a4f2bbe55061575e4e04324d8577421857d13c304ca9dcdce2d7de335c9fd1
+supersedes e83708640da64503322c065dc0c2433e814d8ced202502b6bb279ad4c8712884
+documents dca90a1840db7a3bd6f90a8e6cd80d5c1090cd833948d33f13bafda2e490418d
+code main b91f8713e5a7b3fd5d5378c78ae2667da6cb2980
+digest bake
+takes 0c2e0bac40f71951252f0a1832b485963a29df69e2c4f05188100661b6445ddd
+takes da2037aefdef40c6d62f945dfa5092070d400fa2c237638cb0d8929db5d47e34
+takes da85adb13c7338b0d14b03d811201eb530cfe551983ceff169682ce453e2852b
+takes 6a5423e89122e0f6bebccc3aae987c369377f5acda59cfe816eb2cac802ec8a1
+takes 4373158da54dd39bea647cedf49f62623c6a6a8b010098a838a1e7628242f64f
+takes 1cced48ca630e5f5a1023056aba713873cf5019069ee09a62cfb7b58fc899b45
+takes 124da44a44692766bac71b7e9f1bfb66897cb031b627f0b7f3e1672e3ce29a4b
+takes 71a4f2bbe55061575e4e04324d8577421857d13c304ca9dcdce2d7de335c9fd1
+author claude (digest)
+date 2026-12-20T17:06:52Z
+
+A report is a prose summary of the context written for people, kept as a working document by a skill; agents do not work from it.
+
+A report is a summary of the context in readable prose, not a listing, written for people who want to read where the project stands. Report is the word for it; statements made before 2026-12-20 say bake, and this corpus keeps the name bake. Reports exist only as a skill; the CLI has no command for them. [aba2 0c2e 71a4 42f7]
+
+Agents do not work from a report: a session starts from gaggle status and gaggle context. A report is written only when a person asks, and neither gaggle status nor the gaggle skill suggests one because the context is long. [da20 da85]
+
+A report is a working document whose first line names the node it was written at, committed as a chore. A new one starts with a "report at" line, and the earlier "baked at" line is still recognised. No list of reports is kept; a report is found by its first line. Each branch keeps its own, and there is no separate summary cache. It is not in git, so a person browsing the repository reads it only through the project's readable copy. [fe7c 1cce 2cc4 03b2 124d]
+
+Each paragraph ends with the nodes it rests on, every statement in the context is covered by at least one paragraph's citation, and an update rewrites only the paragraphs that cite a changed node. A reference in a report shows only its pinned version, with no drift marker, so code commits never alter the file. [20df cb81 55f2]
+
+A report is behind once a non-chore node is added to the path or the head moves; other branches, uncommitted edits and code changes never put it behind. That is a notice, not an action: a hook says so after commit, checkout, merge, cherry-pick and pull, and the agent tells the person and offers an update at a natural stop, not after every node. [a57f 6a54 4373]
+
+Corpora leave a report unchanged: it is prose over whatever gaggle context shows, so it shortens as corpora are folded. [5d05]

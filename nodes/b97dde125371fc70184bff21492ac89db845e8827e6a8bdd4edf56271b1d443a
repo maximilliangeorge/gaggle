@@ -1,0 +1,11 @@
+parent 86bdb122a8fb2d8b884365dd1731a2490a79652630b963ce5089547067734bd2
+documents 895090215c12853a2c38b4ca2ea8c93190ae8a527bd4c682616a475ea0eafbde
+code main b91f8713e5a7b3fd5d5378c78ae2667da6cb2980
+ref skills/gaggle/SKILL.md b91f8713e5a7b3fd5d5378c78ae2667da6cb2980 dirty
+content 29dbf7053c99829d4668acdf24103b13c64d58281be7fa6e370ee05703668870 skills/gaggle/SKILL.md
+author claude with Maximillian
+date 2026-12-20T16:58:16Z
+
+Agents do not use gaggle's own names (bake, digest, corpus, drift, chore) as if the person knew them: they say what the thing is and what it does for the person.
+
+Maximillian, 2026-12-20: a session in another project spoke of "bake" and "write a bake", which is obscure to a person. The gaggle, bake, setup, retrofit and restate skills now give the plain wording, with the name once at most; a bake is "a prose summary of the statements, which sessions read at the start in place of the whole list".

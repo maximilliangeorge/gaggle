@@ -1,0 +1,11 @@
+parent 163c9b2a237177b9df3f4c0f4e3b54b7526c27307c8a80d4412fda35317724ab
+chore
+documents 2544ee4a38e72bcb3458e0519073052026c479497beb4ec210e9fc780daafa88
+code main b91f8713e5a7b3fd5d5378c78ae2667da6cb2980
+ref skills/bake/SKILL.md b91f8713e5a7b3fd5d5378c78ae2667da6cb2980
+author claude with Maximillian
+date 2026-12-20T16:55:04Z
+
+skills/bake/SKILL.md still matches cb81 and 74d1 after the rename to context history
+
+The change of 2026-12-20 only replaced the words "gaggle graph" with "context history" in this file.

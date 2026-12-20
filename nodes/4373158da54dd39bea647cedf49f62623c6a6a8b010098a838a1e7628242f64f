@@ -1,0 +1,13 @@
+parent 6a5423e89122e0f6bebccc3aae987c369377f5acda59cfe816eb2cac802ec8a1
+supersedes 74d1d701deff07c86fe6fc277a2939a0a3e88c876cd09c96771f33b08f6a51df
+documents dca90a1840db7a3bd6f90a8e6cd80d5c1090cd833948d33f13bafda2e490418d
+code main b91f8713e5a7b3fd5d5378c78ae2667da6cb2980
+ref skills/report/SKILL.md b91f8713e5a7b3fd5d5378c78ae2667da6cb2980 dirty
+content e176a55b65408ba62f0ef58213520cbabf16d9bd486ccf3147109f8cc2c2c6e4 skills/report/SKILL.md
+corpus bake
+author claude with Maximillian
+date 2026-12-20T17:06:35Z
+
+An agent tells the person that a report is behind and offers to update it at a natural stop, not after every node.
+
+The agent's own work no longer depends on the report, so "when the summary is about to be relied on" no longer applies. A natural stop is the end of a session or before the readable copy is regenerated.
