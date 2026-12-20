@@ -48,7 +48,7 @@ Gets the project to the point where `gaggle status` works and agents are pointed
    gaggle has no command for this, because how the copy is made differs from project to project. It has three parts, and the project owns the last two:
 
    - **The material** is already readable: the working documents in `.gaggle/files/`, and `gaggle status --json`, `gaggle corpus --json`, `gaggle corpus <name> --json`, `gaggle show <digest> --json` and `gaggle context --brief --json`.
-   - **The recipe** is one command, kept in git, that writes the copy. Write it to fit the project: in the language the project already uses, into the folder its docs live in, run the way its other tasks are run (a package script, a make target, a plain shell script). It can copy the working documents, write a page per digest, feed a site generator, or include a bake. [scripts/docs.ts](https://github.com/maximilliangeorge/gaggle/blob/main/scripts/docs.ts) in gaggle's own repository is one to start from.
+   - **The recipe** is one command, kept in git, that writes the copy. Write it to fit the project: in the language the project already uses, into the folder its docs live in, run the way its other tasks are run (a package script, a make target, a plain shell script). It can copy the working documents, write a page per digest, feed a site generator, or include a report (a prose summary for readers, the **report** skill). [scripts/docs.ts](https://github.com/maximilliangeorge/gaggle/blob/main/scripts/docs.ts) in gaggle's own repository is one to start from.
    - **The trigger** is what runs the recipe: a person, an agent following the paragraph below, a git hook, or a CI job. Ask the person when it should run (before each git commit, before each push, in CI) and set up only that.
 
    Every recipe follows these:
@@ -66,11 +66,10 @@ Gets the project to the point where `gaggle status` works and agents are pointed
 
    Done when the recipe has run once, a second run changes nothing, and the paragraph is in place. Do not commit the result.
 
-6. **Report**, in a few lines: what was done (graph created, graph pulled, or already in place), the branch and head, whether the pointer was added, updated or already current, and the recipe and its trigger if a readable copy was set up. End with these suggestions, as they apply:
+6. **Tell the person**, in a few lines: what was done (graph created, graph pulled, or already in place), the branch and head, whether the pointer was added, updated or already current, and the recipe and its trigger if a readable copy was set up. End with these suggestions, as they apply:
    - "Run `gaggle push` to push the context history onto origin's `gaggle` git branch": only when `gaggle status` reports the graph was never pushed and `git remote` lists a remote.
    - "Ask for a retrofit to seed the context history from the existing docs": when the graph has no nodes and the repository has docs (a `docs/` folder, decision records, or a README beyond a few lines).
-   - "Ask for a bake once there are a few nodes": when the graph has nodes but no bake yet.
 
 ## Left out on purpose
 
-Setup does not write a bake, set an author (the gaggle skill covers authors per session), push, or commit the `CLAUDE.md` change or the readable copy. The person decides on those.
+Setup does not write a report, set an author (the gaggle skill covers authors per session), push, or commit the `CLAUDE.md` change or the readable copy. The person decides on those.

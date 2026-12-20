@@ -1,15 +1,17 @@
 #!/bin/sh
-# Bake staleness notice, shipped with the bake skill.
+# Notice of a report that is out of date, shipped with the report skill.
 #
-# Finds every working document whose first line is a `<!-- baked at <node> -->`
-# marker and prints one line per stale bake:
+# A report is a prose summary of the context, written for people. This finds
+# every working document whose first line is a `<!-- report at <node> -->`
+# marker (`baked at` before 2026-12-20) and prints one line per report that is
+# behind:
 #
-#   CONTEXT.md is stale: 2 new nodes since p7
+#   The report CONTEXT.md is 2 statements behind (written at p7)
 #
-# A bake is stale once a non-chore node is on the path after the node it was
-# baked at (`gaggle log --since <node> --no-chores`). Other branches,
-# uncommitted edits and code changes never make it stale. The hook only
-# reports; the agent decides when to rebake.
+# A report is behind once a non-chore node is on the path after the node it
+# was written at (`gaggle log --since <node> --no-chores`). Other branches,
+# uncommitted edits and code changes never put it behind. The hook only says
+# so; the agent offers the person an update.
 #
 # Run it by hand, or as an agent harness hook after Bash tool calls. When a
 # tool call arrives on standard input (as JSON), it stays quiet unless the call
@@ -51,7 +53,7 @@ files="$dir/.gaggle/files"
 [ -d "$files" ] || exit 0
 
 if ! command -v "$GAGGLE" >/dev/null 2>&1; then
-  say "gaggle is not on PATH, so bakes in this worktree were not checked for staleness.
+  say "gaggle is not on PATH, so the reports in this worktree were not checked.
 Install it with: $INSTALL"
   exit 0
 fi
@@ -59,18 +61,18 @@ fi
 
 notices=$(
   find "$files" -type f | LC_ALL=C sort | while IFS= read -r f; do
-    node=$(head -n 1 "$f" | sed -n 's/^<!-- baked at \([0-9a-fA-F][0-9a-fA-F]*\) -->[[:space:]]*$/\1/p')
+    node=$(head -n 1 "$f" | sed -n -e 's/^<!-- report at \([0-9a-fA-F][0-9a-fA-F]*\) -->[[:space:]]*$/\1/p' -e 's/^<!-- baked at \([0-9a-fA-F][0-9a-fA-F]*\) -->[[:space:]]*$/\1/p')
     [ -n "$node" ] || continue
     name=${f#"$files"/}
     if ! out=$(cd "$dir" && "$GAGGLE" log --since "$node" --no-chores 2>/dev/null); then
-      echo "$name names node $node, which gaggle cannot find; rebake it"
+      echo "The report $name names node $node, which gaggle cannot find; write it again"
       continue
     fi
     n=$(printf '%s' "$out" | grep -c .)
     if [ "$n" -eq 1 ]; then
-      echo "$name is stale: 1 new node since $node"
+      echo "The report $name is 1 statement behind (written at $node)"
     elif [ "$n" -gt 1 ]; then
-      echo "$name is stale: $n new nodes since $node"
+      echo "The report $name is $n statements behind (written at $node)"
     fi
   done
 )

@@ -39,7 +39,7 @@ Leave at the top, in full:
 - the part being worked on now;
 - recent nodes in general. Group by what the nodes are about, never by when they were made or by a label such as `backfill`.
 
-**A bake or a digest?** A bake turns the whole context into prose and hides nothing; it suits a context that is long but all needed. A digest hides a part behind one line; it suits a context where parts are not needed. They combine: a bake is written over what the context shows, so it shortens as corpora are folded.
+**A report or a digest?** They are for different readers. A report is prose for people and agents do not work from it, so it shortens no session. A digest is what shortens the context for agents: it hides a part behind one line. A report is written over what the context shows, so it shortens too as corpora are folded.
 
 **Start with the oldest settled part,** and stop when the context is readable again. Tell the person which groups you see, with the line each would come to and why it meets the points above, and digest the ones they agree to. A node that belongs to two groups goes into both: name it in each digest.
 

@@ -31,7 +31,7 @@ The nodes are not stored here. They are in the repository's shared git folder
 What is here:
 
 - \`HEAD\` and \`BRANCH\`: the node and the branch this worktree works from.
-- \`files/\`: working documents, such as a baked summary. It is empty until
+- \`files/\`: working documents, such as the design or a report. It is empty until
   one is written.
 
 git does not see this folder. gaggle writes this file and replaces any edits to it.
@@ -102,12 +102,13 @@ export class Worktree {
     return listFiles(this.filesDir).filter((f) => !f.includes(".tmp-"));
   }
 
-  // Working documents whose first line is a `<!-- baked at <node> -->` marker.
-  bakes(): { path: string; node: string }[] {
+  // Working documents that are reports: the first line is a
+  // `<!-- report at <node> -->` marker (`baked at` before 2026-12-20).
+  reports(): { path: string; node: string }[] {
     const out: { path: string; node: string }[] = [];
     for (const path of this.docPaths()) {
       const first = readFileSync(join(this.filesDir, path), "utf8").split("\n", 1)[0]!;
-      const m = /^<!-- baked at ([0-9a-fA-F]+) -->\s*$/.exec(first);
+      const m = /^<!-- (?:report|baked) at ([0-9a-fA-F]+) -->\s*$/.exec(first);
       if (m) out.push({ path, node: m[1]! });
     }
     return out;

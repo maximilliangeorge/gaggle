@@ -13,18 +13,19 @@ The person does not read gaggle's output and may not know its terms. When you te
 
 - Say "the context history", not "the graph" or "the context graph", and "a gaggle branch" where a git branch could be meant. "Graph" is the technical word, as "commit graph" is for git; use it only when the person asks how gaggle works. A project has other branches, and the short form leaves the person guessing. For git, say "push the context history onto the `gaggle` git branch".
 - Say that it is about gaggle, and what it means for them. Do not pass on a warning in gaggle's own words (pinned, dirty, drifted, detached, superseded). Not "the references are pinned to ebd6cbd and marked dirty", but "I recorded this in the context history. `prototypes/` is not committed to git yet, so gaggle cannot tell me later if those files change. If you commit the folder, I will record the files again so it can."
-- When you report a problem, say what would fix it and who does it. A problem with no next step leaves the person to work it out.
+- Do not use one of gaggle's own names (digest, corpus, drift, chore) as if the person knew it. Say what the thing is and what it does for them, and give the name once at most. Not "the corpus sync has a stale digest", but "One part of the context history, about syncing, is shown to sessions as a one-line summary, and that summary no longer covers three newer decisions. I will rewrite it before relying on that part."
+- When you tell them about a problem, say what would fix it and who does it. A problem with no next step leaves the person to work it out.
 - Leave out what they cannot act on. A warning that changes nothing for them belongs in the node's body, not in your reply.
 
 ## Starting a session
 
 1. `gaggle status`: branch, head, unsaved documents, code, drift, context, open statements, merge in progress. The gaggle plugin prints it when a session starts; run it yourself if you do not see it.
-2. Read the bake if `status` names one (such as `.gaggle/files/CONTEXT.md`), then `gaggle log --since <baked-at node>` for what came after it. Otherwise `gaggle context --brief`, then `gaggle context --expand <node>` for the recent part in full.
+2. `gaggle context --brief`, then `gaggle context --expand <node>` for the recent part in full. Work from the context history itself, never from a report (a prose summary a project may keep for people, such as `.gaggle/files/CONTEXT.md`): it is a copy for readers and can be behind.
 3. Act on what `status` reports:
    - **"N commits since the head node was made":** code was committed after the last node. Read the `git log` range on that line. Work in it that no node describes was done by a session that recorded nothing: record it now as backfilled nodes (below), before your own task. If the nodes already describe it, go on.
    - **Drift:** run the **drift review** skill before relying on the drifted statements.
-   - **"no bake"** and more than about 40 statements: tell the person, and run the **bake** skill if they agree. Every session pays for reading the whole list until one exists.
-   - **"Corpora: … N stale":** a digest no longer covers its part of the reasoning. Run the **digest** skill before relying on that part. With no bake and no digests, and more than about 40 statements, the same skill says when grouping is worth it.
+   - **A `Report:` line saying a report is behind:** nothing your work depends on. At a natural stop, tell the person that the summary written for readers is that many statements behind, and offer to update it (the **report** skill).
+   - **"Corpora: … N stale":** a digest no longer covers its part of the reasoning. Run the **digest** skill before relying on that part. With no digests and more than about 40 statements, every session pays for reading the whole list: the same skill says when grouping is worth it.
    - **Open:** read them (`gaggle context --label open --brief`) and tell the person which ones touch your task.
    - **A merge in progress:** run the **merge** skill.
 
@@ -100,7 +101,7 @@ Add `--label open` as well when the work went past what was agreed. `gaggle log 
 
 ### Chores
 
-`--chore` marks a node that no later session needs to read: a typo fix, reformatting, a rebake, a confirmation from a drift review or of a digest, a node that only supersedes one you forgot to. Chores stay out of the context and merge lists; their document edits still apply. Anything with a fact in it is not a chore, however small: a default value, where something was sent, what a check found. When in doubt, leave the flag off: a stray statement is noise, a decision marked as chore is lost from merges.
+`--chore` marks a node that no later session needs to read: a typo fix, reformatting, an update of a report, a confirmation from a drift review or of a digest, a node that only supersedes one you forgot to. Chores stay out of the context and merge lists; their document edits still apply. Anything with a fact in it is not a chore, however small: a default value, where something was sent, what a check found. When in doubt, leave the flag off: a stray statement is noise, a decision marked as chore is lost from merges.
 
 ### Author
 

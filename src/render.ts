@@ -169,12 +169,15 @@ export function renderText(r: Result): string {
           ? `Drift: ${plural(r.drifted, "drifted reference")} in ${plural(r.driftedFiles, "file")} (gaggle drift)`
           : "Drift: 0 drifted references",
       );
-      const baked = r.bakes.map((b) =>
-        b.since === null
-          ? `${b.path} baked at ${b.at}, which is not in this context history`
-          : `${b.path} baked at ${b.at}${b.since ? `, ${plural(b.since, "statement")} since` : ""}`,
-      );
-      lines.push(`Context: ${plural(r.statements, "statement")}${baked.length ? `; ${baked.join("; ")}` : ", no bake"}`);
+      lines.push(`Context: ${plural(r.statements, "statement")}`);
+      // A report is a copy for readers; it is named only where one exists.
+      for (const b of r.reports) {
+        lines.push(
+          b.since === null
+            ? `Report: ${b.path} names node ${b.at}, which is not in this context history`
+            : `Report: ${b.path} is ${b.since ? `${plural(b.since, "statement")} behind` : "up to date"} (written at ${b.at})`,
+        );
+      }
       if (r.corpora) {
         const c = r.corpora;
         const stale = c.stale.length ? `, ${c.stale.length} stale (${c.stale.join(", ")})` : "";

@@ -82,7 +82,7 @@ When gaggle changes how statements are written, a row is added here. That row is
 
    In chat, give the counts, then every item for the person to decide in full, then one line per group ("One fact per statement: 12"). The person settles the first group one by one and approves the others by group, opening a group only to cut or reword single items. Commit nothing until they say the plan is approved. With no person present, stop here and leave the plan for them.
 
-5. **Commit**, group by group. Note the branch's head first; the report needs it. Covering every branch, do one branch at a time: `gaggle checkout <branch>`, note its head, commit the items that stand on it, then its marker; a statement on several branches gets the same wording on each. Return to the branch you started on at the end. For each new statement:
+5. **Commit**, group by group. Note the branch's head first; the closing summary needs it. Covering every branch, do one branch at a time: `gaggle checkout <branch>`, note its head, commit the items that stand on it, then its marker; a statement on several branches gets the same wording on each. Return to the branch you started on at the end. For each new statement:
 
    ```
    GAGGLE_AUTHOR="claude (restate)" gaggle commit -m "<statement>" \
@@ -114,7 +114,7 @@ When gaggle changes how statements are written, a row is added here. That row is
 
    Done when `gaggle status` reports no stale digest and `gaggle context <branch> --brief` shows no restated node outside its digest.
 
-7. **Report**, in a few lines:
+7. **Tell the person**, in a few lines:
    - how many statements were read, how many were restated into how many, and how the person's decisions went;
    - which digests were rewritten;
    - what was left alone and why, when the person might expect otherwise;
@@ -124,7 +124,7 @@ When gaggle changes how statements are written, a row is added here. That row is
      gaggle branch -m <branch> <branch>-restated && gaggle branch <branch> <head before the pass> && gaggle checkout <branch>
      ```
 
-   - suggestions: a rebake when the graph has a bake (its citations now name superseded nodes; do it after the digests, since a bake is written over what the context shows), and `gaggle push` when there is a remote.
+   - suggestions: when the graph has a report, an update of it, offered as "bringing the summary written for readers up to date" (its citations now name superseded nodes; do it after the digests, since a report is written over what the context shows), and `gaggle push` when there is a remote.
 
 ## Left out on purpose
 

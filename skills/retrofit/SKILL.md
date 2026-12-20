@@ -74,7 +74,7 @@ The project's docs stay where they are and are not edited. Each node **reference
 3. **Extract.** Turn each source into candidate statements, written as the gaggle skill asks: one line that stands alone and states what is agreed.
    - **One node per decision**, not per document. A doc of 30 points gives about 30 statements.
    - **One fact per statement.** A sentence or bullet in a doc often holds several rules, joined by "and", a semicolon or a list. Split them: "`merge` refuses to start while documents have unsaved edits, and `merge --abort` restores everything" is two statements. A fact keeps its reason, its condition and its exception: "Branch names have no length limit, since a limit would refuse names agents already use" is one. Never join facts to keep the plan short: the person approves by section, so the count costs them little, and a statement of three facts has to be restated whole when one changes.
-   - **Today's state only**, unless the person chose a source's history. Do not invent earlier nodes in order to supersede them. A rejected direction is a statement of its own: "Not a `bake` command in the CLI; baking is a skill."
+   - **Today's state only**, unless the person chose a source's history. Do not invent earlier nodes in order to supersede them. A rejected direction is a statement of its own: "Not a `report` command in the CLI; a report is written by a skill."
    - **History, for the sources the person chose.** Walk the source's diffs oldest first (`git log -p --reverse --follow -- <file>`). Where a commit changes what a statement says, the old wording and the new one are two versions in a **chain**, which ends in today's statement. A statement the doc dropped with no replacement ends its chain in a statement of the rejected direction ("Not X"). Take only what the doc said at some commit, never a step between two commits, and leave out changes of wording alone, and lists or counts that only grew. A statement that never changed has no chain.
    - **Agreeing histories:** a change of mind that several chosen sources show is one chain, listed under the source that shows it most fully, with the others in parentheses. Its nodes reference every one of them, and a version's body names the commit in each source where it changed.
    - **Open questions** become statements of the question, labelled `open`.
@@ -142,16 +142,16 @@ The project's docs stay where they are and are not edited. Each node **reference
 
    An inferred statement references the code file and says "Inferred from code; confirmed by <person>." in its body.
 
-   A chain is committed in its place in that order, oldest version first, each later one with `--supersedes` the one before; the last is today's statement. The earlier versions carry `--label backfill`, and their body says where they come from, since a node is dated the day it is written and its reference pins today's commit: "From docs/design.md at a1b2c3d (2026-10-02); superseded at d4e5f6a." When chains from several sources touch, commit them in the order of their git dates. Do not edit `.gaggle/files/` and write no bake here. Delete `.gaggle/retrofit-plan.md` when every node is committed.
+   A chain is committed in its place in that order, oldest version first, each later one with `--supersedes` the one before; the last is today's statement. The earlier versions carry `--label backfill`, and their body says where they come from, since a node is dated the day it is written and its reference pins today's commit: "From docs/design.md at a1b2c3d (2026-10-02); superseded at d4e5f6a." When chains from several sources touch, commit them in the order of their git dates. Do not edit `.gaggle/files/` and write no report here. Delete `.gaggle/retrofit-plan.md` when every node is committed.
 
    Done when `gaggle log --author "claude (retrofit)"` lists one node per approved statement.
 
-6. **Report**, in a few lines:
+6. **Tell the person**, in a few lines:
    - how many nodes were committed, from how many sources;
    - the open questions again, each with its node ID, and `gaggle log --label open` to find them later;
    - how each contradiction was settled;
    - the undo line from step 1, saying it deletes the whole context history;
-   - suggestions: a bake (the **bake** skill) now that there is enough to summarise, and `gaggle push` when there is a remote.
+   - a suggestion: `gaggle push` when there is a remote.
 
 ## Left out on purpose
 

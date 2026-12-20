@@ -3,7 +3,7 @@
 #
 # In a project that keeps a context history, prints `gaggle status` so that every
 # session sees the graph before it starts work: the head, code commits made
-# since the head node, drift, whether a bake covers the context, and open
+# since the head node, drift, whether a report is behind, and open
 # statements. A harness that runs it as a session-start hook adds what it
 # prints to the agent's context. Everywhere else it is silent.
 #

@@ -261,17 +261,17 @@ export function pull(app: App, remoteArg: string | undefined) {
 // Labels as the skills use them. The CLI only counts `open` statements.
 const OPEN = "open";
 
-// Working documents that are bakes, with the statements added to the path
-// since each was baked (null when its node cannot be found).
-function bakes(app: App, path: Node[]) {
-  return app.wt.bakes().map((b) => {
+// Working documents that are reports, with the statements added to the path
+// since each was written (null when its node cannot be found).
+function reports(app: App, path: Node[]) {
+  return app.wt.reports().map((b) => {
     let at: string | undefined;
     try {
       at = app.graph.resolveNode(b.node);
     } catch {}
     if (!at) return { path: b.path, at: b.node, since: null };
-    const baked = app.graph.ancestors(at);
-    return { path: b.path, at: b.node, since: path.filter((n) => !n.chore && !baked.has(n.id)).length };
+    const covered = app.graph.ancestors(at);
+    return { path: b.path, at: b.node, since: path.filter((n) => !n.chore && !covered.has(n.id)).length };
   });
 }
 
@@ -315,7 +315,7 @@ export function status(app: App) {
           }
         : null,
     open: ctx.filter((n) => n.labels.includes(OPEN)).length,
-    bakes: bakes(app, path),
+    reports: reports(app, path),
     unpushed: pushed ? all.filter((id) => !pushed.has(id)).length : all.length,
     everPushed: pushed !== null,
     merge: merge

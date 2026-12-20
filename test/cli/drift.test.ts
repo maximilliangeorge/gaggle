@@ -183,28 +183,29 @@ test("status says how many code commits were made since the head node", () => {
   expect(p.ok(["status"]).codeSince).toBe(null);
 });
 
-test("status counts the statements, the open ones, and says whether a bake covers them", () => {
+test("status counts the statements, the open ones, and names a report only where one exists", () => {
   const p = gaggleProject();
   const one = p.commit("One");
   p.commit("One, revised", "--supersedes", one);
   p.commit("tidy", "--chore");
   const q = p.commit("A question nobody settled", "--label", "open");
   let s = p.ok(["status"]);
-  expect([s.statements, s.open, s.bakes]).toEqual([2, 1, []]);
+  expect([s.statements, s.open, s.reports]).toEqual([2, 1, []]);
   let text = p.ok(["status"], { text: true });
-  expect(text).toContain("Context: 2 statements, no bake");
+  expect(text).toContain("Context: 2 statements\n");
+  expect(text).not.toContain("Report:");
   expect(text).toContain("Open: 1 statement not agreed yet (gaggle context --label open --brief)");
   // Settling the question takes it out of the count.
   const at = p.commit("The question is settled", "--supersedes", q);
   expect(p.ok(["status"]).open).toBe(0);
   expect(p.ok(["status"], { text: true })).not.toContain("Open:");
 
-  p.doc("CONTEXT.md", `<!-- baked at ${at} -->\nWhat we agree on. [${at}]\n`);
-  p.commit("Bake the context", "--chore");
-  expect(p.ok(["status"]).bakes).toEqual([{ path: "CONTEXT.md", at, since: 0 }]);
-  expect(p.ok(["status"], { text: true })).toContain(`Context: 2 statements; CONTEXT.md baked at ${at}\n`);
+  p.doc("CONTEXT.md", `<!-- report at ${at} -->\nWhat we agree on. [${at}]\n`);
+  p.commit("Write the report", "--chore");
+  expect(p.ok(["status"]).reports).toEqual([{ path: "CONTEXT.md", at, since: 0 }]);
+  expect(p.ok(["status"], { text: true })).toContain(`Report: CONTEXT.md is up to date (written at ${at})\n`);
   p.commit("Three");
-  expect(p.ok(["status"], { text: true })).toContain(`CONTEXT.md baked at ${at}, 1 statement since`);
+  expect(p.ok(["status"], { text: true })).toContain(`Report: CONTEXT.md is 1 statement behind (written at ${at})`);
 });
 
 test("a deleted file shows as deleted, and a node that references it once more settles its drift", () => {

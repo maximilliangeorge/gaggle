@@ -1,11 +1,11 @@
-// The staleness hook shipped with the bake skill, run after commit, checkout
+// The staleness hook shipped with the report skill, run after commit, checkout
 // and merge the way an agent's harness would run it.
 import { expect, test } from "bun:test";
 import { chmodSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { GIT_ENV, gaggleProject, gitProject, tempDir, type Project } from "../helpers";
 
-const HOOK = resolve(import.meta.dir, "../../skills/bake/hooks/stale-check.sh");
+const HOOK = resolve(import.meta.dir, "../../skills/report/hooks/stale-check.sh");
 const MAIN = resolve(import.meta.dir, "../../src/main.ts");
 
 // A `gaggle` on PATH that runs this checkout's source.
@@ -27,26 +27,34 @@ function hook(p: Project, stdin?: string): string {
   return r.stdout.toString();
 }
 
-function baked() {
+function reported(marker = "report") {
   const p = gaggleProject();
   p.commit("One");
   const at = p.commit("Two");
-  p.doc("CONTEXT.md", `<!-- baked at ${at} -->\nWe agree on one and two. [${at}]\n`);
-  p.commit("Bake the context", "--chore");
+  p.doc("CONTEXT.md", `<!-- ${marker} at ${at} -->\nWe agree on one and two. [${at}]\n`);
+  p.commit("Write the report", "--chore");
   return { p, at };
 }
 
-test("a fresh bake is quiet; a new statement makes it stale", () => {
-  const { p, at } = baked();
+test("a fresh report is quiet; a new statement puts it behind", () => {
+  const { p, at } = reported();
   expect(hook(p)).toBe("");
   p.commit("Three");
-  expect(hook(p).trim()).toBe(`CONTEXT.md is stale: 1 new node since ${at}`);
+  expect(hook(p).trim()).toBe(`The report CONTEXT.md is 1 statement behind (written at ${at})`);
   p.commit("Four");
-  expect(hook(p).trim()).toBe(`CONTEXT.md is stale: 2 new nodes since ${at}`);
+  expect(hook(p).trim()).toBe(`The report CONTEXT.md is 2 statements behind (written at ${at})`);
 });
 
-test("chores, uncommitted edits, code commits and other branches never make a bake stale", () => {
-  const { p } = baked();
+test("a report written under the earlier name, with a baked-at line, is still followed", () => {
+  const { p, at } = reported("baked");
+  expect(hook(p)).toBe("");
+  p.commit("Three");
+  expect(hook(p).trim()).toBe(`The report CONTEXT.md is 1 statement behind (written at ${at})`);
+  expect(p.ok(["status"]).reports).toEqual([{ path: "CONTEXT.md", at, since: 1 }]);
+});
+
+test("chores, uncommitted edits, code commits and other branches never put a report behind", () => {
+  const { p } = reported();
   p.ok(["branch", "elsewhere"]);
   p.commit("On another branch");
   p.ok(["checkout", "main"]);
@@ -57,28 +65,28 @@ test("chores, uncommitted edits, code commits and other branches never make a ba
   expect(hook(p)).toBe("");
 });
 
-test("after checkout the notice follows that branch's own bake, and a merge makes it stale", () => {
-  const { p, at } = baked();
+test("after checkout the notice follows that branch's own report, and a merge puts it behind", () => {
+  const { p, at } = reported();
   p.ok(["branch", "side"]);
   p.commit("Side statement");
-  // The side branch's bake (inherited) is now stale; main's is not.
-  expect(hook(p)).toContain("1 new node");
+  // The side branch's report (inherited) is now behind; main's is not.
+  expect(hook(p)).toContain("1 statement behind");
   p.ok(["checkout", "main"]);
   expect(hook(p)).toBe("");
   p.ok(["merge", "side"]);
   p.ok(["commit", "-m", "Take side in", "--keep-rest"]);
-  expect(hook(p).trim()).toBe(`CONTEXT.md is stale: 2 new nodes since ${at}`);
+  expect(hook(p).trim()).toBe(`The report CONTEXT.md is 2 statements behind (written at ${at})`);
 });
 
 test("as an agent hook it answers only gaggle commands, in the harness's format", () => {
-  const { p, at } = baked();
+  const { p, at } = reported();
   p.commit("Three");
   const other = JSON.stringify({ tool_name: "Bash", tool_input: { command: "ls -la" } });
   expect(hook(p, other)).toBe("");
   const call = JSON.stringify({ tool_name: "Bash", tool_input: { command: 'gaggle commit -m "Three"' } });
   const out = JSON.parse(hook(p, call));
   expect(out.hookSpecificOutput.hookEventName).toBe("PostToolUse");
-  expect(out.hookSpecificOutput.additionalContext).toBe(`CONTEXT.md is stale: 1 new node since ${at}`);
+  expect(out.hookSpecificOutput.additionalContext).toBe(`The report CONTEXT.md is 1 statement behind (written at ${at})`);
 });
 
 // A PATH holding only what the hook itself needs, without gaggle.
@@ -102,7 +110,7 @@ function hookWithoutGaggle(dir: string, stdin?: string): { code: number; out: st
 }
 
 test("without gaggle on PATH it says so where a graph is in use, and stays quiet elsewhere", () => {
-  const { p } = baked();
+  const { p } = reported();
   const call = JSON.stringify({ tool_name: "Bash", tool_input: { command: "gaggle status" } });
   const r = hookWithoutGaggle(p.dir, call);
   expect(r.code).toBe(0);
@@ -137,7 +145,7 @@ test("a session in a project with a graph starts with gaggle status; other proje
   expect(out).toContain("records its reasoning in a context history");
   expect(out).toContain("On branch main at");
   expect(out).toContain("1 commit since the head node was made");
-  expect(out).toContain("Context: 1 statement, no bake");
+  expect(out).toContain("Context: 1 statement\n");
   // From a subfolder, and in a second worktree that has never run gaggle.
   mkdirSync(join(p.dir, "sub"));
   expect(sessionStart(join(p.dir, "sub"))).toContain("On branch main at");
