@@ -1,0 +1,9 @@
+parent 01d7b9d4077421db02669822b1099a2fb23787eceec576f1aedc1a62fa706314
+documents e18d60ba6c4451e1838373b3691ddeff2f6d13ba488531c49bee1b380e40974b
+code main 328a10f8beb5bfc28443e48306dfa24fe08eb571
+author claude with Maximillian
+date 2026-12-20T15:17:09Z
+
+The retrofit benchmark's first checks are: each statement against its source, sampled passages for coverage, planted items, and the person's judgement of how the retrofit performed.
+
+Agreed 2026-12-20. The first two are judged by a model, so they measure agreement between two agents; the planted items and the person have a real answer key. Stability across repeated runs is skipped for now. The person's own questions, answered from the graph against from the docs, come later.

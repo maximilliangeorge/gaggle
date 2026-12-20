@@ -1,0 +1,11 @@
+parent 4c03a53bed2b3813fff3320d70cf3b95abe48e6c31f2a671a1d2e583203fe934
+documents e18d60ba6c4451e1838373b3691ddeff2f6d13ba488531c49bee1b380e40974b
+code main 328a10f8beb5bfc28443e48306dfa24fe08eb571
+ref bench/retrofit/run.ts 328a10f8beb5bfc28443e48306dfa24fe08eb571 dirty
+content 28863b9165ab46d0da4037d524254e5ec7eae1662ab32f377bb49ea6db71807f bench/retrofit/run.ts
+author claude with Maximillian
+date 2026-12-20T15:57:26Z
+
+The retrofit benchmark ran end to end on this repository as a smoke test, on Sonnet: 13 minutes and about 5 dollars for a plan of 387 decisions.
+
+Run 2026-12-20 on a copy of this repository, which is public. The second agent judged 97% of 403 statements supported by their source, and 23 of 25 sampled passages that held a decision covered. Three of four planted items were found. The missed one was a change of mind planted in docs/design.md, a generated file: the retrofit saw the hand edits after generation, named them under Warnings and left them out of decision history, as the skill says. The plant step now avoids generated files. The judge marked 194 of 387 decisions as holding several facts; not yet looked into. One smoke test on one model shows the harness works, not how good the skill is.

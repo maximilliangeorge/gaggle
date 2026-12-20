@@ -1,0 +1,13 @@
+parent b03cb241824fb671cabc43ebe169a8085d267e705b467ae71ab911bbc21505d0
+documents e18d60ba6c4451e1838373b3691ddeff2f6d13ba488531c49bee1b380e40974b
+code main 328a10f8beb5bfc28443e48306dfa24fe08eb571
+ref bench/retrofit/run.ts 328a10f8beb5bfc28443e48306dfa24fe08eb571 dirty
+ref bench/retrofit/README.md 328a10f8beb5bfc28443e48306dfa24fe08eb571 dirty
+content 51b7919512a01de25632fc400f4ef56672e92ad3557e519dd07ad119373f8230 bench/retrofit/run.ts
+content 9e35ed837dab0598f5ea4875463523bef6b7ba2a60c8e0a42a2ce44c90f7bda7 bench/retrofit/README.md
+author claude with Maximillian
+date 2026-12-20T15:44:37Z
+
+The retrofit benchmark is one script, bench/retrofit/run.ts, which makes the copy, plants the items, runs the skill and the checks, and writes a scorecard.
+
+Agreed 2026-12-20. It runs the retrofit skill from this checkout, not the installed one, so a change to the skill can be tried before it ships. Each step is a claude -p session; a step whose result exists is skipped, so a stopped run can be resumed.

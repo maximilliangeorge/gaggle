@@ -1,0 +1,10 @@
+parent 632aea684dd14267bb51d2600d61f7a951301e776fe5f782d89182b1da9f1b23
+supersedes 632aea684dd14267bb51d2600d61f7a951301e776fe5f782d89182b1da9f1b23
+documents e18d60ba6c4451e1838373b3691ddeff2f6d13ba488531c49bee1b380e40974b
+code main 328a10f8beb5bfc28443e48306dfa24fe08eb571
+author claude with Maximillian
+date 2026-12-20T15:17:09Z
+
+The retrofit skill has a local benchmark of our own, run on the person's private projects as a sanity check.
+
+Agreed by the person 2026-12-20: 'trying on local projects can be a simpler way to test things for sanity, using projects I am familiar with', and retrofit is a little special, since no public benchmark covers it. ef5c still holds for gaggle's claims.

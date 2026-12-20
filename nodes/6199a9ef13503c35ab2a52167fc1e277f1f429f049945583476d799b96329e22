@@ -1,0 +1,11 @@
+parent da6fe744794fafaff3222cfee831bf9e69aad6304d4bb89a10c868426aa03b64
+documents e18d60ba6c4451e1838373b3691ddeff2f6d13ba488531c49bee1b380e40974b
+code main 328a10f8beb5bfc28443e48306dfa24fe08eb571
+ref bench/retrofit/run.ts 328a10f8beb5bfc28443e48306dfa24fe08eb571 dirty
+content 51b7919512a01de25632fc400f4ef56672e92ad3557e519dd07ad119373f8230 bench/retrofit/run.ts
+author claude with Maximillian
+date 2026-12-20T15:44:37Z
+
+Retrofit benchmark runs and results live in ~/.gaggle-bench/, outside every repository, one folder per run.
+
+Agreed 2026-12-20. A git-ignored folder inside this repository would work until one wrong ignore rule published it. GAGGLE_BENCH_DIR moves it; the script refuses a folder inside this repository.

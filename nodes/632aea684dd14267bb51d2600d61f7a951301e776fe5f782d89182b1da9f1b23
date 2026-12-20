@@ -1,0 +1,10 @@
+parent 4939e19cfb6f10f4ecad10233e5edeafcf28f92a6391c0535c587580d34c3e76
+documents e18d60ba6c4451e1838373b3691ddeff2f6d13ba488531c49bee1b380e40974b
+code main 328a10f8beb5bfc28443e48306dfa24fe08eb571
+label open
+author claude with Maximillian
+date 2026-12-20T15:11:31Z
+
+The retrofit skill is evaluated by a benchmark of our own, run on the person's private repositories.
+
+Raised by the person 2026-12-20, not designed. It goes past ef5c ('gaggle's claims are tested on public benchmarks, and no suite of its own is built'), which rested on the person wanting only outside checks; no public benchmark covers a retrofit. Proposed shape: run the skill unattended in a throwaway clone with an empty graph, where it stops at the plan, and score the plan file: each statement checked against its source, sampled passages checked for coverage, planted contradictions and a planted change of mind counted, and the person's own questions answered from the graph against from the docs.

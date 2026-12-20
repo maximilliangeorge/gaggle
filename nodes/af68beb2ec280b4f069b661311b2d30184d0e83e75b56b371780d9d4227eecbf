@@ -1,0 +1,11 @@
+parent b5368aa993522293092f3becb607311f0d531c17421f9030b75688e303875ca5
+documents e18d60ba6c4451e1838373b3691ddeff2f6d13ba488531c49bee1b380e40974b
+code main 328a10f8beb5bfc28443e48306dfa24fe08eb571
+ref CLAUDE.md 328a10f8beb5bfc28443e48306dfa24fe08eb571 dirty
+content d71bc8d86357a3e72503099e5a1c44368e8e16fa6ff8c8e6c36a1f4ff6e16feb CLAUDE.md
+author claude with Maximillian
+date 2026-12-20T15:17:09Z
+
+Nothing about a private project goes into this repository or its gaggle graph: not its name, path, doc text or results that describe it.
+
+The person, 2026-12-20: 'I don't want to leak information. Gaggle is a public project.' The gaggle graph is pushed to the public gaggle git branch and docs/ is written from it, so a node is as public as a commit. Lists of projects and results live outside the repository's folder. The rule is in CLAUDE.md, Private projects.

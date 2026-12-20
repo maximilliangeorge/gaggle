@@ -1,0 +1,11 @@
+parent 6199a9ef13503c35ab2a52167fc1e277f1f429f049945583476d799b96329e22
+documents e18d60ba6c4451e1838373b3691ddeff2f6d13ba488531c49bee1b380e40974b
+code main 328a10f8beb5bfc28443e48306dfa24fe08eb571
+ref bench/retrofit/run.ts 328a10f8beb5bfc28443e48306dfa24fe08eb571 dirty
+content 51b7919512a01de25632fc400f4ef56672e92ad3557e519dd07ad119373f8230 bench/retrofit/run.ts
+author claude with Maximillian
+date 2026-12-20T15:44:37Z
+
+A retrofit benchmark run ends by asking the person for one verdict (good, usable with edits, not usable) and free notes.
+
+Agreed 2026-12-20. They read review.md first: the overview, ten statements picked at random beside their source passage, and what the checks flagged. The whole plan stays in the run folder.
