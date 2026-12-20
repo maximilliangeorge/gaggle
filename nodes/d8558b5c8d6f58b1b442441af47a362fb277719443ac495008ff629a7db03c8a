@@ -1,0 +1,12 @@
+parent ec76237eab302cc0853db9a56840434ef632b8245985ea037f827e54c9dc5ec4
+documents 2544ee4a38e72bcb3458e0519073052026c479497beb4ec210e9fc780daafa88
+code main 61ebe273b1aeab5f6940d42e63ab21372a9e589e
+ref README.md 61ebe273b1aeab5f6940d42e63ab21372a9e589e dirty
+content c2dae1b3c7e4a3b4416704fe3c6e4a2e11265b80d4b8f5f5acf9fa0ddf95d1d4 README.md
+corpus vocabulary
+author claude with Maximillian
+date 2026-12-20T16:46:53Z
+
+About git, say that `gaggle push` pushes the context history onto the `gaggle` git branch.
+
+Wording given by Maximillian on 2026-12-20, in place of "share the graph on the gaggle git branch".

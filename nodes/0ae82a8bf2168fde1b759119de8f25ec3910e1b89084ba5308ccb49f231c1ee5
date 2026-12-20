@@ -1,0 +1,10 @@
+parent 117ddbe30d035a0e2d4d87fa421752160d4c9132d5669a25c7ac2556d9d75799
+supersedes af68beb2ec280b4f069b661311b2d30184d0e83e75b56b371780d9d4227eecbf
+documents e18d60ba6c4451e1838373b3691ddeff2f6d13ba488531c49bee1b380e40974b
+code main 61ebe273b1aeab5f6940d42e63ab21372a9e589e
+author claude with Maximillian
+date 2026-12-20T16:33:49Z
+
+Nothing about a private project goes into this repository or its gaggle graph: not its name, path, doc text or results that describe it.
+
+Restated 2026-12-20: the person asked for the rule's text to live in CLAUDE.local.md, which git does not track (it is listed in .git/info/exclude), not in CLAUDE.md. The commit that had added it to CLAUDE.md was amended before any push, so git never published it. A local file does not reach another clone or machine: the rule has to be put there by hand. Reason for the rule as in af68: the gaggle graph is pushed to the public gaggle git branch and docs/ is written from it.

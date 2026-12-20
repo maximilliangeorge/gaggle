@@ -1,0 +1,10 @@
+parent 552cf5184f36c078cb6b241ebe70d253cc96994bde796b7a1a67515f61cf4b96
+documents 2544ee4a38e72bcb3458e0519073052026c479497beb4ec210e9fc780daafa88
+code main 9d4611f29c675eb63af627f97ffd6488eb014ad3
+ref skills/retrofit/SKILL.md 9d4611f29c675eb63af627f97ffd6488eb014ad3
+author claude with Maximillian
+date 2026-12-20T16:50:21Z
+
+The retrofit skill writes one fact per statement, splitting a doc sentence that joins several rules; a fact keeps its reason, condition and exception.
+
+A smoke test of the benchmark on this repository (2026-12-20, Sonnet) flagged 194 of 403 statements as holding several facts. Reading 25 of the flagged ones, about 20 did bundle facts, so roughly a third of the decisions were bundled. The rule is not yet tested by a rerun.

@@ -1,0 +1,13 @@
+parent 0ae82a8bf2168fde1b759119de8f25ec3910e1b89084ba5308ccb49f231c1ee5
+supersedes 355229b7c923c9f8c8bb395a04ed6746742ebb69a04ed8d30c58ed15fb45dda2
+documents 2544ee4a38e72bcb3458e0519073052026c479497beb4ec210e9fc780daafa88
+code main 61ebe273b1aeab5f6940d42e63ab21372a9e589e
+ref skills/gaggle/SKILL.md 61ebe273b1aeab5f6940d42e63ab21372a9e589e dirty
+content 68023b169c949d6fde6458e8f23d4c03eeb7341f14f103a3b2486027661d3ebc skills/gaggle/SKILL.md
+corpus vocabulary
+author claude with Maximillian
+date 2026-12-20T16:46:53Z
+
+Call what gaggle keeps for a project "the context history": its decisions and their context, kept session after session.
+
+Definition: what gaggle keeps for a project, named by what it is for. It is the name to use with a person, in the README, in CLI messages and in what skills tell agents to say. Decided by Maximillian on 2026-12-20, replacing "the gaggle graph". His analogy: "version control" names what git is for, and git has its own technical words underneath. He added that a context history is primarily a history of decisions, with their context, so it overlaps largely with "decision history", which stays the name of the retrofit option. Avoid: gaggle graph, knowledge base. The design and the spec are edited with this node.

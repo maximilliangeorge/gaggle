@@ -1,0 +1,13 @@
+parent abd110502ad1cb4155b61d6a948651aec70881fec585a42c865b6fb97cbc8469
+supersedes 5bf3c50db8d8e2c1c3b77b68073d747b08d3580b0c986bc72d66777470898ba2
+documents 2544ee4a38e72bcb3458e0519073052026c479497beb4ec210e9fc780daafa88
+code main 61ebe273b1aeab5f6940d42e63ab21372a9e589e
+ref README.md 61ebe273b1aeab5f6940d42e63ab21372a9e589e dirty
+content c2dae1b3c7e4a3b4416704fe3c6e4a2e11265b80d4b8f5f5acf9fa0ddf95d1d4 README.md
+corpus vocabulary
+author claude with Maximillian
+date 2026-12-20T16:46:53Z
+
+Describe gaggle as a context history, kept as a git-style graph of reasoning; "memory" and "decisions" are fine words to use around it.
+
+Follows the rename of 2026-12-20. The earlier wording was "a graph of reasoning, not a decision graph"; the graph is still not called a decision graph.

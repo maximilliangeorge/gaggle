@@ -1,0 +1,60 @@
+parent dad300f6b5f0f1ede39fa7a0e0d0837abe3602819d5593db6884609a410a0173
+supersedes fde7139d5f42b946aab0eb1e35ad7429610798f6b86fbc6931a1e22d7d218774
+documents 2544ee4a38e72bcb3458e0519073052026c479497beb4ec210e9fc780daafa88
+code main 61ebe273b1aeab5f6940d42e63ab21372a9e589e
+digest vocabulary
+takes 8bc30222bab90830ee6230f2dc776c99459e322449b379d845f8f1061706f2fb
+takes abd110502ad1cb4155b61d6a948651aec70881fec585a42c865b6fb97cbc8469
+takes ec76237eab302cc0853db9a56840434ef632b8245985ea037f827e54c9dc5ec4
+takes d8558b5c8d6f58b1b442441af47a362fb277719443ac495008ff629a7db03c8a
+takes dad300f6b5f0f1ede39fa7a0e0d0837abe3602819d5593db6884609a410a0173
+author claude (digest)
+date 2026-12-20T16:47:10Z
+
+The fixed terms: context history, context graph, node, statement, chore, path, branch, head, reference, store, working document, bake, corpus, naked, digest, stale, drift, context, supersede, restate, merge, decision history.
+
+gaggle is described as a context history, kept as a git-style graph of reasoning; memory and decisions are fine words to use around it. An entry lists words to avoid only where a similar word risks confusion or drift, and leaves out a rejected word that would not come up by itself. Statements made before 2026-12-20 say "gaggle graph" for the context history and are not restated. [ec76 8ffd dad3]
+
+Context history: what gaggle keeps for a project, named by what it is for: its decisions and their context, session after session. It is the name to use with a person, as "version control" is for git. About git, say that gaggle push pushes the context history onto the gaggle git branch. Avoid: gaggle graph, knowledge base. [8bc3 d855]
+
+Context graph: the technical name for the same thing: the whole set of nodes and branches a project keeps. Inside gaggle's own docs "the graph" alone is fine. Avoid: the graph or the context graph (to a person). [abd1]
+
+Node: one unit in the graph: a one-line statement, an optional longer body and a list of references. Avoid: commit, entry, record. [33d1]
+
+Statement: the one-line text every node carries. It is required, and each node has exactly one. Avoid: message, claim, title. [92c1]
+
+Chore: a node marked as tidy-up only, such as "fix typo". It is left out of merge lists and out of the context. Avoid: hygiene commit, minor edit. [d30a]
+
+Path: a node's ancestry, from the root down to that node. Avoid: history, lineage, trail. [d1a5]
+
+Branch: a named pointer to a node. Avoid: thesis, direction, track. [3f8a]
+
+Head: the node the current session works from. Avoid: current node, cursor. [f959]
+
+Reference: a pointer from a node to a file as it was when the node was made, or to an external resource. Avoid: attachment, link. [f679]
+
+Store: the plain files that hold one project's graph. Avoid: repository, database. [22a6]
+
+Working document: a file inside the worktree's .gaggle/files/ that is edited in place and has its own content on each branch. Avoid: doc, note, attachment. [c51e]
+
+Bake: a prose summary of the context, kept as a working document and written by an agent through the bake skill. Each paragraph cites the nodes it rests on. Avoid: snapshot, cache. The rules for bakes are in the corpus bake. [5a5a]
+
+Corpus: a named part of the reasoning that nodes belong to. A node can be in several corpora, and a corpus exists only because nodes name it. The plural is corpora. The nodes of one corpus, in path order, have no name of their own. [9fd3 8209]
+
+Naked: a node that is in no corpus. It belongs to the top and is shown in full. [4e1c]
+
+Digest: the node that stands for a corpus: a statement of what the corpus's reasoning comes to, written so that other reasoning can rest on it without reading the corpus. A digest lives in another corpus, which puts its own corpus under that one. Say a corpus is summarised in its digest, as in "sync is summarised in the digest node a1b2". Avoid: summary (as a name for the node). [612c 3a08]
+
+Stale: the state of a digest or a bake that no longer covers what it stands for, because the nodes under it have changed since it was written. Avoid: drifted (for a digest or a bake). [c165]
+
+Drift: the state of a reference whose target has changed since the node was made. Avoid: stale link, rot. [bc8e]
+
+Context: what an agent works from in a session, put together with gaggle's commands. The starting point is the nodes on the head's path, in order, minus superseded nodes and chores, plus any nodes named explicitly from other branches. Avoid: prompt. [b44c]
+
+Supersede: to mark an earlier node as replaced by a new one. It is set when the new node is made, and the replaced node then drops out of the context. Avoid: override, retract, delete. [d50f]
+
+Restate: to supersede a statement with one or more new statements that say the same thing in the form gaggle now asks for. It is how a graph follows a change to the conventions, since nodes are never rewritten. Avoid: migrate (for nodes), rewrite, clean up. [7396]
+
+Merge: joining two branches by hand. The merger writes the combined documents and settles the statements from both sides, then commits a node with two parents. Avoid: combine, reconcile. [d2d6]
+
+Decision history: the earlier decisions a retrofit derives from how a project's docs changed in git, each superseded by the next, ending in today's statement. It is opt-in. Avoid: reasoning history, docs history. [dea2]
