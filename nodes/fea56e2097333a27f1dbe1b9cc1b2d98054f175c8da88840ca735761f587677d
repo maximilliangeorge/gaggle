@@ -1,0 +1,10 @@
+parent f0f2eadfc4820c9fb2b45097335d519d38a6867b184332de3725cd657e919ef1
+documents 0e5a147fca1c0a5a45518f2302d4cbe10eaeac1d898858a90355775a3530c6fb
+code main c06266d39145233c92c0a5e0c7dfcca0f713babc
+ref https://github.com/UniPat-AI/EvoCodeBench
+author claude with Maximillian
+date 2026-12-18T18:22:14Z
+
+EvoCode-Bench's published scores come from one continuous agent session across rounds, though its current Harbor runner starts each round fresh.
+
+Checked 2026-12-18. Paper §3.4: 'the same container and agent session persist across rounds'. Upstream Harbor's resume_trajectory defaults to false and run_single.sh never sets it. So the published numbers repeat CL-Bench's mismatch; every arm would be run fresh by us. Whether the v2 leaderboard ran fresh is unknown. The shared-verifier mode leaked the grader (harbor issue 1960); use separate-verifier mode.

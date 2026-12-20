@@ -1,0 +1,10 @@
+parent 64cfe667de21c9a678284eaff0bb5d4ba60dee0c26f117ff2bf3982aca4ec8a2
+documents 0e5a147fca1c0a5a45518f2302d4cbe10eaeac1d898858a90355775a3530c6fb
+code main c06266d39145233c92c0a5e0c7dfcca0f713babc
+ref https://github.com/letta-ai/recovery-bench
+author claude with Maximillian
+date 2026-12-18T23:39:05Z
+
+Recovery-Bench has a new Claude Code session continue a failed Terminal-Bench task from its replayed state, given the full transcript, a summary or nothing.
+
+Surveyed 2026-12-19; README read in a clone. Runs on Harbor with installed:claude-code. Tests recovering a broken state, not decisions; the failed first attempts are shared traces, so a gaggle arm would have to regenerate them for the first agent to write to gaggle. No licence file.

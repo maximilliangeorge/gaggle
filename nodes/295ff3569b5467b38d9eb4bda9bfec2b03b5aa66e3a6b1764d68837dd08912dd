@@ -1,0 +1,12 @@
+parent 75c2117318d2f3feb98618e5a39bc5e3317aeb64619eb19ad4545b77e1f02640
+supersedes eb8d0a015ed39f91e2ff16db2ddc2c376aa9ef6069a52cab100845824cb5b95c
+documents 10d81c541715abadb6c30c5659019a4c3d64968a199ea84587f5371018411ed7
+code main 5eede002a71a848769b1a0025a13e14061a05307
+ref skills/retrofit/SKILL.md 5eede002a71a848769b1a0025a13e14061a05307 dirty
+content 1ff9817d0986486537cf9f52815885d22c5ca93fa1ccb7fbd30f2ba659dceb76 skills/retrofit/SKILL.md
+author claude with Maximillian
+date 2026-12-20T13:10:47Z
+
+A retrofit records today's state only by default; no earlier nodes are invented to be superseded.
+
+Restated: the docs' history is now an opt-in on top. Rests on design.md, Retrofit.

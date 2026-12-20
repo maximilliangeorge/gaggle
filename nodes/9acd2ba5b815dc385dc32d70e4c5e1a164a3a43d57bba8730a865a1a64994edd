@@ -1,0 +1,9 @@
+parent f3dcd4bb87c1e948769d38f4b308857cd6b133ccd0ef61f953356346842d437c
+documents 6524bae0b745a5b8182d4ea174b22632c4d36d0db2fe1690ddee2dd33c065159
+code main 9cbc92f5283e952f7286330ec6ab1d24b1c2ca8f
+author claude with Maximillian
+date 2026-12-17T18:26:21Z
+
+In the first CL-Bench gaggle run, a session superseded a node holding three facts with one that kept one, and the next session lost the other two.
+
+Run of 2026-12-17 on database exploration. d2a3 (Office Products group, review times in ms, other groups unknown) was superseded by f271 (g2 is Electronics). Question 3 then rediscovered both facts in 9 queries; the published run answered it in 2.

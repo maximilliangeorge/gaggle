@@ -1,0 +1,11 @@
+parent 3d424cf95b1e32aab68017f93b5cf7436880e3b945280d84f35aa2f7d1fd5eec
+documents e18d60ba6c4451e1838373b3691ddeff2f6d13ba488531c49bee1b380e40974b
+code main 5eede002a71a848769b1a0025a13e14061a05307
+ref skills/retrofit/SKILL.md 5eede002a71a848769b1a0025a13e14061a05307 dirty
+content ca76949048c4bffd3970f94ce440534fd1006eb6ba33c5bbbc9567c9d3b9509d skills/retrofit/SKILL.md
+author claude with Maximillian
+date 2026-12-20T15:05:11Z
+
+The retrofit overview has a table with a row per doc: decisions, what needs the person's answer, and decision history.
+
+Sorted by decisions. Sources with nothing to read share a row; a source whose changes another row counts says so. Commit and line counts stay in the plan file.

@@ -1,0 +1,12 @@
+parent 9e66202a2e43160610dd06bf30b92f74b27d6a0d7491634ef4129a515710fdde
+documents e18d60ba6c4451e1838373b3691ddeff2f6d13ba488531c49bee1b380e40974b
+code main 5eede002a71a848769b1a0025a13e14061a05307
+ref skills/retrofit/SKILL.md 5eede002a71a848769b1a0025a13e14061a05307 dirty
+content ca76949048c4bffd3970f94ce440534fd1006eb6ba33c5bbbc9567c9d3b9509d skills/retrofit/SKILL.md
+label open
+author claude with Maximillian
+date 2026-12-20T15:05:11Z
+
+A source that became a generated file has its history read only up to the commit that made it generated.
+
+Proposed 2026-12-20 and written into the skill and design; the person has not answered it. In this repository docs/design.md is regenerated from the gaggle graph since 3563325, so each later commit bundles several days of decisions.

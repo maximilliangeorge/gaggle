@@ -1,0 +1,11 @@
+parent 3c714a4b49647d682c1f4c88391726d803b3a8737df75a1608feed021bc29867
+documents e18d60ba6c4451e1838373b3691ddeff2f6d13ba488531c49bee1b380e40974b
+code main 5eede002a71a848769b1a0025a13e14061a05307
+ref skills/retrofit/SKILL.md 5eede002a71a848769b1a0025a13e14061a05307 dirty
+content ca76949048c4bffd3970f94ce440534fd1006eb6ba33c5bbbc9567c9d3b9509d skills/retrofit/SKILL.md
+author claude with Maximillian
+date 2026-12-20T15:05:11Z
+
+The option to replay the docs' history is put to the person as decision history: derived from how the docs changed in git, with the number of statements it adds, and leaving it out saves only the docs' current state.
+
+The person's wording, 2026-12-20. It is shown with one real change from their docs as a dated table, and a suggestion of which sources to include.

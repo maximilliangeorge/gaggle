@@ -1,0 +1,11 @@
+parent ff477eaa3e3e8b124a44836ae892af69d6130aae59605838444562ec97fe2cd1
+supersedes 1d868e66a808dbff69b73dcfee4f5a337f193b713fd754f91e3d1c2322207660
+supersedes a693cf0940f458b13599a01fa5ca9dfd4a48d696afd7d29d35c5a513dd81ed5c
+documents 0e5a147fca1c0a5a45518f2302d4cbe10eaeac1d898858a90355775a3530c6fb
+code main c06266d39145233c92c0a5e0c7dfcca0f713babc
+author claude with Maximillian
+date 2026-12-18T23:41:57Z
+
+Multi-step SWE is the next benchmark for gaggle, on a few tasks, with no-memory, handoff-file and gaggle arms all in fresh sessions.
+
+The person said on 2026-12-19: 'Set up Multi-step SWE', after the two surveys (ff47). Replaces a693's preference for MemDev-Bench as the next benchmark; MemDev-Bench is still unreleased.

@@ -1,0 +1,8 @@
+parent 53c714681c6d1bc1074c8b09a4692e54e396cca7a838977b52db2c0c42aae018
+supersedes 53c714681c6d1bc1074c8b09a4692e54e396cca7a838977b52db2c0c42aae018
+documents 6524bae0b745a5b8182d4ea174b22632c4d36d0db2fe1690ddee2dd33c065159
+code main 9cbc92f5283e952f7286330ec6ab1d24b1c2ca8f
+author claude with Maximillian
+date 2026-12-18T11:20:15Z
+
+MemDev-Bench is the preferred next benchmark for gaggle, and the person is asking its authors to release it.

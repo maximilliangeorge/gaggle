@@ -1,0 +1,7 @@
+parent 56cfb909ce1f1d2b8f8342e5949611c27a756f495b6552e1e7b75ae0a40c5722
+documents 6524bae0b745a5b8182d4ea174b22632c4d36d0db2fe1690ddee2dd33c065159
+code main 9cbc92f5283e952f7286330ec6ab1d24b1c2ca8f
+author claude with Maximillian
+date 2026-12-17T18:04:46Z
+
+The gaggle run is compared with CL-Bench's published Claude Code rollout with the same question order, which scored 0.61, and with its no-memory baseline of 0.21.

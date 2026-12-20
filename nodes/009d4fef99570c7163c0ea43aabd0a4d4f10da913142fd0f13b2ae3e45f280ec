@@ -1,0 +1,9 @@
+parent 7b760eb266c183f5690cbe28be7bf850e71bb39ebc179858053118b1170ec7f9
+documents 6524bae0b745a5b8182d4ea174b22632c4d36d0db2fe1690ddee2dd33c065159
+code main 9cbc92f5283e952f7286330ec6ab1d24b1c2ca8f
+author claude with Maximillian
+date 2026-12-17T18:52:55Z
+
+Before the database migration the gaggle run scored 0.41 against the published 0.81; after it, 0.48 against 0.42.
+
+Accuracy before: 60% vs 95%; after: 60% vs 45%. Queries per question before: 5.0 vs 2.3; after: 3.0 vs 2.4.

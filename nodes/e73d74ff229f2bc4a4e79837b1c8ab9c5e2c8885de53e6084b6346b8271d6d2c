@@ -1,0 +1,9 @@
+parent bf689e03710d1b27efb14da83288ab88f81774c02fa776103c416f4fa8d46e62
+documents 6524bae0b745a5b8182d4ea174b22632c4d36d0db2fe1690ddee2dd33c065159
+code main 9cbc92f5283e952f7286330ec6ab1d24b1c2ca8f
+author claude with Maximillian
+date 2026-12-17T18:52:56Z
+
+In the first CL-Bench gaggle run, agents used supersedes to link an unrelated new fact to the head, which hid the older fact from later sessions.
+
+d2a3 superseded by f271, 574e by ecbc. Agents also committed many one-off answers (e.g. which brand has most products) rather than facts about the database.

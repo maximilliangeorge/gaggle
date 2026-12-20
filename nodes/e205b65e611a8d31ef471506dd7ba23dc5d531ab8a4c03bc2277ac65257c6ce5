@@ -1,0 +1,12 @@
+parent 135173d7af6cf7580bc981f6b1aa8bc6d34ef6076748cedec2b48da0da820b3a
+supersedes 135173d7af6cf7580bc981f6b1aa8bc6d34ef6076748cedec2b48da0da820b3a
+documents e18d60ba6c4451e1838373b3691ddeff2f6d13ba488531c49bee1b380e40974b
+code main 5eede002a71a848769b1a0025a13e14061a05307
+ref skills/retrofit/SKILL.md 5eede002a71a848769b1a0025a13e14061a05307 dirty
+content ca76949048c4bffd3970f94ce440534fd1006eb6ba33c5bbbc9567c9d3b9509d skills/retrofit/SKILL.md
+author claude with Maximillian
+date 2026-12-20T15:07:22Z
+
+A source that became a generated file has its history read only up to the commit that made it generated.
+
+Agreed by the person 2026-12-20. A source that was always generated has no history to read.

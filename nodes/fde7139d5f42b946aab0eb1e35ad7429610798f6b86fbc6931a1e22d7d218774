@@ -1,0 +1,54 @@
+parent dea2bdb4045c3139d61d9ac321827c2d54a732d0e70160594e9770c4975f8b10
+supersedes 8b9eceb326977837352dd1132cf883f16d7e24ede0921b7abfd1bc5f50443733
+documents e18d60ba6c4451e1838373b3691ddeff2f6d13ba488531c49bee1b380e40974b
+code main 5eede002a71a848769b1a0025a13e14061a05307
+digest vocabulary
+takes dea2bdb4045c3139d61d9ac321827c2d54a732d0e70160594e9770c4975f8b10
+author claude (digest)
+date 2026-12-20T15:07:34Z
+
+The fixed terms: gaggle graph, node, statement, chore, path, branch, head, reference, store, working document, bake, corpus, naked, digest, stale, drift, context, supersede, restate, merge, decision history.
+
+gaggle is described as a graph of reasoning, not a decision graph; context, memory and decisions are fine words to use around it. An entry lists words to avoid only where a similar word risks confusion or drift, and leaves out a rejected word that would not come up by itself. [5bf3 8ffd]
+
+Gaggle graph: the whole set of nodes and branches a project keeps. Say "the gaggle graph" to a person; inside gaggle's own docs "the graph" alone is fine. Avoid: the graph (to a person), knowledge base. [3552 521a]
+
+Node: one unit in the graph: a one-line statement, an optional longer body and a list of references. Avoid: commit, entry, record. [33d1]
+
+Statement: the one-line text every node carries. It is required, and each node has exactly one. Avoid: message, claim, title. [92c1]
+
+Chore: a node marked as tidy-up only, such as "fix typo". It is left out of merge lists and out of the context. Avoid: hygiene commit, minor edit. [d30a]
+
+Path: a node's ancestry, from the root down to that node. Avoid: history, lineage, trail. [d1a5]
+
+Branch: a named pointer to a node. Avoid: thesis, direction, track. [3f8a]
+
+Head: the node the current session works from. Avoid: current node, cursor. [f959]
+
+Reference: a pointer from a node to a file as it was when the node was made, or to an external resource. Avoid: attachment, link. [f679]
+
+Store: the plain files that hold one project's graph. Avoid: repository, database. [22a6]
+
+Working document: a file inside the worktree's .gaggle/files/ that is edited in place and has its own content on each branch. Avoid: doc, note, attachment. [c51e]
+
+Bake: a prose summary of the context, kept as a working document and written by an agent through the bake skill. Each paragraph cites the nodes it rests on. Avoid: snapshot, cache. The rules for bakes are in the corpus bake. [5a5a]
+
+Corpus: a named part of the reasoning that nodes belong to. A node can be in several corpora, and a corpus exists only because nodes name it. The plural is corpora. The nodes of one corpus, in path order, have no name of their own. [9fd3 8209]
+
+Naked: a node that is in no corpus. It belongs to the top and is shown in full. [4e1c]
+
+Digest: the node that stands for a corpus: a statement of what the corpus's reasoning comes to, written so that other reasoning can rest on it without reading the corpus. A digest lives in another corpus, which puts its own corpus under that one. Say a corpus is summarised in its digest, as in "sync is summarised in the digest node a1b2". Avoid: summary (as a name for the node). [612c 3a08]
+
+Stale: the state of a digest or a bake that no longer covers what it stands for, because the nodes under it have changed since it was written. Avoid: drifted (for a digest or a bake). [c165]
+
+Drift: the state of a reference whose target has changed since the node was made. Avoid: stale link, rot. [bc8e]
+
+Context: what an agent works from in a session, put together with gaggle's commands. The starting point is the nodes on the head's path, in order, minus superseded nodes and chores, plus any nodes named explicitly from other branches. Avoid: prompt. [b44c]
+
+Supersede: to mark an earlier node as replaced by a new one. It is set when the new node is made, and the replaced node then drops out of the context. Avoid: override, retract, delete. [d50f]
+
+Restate: to supersede a statement with one or more new statements that say the same thing in the form gaggle now asks for. It is how a graph follows a change to the conventions, since nodes are never rewritten. Avoid: migrate (for nodes), rewrite, clean up. [7396]
+
+Merge: joining two branches by hand. The merger writes the combined documents and settles the statements from both sides, then commits a node with two parents. Avoid: combine, reconcile. [d2d6]
+
+Decision history: the earlier decisions a retrofit derives from how a project's docs changed in git, each superseded by the next, ending in today's statement. It is opt-in. Avoid: reasoning history, docs history. [dea2]

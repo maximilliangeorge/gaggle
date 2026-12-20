@@ -1,0 +1,10 @@
+parent 8f6a317595a36b07747020419abe1633497064058d2cd96bbaf152cbc0b388da
+documents 0e5a147fca1c0a5a45518f2302d4cbe10eaeac1d898858a90355775a3530c6fb
+code main c06266d39145233c92c0a5e0c7dfcca0f713babc
+label open
+author claude with Maximillian
+date 2026-12-19T09:56:13Z
+
+The first DeepSeek gaggle run is 21-py-packaging-to-lockfiles: six steps, 8 GB, open network, and published DeepSeek step scores of 111000, 111110, 111111 and 111110.
+
+Proposed 2026-12-19. Chosen because it runs on this Mac once Docker has 8 GB, its steps are short (published DeepSeek steps took 5 to 21 minutes), and DeepSeek passes early steps and drops later ones, which is where carried decisions should matter. One control run of our own first, to check that our route (OpenRouter, snapshot 1017) reproduces the published scores, then the gaggle arm.

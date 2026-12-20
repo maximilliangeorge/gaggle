@@ -1,0 +1,9 @@
+parent aa28c5e51c917489328f93c5026a98222a8d8575f9f53de02575df30056964bc
+chore
+documents 3004fe32a22d11d010362d059b6137102652392b74b5e7ad6ac6f885ac635be3
+code main 12946a957520aaf7daff79714029ef1222edb898
+ref test/cli/update.test.ts 12946a957520aaf7daff79714029ef1222edb898
+author claude with Maximillian
+date 2026-12-19T17:37:10Z
+
+test/cli/update.test.ts still matches b7c4

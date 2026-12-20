@@ -1,0 +1,9 @@
+parent f91743b86538fab114025c724306c0674e73f100d55b5386bd61c015a990cc5d
+documents 6524bae0b745a5b8182d4ea174b22632c4d36d0db2fe1690ddee2dd33c065159
+code main 9cbc92f5283e952f7286330ec6ab1d24b1c2ca8f
+author claude with Maximillian
+date 2026-12-18T11:10:32Z
+
+In the CL-Bench gaggle arm, whether an answer was right reaches only the next question's fresh session, not the session that gave the answer.
+
+Seen in the 2026-12-17 run: question 3's session opened with 'Question 2: INCORRECT … Correct answer: 21.99' but had no record of how question 2 was worked out.

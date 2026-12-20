@@ -1,0 +1,12 @@
+parent ff93711bf2bdb4911660a1cb09c203c7dc47fd0eb644c80a5f831ff9aafd77b6
+supersedes 9f80f48090aff2372a4e71702072ee07ca29864c7e3ae4eb4cacd4443cf0a3ab
+documents 92bc1db2db8d4d75d33cc7becf89dc27424f5d9e7394c3166f602399ceea5338
+code main 5eede002a71a848769b1a0025a13e14061a05307
+ref skills/retrofit/SKILL.md 5eede002a71a848769b1a0025a13e14061a05307 dirty
+content 395e173874d57784024fd2fc2809b16be3250c2d3b4ad5b298e087f0a599d65f skills/retrofit/SKILL.md
+author claude with Maximillian
+date 2026-12-20T14:45:47Z
+
+A retrofit's history scope leads with the lines removed or rewritten, and its estimate comes from reading those lines, not from the count.
+
+Agreed 2026-12-20 after a dry run on this repository: docs/design.md had +354/-52 lines, mostly new command-table rows, and about 3 changes of mind, all among the removed lines. Lines only added are new decisions, which today's state already holds. Supersedes 9f80, which measured commits and lines changed.

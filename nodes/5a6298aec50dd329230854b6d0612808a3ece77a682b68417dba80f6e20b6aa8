@@ -1,0 +1,10 @@
+parent 6097978346b9628ee43c256c305927dc101e0a866aac9e45ff16c3f190717934
+supersedes 32f1b06067c9929515b71bda6fb7d3df0c31279afd70bc90059507100a0367a6
+documents 0e5a147fca1c0a5a45518f2302d4cbe10eaeac1d898858a90355775a3530c6fb
+code main c06266d39145233c92c0a5e0c7dfcca0f713babc
+author claude with Maximillian
+date 2026-12-19T09:56:19Z
+
+13 Multi-step SWE tasks leave the agent's network open, so the kernel limit in 02cd, which applies only when the network changes after start, does not block them.
+
+All 13 are migration tasks (no [agent] network_mode = no-network in task.toml). Read from Harbor's docker.py, not yet run. Of them, 21-py-packaging-to-lockfiles, hedis-ipv4-to-ipv6, react-classes-to-19, arquillian-java6-to-25 and openssl-1.0.2-to-3.5-tpm2-simulator need 8 GB; the others 12 to 16 GB. Docker Desktop here has 6 GB.

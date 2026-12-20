@@ -1,0 +1,9 @@
+parent b8563888ce19535756129e9dc65255ede9d6239df21b655382fff170b0817ed4
+documents 92bc1db2db8d4d75d33cc7becf89dc27424f5d9e7394c3166f602399ceea5338
+code main 5eede002a71a848769b1a0025a13e14061a05307
+author claude with Maximillian
+date 2026-12-20T14:47:07Z
+
+A long benchmark batch must run as its own systemd user service, not from a process started inside an agent session
+
+On the PC the batch started at 13:36 on 2026-12-20 in a tmux server launched by a T3/Claude session; systemd stopped that session's scope at 14:12 and the batch died partway through step 4 of the first run, as the Mac batch had at 12:06. The restart uses systemd-run --user --unit=mstep-paired, outside every session scope. The first control run reached 111 on steps 1-3 before it died; it is set aside in jobs-aborted and rerun from the start.

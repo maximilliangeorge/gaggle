@@ -1,0 +1,11 @@
+parent aa189ac58c5b565e4c42e9d1900429d245fc3b957b361b55b4c2fe33f35ba68c
+documents 0e5a147fca1c0a5a45518f2302d4cbe10eaeac1d898858a90355775a3530c6fb
+code main c06266d39145233c92c0a5e0c7dfcca0f713babc
+ref https://github.com/harbor-framework/harbor
+label backfill
+author claude with Maximillian
+date 2026-12-19T00:08:58Z
+
+Harbor starts every Multi-step SWE step as a fresh Claude Code session: it empties the agent's config folder between steps, and only /app carries over.
+
+Read 2026-12-19 in Harbor 0.30.0: trial/multi_step.py _reset_agent_logs_for_step empties the agent dir unless resume_trajectory is set (default false); CLAUDE_CONFIG_DIR lives in that dir, so transcripts and auto-memory go with it. Settles the inference in the survey that published runs were fresh.

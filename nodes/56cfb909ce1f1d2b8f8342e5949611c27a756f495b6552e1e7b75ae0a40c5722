@@ -1,0 +1,7 @@
+parent af58affe7d5678dde94afe371de8f358730f98b8c96e98fa197c819074eba21d
+documents 6524bae0b745a5b8182d4ea174b22632c4d36d0db2fe1690ddee2dd33c065159
+code main 9cbc92f5283e952f7286330ec6ab1d24b1c2ca8f
+author claude with Maximillian
+date 2026-12-17T18:04:46Z
+
+The first gaggle benchmark run is one rollout of CL-Bench's database exploration task on Sonnet 4.6 through OpenRouter, with a fresh session per question.

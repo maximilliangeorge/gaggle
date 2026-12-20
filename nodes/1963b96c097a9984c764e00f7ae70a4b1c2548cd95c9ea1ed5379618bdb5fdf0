@@ -1,0 +1,9 @@
+parent 4dc13cf8c5ae3143a0c954767eaf185051fd2b5eb1649e5e09b9f81d7bd4cfbc
+documents 0e5a147fca1c0a5a45518f2302d4cbe10eaeac1d898858a90355775a3530c6fb
+code main c06266d39145233c92c0a5e0c7dfcca0f713babc
+author claude with Maximillian
+date 2026-12-19T12:42:58Z
+
+On this Mac, task 21's verifier fails even its own reference solution: 69 checks expect a directory listing order that Docker's disk does not give.
+
+Reference solution on ARM and under x86 emulation: 5577/5646 behaviour checks on every step, so 0 of 6 steps (a step passes only at exactly 1.0). All 69 misses are api_contexts; the diff is _impl.py listed before __init__.py in the recording, creation order here. Not memory: no OOM kills. The DeepSeek control run (78 min) failed the same way.

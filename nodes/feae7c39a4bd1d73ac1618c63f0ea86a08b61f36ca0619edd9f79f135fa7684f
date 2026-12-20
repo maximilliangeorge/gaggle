@@ -1,0 +1,9 @@
+parent 02cdbcb770fd704c5a22f0cacbacb232dc4a60dcae99f7369c09154dc72a2a86
+documents 0e5a147fca1c0a5a45518f2302d4cbe10eaeac1d898858a90355775a3530c6fb
+code main c06266d39145233c92c0a5e0c7dfcca0f713babc
+author claude with Maximillian
+date 2026-12-19T00:09:05Z
+
+The Multi-step SWE arms are control, notes and gaggle; the notes and gaggle arms get system-prompt instructions worded alike.
+
+Code in ~/Development/mstep-gaggle on local branch gaggle-arm (commit af4223e40), folder gaggle_arm/ (agents.py, run.sh, README.md, smoke-task/). control: stock claude-code. notes: stock claude-code with append_system_prompt pointing at /app/NOTES.md. gaggle: ClaudeGaggle subclass of Harbor's ClaudeCode; cross-compiles gaggle with Bun on the host, loads the plugin with --plugin-dir, makes /app a git repository with an empty gaggle graph before step 1. A dummy-key run on a two-step smoke task showed the plugin's skills listed and its session-start hook printing gaggle status for /app; no model call has been made yet.

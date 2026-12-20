@@ -1,0 +1,10 @@
+parent e73d74ff229f2bc4a4e79837b1c8ab9c5e2c8885de53e6084b6346b8271d6d2c
+supersedes 009d4fef99570c7163c0ea43aabd0a4d4f10da913142fd0f13b2ae3e45f280ec
+documents 6524bae0b745a5b8182d4ea174b22632c4d36d0db2fe1690ddee2dd33c065159
+code main 9cbc92f5283e952f7286330ec6ab1d24b1c2ca8f
+author claude with Maximillian
+date 2026-12-17T21:02:33Z
+
+Before the database migration the gaggle run scored 0.41 against a published average of 0.64; after it, 0.48 against 0.46.
+
+Published five runs, before/after: 0.81/0.42, 0.47/0.41, 0.69/0.42, 0.57/0.59, 0.68/0.45. Run 0, with the same question order as the gaggle run, was the best before the migration. Accuracy before: gaggle 60%, published average 76%, no memory 50%.

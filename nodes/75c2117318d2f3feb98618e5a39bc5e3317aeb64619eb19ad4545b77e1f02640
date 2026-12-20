@@ -1,0 +1,9 @@
+parent e4ae8cf0f0c545f5550cd813c064ab637ab8eacd70fa2fd1017772efd9560644
+documents 3004fe32a22d11d010362d059b6137102652392b74b5e7ad6ac6f885ac635be3
+code main 5eede002a71a848769b1a0025a13e14061a05307
+author claude with Maximillian
+date 2026-12-20T12:18:08Z
+
+The paired DeepSeek runs move to the PC (x86 WSL, native Docker), all 18 on that one machine
+
+The Mac batch died at 12:06 on 2026-12-20, apparently along with the chat session's processes, and its key file had been removed. The PC runs OpenSSL without emulation and does not depend on the laptop staying open. The benchmark setup is in the private repo maximilliangeorge/mstep-gaggle (one snapshot commit, since the Mac clone is shallow). gaggle main was pushed at 5eede00 so the PC builds the update-notice fix.

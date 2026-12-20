@@ -1,0 +1,9 @@
+parent e609f9f89e6e872aea8229495079647cf0340cb6e1ec438e94a0cb67cd325ef0
+documents 0e5a147fca1c0a5a45518f2302d4cbe10eaeac1d898858a90355775a3530c6fb
+code main c06266d39145233c92c0a5e0c7dfcca0f713babc
+author claude with Maximillian
+date 2026-12-19T09:56:12Z
+
+13 Multi-step SWE tasks leave the agent's network open, and these run on this Mac's Docker Desktop despite the kernel limit in 02cd.
+
+All 13 are migration tasks (task.toml has no [agent] network_mode = no-network). Of them, 21-py-packaging-to-lockfiles, hedis-ipv4-to-ipv6, react-classes-to-19, arquillian-java6-to-25 and openssl-1.0.2-to-3.5-tpm2-simulator need 8 GB; the others 12 to 16 GB. Docker Desktop here has 6 GB.

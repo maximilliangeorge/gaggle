@@ -1,0 +1,10 @@
+parent bcc91f622fea96d5e82dbd8b0c5867d0fdd778a303fc06a8c283157663656a6f
+documents 0e5a147fca1c0a5a45518f2302d4cbe10eaeac1d898858a90355775a3530c6fb
+code main c06266d39145233c92c0a5e0c7dfcca0f713babc
+ref https://github.com/Klavis-AI/Multi-step-SWE
+author claude with Maximillian
+date 2026-12-18T18:22:14Z
+
+Multi-step SWE gives a coding agent 5 to 15 dependent requests on one codebase, each step in its own session, and some steps reverse behaviour an earlier step built.
+
+Surveyed 2026-12-18 (arXiv 2611.07166, MIT). 69 tasks, 574 steps, run on Harbor with executable verifiers in a separate container. Published runs are mostly Claude Code; step instructions ask for a WORKSPACE_HANDOFF.md written for a cold start, so a notes-file baseline is built in. No memory system is published. Fresh session per step is Harbor's default; the paper does not say so outright. Cost: 2 to 4 hours of agent time per step, so only a few tasks are affordable.

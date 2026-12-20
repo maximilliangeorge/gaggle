@@ -1,0 +1,9 @@
+parent 5b1041143ada303d0d3820ebd66e3199c30d1301dc24d9695fbc548051efbf83
+chore
+documents 0e5a147fca1c0a5a45518f2302d4cbe10eaeac1d898858a90355775a3530c6fb
+code main c06266d39145233c92c0a5e0c7dfcca0f713babc
+ref src/commands.ts c06266d39145233c92c0a5e0c7dfcca0f713babc
+author Maximillian George
+date 2026-12-18T16:54:39Z
+
+7de2 still holds after status, commit and cherry-pick gained a project field

@@ -1,0 +1,7 @@
+parent aa2882ffebb8eec2dec42071f583accc9ea2f850bea4edfe8af248d6c228f70b
+documents 6524bae0b745a5b8182d4ea174b22632c4d36d0db2fe1690ddee2dd33c065159
+code main 9cbc92f5283e952f7286330ec6ab1d24b1c2ca8f
+author claude with Maximillian
+date 2026-12-17T18:04:46Z
+
+In the gaggle arm, Claude Code's own auto-memory is off and finished transcripts are moved out of the workspace, so only the gaggle graph carries over between questions.

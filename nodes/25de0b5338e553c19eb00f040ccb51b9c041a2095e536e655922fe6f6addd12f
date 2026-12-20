@@ -1,0 +1,9 @@
+parent 1963b96c097a9984c764e00f7ae70a4b1c2548cd95c9ea1ed5379618bdb5fdf0
+documents 0e5a147fca1c0a5a45518f2302d4cbe10eaeac1d898858a90355775a3530c6fb
+code main c06266d39145233c92c0a5e0c7dfcca0f713babc
+author claude with Maximillian
+date 2026-12-19T13:00:21Z
+
+Our copy of task 21 accepts the listing checks in any line order; with that change the reference solution passes all six steps on this Mac.
+
+Change in steps/*/tests/lib/replay.py compare(), api_contexts keys only, in ~/Development/mstep-gaggle (uncommitted). Under it the control run's misses would be only 2 inherited checks on step 6, i.e. 111110, like two of the four published DeepSeek runs.

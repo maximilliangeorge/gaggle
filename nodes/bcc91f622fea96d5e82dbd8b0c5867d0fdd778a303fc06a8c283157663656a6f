@@ -1,0 +1,9 @@
+parent ce3e0eff93b96ddaad91c6adf9c2596995ed0d14260c4fc060de27bbe7bb85c9
+documents 0e5a147fca1c0a5a45518f2302d4cbe10eaeac1d898858a90355775a3530c6fb
+code main c06266d39145233c92c0a5e0c7dfcca0f713babc
+author claude with Maximillian
+date 2026-12-18T18:14:29Z
+
+CL-Bench is a poor fit for gaggle: its published Claude Code baseline keeps one conversation across questions, while gaggle is for separate sessions.
+
+Said by the person on 2026-12-18: 'CL-Bench was difficult to use because the baseline uses the same conversation. It is a different use case.' The default is claude -p --resume (c19d). The gaggle run used a fresh session per question, so the 0.45 against 0.61 in 7b76 compares two settings, not two memory systems. The person asked for a wider search for memory benchmarks.

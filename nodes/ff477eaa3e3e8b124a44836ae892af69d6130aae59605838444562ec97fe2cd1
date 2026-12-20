@@ -1,0 +1,9 @@
+parent 2552bcc29e867822092be902c60b983ac1ac2f9a9dba88799a41fdd05a0e42a3
+documents 0e5a147fca1c0a5a45518f2302d4cbe10eaeac1d898858a90355775a3530c6fb
+code main c06266d39145233c92c0a5e0c7dfcca0f713babc
+author claude with Maximillian
+date 2026-12-18T23:39:05Z
+
+A second survey on 2026-12-19 found no benchmark that fits gaggle better than Multi-step SWE, SlopCodeBench or EvoCode-Bench.
+
+Also found: PERFOPT-Bench's relay pilot (arXiv 2607.07744; Claude Code, session two gets the workspace and a relay document; 2 tasks, no control arm); REGENUI-BENCH (arXiv 2612.18589; stable and reversal twins of each revision, so over-revising and holding on are both caught; interface generation, no code); Evo-Memory (arXiv 2511.20857; ten memory methods in one protocol, not coding, code unreleased). Rejected: LongCLI-Bench, RepoDrift, ChainSWE, REM, DoctorGym, SWE-Team-Bench, CoMemBench, BlindToChange, LifecycleSkillBench, Letta Context-Bench. No public agentic test of Claude Code, Codex or Cursor memory features was found; vendor memory benchmarks are question answering.

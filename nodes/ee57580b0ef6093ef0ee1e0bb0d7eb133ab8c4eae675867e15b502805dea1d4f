@@ -1,0 +1,9 @@
+parent 8f2de9c3315dc027204e30c27f5389fa26cf0af23ea3b0b5d80f6a9003c1d315
+supersedes 8f2de9c3315dc027204e30c27f5389fa26cf0af23ea3b0b5d80f6a9003c1d315
+documents 0e5a147fca1c0a5a45518f2302d4cbe10eaeac1d898858a90355775a3530c6fb
+code main c06266d39145233c92c0a5e0c7dfcca0f713babc
+ref src/render.ts c06266d39145233c92c0a5e0c7dfcca0f713babc
+author Maximillian George
+date 2026-12-18T16:54:18Z
+
+gaggle status (first line) and commit (last line) print the project folder whose graph they use.

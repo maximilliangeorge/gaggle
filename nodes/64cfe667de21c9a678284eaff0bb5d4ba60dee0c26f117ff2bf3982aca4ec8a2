@@ -1,0 +1,10 @@
+parent 1d868e66a808dbff69b73dcfee4f5a337f193b713fd754f91e3d1c2322207660
+documents 0e5a147fca1c0a5a45518f2302d4cbe10eaeac1d898858a90355775a3530c6fb
+code main c06266d39145233c92c0a5e0c7dfcca0f713babc
+ref https://github.com/roanenicki/specdrift-bench
+author claude with Maximillian
+date 2026-12-18T23:39:05Z
+
+SpecDrift-Bench runs ten feature requests against fixed AGENTS.md constraints, with a fresh-session condition, and records the turn where a constraint first breaks.
+
+Surveyed 2026-12-19 from the README. Conditions: continuous, recall (rules repeated each turn), fresh (new conversation per turn, same repo). Early pilot: one task, no published results, mini-SWE-agent only, no licence stated. Constraints never change, so it tests not contradicting a decision, not noticing a replaced one. Would need a Claude Code runner and our own tasks.

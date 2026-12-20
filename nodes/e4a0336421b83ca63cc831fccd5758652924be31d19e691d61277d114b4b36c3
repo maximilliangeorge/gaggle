@@ -1,0 +1,9 @@
+parent 25de0b5338e553c19eb00f040ccb51b9c041a2095e536e655922fe6f6addd12f
+documents 0e5a147fca1c0a5a45518f2302d4cbe10eaeac1d898858a90355775a3530c6fb
+code main c06266d39145233c92c0a5e0c7dfcca0f713babc
+author claude with Maximillian
+date 2026-12-19T14:11:03Z
+
+DeepSeek V4.1 Flash with gaggle passed all six steps of task 21 (111111) in 70 minutes; the control would have scored 111110.
+
+Job ~/Development/mstep-gaggle/jobs/gaggle/2026-12-19__14-00-18, under the order-tolerant listing checks (25de). Every session read the gaggle graph and committed. One run per arm: a single step's difference is within the published spread (111000 to 111111). OpenRouter usage for everything so far: 0.96 dollars.

@@ -1,0 +1,17 @@
+parent 03eec8df2d15da865751fa151a529909da7a253a73e225530577c1665ae80dc1
+documents 6524bae0b745a5b8182d4ea174b22632c4d36d0db2fe1690ddee2dd33c065159
+code main 9cbc92f5283e952f7286330ec6ab1d24b1c2ca8f
+ref https://openrouter.ai/docs/cookbook/coding-agents/claude-code-integration.md
+ref https://openrouter.ai/docs/guides/best-practices/prompt-caching.md
+author claude with Maximillian
+date 2026-12-17T16:27:04Z
+
+CL-Bench's published Claude Code costs are confirmed from its token counts, and about four fifths of each is cached input read back.
+
+Checked 2026-12-17 by recomputing from final_results/runs/claude-code-sonnet-4.6 at Sonnet 4.6 list prices (3 dollars input, 15 output, 0.30 cache read, 3.75 five-minute cache write, per million tokens). Mean per rollout, reported / recomputed: database_exploration 3.34 / 3.34 (126 calls, 8.75M cache-read tokens, 13 min); sales_prediction 2.21 / 2.21; codebase_adaptation 6.78 / 6.70; cohort_studies 7.21 / 6.65; exploitable_poker 8.65 / 8.54; blind_spectrum_monitoring 10.40 / 10.23. Stateless baseline for the database task: 5.42. All six tasks, five rollouts and baselines: 230.52.
+
+For the database task 2.63 of the 3.34 dollars is cache reads. If a route does not hit the cache those tokens bill at 3 dollars a million and a rollout costs about 26 dollars, so one rollout is run and its real charge read before anything larger.
+
+Running through OpenRouter: Claude Code is pointed at it with ANTHROPIC_BASE_URL=https://openrouter.ai/api, ANTHROPIC_AUTH_TOKEN set to the OpenRouter key and ANTHROPIC_API_KEY set to an empty string; the model is chosen with ANTHROPIC_DEFAULT_SONNET_MODEL=anthropic/claude-sonnet-4.6. OpenRouter lists Sonnet 4.6 at Anthropic's prices with no per-request markup and a 5.5% fee on buying credits; its docs say Anthropic cache breakpoints pass through and requests stay on one provider for the cache. Its docs do not cover headless -p or --resume, and the EU routes of Bedrock and Vertex are listed 10% higher, so the provider is pinned to Anthropic with a preset. CL-Bench passes only ANTHROPIC_API_KEY into its container and needs a small change to pass these. total_cost_usd stays Claude Code's own estimate; the real charge is on OpenRouter's activity page.
+
+Pilot on the database task (two arms, both conversation settings, three rollouts each, baselines): about 60 to 95 dollars, assuming the gaggle arm uses 1.3 to 2 times the tokens.

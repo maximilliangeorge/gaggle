@@ -1,0 +1,9 @@
+parent a693cf0940f458b13599a01fa5ca9dfd4a48d696afd7d29d35c5a513dd81ed5c
+documents 0e5a147fca1c0a5a45518f2302d4cbe10eaeac1d898858a90355775a3530c6fb
+code main c06266d39145233c92c0a5e0c7dfcca0f713babc
+ref src/render.ts c06266d39145233c92c0a5e0c7dfcca0f713babc
+ref skills/gaggle/SKILL.md c06266d39145233c92c0a5e0c7dfcca0f713babc
+author Maximillian George
+date 2026-12-18T16:54:12Z
+
+gaggle status and commit print the project folder whose graph they use, as a cue for agents in a session that spans two repositories; the gaggle skill says to run gaggle from the repository the work belongs to.

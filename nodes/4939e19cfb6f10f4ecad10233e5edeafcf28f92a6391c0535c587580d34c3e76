@@ -1,0 +1,40 @@
+parent fde7139d5f42b946aab0eb1e35ad7429610798f6b86fbc6931a1e22d7d218774
+supersedes 7a420c5db56b70822e328cefade92f1ec2f7532a027cbef55b620d95a50301f2
+documents e18d60ba6c4451e1838373b3691ddeff2f6d13ba488531c49bee1b380e40974b
+code main 5eede002a71a848769b1a0025a13e14061a05307
+digest setup
+takes 295ff3569b5467b38d9eb4bda9bfec2b03b5aa66e3a6b1764d68837dd08912dd
+takes 2f5f89b72d15df3d8148ac1d40bf9a0506f1ab61663081907820051491e3c43f
+takes 3d424cf95b1e32aab68017f93b5cf7436880e3b945280d84f35aa2f7d1fd5eec
+takes 8ac5f563a0e1860106e64d7251cf72c836a4ce44589d589866967bc6c9665209
+takes 3c714a4b49647d682c1f4c88391726d803b3a8737df75a1608feed021bc29867
+takes 6e0294adab2777c984963b239194917ac7c9482a2dca76bfc452635824103332
+takes 9e66202a2e43160610dd06bf30b92f74b27d6a0d7491634ef4129a515710fdde
+takes 8e6d4902bb83d915e42e3624df15f2affac7010b5ea08780f424c62d5b331a29
+takes fd4b30de3acc69c90a867a8b1a682483e7c0bda9785c8505e5bd69e929a8dd47
+takes 2452d75a663176d1e6e847655a73aa5cd5d8514b3c9591a711ecdd35c08db646
+takes b8563888ce19535756129e9dc65255ede9d6239df21b655382fff170b0817ed4
+takes e205b65e611a8d31ef471506dd7ba23dc5d531ab8a4c03bc2277ac65257c6ce5
+takes ff93711bf2bdb4911660a1cb09c203c7dc47fd0eb644c80a5f831ff9aafd77b6
+author claude (digest)
+date 2026-12-20T15:07:34Z
+
+Setup and retrofit run only when a person asks, edit no project file beyond a marked section, and never pick between contradicting sources.
+
+A setup skill gets a project ready whatever state it is in, and is safe to run again. It runs only when a person asks; the gaggle skill suggests it when a command finds no graph. [21cb 0db0]
+
+Setup stops when the folder is not a git repository and never runs git init. It runs gaggle init, which pulls the remote's graph when there is one, and never deletes .git/gaggle/. It keeps a marked section in CLAUDE.md, and in AGENTS.md when that exists, pointing agents at the graph. It writes no bake, sets no author and does not push. [a1ae aac7 62ae 83e6]
+
+A retrofit skill seeds an empty graph from a project's existing docs. It runs only when a person asks and needs the person to approve its plan. It runs only into an empty graph; otherwise it refuses and prints the start-over line, which it never runs itself. [05a5 ebbe]
+
+In a retrofit the docs stay where they are, and each node references the doc it came from. A retrofit edits no project file and makes no git commit. It makes one node per decision, not per document, and by default records today's state only: no earlier nodes are invented to be superseded. Its nodes carry the author claude (retrofit). [b849 6935 510f 295f 025b]
+
+A retrofit opens with one overview, shown before extracting, since the person may not know what a retrofit is: two sentences on what it does, a passage from their own docs with the statements it becomes, a table with a row per doc (decisions, what needs their answer, decision history), and three steps on what happens next, with counts and no time estimate. [2f5f 3d42 8ac5 3c71]
+
+The overview ends by offering decision history, once: the git history of the docs the person picks, replayed with each change of mind as an earlier statement superseded by the next. It is put as derived from how the docs changed in git, with the number of statements it adds; leaving it out saves only the docs' current state, and that is the default. Code commits are never read for reasoning, because their messages say what changed, not why. [6e02 9e66 8e6d]
+
+The scope of a doc's history is measured first. It leads with the lines removed or rewritten, and the estimate comes from reading those lines, not from the count. A list or count that only grew is not a change of mind. A change that several sources show is one chain, listed under the source that shows it most fully. A source that became a generated file is read only up to the commit that made it generated. The earlier statements are labelled backfill and name their commit and date in the body, since a node cannot be dated or pinned in the past. [fd4b 2452 b856 e205 ff93]
+
+Code is a source of candidates only: a decision the code alone shows is committed only if the person keeps it, and descriptions of code are never proposed. The plan comes first; the person settles contradictions and open questions one by one and approves decisions by section. A retrofit never picks between contradicting sources, and unattended it stops at the plan. [d5a5 5d90 4963]
+
+Kept outside this corpus: the open statement that nothing tells a project its CLAUDE.md section is older than the text in the setup skill.

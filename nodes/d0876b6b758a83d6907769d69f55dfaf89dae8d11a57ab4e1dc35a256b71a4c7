@@ -1,0 +1,9 @@
+parent c95a470ce364c64196ca403375ffd5a131d9b20cdcde1764d0396e1c30320cea
+documents 6524bae0b745a5b8182d4ea174b22632c4d36d0db2fe1690ddee2dd33c065159
+code main 9cbc92f5283e952f7286330ec6ab1d24b1c2ca8f
+author claude with Maximillian
+date 2026-12-18T11:17:22Z
+
+EvoCode-Bench runs each task as 5 to 15 rounds of change requests in one codebase, and 42 of its 227 rounds overturn an earlier decision.
+
+arXiv 2605.24110; data huggingface.co/datasets/UnipatAI/EvoCodeBench (CC-BY-NC-4.0, updated 2026-06-24); harness github.com/UniPat-AI/harbor_multiturn (Harbor fork, Apache-2.0, lists claude-code as an agent). Tests run cumulatively each round, so a leftover old behaviour fails. Opus 4.7 scores 54.0, Opus 4.6 44.0.

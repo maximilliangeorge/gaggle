@@ -1,0 +1,7 @@
+parent 3dacebd5980e48578f175cbd9d0a8d9ba0e4b9e1454050e136fc457a14fdb139
+documents 6524bae0b745a5b8182d4ea174b22632c4d36d0db2fe1690ddee2dd33c065159
+code main 9cbc92f5283e952f7286330ec6ab1d24b1c2ca8f
+author claude with Maximillian
+date 2026-12-17T18:04:46Z
+
+The gaggle plugin loads in Claude Code 2.1.119, the version CL-Bench pins, with its skills listed and its session-start hook run.

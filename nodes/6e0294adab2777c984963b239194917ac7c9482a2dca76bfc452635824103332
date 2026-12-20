@@ -1,0 +1,11 @@
+parent 295ff3569b5467b38d9eb4bda9bfec2b03b5aa66e3a6b1764d68837dd08912dd
+documents 10d81c541715abadb6c30c5659019a4c3d64968a199ea84587f5371018411ed7
+code main 5eede002a71a848769b1a0025a13e14061a05307
+ref skills/retrofit/SKILL.md 5eede002a71a848769b1a0025a13e14061a05307 dirty
+content 1ff9817d0986486537cf9f52815885d22c5ca93fa1ccb7fbd30f2ba659dceb76 skills/retrofit/SKILL.md
+author claude with Maximillian
+date 2026-12-20T13:10:47Z
+
+A retrofit offers once to replay the git history of the docs the person picks, each change of mind an earlier statement superseded by the next.
+
+The person asked for it 2026-12-20: opt-in, offered by the skill. Doc diffs record changes of mind; the default stays today's state, so the approval load of a plain run does not grow. Unanswered means none. Rests on design.md, Retrofit.

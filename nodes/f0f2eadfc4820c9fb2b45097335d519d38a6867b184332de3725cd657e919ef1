@@ -1,0 +1,10 @@
+parent 299dc1603e6249869912bf36f78b8da39dcc738ee97c75e4151c1e704a059955
+documents 0e5a147fca1c0a5a45518f2302d4cbe10eaeac1d898858a90355775a3530c6fb
+code main c06266d39145233c92c0a5e0c7dfcca0f713babc
+ref https://github.com/SprocketLab/slop-code-bench
+author claude with Maximillian
+date 2026-12-18T18:22:14Z
+
+SlopCodeBench runs each checkpoint of a changing spec in a fresh session with only the working folder kept, and publishes Claude Code baselines in that setting.
+
+Surveyed 2026-12-18 (arXiv 2603.24755, NeurIPS 2026, MIT). 36 problems, 196 checkpoints, hidden tests plus code-erosion measures. Paper: 'we do not provide the prior conversation's context.' About 1.5 to 3.2 dollars a checkpoint. Checkpoints mostly extend the spec rather than reverse it, so it tests building on earlier work more than noticing replaced decisions. No memory or notes arms published.

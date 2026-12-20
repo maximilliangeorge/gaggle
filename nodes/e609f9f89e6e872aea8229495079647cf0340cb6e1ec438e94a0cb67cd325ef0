@@ -1,0 +1,10 @@
+parent feae7c39a4bd1d73ac1618c63f0ea86a08b61f36ca0619edd9f79f135fa7684f
+documents 0e5a147fca1c0a5a45518f2302d4cbe10eaeac1d898858a90355775a3530c6fb
+code main c06266d39145233c92c0a5e0c7dfcca0f713babc
+ref https://multistepswe.com/generated/benchmark.js
+author claude with Maximillian
+date 2026-12-19T09:56:12Z
+
+Multi-step SWE's published DeepSeek V4.1 Flash runs used Claude Code at max effort, so a gaggle run on the same model and harness has a published control.
+
+Paper Table 9: DeepSeek V4.1 Flash, Claude Code, effort max; four runs per task, 6.5% of task runs solved, 35.8% of steps passed. Per-step scores per run are public in the site's data (generated/benchmark.js; per-task files under generated/tasks/ give seconds per step). The snapshot is not named; the paper is from November 2026, so OpenRouter's deepseek-v4.1-flash-1017 is the likely match (inferred). The idea is the person's, 2026-12-19: 'test DeepSeek V4.1 Flash with gaggle to see how it compares'.

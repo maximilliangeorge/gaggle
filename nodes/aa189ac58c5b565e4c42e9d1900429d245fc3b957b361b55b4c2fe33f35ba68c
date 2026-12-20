@@ -1,0 +1,11 @@
+parent 184c9d498b83640b082805794fda66bd35fbc220a7582897067866254f0588a2
+supersedes 299dc1603e6249869912bf36f78b8da39dcc738ee97c75e4151c1e704a059955
+documents 0e5a147fca1c0a5a45518f2302d4cbe10eaeac1d898858a90355775a3530c6fb
+code main c06266d39145233c92c0a5e0c7dfcca0f713babc
+ref https://github.com/Klavis-AI/Multi-step-SWE
+author claude with Maximillian
+date 2026-12-19T00:08:58Z
+
+Multi-step SWE's WORKSPACE_HANDOFF.md files are written by the benchmark's authors and given to every run, so its published runs have no agent-written notes.
+
+Found 2026-12-19 while setting up: each step's workdir ships a WORKSPACE_HANDOFF.md saying how /app travels and giving a checkpoint to run by hand; the instructions ask the agent to keep that checkpoint passing, not to record what it decided. 299d said a notes-file baseline was built in; that was wrong. Restating the rest of 299d: 5 to 15 dependent requests on one codebase, some steps reverse behaviour an earlier step built, 69 tasks, MIT, executable verifiers in separate containers, published runs mostly Claude Code (Opus 5.5 and Fable 5.1 at max effort), 2 to 4 hours of agent time per step.

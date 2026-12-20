@@ -1,0 +1,11 @@
+parent e205b65e611a8d31ef471506dd7ba23dc5d531ab8a4c03bc2277ac65257c6ce5
+documents e18d60ba6c4451e1838373b3691ddeff2f6d13ba488531c49bee1b380e40974b
+code main 5eede002a71a848769b1a0025a13e14061a05307
+ref skills/retrofit/SKILL.md 5eede002a71a848769b1a0025a13e14061a05307 dirty
+content ca76949048c4bffd3970f94ce440534fd1006eb6ba33c5bbbc9567c9d3b9509d skills/retrofit/SKILL.md
+author claude with Maximillian
+date 2026-12-20T15:07:22Z
+
+Call the earlier decisions a retrofit derives from how the docs changed in git decision history, not reasoning history or docs history.
+
+Definition: The earlier decisions a retrofit derives from how a project's docs changed in git, each superseded by the next, ending in today's statement. It is opt-in. Agreed by the person 2026-12-20. It is not a node's path, which is never called history. Avoid: reasoning history, docs history.

@@ -1,0 +1,10 @@
+parent fea56e2097333a27f1dbe1b9cc1b2d98054f175c8da88840ca735761f587677d
+documents 0e5a147fca1c0a5a45518f2302d4cbe10eaeac1d898858a90355775a3530c6fb
+code main c06266d39145233c92c0a5e0c7dfcca0f713babc
+label open
+author claude with Maximillian
+date 2026-12-18T18:22:14Z
+
+Multi-step SWE is the next benchmark for gaggle, on a few tasks, with no-memory, handoff-file and gaggle arms all in fresh sessions.
+
+Proposed 2026-12-18 after the survey. Runner-up: SlopCodeBench as the cheaper pilot, since its published Claude Code baselines already use fresh sessions. Also found: Handoff Debt (arXiv 2606.02875) compares nothing, raw trace and notes for one handoff, but no Claude Code and nothing superseded. Rejected: StateMemBench, STATE-Bench, Momento, Switch-SWE, SWE Context Bench (not multi-session coding, or no code).

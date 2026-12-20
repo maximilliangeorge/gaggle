@@ -1,0 +1,10 @@
+parent e4a0336421b83ca63cc831fccd5758652924be31d19e691d61277d114b4b36c3
+documents 3004fe32a22d11d010362d059b6137102652392b74b5e7ad6ac6f885ac635be3
+code main 12946a957520aaf7daff79714029ef1222edb898
+ref src/update.ts 12946a957520aaf7daff79714029ef1222edb898
+author claude with Maximillian
+date 2026-12-19T17:36:48Z
+
+The update notice appears only when the source clone holds the build's commit and main is ahead of it.
+
+A build ahead of main, such as one made from an unpushed commit, was told it was out of date: the benchmark containers ran c06266d and every status said latest 9cbc92f. A build from a commit no clone holds gets no notice, since gaggle update could not help it.

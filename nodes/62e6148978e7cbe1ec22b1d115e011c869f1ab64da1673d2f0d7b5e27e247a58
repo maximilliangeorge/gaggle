@@ -1,0 +1,9 @@
+parent 767e025df90450c2f007f0cccd04182cce3b87e64bd1f5c79997fb52882b8854
+documents 0e5a147fca1c0a5a45518f2302d4cbe10eaeac1d898858a90355775a3530c6fb
+code main c06266d39145233c92c0a5e0c7dfcca0f713babc
+author claude with Maximillian
+date 2026-12-19T10:10:10Z
+
+The gaggle arm runs DeepSeek V4.1 Flash end to end in Multi-step SWE's harness: on the two-step smoke task both steps passed and step 2 read the node step 1 committed.
+
+Run of 2026-12-19, 11:07, openrouter/deepseek/deepseek-v4.1-flash-1017, reasoning_effort max, Claude Code latest via Harbor 0.30.0. Job in ~/Development/mstep-gaggle/jobs/gaggle/2026-12-19__11-07-26. Step 2 ran gaggle context and expanded step 1's node 4bdb.

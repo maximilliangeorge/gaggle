@@ -1,0 +1,10 @@
+parent 62e6148978e7cbe1ec22b1d115e011c869f1ab64da1673d2f0d7b5e27e247a58
+supersedes 767e025df90450c2f007f0cccd04182cce3b87e64bd1f5c79997fb52882b8854
+documents 0e5a147fca1c0a5a45518f2302d4cbe10eaeac1d898858a90355775a3530c6fb
+code main c06266d39145233c92c0a5e0c7dfcca0f713babc
+author claude with Maximillian
+date 2026-12-19T10:10:11Z
+
+Claude Code logs DeepSeek usage at about 100 times what OpenRouter charges: 0.55 dollars logged against 0.0055 charged for the smoke run.
+
+Measured 2026-12-19 from total_cost_usd in the two steps' Claude Code output and the key's usage on OpenRouter's /api/v1/key. This supports the guess in 767e that the leaderboard's 318 dollars a DeepSeek task run is Claude Code's own estimate at Claude rates; on that ratio a real DeepSeek task run costs a few dollars. Restating 767e: the leaderboard's cost is the mean logged USD per run (site.js tooltip 'Logged USD'), 318 for DeepSeek, 182 for Opus 5.5; its rows match the paper's Table 5.

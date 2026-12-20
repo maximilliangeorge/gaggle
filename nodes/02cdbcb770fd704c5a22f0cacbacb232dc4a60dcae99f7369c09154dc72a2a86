@@ -1,0 +1,10 @@
+parent a5da12ddbf9c0408aa1bb3090f34d28dee2951c9b182ba43c94941c58141d20d
+documents 0e5a147fca1c0a5a45518f2302d4cbe10eaeac1d898858a90355775a3530c6fb
+code main c06266d39145233c92c0a5e0c7dfcca0f713babc
+label open
+author claude with Maximillian
+date 2026-12-19T00:08:59Z
+
+Harbor refuses Multi-step SWE's no-network tasks on this Mac's Docker Desktop, whose kernel lacks CONFIG_NFT_FIB_INET.
+
+Found 2026-12-19 running the oracle on sql-database-multiversion: 'The execution phase network policy differs from a broader setup or shared phase policy, but this environment cannot change network policy after start.' Docker 27.3.1, linuxkit 6.10.11 kernel; Harbor's probe greps /proc/config.gz for CONFIG_NFT_FIB_INET. 56 of 69 tasks have no network in the agent phase. Routes: Colima (Ubuntu VM kernel), a newer Docker Desktop, a Linux host, or a Harbor cloud environment. Opening the network for the agent would let it fetch upstream code and is not a fair run. The Docker VM also has 6 GB of memory, below most tasks' 8 to 16 GB.

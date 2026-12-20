@@ -1,0 +1,9 @@
+parent 88838c2334d330f0c7a96e814973d65cd443832068bdab193251ccb39cd56632
+chore
+documents 0e5a147fca1c0a5a45518f2302d4cbe10eaeac1d898858a90355775a3530c6fb
+code main c06266d39145233c92c0a5e0c7dfcca0f713babc
+ref test/cli/commit.test.ts c06266d39145233c92c0a5e0c7dfcca0f713babc
+author Maximillian George
+date 2026-12-18T16:54:39Z
+
+d944 still holds after the Project: line was added to commit's output

@@ -1,0 +1,9 @@
+parent c0f4243867df927905d2c1e474c1b6c289617337773d9403d578f861d135f567
+documents 3004fe32a22d11d010362d059b6137102652392b74b5e7ad6ac6f885ac635be3
+code main 12946a957520aaf7daff79714029ef1222edb898
+author claude with Maximillian
+date 2026-12-19T23:44:44Z
+
+Under x86 emulation the reference solution passes all ten steps of openssl-1.0.2-to-3.5-tpm2-simulator on this Mac; on ARM it fails to link.
+
+Run with DOCKER_DEFAULT_PLATFORM=linux/amd64, 2026-12-19 23:35 to 2026-12-20 00:44 Stockholm, 69 minutes. Agent runs on this task need the same setting.

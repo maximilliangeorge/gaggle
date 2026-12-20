@@ -1,0 +1,10 @@
+parent 32f1b06067c9929515b71bda6fb7d3df0c31279afd70bc90059507100a0367a6
+documents 0e5a147fca1c0a5a45518f2302d4cbe10eaeac1d898858a90355775a3530c6fb
+code main c06266d39145233c92c0a5e0c7dfcca0f713babc
+ref https://openrouter.ai/api/v1/models
+author claude with Maximillian
+date 2026-12-19T09:56:13Z
+
+DeepSeek V4.1 Flash costs 0.10 dollars a million input tokens and 0.40 a million output tokens on OpenRouter (snapshot 1017).
+
+Read 2026-12-19. Cache reads 0.002 a million. The latest snapshot (1214) is 0.15 / 0.60. The site's costData gives DeepSeek about 50 dollars a step on average, which these prices cannot produce for a 45-minute session; how the site priced it is unknown, so the real cost is to be read from the first step run.

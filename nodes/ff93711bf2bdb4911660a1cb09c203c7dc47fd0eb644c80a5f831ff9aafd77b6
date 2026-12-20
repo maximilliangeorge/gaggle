@@ -1,0 +1,11 @@
+parent 8e6d4902bb83d915e42e3624df15f2affac7010b5ea08780f424c62d5b331a29
+documents 10d81c541715abadb6c30c5659019a4c3d64968a199ea84587f5371018411ed7
+code main 5eede002a71a848769b1a0025a13e14061a05307
+ref skills/retrofit/SKILL.md 5eede002a71a848769b1a0025a13e14061a05307 dirty
+content 1ff9817d0986486537cf9f52815885d22c5ca93fa1ccb7fbd30f2ba659dceb76 skills/retrofit/SKILL.md
+author claude with Maximillian
+date 2026-12-20T13:10:48Z
+
+Earlier statements replayed from a doc's history are labelled backfill, and their body names the commit and date they come from.
+
+A node cannot be dated or pinned at a past commit (commit has no option for either), so the body carries it, as backfilled nodes already do. Only what the doc said at some commit is taken; changes of wording alone are left out. In the plan each chain hangs under the decision it ends in and is approved by source; commits follow git order.

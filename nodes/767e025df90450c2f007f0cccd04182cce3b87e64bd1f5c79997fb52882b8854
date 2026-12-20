@@ -1,0 +1,10 @@
+parent 5a6298aec50dd329230854b6d0612808a3ece77a682b68417dba80f6e20b6aa8
+documents 0e5a147fca1c0a5a45518f2302d4cbe10eaeac1d898858a90355775a3530c6fb
+code main c06266d39145233c92c0a5e0c7dfcca0f713babc
+ref https://multistepswe.com/
+author claude with Maximillian
+date 2026-12-19T09:59:41Z
+
+The Multi-step SWE leaderboard's cost is the mean logged USD per run, 318 dollars a task run for DeepSeek V4.1 Flash, which does not fit DeepSeek's prices.
+
+Read 2026-12-19 from site.js: tooltip 'Mean cumulative cost … Logged USD · n/m complete runs'. Opus 5.5 logs 182 dollars a run, DeepSeek 318. At OpenRouter prices (8f6a) DeepSeek cannot reach that; a likely cause, not checked, is Claude Code's own total_cost_usd pricing unknown model names at Claude rates. Leaderboard rows match the paper's Table 5.
