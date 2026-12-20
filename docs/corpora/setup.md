@@ -3,7 +3,7 @@
 
 **Setup and retrofit run only when a person asks, edit no project file beyond a marked section, and never pick between contradicting sources.**
 
-Digest `7a42`.
+Digest `4939`.
 
 A setup skill gets a project ready whatever state it is in, and is safe to run again. It runs only when a person asks; the gaggle skill suggests it when a command finds no graph. [21cb 0db0]
 
@@ -11,7 +11,13 @@ Setup stops when the folder is not a git repository and never runs git init. It 
 
 A retrofit skill seeds an empty graph from a project's existing docs. It runs only when a person asks and needs the person to approve its plan. It runs only into an empty graph; otherwise it refuses and prints the start-over line, which it never runs itself. [05a5 ebbe]
 
-In a retrofit the docs stay where they are, and each node references the doc it came from. A retrofit edits no project file and makes no git commit. It makes one node per decision, not per document, and records today's state only: no earlier nodes are invented to be superseded. Its nodes carry the author claude (retrofit). [b849 6935 510f eb8d 025b]
+In a retrofit the docs stay where they are, and each node references the doc it came from. A retrofit edits no project file and makes no git commit. It makes one node per decision, not per document, and by default records today's state only: no earlier nodes are invented to be superseded. Its nodes carry the author claude (retrofit). [b849 6935 510f 295f 025b]
+
+A retrofit opens with one overview, shown before extracting, since the person may not know what a retrofit is: two sentences on what it does, a passage from their own docs with the statements it becomes, a table with a row per doc (decisions, what needs their answer, decision history), and three steps on what happens next, with counts and no time estimate. [2f5f 3d42 8ac5 3c71]
+
+The overview ends by offering decision history, once: the git history of the docs the person picks, replayed with each change of mind as an earlier statement superseded by the next. It is put as derived from how the docs changed in git, with the number of statements it adds; leaving it out saves only the docs' current state, and that is the default. Code commits are never read for reasoning, because their messages say what changed, not why. [6e02 9e66 8e6d]
+
+The scope of a doc's history is measured first. It leads with the lines removed or rewritten, and the estimate comes from reading those lines, not from the count. A list or count that only grew is not a change of mind. A change that several sources show is one chain, listed under the source that shows it most fully. A source that became a generated file is read only up to the commit that made it generated. The earlier statements are labelled backfill and name their commit and date in the body, since a node cannot be dated or pinned in the past. [fd4b 2452 b856 e205 ff93]
 
 Code is a source of candidates only: a decision the code alone shows is committed only if the person keeps it, and descriptions of code are never proposed. The plan comes first; the person settles contradictions and open questions one by one and approves decisions by section. A retrofit never picks between contradicting sources, and unattended it stops at the plan. [d5a5 5d90 4963]
 
@@ -29,9 +35,21 @@ Kept outside this corpus: the open statement that nothing tells a project its CL
 - `b849` In a retrofit the docs stay where they are, and each node references the doc it came from.
 - `6935` A retrofit edits no project file and makes no git commit.
 - `510f` A retrofit makes one node per decision, not per document.
-- `eb8d` A retrofit records today's state only; no earlier nodes are invented to be superseded.
 - `d5a5` In a retrofit, code is a source of candidates only: a decision the code alone shows is committed only if the person keeps it, and descriptions of code are never proposed.
 - `5d90` A retrofit writes a plan first; the person settles contradictions and open questions one by one and approves decisions by section.
 - `4963` A retrofit never picks between contradicting sources, and unattended it stops at the plan.
 - `ebbe` A retrofit runs only into an empty graph; otherwise it refuses and prints the start-over line, which it never runs itself.
 - `025b` Retrofit nodes carry the author `claude (retrofit)`.
+- `295f` A retrofit records today's state only by default; no earlier nodes are invented to be superseded.
+- `6e02` A retrofit offers once to replay the git history of the docs the person picks, each change of mind an earlier statement superseded by the next.
+- `8e6d` A retrofit never reads code commits for reasoning: their messages say what changed, not why.
+- `ff93` Earlier statements replayed from a doc's history are labelled backfill, and their body names the commit and date they come from.
+- `fd4b` A retrofit's history scope leads with the lines removed or rewritten, and its estimate comes from reading those lines, not from the count.
+- `2452` A list or count that only grew is not a change of mind in a doc's history.
+- `b856` A change of mind that several sources' histories show is one chain, listed under the source that shows it most fully and referencing all of them.
+- `2f5f` A retrofit opens with one overview of the whole retrofit, shown before extracting, in place of a separate table of the docs' history.
+- `3d42` The retrofit overview explains a retrofit in two sentences and shows a passage from the person's own docs with the statements it becomes.
+- `8ac5` The retrofit overview has a table with a row per doc: decisions, what needs the person's answer, and decision history.
+- `3c71` The retrofit overview says what happens next in three steps, with counts of answers and groups and no time estimate.
+- `9e66` The option to replay the docs' history is put to the person as decision history: derived from how the docs changed in git, with the number of statements it adds, and leaving it out saves only the docs' current state.
+- `e205` A source that became a generated file has its history read only up to the commit that made it generated.
