@@ -87,7 +87,7 @@ gaggle commit -m "The prototype adds a second layout, which is not agreed" --lab
 
 Name the nodes it conflicts with in the body. Both stay in the context until the person settles it, with a node that supersedes the open node and, if the decision changed, the agreed one. `gaggle status` counts them and `gaggle context --label open --brief` lists them; tell the person about each one you add.
 
-A proposal is recorded the same way: state the thing itself ("Drift is listed by file"), label it `open`, and leave "proposed" out of the wording. When the person agrees, or the thing is built as proposed, commit a node that supersedes the open one and states it without the label. Until that node exists the proposal still counts as open, whatever a later statement says.
+A proposal is recorded the same way: state the thing itself ("Drift is listed by file"), label it `open`, and leave "proposed" out of the wording. When the person agrees, or the thing is built as proposed, commit a node that supersedes the open one and states it without the label. Until that node exists the proposal still counts as open, whatever a later statement says. After a commit that supersedes no open statement, gaggle lists the open ones ("Open: …"), newest first. Read that list every time: if your node carried one out or answered it, settle it at once with the line gaggle prints.
 
 ### Backfilled nodes
 

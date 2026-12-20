@@ -69,6 +69,21 @@ test("a later node referencing the file at its new version settles the drift", (
   expect(later[0].node).not.toBe(node);
 });
 
+test("a later statement that rests on the same file settles nothing; only a chore does", () => {
+  const { p, node } = projectWithRef();
+  p.write("src/a.ts", "changed\n");
+  p.codeCommit();
+  // A new statement about the file pins its own reference. Nobody read the
+  // earlier statement against the change, so it stays drifted.
+  const own = p.commit("a.ts also logs", "--ref", "src/a.ts");
+  expect(p.ok(["drift"]).drifted.map((d: any) => d.node)).toEqual([node]);
+  expect(p.ok(["show", node]).nodes[0].refs[0].drift).toBeDefined();
+  expect(p.ok(["status"]).drifted).toBe(1);
+  // The confirmation of a drift review settles it.
+  p.commit(`src/a.ts still matches ${node} and ${own}`, "--chore", "--ref", "src/a.ts");
+  expect(p.ok(["drift"]).drifted).toEqual([]);
+});
+
 test("status gives branch, head, documents, code, drift and push state in one call", () => {
   const p = gaggleProject();
   const id = p.commit("Here we are");

@@ -207,6 +207,15 @@ export function renderText(r: Result): string {
             `If ${r.node.id} replaces one of these, supersede it: gaggle commit --chore -m "<node> is replaced by ${r.node.id}" --supersedes <node>`,
           );
         }
+        if (r.open) {
+          const more = r.open.statements - r.open.nodes.length;
+          lines.push(
+            `Open: ${r.open.statements} statement${r.open.statements === 1 ? "" : "s"} not agreed yet${r.open.statements > 1 ? ", newest first" : ""}:`,
+            ...r.open.nodes.map((n) => `  ${n.id} ${n.statement}`),
+            ...(more > 0 ? [`  and ${more} more (gaggle context --label open --brief)`] : []),
+            `If ${r.node.id} settles one of these, supersede it: gaggle commit --chore -m "<node> is settled by ${r.node.id}" --supersedes <node>`,
+          );
+        }
       } else lines.push(`  from ${r.from}`);
       lines.push(`Project: ${r.project}`);
       return lines.join("\n");

@@ -66,8 +66,11 @@ function digestView(g: Graph, d: DigestInfo): DigestView {
 // that was read when the file had uncommitted changes.
 const version = (r: Ref) => `${r.pin} ${r.content ?? ""}`;
 
-// References settled by a later node on these nodes' path: one that references
-// the same file at another version. Keys are `<node id> <target>`.
+// References settled by a later node on these nodes' path: a chore that
+// references the same file at another version, which is how a drift review
+// confirms the statements resting on a file. A later statement that rests on
+// the file for its own reasons settles nothing: nobody read the earlier
+// statements against the change. Keys are `<node id> <target>`.
 function settledRefs(nodes: Node[]): Set<string> {
   const settled = new Set<string>();
   const latest = new Map<string, string>(); // target → version of the latest reference so far
@@ -78,6 +81,7 @@ function settledRefs(nodes: Node[]): Set<string> {
       const later = latest.get(r.target);
       if (later !== undefined && later !== version(r)) settled.add(`${n.id} ${r.target}`);
     }
+    if (!n.chore) continue;
     for (const r of n.refs) if (r.pin !== undefined && !latest.has(r.target)) latest.set(r.target, version(r));
   }
   return settled;
@@ -541,6 +545,23 @@ function alsoResting(app: App, node: Node) {
     .filter((f) => f.statements > 0);
 }
 
+// A commit lists the open statements up to this many, newest first.
+const OPEN_LISTED = 5;
+
+// The open statements in the context, listed after a commit that superseded
+// none of them, so that a result recorded without closing its proposal is
+// seen; nothing is inferred from it.
+function openAfter(app: App, node: Node) {
+  const isOpen = (n: Node) => n.labels.includes(OPEN);
+  if (node.chore || node.supersedes.some((id) => isOpen(app.graph.node(id)))) return null;
+  const open = app.graph
+    .context(app.graph.path(node.id))
+    .filter((n) => n.id !== node.id && isOpen(n))
+    .reverse();
+  if (!open.length) return null;
+  return { statements: open.length, nodes: open.slice(0, OPEN_LISTED).map((n) => view(app, n, { body: false, refs: false })) };
+}
+
 export function commit(app: App, o: CommitOpts) {
   const statement = checkStatement(o.message);
   const warnings: string[] = [];
@@ -608,6 +629,7 @@ export function commit(app: App, o: CommitOpts) {
     merged: merge ? merge.theirsName : undefined,
     documents: r.changes,
     alsoResting: r.node.chore ? [] : alsoResting(app, r.node),
+    open: openAfter(app, r.node),
     warnings: [...warnings, ...r.warnings],
   };
 }
@@ -987,7 +1009,7 @@ export type DriftEntry = {
 };
 
 // Drifted references on these nodes. Superseded nodes are skipped, and a
-// reference is settled once a later node references the same file at
+// reference is settled once a later chore references the same file at
 // another version.
 function driftEntries(app: App, nodes: Node[]): DriftEntry[] {
   const sup = app.graph.supersededBy(nodes);

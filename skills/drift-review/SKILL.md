@@ -5,7 +5,7 @@ description: Settle drifted references in gaggle's context history, where a file
 
 # drift review
 
-A reference is **drifted** when its file has changed since the node pinned it. Drift never changes the graph by itself; it is settled only by a new node that references the file at its current version.
+A reference is **drifted** when its file has changed since the node pinned it. Drift never changes the graph by itself; it is settled only by a chore that references the file at its current version, which says that the statements resting on the file were read against the change. A new statement that references the file settles nothing.
 
 ## Steps
 
@@ -26,15 +26,15 @@ A reference is **drifted** when its file has changed since the node pinned it. D
 
 2. For each file, run the command under it to read the change, once. Then read the statements listed for that file against it; `gaggle show <node>` gives a statement's reasoning.
 
-3. Decide and record, referencing the file so the new node pins its current version. One node settles every reference to the file:
-   - **Every statement still holds and nothing new is said:** `gaggle commit --chore -m "<file> still matches <nodes>" --ref <file>`.
-   - **A statement no longer holds:** `gaggle commit -m "<what holds now>" --supersedes <node> --ref <file>`. The same node settles the file's other references, so say in its body that the others were checked and still hold.
-   - **They still hold, with something worth saying:** a statement node (no `--chore`) with `--ref <file>` and the new statement.
+3. Decide and record. One chore that references the file settles every reference to it, so name in it the statements you read:
+   - **Every statement still holds:** `gaggle commit --chore -m "<file> still matches <nodes>" --ref <file>`.
+   - **A statement no longer holds:** first `gaggle commit -m "<what holds now>" --supersedes <node> --ref <file>`, which takes the old statement out. Then the chore above for the file's other statements, naming the new node too. With no other statement on the file, the superseding node is enough.
+   - **They still hold, with something worth saying:** a statement node (no `--chore`) with `--ref <file>` for what is new, then the chore.
 
    - **The file is gone** (`<file> (deleted)` in the list): decide the same way, and reference the file all the same, as in `gaggle commit --chore -m "<file> was deleted; <nodes> still hold" --ref <file>`. A deleted file can be referenced as long as a node on the path rests on it and the deletion is committed. A statement that was only about the file's content no longer holds: supersede it, saying where the content went if it moved.
 
    Ask the person when the change alters a decision they made.
 
-4. Run `gaggle drift` again. A reference stops counting once a later node on the path references the same file at a newer version.
+4. Run `gaggle drift` again. A reference stops counting once a later chore on the path references the same file at a newer version.
 
 If a line has no counts and no command, the old version is not in this clone: compare against the file as described in the node's body, or ask.

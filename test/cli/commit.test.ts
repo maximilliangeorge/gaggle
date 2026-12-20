@@ -172,6 +172,30 @@ test("a long statement draws a notice and is still recorded", () => {
   expect(p.ok(["log"]).nodes).toHaveLength(2);
 });
 
+test("a commit lists the open statements, newest first, unless it supersedes one or is a chore", () => {
+  const p = gaggleProject();
+  expect(p.ok(["commit", "-m", "Nothing open yet"]).open).toBe(null);
+  const ids: string[] = [];
+  for (let i = 0; i < 6; i++) ids.push(p.commit(`Proposal ${i}`, "--label", "open"));
+  const out = p.ok(["commit", "-m", "The first run passed"]);
+  expect(out.open.statements).toBe(6);
+  expect(out.open.nodes.map((n: any) => n.statement)).toEqual([5, 4, 3, 2, 1].map((i) => `Proposal ${i}`));
+  // Nothing was superseded for the agent.
+  expect(p.ok(["status"]).open).toBe(6);
+  // A new open statement is not listed among the ones it might settle.
+  const fresh = p.ok(["commit", "-m", "Proposal 6", "--label", "open"]);
+  expect(fresh.open.nodes.map((n: any) => n.id)).not.toContain(fresh.node.id);
+  expect(fresh.open.statements).toBe(6);
+
+  const text = p.ok(["commit", "-m", "Another result"], { text: true });
+  expect(text).toContain("Open: 7 statements not agreed yet, newest first:");
+  expect(text).toContain("  and 2 more (gaggle context --label open --brief)");
+  expect(text).toContain("--supersedes <node>");
+  // A chore says nothing, and neither does a node that settles an open statement.
+  expect(p.ok(["commit", "--chore", "-m", "tidy"]).open).toBe(null);
+  expect(p.ok(["commit", "-m", "Proposal 0 is agreed", "--supersedes", ids[0]!]).open).toBe(null);
+});
+
 test("a commit lists the live statements resting on the same file, and infers nothing", () => {
   const p = gaggleProject();
   p.write("config.json", "{}\n");
