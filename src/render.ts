@@ -21,6 +21,7 @@ type Result =
   | ReturnType<typeof C.corpus>
   | ReturnType<typeof C.grep>
   | ReturnType<typeof C.diff>
+  | ReturnType<typeof C.docDiff>
   | ReturnType<typeof C.refs>
   | ReturnType<typeof C.drift>
   | ReturnType<typeof U.update>
@@ -284,6 +285,8 @@ export function renderText(r: Result): string {
         [`On ${s.name}, not on ${other}:`, ...(s.nodes.length ? s.nodes.map((n) => `  ${n.id} ${n.statement}`) : ["  (none)"])].join("\n");
       return `${side(r.a, r.b.name)}\n\n${side(r.b, r.a.name)}`;
     }
+    case "docdiff":
+      return [`--- ${r.doc} at ${r.a}`, `+++ ${r.doc} at ${r.b}${r.gone ? " (deleted)" : ""}`, ...(r.lines.length ? r.lines.map((l) => `${l.op}${l.text}`) : ["(no change)"])].join("\n");
     case "refs":
       return r.nodes.map((n) => `${n.id} ${n.statement}${marks(n)}\n${(n.refs ?? []).map((x) => `  ${refLine(x)}`).join("\n")}`).join("\n");
     case "drift": {

@@ -71,7 +71,7 @@ const COMMANDS: Record<string, { options: Options; usage: string }> = {
   show: { options: {}, usage: "gaggle show <node>…" },
   corpus: { options: {}, usage: "gaggle corpus [name]" },
   grep: { options: SCOPE, usage: "gaggle grep <text> [branch or node] [--all]" },
-  diff: { options: {}, usage: "gaggle diff <a> [b]" },
+  diff: { options: { doc: { type: "string" } }, usage: "gaggle diff <a> [b] | --doc <document> <node> [node]" },
   refs: { options: SCOPE, usage: "gaggle refs <file> [branch or node] [--all]" },
   drift: { options: SCOPE, usage: "gaggle drift [branch or node] [--all]" },
   update: { options: {}, usage: "gaggle update" },
@@ -171,7 +171,7 @@ async function run(argv: string[], env: NodeJS.ProcessEnv): Promise<Result | "he
     case "grep":
       return C.grep(app, pos[0], pos[1], o);
     case "diff":
-      return C.diff(app, pos[0], pos[1]);
+      return o.doc ? C.docDiff(app, o.doc, pos[0], pos[1]) : C.diff(app, pos[0], pos[1]);
     case "refs":
       return C.refs(app, pos[0], pos[1], o);
     case "drift":

@@ -3,6 +3,7 @@ import { App } from "./app";
 import { Refusal, refuse } from "./errors";
 import { Graph, TOP, isUrl, type Corpora, type DigestInfo, type DocList, type Node, type Ref } from "./graph";
 import type { GraphFiles } from "./kind/types";
+import { hunks, lineDiff } from "./linediff";
 import type { DocChange } from "./worktree";
 
 // Views: what commands hand to the renderer --------------------------------
@@ -64,14 +65,15 @@ function digestView(g: Graph, d: DigestInfo): DigestView {
 
 // The version of a file a reference holds: the pinned commit, and the content
 // that was read when the file had uncommitted changes.
-const version = (r: Ref) => `${r.pin} ${r.content ?? ""}`;
+// For a working document the code commit says nothing, so only the content counts.
+const version = (app: App, r: Ref) => (app.docPath(r.target) !== undefined ? `doc ${r.content ?? ""}` : `${r.pin} ${r.content ?? ""}`);
 
 // References settled by a later node on these nodes' path: a chore that
 // references the same file at another version, which is how a drift review
 // confirms the statements resting on a file. A later statement that rests on
 // the file for its own reasons settles nothing: nobody read the earlier
 // statements against the change. Keys are `<node id> <target>`.
-function settledRefs(nodes: Node[]): Set<string> {
+function settledRefs(app: App, nodes: Node[]): Set<string> {
   const settled = new Set<string>();
   const latest = new Map<string, string>(); // target → version of the latest reference so far
   for (let i = nodes.length - 1; i >= 0; i--) {
@@ -79,10 +81,10 @@ function settledRefs(nodes: Node[]): Set<string> {
     for (const r of n.refs) {
       if (r.pin === undefined) continue;
       const later = latest.get(r.target);
-      if (later !== undefined && later !== version(r)) settled.add(`${n.id} ${r.target}`);
+      if (later !== undefined && later !== version(app, r)) settled.add(`${n.id} ${r.target}`);
     }
     if (!n.chore) continue;
-    for (const r of n.refs) if (r.pin !== undefined && !latest.has(r.target)) latest.set(r.target, version(r));
+    for (const r of n.refs) if (r.pin !== undefined && !latest.has(r.target)) latest.set(r.target, version(app, r));
   }
   return settled;
 }
@@ -414,11 +416,20 @@ function resolveRefs(app: App, inputs: string[], warnings: string[]): Ref[] {
     if (isUrl(input)) return { target: input };
     const path = app.projectPath(input);
     const pin = app.kind.pin(path);
+    const doc = app.docPath(path);
+    if (doc !== undefined && app.fileExists(path)) {
+      // A working document: git does not hold it, so the reference keeps the
+      // version this node saves, and drift is checked against that.
+      const read = app.readFile(path);
+      if (!read) refuse(`${path} is a folder of working documents, or a document too large to pin`, "reference one document, as in --ref .gaggle/files/design.md");
+      return { target: path, pin: pin.pin, content: app.store.putObject(read) };
+    }
     if (!app.fileExists(path)) {
       // A file that nodes rest on and that is gone: one more reference, pinned
       // to a version of the project without it, settles the earlier ones.
       const known = app.wt.head() !== undefined && app.graph.path(app.wt.head()!).some((n) => n.refs.some((r) => r.target === path));
       if (!known) refuse(`no such file: ${input}`, "check the path, relative to the current folder");
+      if (doc !== undefined) return { target: path, pin: pin.pin };
       if (pin.dirty) refuse(`${path} is deleted, but the deletion is not committed in the project yet`, "commit the deletion, then run this again");
       return { target: path, pin: pin.pin };
     }
@@ -859,7 +870,7 @@ export function context(
     if (expandFrom === -1) expandFrom = ctx.length;
   }
   const full = (i: number) => !o.brief && i >= expandFrom && ctx[i]!.digest === undefined;
-  const settled = settledRefs(nodes);
+  const settled = settledRefs(app, nodes);
   const views = ctx.map((n, i) => view(app, n, { body: full(i), refs: full(i), settled, corp }));
   const seen = new Set(ctx.map((n) => n.id));
   const extra = (o.with ?? [])
@@ -903,7 +914,7 @@ export function show(app: App, targets: string[]) {
   }
   const sup = app.graph.supersededBy(app.graph.all());
   const path = app.graph.path(app.wt.head());
-  const settled = settledRefs(path);
+  const settled = settledRefs(app, path);
   const corp = app.graph.corpora(path);
   return {
     type: "show" as const,
@@ -959,6 +970,23 @@ export function grep(app: App, text: string | undefined, target: string | undefi
   };
 }
 
+// How a working document changed between the version saved at one node and
+// the version saved at another (the head by default).
+export function docDiff(app: App, doc: string, a: string | undefined, b: string | undefined) {
+  if (!a) refuse("name the node to compare from", "gaggle diff --doc <document> <node> [node]");
+  const at = (name: string) => {
+    const r = app.graph.resolve(name);
+    return { name: r.branch ?? app.graph.short(r.id), docs: app.graph.docList(app.graph.node(r.id)) };
+  };
+  const from = at(a);
+  const to = b ? at(b) : { name: app.wt.branch() ?? "the head", docs: app.headDocs() };
+  const text = (docs: DocList) => (docs.has(doc) ? app.store.getObject(docs.get(doc)!).toString("utf8") : null);
+  const was = text(from.docs);
+  const now = text(to.docs);
+  if (was === null && now === null) refuse(`no working document ${doc} at ${from.name} or ${to.name}`, "name it by its path inside .gaggle/files/, as in design.md");
+  return { type: "docdiff" as const, doc, a: from.name, b: to.name, gone: now === null, lines: hunks(lineDiff(was ?? "", now ?? "")) };
+}
+
 export function diff(app: App, a: string | undefined, b: string | undefined) {
   if (!a) refuse("name two branches or nodes", "gaggle diff <a> <b>");
   const ra = app.graph.resolve(a);
@@ -978,7 +1006,7 @@ export function refs(app: App, file: string | undefined, target: string | undefi
   const { nodes, label } = app.scope(target, o.all);
   const sup = app.graph.supersededBy(nodes);
   const hits = nodes.filter((n) => n.refs.some((r) => r.target === wanted));
-  const settled = settledRefs(nodes);
+  const settled = settledRefs(app, nodes);
   return {
     type: "refs" as const,
     scope: label,
@@ -1011,23 +1039,29 @@ export type DriftEntry = {
 // Drifted references on these nodes. Superseded nodes are skipped, and a
 // reference is settled once a later chore references the same file at
 // another version.
-function driftEntries(app: App, nodes: Node[]): DriftEntry[] {
+function driftEntries(app: App, nodes: Node[], docs?: DocList): DriftEntry[] {
   const sup = app.graph.supersededBy(nodes);
-  const settled = settledRefs(nodes);
+  const settled = settledRefs(app, nodes);
   const out: DriftEntry[] = [];
+  // One command shows a document's change for every node that read the same version.
+  const docDiffs = new Map<string, string>();
   nodes.forEach((n) => {
     if (sup.has(n.id)) return;
     for (const r of n.refs) {
       if (r.pin === undefined || settled.has(`${n.id} ${r.target}`)) continue;
-      const d = app.drift(r);
+      const d = app.drift(r, docs);
       if (!d) continue;
+      const doc = app.docPath(r.target);
+      const docKey = `${r.target} ${r.content}`;
+      if (doc !== undefined && !docDiffs.has(docKey)) docDiffs.set(docKey, `gaggle diff --doc ${doc} ${app.graph.short(n.id)}`);
       out.push({
         node: app.graph.short(n.id),
         statement: n.statement,
         target: r.target,
         from: r.pin,
         ...d,
-        ...(d.added === 0 && !app.fileExists(r.target) ? { deleted: true } : {}),
+        ...(doc !== undefined ? { diff: docDiffs.get(docKey)! } : {}),
+        ...((doc !== undefined ? d.to === "none" : d.added === 0 && !app.fileExists(r.target)) ? { deleted: true } : {}),
         ...(r.dirty ? { dirty: true } : {}),
         ...(r.content ? { content: r.content } : {}),
       });
@@ -1038,6 +1072,8 @@ function driftEntries(app: App, nodes: Node[]): DriftEntry[] {
 
 export function drift(app: App, target: string | undefined, o: ScopeOpts) {
   const { nodes, label } = app.scope(target, o.all);
-  const drifted = driftEntries(app, nodes);
+  // A named branch or node is compared with its own saved documents.
+  const docs = target && !o.all ? app.graph.docList(app.graph.node(app.graph.resolve(target).id)) : undefined;
+  const drifted = driftEntries(app, nodes, docs);
   return { type: "drift" as const, scope: label, files: new Set(drifted.map((d) => d.target)).size, drifted };
 }

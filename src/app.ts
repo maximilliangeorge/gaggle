@@ -3,7 +3,8 @@
 import { existsSync, readFileSync, realpathSync, statSync } from "node:fs";
 import { isAbsolute, relative, resolve, sep } from "node:path";
 import { refuse } from "./errors";
-import { Graph, type Node, type Ref } from "./graph";
+import { type DocList, Graph, type Node, type Ref } from "./graph";
+import { lineCounts } from "./linediff";
 import { detectKind, type ProjectKind } from "./kind";
 import type { DriftInfo } from "./kind/types";
 import { Store } from "./store";
@@ -105,8 +106,35 @@ export class App {
     return existsSync(resolve(this.kind.root, projectPath));
   }
 
-  drift(ref: Ref): DriftInfo | null {
+  // The path of a working document inside files/, when a project path names
+  // one (or the folder itself, as ""); undefined for any other project file.
+  docPath(projectPath: string): string | undefined {
+    const files = relative(this.kind.root, this.wt.filesDir).split(sep).join("/");
+    if (projectPath === files) return "";
+    return projectPath.startsWith(`${files}/`) ? projectPath.slice(files.length + 1) : undefined;
+  }
+
+  // How a referenced file has changed since. A working document is compared
+  // with its saved version in `docs` (the head's by default): git does not
+  // hold it, and unsaved edits are not drift.
+  drift(ref: Ref, docs?: DocList): DriftInfo | null {
     if (ref.pin === undefined) return null;
+    const doc = this.docPath(ref.target);
+    if (doc !== undefined) {
+      // Without a copy of what was read there is nothing to compare with.
+      if (!ref.content) return null;
+      const now = (docs ?? this.headDocs()).get(doc);
+      if (now === ref.content) return null;
+      const key = `doc ${ref.content} ${now ?? ""}`;
+      if (!this.driftMemo.has(key)) {
+        const text = (id: string | undefined) => (id === undefined ? "" : this.store.hasObject(id) ? this.store.getObject(id).toString("utf8") : null);
+        const was = text(ref.content);
+        const is = text(now);
+        const counts = was === null || is === null ? { added: null, removed: null } : lineCounts(was, is);
+        this.driftMemo.set(key, { to: now ?? "none", ...counts });
+      }
+      return this.driftMemo.get(key)!;
+    }
     const key = `${ref.pin} ${ref.content ?? ""} ${ref.target}`;
     if (!this.driftMemo.has(key)) {
       const read = ref.content && this.store.hasObject(ref.content) ? this.store.getObject(ref.content) : undefined;
