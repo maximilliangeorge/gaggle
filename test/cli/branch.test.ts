@@ -88,3 +88,28 @@ test("branch names are checked and never overwritten", () => {
   expect(p.run(["branch", "main"]).code).toBe(1);
   expect(p.ok(["branch", "topic/sub"]).name).toBe("topic/sub");
 });
+
+test("status says when the code branch and the gaggle branch belong to two different pairs", () => {
+  const p = gaggleProject();
+  p.commit("Root");
+  const paired = () => p.ok(["status"]).pairedBranch;
+  expect(paired()).toBe(null);
+  // A code branch with no gaggle branch of its name says nothing.
+  p.git("checkout", "-q", "-b", "try-x");
+  expect(paired()).toBe(null);
+  // The pair is made: still nothing.
+  p.ok(["branch", "try-x"]);
+  expect(paired()).toBe(null);
+  // Back on main in git only: the worktree sits across two pairs.
+  p.git("checkout", "-q", "main");
+  expect(paired()).toBe("main");
+  expect(p.ok(["status"], { text: true })).toContain("gaggle checkout main if the work belongs there");
+  p.ok(["checkout", "main"]);
+  expect(paired()).toBe(null);
+  // The other way round.
+  p.git("checkout", "-q", "try-x");
+  expect(paired()).toBe("try-x");
+  // A gaggle branch with no code branch of its name says nothing.
+  p.ok(["branch", "idea-only"]);
+  expect(paired()).toBe(null);
+});

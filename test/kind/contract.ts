@@ -108,6 +108,13 @@ export function projectKindContract(name: string, make: () => KindFixture) {
       expect([d!.added, d!.removed]).toEqual([1, 0]);
     });
 
+    test("says whether a code branch exists", () => {
+      const f = make();
+      const code = f.kind().code();
+      if (code?.branch) expect(f.kind().hasBranch(code.branch)).toBe(true);
+      expect(f.kind().hasBranch("no-such-branch")).toBe(false);
+    });
+
     test("counts the versions recorded since an earlier one", () => {
       const f = make();
       const start = f.kind().code();

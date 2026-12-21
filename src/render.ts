@@ -165,6 +165,11 @@ export function renderText(r: Result): string {
         code += `; ${plural(r.codeSince.commits, "commit")} since the head node was made (git log ${short(r.codeSince.commit)}..HEAD)`;
       }
       lines.push(code);
+      if (r.pairedBranch) {
+        lines.push(
+          `The code is on ${r.pairedBranch}, which has a gaggle branch of the same name, but this worktree is on the gaggle branch ${r.branch}; gaggle checkout ${r.pairedBranch} if the work belongs there`,
+        );
+      }
       lines.push(
         r.drifted
           ? `Drift: ${plural(r.drifted, "drifted reference")} in ${plural(r.driftedFiles, "file")} (gaggle drift)`

@@ -31,6 +31,9 @@ export interface ProjectKind {
   // The current code branch and commit, if the project has one.
   code(): CodeState | null;
 
+  // Whether the project has a code branch of this name.
+  hasBranch(name: string): boolean;
+
   // Pins a project file (path relative to root) to its current version.
   pin(path: string): Pin;
 

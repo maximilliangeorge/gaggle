@@ -92,6 +92,10 @@ export class GitKind implements ProjectKind {
     return { branch: b.code === 0 ? b.out.trim() : null, commit };
   }
 
+  hasBranch(name: string): boolean {
+    return git(this.root, ["show-ref", "--verify", "--quiet", `refs/heads/${name}`]).code === 0;
+  }
+
   pin(path: string): Pin {
     const commit = this.headCommit() ?? "none";
     const status = git(this.root, ["status", "--porcelain", "--", path]).out.trim();

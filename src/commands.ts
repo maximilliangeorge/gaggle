@@ -307,6 +307,12 @@ export function status(app: App) {
     head: head ? view(app, head, { body: false, refs: false, supersededBy: sup }) : null,
     documents: app.wt.changes(app.headDocs()),
     code,
+    // Set when this worktree sits across two pairs: the code branch has a
+    // graph branch of its own name, the graph branch has a code branch of its
+    // own name, and the two names differ. Pairing is a convention, so a
+    // branch of either kind with no namesake says nothing.
+    pairedBranch:
+      branch && code?.branch && code.branch !== branch && app.store.getBranch(code.branch) && app.kind.hasBranch(branch) ? code.branch : null,
     codeSince: since ? { commit: head!.code!.commit, commits: since } : null,
     drifted: drifted.length,
     driftedFiles: new Set(drifted.map((d) => d.target)).size,
