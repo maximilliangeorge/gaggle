@@ -110,6 +110,10 @@ Set the author to describe the situation, through `GAGGLE_AUTHOR` or `--author`:
 - `claude (unattended)` when no person is present;
 - `claude with <name>` when working with someone.
 
+## Finishing a task
+
+**Before you say a task is done**, check that the work and the context history still agree. Where they don't, settle it, by fixing the work or superseding the statement, rather than leaving both. Ask the person when in doubt.
+
 ## Branching and backtracking
 
 - New branch from here: `gaggle branch <name>` (the worktree moves onto it).
