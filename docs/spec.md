@@ -84,6 +84,7 @@ The CLI is deterministic and runs no model. Everything that needs judgement, suc
 46. As an agent, I want every command that prints a reference to mark it as drifted where it applies, so that I never read a stale reference without noticing.
 47. As an agent, I want a reference to stop counting as drifted once a later chore on the path references the same file at a newer version, and not when a later statement merely rests on the same file, so that drift is settled by a recorded confirmation and never by a node whose author did not read the earlier statements against the change.
 47a. As an agent, I want `gaggle drift` to mark a file that is gone from the project as deleted, and `--ref` to accept that file when a node on the path already rests on it and the deletion is committed, so that one more reference settles the drift of a deleted file like any other. A missing file that no node on the path rests on is refused as before, and so is one whose deletion is not committed.
+47b. As an agent, I want `--ref` on a working document (as in `--ref .gaggle/files/design.md`) to pin the version the node saves, and `gaggle drift` to list it once the head's saved version differs, with `gaggle diff --doc <document> <node>` as the command that shows the change, so that a statement can rest on a working document and I am told when the document moved on. Unsaved edits, code commits and a code branch switch are not drift; each branch compares with its own version; a chore that references the document again settles it; a folder of documents is refused.
 48. As a person, I want a code change alone never to change anything in the graph, so that the graph only moves when someone decides something.
 
 ### Status
@@ -104,6 +105,7 @@ The CLI is deterministic and runs no model. Everything that needs judgement, suc
 55. As an agent, I want the merge node to have two parents and record only what it supersedes, so that after the merge the merge node is the new shared point and settled statements do not come back.
 56. As an agent, I want `gaggle merge` refused while working documents have uncommitted changes, so that a merge never mixes with unsaved edits.
 57. As an agent, I want `gaggle merge --abort` to restore everything to how it was, so that I can back out of a merge safely.
+57a. As an agent, I want `gaggle merge <branch>` to move my branch on to the other one, swap the working documents and make no merge node when my branch has no nodes of its own since the split, printing the statements taken, so that a merge with nothing to weigh costs no manual pass. `--no-ff` asks for the manual pass.
 
 ### Parallel agents and worktrees
 
