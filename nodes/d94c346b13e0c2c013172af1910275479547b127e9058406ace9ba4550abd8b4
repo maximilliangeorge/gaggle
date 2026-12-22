@@ -1,0 +1,10 @@
+parent 68f5755d96c4528d7f7acb70a18b25f504806f000a4b35a4f66244af9f7acdb6
+documents 22dcfe864748dfe46bcc092c50096215a251e6d7cb2349ca068fee2a9658363d
+code main f87c6efd28c7850e8d6ff9f7edf9bf1d12cab21f
+label open
+author claude with Maximillian
+date 2026-12-21T13:42:28Z
+
+A gaggle merge has no fast-forward: a branch that only moved on the other side still takes the manual pass.
+
+Seen 2026-12-21 in the first real merge (f303): main had no statements since the split, and the ten statements of working-document-refs were kept with --keep-rest. Whether a fast-forward is wanted is not decided.

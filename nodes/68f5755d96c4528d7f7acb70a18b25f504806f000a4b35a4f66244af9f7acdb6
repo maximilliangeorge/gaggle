@@ -1,0 +1,17 @@
+parent f303124ed0e9eb63ef98e37038689babd3a07abe2a162b5e5cd3e19fa8c5dac1
+supersedes 3d940d26efa5019e80e4c9fed1e3ac356c5b1e844f344b36fa2a7122d1847b3d
+supersedes ae0d6e4b0b7066e5844cfab3eed4ead2def74dd04846016f8dc3ac3039b7813b
+documents 22dcfe864748dfe46bcc092c50096215a251e6d7cb2349ca068fee2a9658363d
+code main f87c6efd28c7850e8d6ff9f7edf9bf1d12cab21f
+ref src/commands.ts f87c6efd28c7850e8d6ff9f7edf9bf1d12cab21f dirty
+ref src/kind/git.ts f87c6efd28c7850e8d6ff9f7edf9bf1d12cab21f dirty
+ref test/cli/branch.test.ts f87c6efd28c7850e8d6ff9f7edf9bf1d12cab21f dirty
+content 227ab190e63fa0f0cb57adab4db973cad3f745734ac4d7a2b52aef05e709fc51 src/commands.ts
+content f5e4d0d823db37371003c922b3c504e60014086fda1fd5ba46f3d67cc655ba56 src/kind/git.ts
+content 6b357949cd7e9b0f5aeecbd005b1ab265b11a0fdcdcdfcbdf6609ac469409214 test/cli/branch.test.ts
+author claude with Maximillian
+date 2026-12-21T13:42:28Z
+
+`gaggle status` gives a notice, never a refusal, when the code branch and the gaggle branch differ in name and each has a namesake of the other kind.
+
+Built 2026-12-21. Maximillian agreed to compare the two branch names in place of the code branch the head node was made on (ae0d). While building, the plain name comparison turned out to show for every unpaired branch: a quick-fix code branch on gaggle main, or a gaggle branch for an alternative with no code. So it shows only when the worktree sits across two pairs: the code branch has a gaggle branch of its own name and the gaggle branch has a code branch of its own name. That narrowing is mine and not yet seen by Maximillian. The project kind gains hasBranch, with a contract test. JSON field: pairedBranch.

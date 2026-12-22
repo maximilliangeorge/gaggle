@@ -1,0 +1,13 @@
+parent 90048318cb90c95c1d53112a8a5a2c600ad7715e6245a5955f04f99853b1c068
+documents 73eb5c71baaa3c60bdaaff45dffa0636e4164bf9d72f052faa92092ba561b46d
+code working-document-refs f522836f8d0969002a9546520b3080304d93938d
+ref src/linediff.ts f522836f8d0969002a9546520b3080304d93938d dirty
+ref src/commands.ts f522836f8d0969002a9546520b3080304d93938d dirty
+content 3ed12b07a1c8c5de9935b63dc7c4639e1850c3973f273b2bc38841489b4443b8 src/linediff.ts
+content 92216394a1913ba7d1a2150531a6eac758ad11dce67afe45a857a30f49cd7716 src/commands.ts
+author claude with Maximillian
+date 2026-12-21T13:35:07Z
+
+`gaggle diff --doc <document> <node> [node]` shows how a working document changed between the versions saved at two nodes, the head by default.
+
+It is the command gaggle drift prints for a drifted document. gaggle has a line diff of its own for this (src/linediff.ts), since the graph does not ask git. Dropped: printing a git diff --no-index over two object files, which needs no code but prints absolute paths into the shared git folder and would not work outside git.

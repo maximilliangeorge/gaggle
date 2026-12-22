@@ -1,0 +1,11 @@
+parent b9ed34a2ecdb4321f1335ed9b13482e8a9571fc7a7d0e635633fe8d782eabf39
+documents 2dc5c541b105e480119bd7519aa7bc6ff0fd98671949c3d8e51f70cd0f3d4d10
+code main a4ecacd6966214bc594ab64683e6a0d7d9be7132
+ref skills/gaggle/SKILL.md a4ecacd6966214bc594ab64683e6a0d7d9be7132 dirty
+content 4860d46fa35bf2bea354c3f3210b357564407d7f46faf2862d08dae72740d523 skills/gaggle/SKILL.md
+author claude with Maximillian
+date 2026-12-22T10:00:53Z
+
+Before saying a task is done, an agent checks that the work and the context history still agree, and settles any disagreement by fixing the work or superseding the statement.
+
+Agreed with the person on 2026-12-22. An instruction in the gaggle skill (section 'Finishing a task'), with no new command; the agent decides which side is right and asks the person when in doubt. Worded for any kind of work, not only code. Prompted by a local benchmark run in which a later session's work undid an earlier recorded decision and nothing checked. The wording was kept loose on purpose: a checklist naming gaggle refs and the task's statements was drafted and turned down.

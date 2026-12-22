@@ -1,0 +1,10 @@
+parent 06799787be16f472b6cc472735a6345443348d516cbce8d5f489a80042470056
+documents f9e392715c66c4559349242d15a3f51fca29f82ecae85d19ef4d0e440dbd39b4
+code working-document-refs f87c6efd28c7850e8d6ff9f7edf9bf1d12cab21f
+label open
+author claude with Maximillian
+date 2026-12-21T13:35:48Z
+
+A status notice that compares with the code branch of the head node also shows right after a paired worktree is made, until the first node is made there.
+
+Seen 2026-12-21 in the trial: after git worktree add -b working-document-refs and gaggle branch working-document-refs, the head node was still one made on code branch main. Narrows 3d94, which is agreed and not built. Possible ways out, none agreed: compare the two branch names, or stay silent while the gaggle branch has no node of its own.

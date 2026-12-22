@@ -1,0 +1,16 @@
+parent e0ddc39fa9724dbb00ef474b063583c7387be7a9a77bc46ac78779b360750e73
+supersedes d94c346b13e0c2c013172af1910275479547b127e9058406ace9ba4550abd8b4
+documents 2dc5c541b105e480119bd7519aa7bc6ff0fd98671949c3d8e51f70cd0f3d4d10
+code main f9c44810797891f49c3b5cf1b33c243bc10120a8
+ref src/commands.ts f9c44810797891f49c3b5cf1b33c243bc10120a8 dirty
+ref test/cli/merge.test.ts f9c44810797891f49c3b5cf1b33c243bc10120a8 dirty
+ref skills/merge/SKILL.md f9c44810797891f49c3b5cf1b33c243bc10120a8 dirty
+content f82615dc20e249efadb04d7cdd1ccc3e29570502bd3f8697f765744479586493 src/commands.ts
+content da7c6c237f3458164139829fca98e8c6e05dc222b5577df3fa5bf29dcd5a0b26 test/cli/merge.test.ts
+content 86eec92d7c945e503a182f204fb30bf78f6316435717ac9aaf6d1a19ed72afa1 skills/merge/SKILL.md
+author claude with Maximillian
+date 2026-12-22T09:47:46Z
+
+`gaggle merge` moves the branch on to the other one, with no merge node, when the current branch has no nodes of its own since the split.
+
+Agreed by Maximillian 2026-12-22 and built the same day. Nothing is on this side to weigh the statements against, and the first real merge (f303) showed the manual pass adding nothing there. It swaps the working documents and prints the statements taken. Refused when the branch has moved on past the worktree's head. Walked through: two worktrees on the same branch (the move is a compare-and-swap, as for commit); a second worktree still on the old tip is told by status that the branch moved on; after a clone nothing differs.

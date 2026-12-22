@@ -1,0 +1,9 @@
+parent 3d940d26efa5019e80e4c9fed1e3ac356c5b1e844f344b36fa2a7122d1847b3d
+documents 15d915dd995da5eabb90dc135025bd8a1de504e33fbf929e9ae3b63226e2e103
+code main f522836f8d0969002a9546520b3080304d93938d
+author claude with Maximillian
+date 2026-12-21T13:23:57Z
+
+The gaggle skill gives no rule for when to branch while the ways of organising exploratory work are still being tried.
+
+A rule (branch when an exploration needs several statements that build on each other, or document edits that contradict main) was proposed and turned down as premature by Maximillian 2026-12-21. Candidates named as good examples: a worktree with a code branch and a gaggle branch of the same name; a gaggle branch per alternative with no code; one worktree and gaggle branch per parallel agent, compared with gaggle diff; backtracking to an earlier node and branching. Listed in design.md under Open. 0f9c stands.

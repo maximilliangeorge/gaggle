@@ -1,0 +1,11 @@
+parent b0e81f92ea1a1a8724190e27b83145335b4850651d120091fd2f39333fcda65b
+documents 2dc5c541b105e480119bd7519aa7bc6ff0fd98671949c3d8e51f70cd0f3d4d10
+code main f9c44810797891f49c3b5cf1b33c243bc10120a8
+ref src/commands.ts f9c44810797891f49c3b5cf1b33c243bc10120a8 dirty
+content f82615dc20e249efadb04d7cdd1ccc3e29570502bd3f8697f765744479586493 src/commands.ts
+author claude with Maximillian
+date 2026-12-22T09:47:46Z
+
+`gaggle merge --no-ff` asks for the manual pass when the branch could simply move on.
+
+The flag for the other choice, as 1f90 asks. Agreed with the fast-forward on 2026-12-22.

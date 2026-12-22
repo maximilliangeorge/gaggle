@@ -1,0 +1,9 @@
+parent 70c46cef1b23d9e21ca415d5759dabd6fd98719bc7e16ba40a7b695d461ebc09
+documents f9e392715c66c4559349242d15a3f51fca29f82ecae85d19ef4d0e440dbd39b4
+code working-document-refs f87c6efd28c7850e8d6ff9f7edf9bf1d12cab21f
+author claude with Maximillian
+date 2026-12-21T13:35:48Z
+
+A new git worktree starts on the gaggle branch main with main's documents, so pairing it takes two commands: git worktree add -b <name>, then gaggle branch <name>.
+
+Seen 2026-12-21 in the first trial of a paired worktree (89e5). Between the two commands the worktree is on the wrong gaggle branch.

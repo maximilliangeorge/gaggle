@@ -1,0 +1,15 @@
+parent d44f9fb1ddb94be62b77366b5b70d5420cf5550089ba86361f3b8ed9f57599f5
+chore
+documents 2dc5c541b105e480119bd7519aa7bc6ff0fd98671949c3d8e51f70cd0f3d4d10
+code main a4ecacd6966214bc594ab64683e6a0d7d9be7132
+ref skills/merge/SKILL.md a4ecacd6966214bc594ab64683e6a0d7d9be7132
+ref src/commands.ts a4ecacd6966214bc594ab64683e6a0d7d9be7132
+ref src/render.ts a4ecacd6966214bc594ab64683e6a0d7d9be7132
+ref .gaggle/files/design.md a4ecacd6966214bc594ab64683e6a0d7d9be7132
+content ff96cd7dace602c134e61d875d92789272e25d6b354ec53e5b275b84fedc508f .gaggle/files/design.md
+author claude with Maximillian
+date 2026-12-22T09:47:58Z
+
+skills/merge/SKILL.md, src/commands.ts, src/render.ts and design.md still match the statements resting on them after a4ecacd
+
+a4ecacd added the fast-forward to merge and a section on it to the merge skill; step 4 of the skill, which ab76 rests on, is unchanged. design.md gained the fast-forward paragraph and a changed row for merge. Read against ab76, 70c4, 8e75 and the statements f566 confirmed.

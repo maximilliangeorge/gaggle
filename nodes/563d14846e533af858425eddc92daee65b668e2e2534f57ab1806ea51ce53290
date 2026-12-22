@@ -1,0 +1,13 @@
+parent f566e7830668a961d370a0aa2df78b12a2614738d6d1be1e223a9dc44032a786
+supersedes 4c609e67aa3fe6e34814f2c2099a89fa742c362487a57cc4cc6f08fd5526bd82
+documents 22dcfe864748dfe46bcc092c50096215a251e6d7cb2349ca068fee2a9658363d
+code main 8f619124c1f4dc5d7e1f5fffa9d8fd74bc1513b7
+ref bench/retrofit/run.ts 8f619124c1f4dc5d7e1f5fffa9d8fd74bc1513b7 dirty
+content df05de6eacad2bb9247b7f3522510d0bcf3d738956ac94b519301be4c0198056 bench/retrofit/run.ts
+label open
+author claude with Maximillian
+date 2026-12-21T14:04:42Z
+
+Three retrofits of the same four short docs held 80% of their facts in common, and bundled 25%, 0% and 42% of them, all with the one-fact rule in the skill.
+
+Run on this repository on 2026-12-21 with Sonnet through the new stability mode of the benchmark (run.ts stability --docs … --runs 3): README.md, CLAUDE.md and the two decision records, about 11 KB, without decision history. Plans of 96, 98 and 83 statements; 114 distinct facts over all three, 91 held by every plan, 11 by one plan only; of the 91, 48 were held in the same form (own statement or bundled) by all. 5.6 minutes, $1.83 at API prices. The facts were matched by one agent. It replaces 4c60: the three full runs of 2026-12-20 (387, 393 and 678 decisions) could not separate the rule from run-to-run variation; this shows the variation directly. Open: whether a retrofit follows the one-fact rule differs from run to run, so the rule as worded does not hold the skill to it, and nothing is decided about what to change.

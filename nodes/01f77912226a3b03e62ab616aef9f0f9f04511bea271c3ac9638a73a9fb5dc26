@@ -1,0 +1,10 @@
+parent 424f8bf6d2687d0698672589571a8d6ca8af36f41dbf57b47667511b46a626a2
+documents f9e392715c66c4559349242d15a3f51fca29f82ecae85d19ef4d0e440dbd39b4
+code working-document-refs f87c6efd28c7850e8d6ff9f7edf9bf1d12cab21f
+label open
+author claude with Maximillian
+date 2026-12-21T13:35:24Z
+
+A reference to a whole working document drifts at nearly every edit of that document, since it cannot name a part of it.
+
+Found 2026-12-21 on first real use: 8e75 references design.md, and this node's own edit to another section of design.md made 8e75 drift. A document edited in most sessions would keep every statement resting on it drifted. Not settled: reference a section, keep documents small, or accept it. Conflicts with nothing agreed; narrows 8e75.

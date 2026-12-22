@@ -1,0 +1,9 @@
+parent ef0783ba55e170adcd4c01aeb1acca73d1a367ab3f81585f5e416d8a88a49865
+documents 15d915dd995da5eabb90dc135025bd8a1de504e33fbf929e9ae3b63226e2e103
+code main f522836f8d0969002a9546520b3080304d93938d
+author claude with Maximillian
+date 2026-12-21T13:23:57Z
+
+A gaggle branch is paired with a code branch by convention only: the same name on both, in a git worktree of its own.
+
+The worktree keeps the pair together, since it has one code branch, one head and its own working documents. The tool keeps no link and never moves one branch when the other moves (b8b0, fecc, da9e stand). Walked through: in a single checkout a git switch leaves the head behind, so the next node lands on the wrong gaggle branch; two worktrees stay paired; a finished exploration takes a git merge and a gaggle merge as two steps; a dropped one loses its code branch and keeps its gaggle branch; after a clone only the names pair them. Agreed by Maximillian 2026-12-21. Rests on design.md, Worktrees and parallel agents.

@@ -1,0 +1,19 @@
+parent 89e5fa7354313ba82c14e62d250a9debbff487d82bb5b3ba735c7c7faa452577
+supersedes 59e3167f9d2929c883fd4f641a44e241be4ef4e9e483bfaeed7a81f600e11b4a
+supersedes 7c5695b1cd3b08fd27ee7e967046dd150653d620c0aceeb76c8b83f54dfae032
+documents 73eb5c71baaa3c60bdaaff45dffa0636e4164bf9d72f052faa92092ba561b46d
+code working-document-refs f522836f8d0969002a9546520b3080304d93938d
+ref .gaggle/files/design.md f522836f8d0969002a9546520b3080304d93938d
+ref src/commands.ts f522836f8d0969002a9546520b3080304d93938d dirty
+ref src/app.ts f522836f8d0969002a9546520b3080304d93938d dirty
+ref test/cli/docrefs.test.ts f522836f8d0969002a9546520b3080304d93938d dirty
+content 634ece5844c47857cf435810d0778e6e09fb2a217169d9eab9f15038ae296c64 .gaggle/files/design.md
+content 92216394a1913ba7d1a2150531a6eac758ad11dce67afe45a857a30f49cd7716 src/commands.ts
+content 0a5abaf8e302fa4b2b7c6685cff3c12dbda6aaa639b0a7470377bbc5a82afb9c src/app.ts
+content d0f9b4eb305417ee3d3c0ec991182681ba8417b90b95de6e4fa860de5e3367e5 test/cli/docrefs.test.ts
+author claude with Maximillian
+date 2026-12-21T13:34:55Z
+
+A reference to a working document pins the version the node saves, and has drifted when the head's saved version differs.
+
+Built 2026-12-21 as 59e3 proposed, on the code branch and gaggle branch working-document-refs, in a worktree. Unsaved edits, code commits and a code branch switch are not drift; each gaggle branch compares with its own version; a second worktree reads the versions from the shared store; a deleted document is drift marked deleted. A reference made before this has no copy and never drifts. Not yet agreed by Maximillian: that happens when this branch is merged.

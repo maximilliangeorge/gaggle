@@ -1,0 +1,11 @@
+parent 8e75098775f5498bea9acd7fe4702f7cd062a0e7f1d102b5ab006f607c42787f
+documents 73eb5c71baaa3c60bdaaff45dffa0636e4164bf9d72f052faa92092ba561b46d
+code working-document-refs f522836f8d0969002a9546520b3080304d93938d
+ref src/commands.ts f522836f8d0969002a9546520b3080304d93938d dirty
+content 92216394a1913ba7d1a2150531a6eac758ad11dce67afe45a857a30f49cd7716 src/commands.ts
+author claude with Maximillian
+date 2026-12-21T13:35:07Z
+
+A reference to a working document is written with the lines a dirty file gets, so an older gaggle reads it as a file that has not drifted.
+
+ref <path> <code commit> without the dirty mark, plus content <object> <path>. No new header line, so 4d7b (no format number) is not made worse. The reference is told apart by its path, inside the worktree's files folder. Dropped: a new doc mark on the ref line, which an older gaggle would misread as part of the path.

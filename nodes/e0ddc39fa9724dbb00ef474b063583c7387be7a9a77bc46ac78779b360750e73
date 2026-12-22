@@ -1,0 +1,10 @@
+parent 563d14846e533af858425eddc92daee65b668e2e2534f57ab1806ea51ce53290
+chore
+documents 2dc5c541b105e480119bd7519aa7bc6ff0fd98671949c3d8e51f70cd0f3d4d10
+code main f9c44810797891f49c3b5cf1b33c243bc10120a8
+author claude with Maximillian
+date 2026-12-22T09:47:46Z
+
+The narrowed rule of 68f5 for the status notice is agreed
+
+Agreed by Maximillian on 2026-12-22: the notice shows only when the worktree sits across two pairs. 68f5's body said the narrowing had not been seen.

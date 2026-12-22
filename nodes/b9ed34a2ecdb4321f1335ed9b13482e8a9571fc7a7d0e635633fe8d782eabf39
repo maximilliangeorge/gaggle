@@ -1,0 +1,9 @@
+parent 4bd78aa0167fba79a39f3692424d6379a6fc4baa10d09b91bc6a258d6053c1d3
+supersedes 563d14846e533af858425eddc92daee65b668e2e2534f57ab1806ea51ce53290
+documents 2dc5c541b105e480119bd7519aa7bc6ff0fd98671949c3d8e51f70cd0f3d4d10
+code main a4ecacd6966214bc594ab64683e6a0d7d9be7132
+label open
+author Maximillian George
+date 2026-12-22T09:48:25Z
+
+A check step for joined facts in the retrofit skill did not lower bundling on the four-doc sample: 30%, 16% and 31%, against 25%, 0% and 42% without it.

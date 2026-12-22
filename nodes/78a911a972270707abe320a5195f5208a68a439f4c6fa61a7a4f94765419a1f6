@@ -1,0 +1,15 @@
+parent 01f77912226a3b03e62ab616aef9f0f9f04511bea271c3ac9638a73a9fb5dc26
+chore
+documents f9e392715c66c4559349242d15a3f51fca29f82ecae85d19ef4d0e440dbd39b4
+code working-document-refs f87c6efd28c7850e8d6ff9f7edf9bf1d12cab21f
+ref src/commands.ts f87c6efd28c7850e8d6ff9f7edf9bf1d12cab21f
+ref src/app.ts f87c6efd28c7850e8d6ff9f7edf9bf1d12cab21f
+ref src/render.ts f87c6efd28c7850e8d6ff9f7edf9bf1d12cab21f
+ref .gaggle/files/design.md f87c6efd28c7850e8d6ff9f7edf9bf1d12cab21f
+content 6c639c635fc21b53d3a3c01f6adecb75d56bff6a58e10b5c62b0a9fa4fa12c8f .gaggle/files/design.md
+author claude with Maximillian
+date 2026-12-21T13:35:46Z
+
+src/commands.ts, src/app.ts and src/render.ts still match the statements resting on them after f87c6ef, and design.md still matches 8e75
+
+f87c6ef added the handling of references to working documents and diff --doc. Read against 1247, ee57, 76c4, da7a, b1a0, 3fc8, 71ec: none is about what changed. design.md gained three paragraphs under Open; the paragraph 8e75 rests on is unchanged.

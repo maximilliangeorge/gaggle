@@ -1,0 +1,15 @@
+parent d94c346b13e0c2c013172af1910275479547b127e9058406ace9ba4550abd8b4
+chore
+documents 22dcfe864748dfe46bcc092c50096215a251e6d7cb2349ca068fee2a9658363d
+code main 8f619124c1f4dc5d7e1f5fffa9d8fd74bc1513b7
+ref src/commands.ts 8f619124c1f4dc5d7e1f5fffa9d8fd74bc1513b7
+ref src/render.ts 8f619124c1f4dc5d7e1f5fffa9d8fd74bc1513b7
+ref src/kind/git.ts 8f619124c1f4dc5d7e1f5fffa9d8fd74bc1513b7
+ref .gaggle/files/design.md 8f619124c1f4dc5d7e1f5fffa9d8fd74bc1513b7
+content 8da213fb6b474d2a31c6ca1e249a6f5583d1bb5ea3731e9f29352096943e1921 .gaggle/files/design.md
+author claude with Maximillian
+date 2026-12-21T13:42:43Z
+
+src/commands.ts, src/render.ts, src/kind/git.ts and design.md still match the statements resting on them after 8f61912
+
+8f61912 only added the pairedBranch field to status, its line in the output and hasBranch in the git kind. design.md changed in the two paragraphs about pairing; the paragraph 8e75 rests on is unchanged. Read against 10e4, 70c4 and the statements 78a9 confirmed.

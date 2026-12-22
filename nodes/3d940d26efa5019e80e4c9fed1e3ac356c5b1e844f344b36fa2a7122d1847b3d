@@ -1,0 +1,9 @@
+parent d57720e2c669d951320af16d356d15d2698954c85318df00f960ebdd1471cce7
+documents 15d915dd995da5eabb90dc135025bd8a1de504e33fbf929e9ae3b63226e2e103
+code main f522836f8d0969002a9546520b3080304d93938d
+author claude with Maximillian
+date 2026-12-21T13:23:57Z
+
+`gaggle status` gives a notice, never a refusal, when the current code branch is not the one the head node was made on.
+
+Catches the single-checkout slip: after git switch the head stays, and status shows both branches without pointing out the mismatch. Not a refusal because a line of thinking may run across several code branches and a code branch may need no gaggle branch of its own. Not built: it is built after one real exploration in a worktree has been run. Agreed by Maximillian 2026-12-21.
