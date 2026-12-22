@@ -780,7 +780,7 @@ export function checkout(app: App, target: string) {
   };
 }
 
-export function merge(app: App, target: string | undefined, o: { abort?: boolean }) {
+export function merge(app: App, target: string | undefined, o: { abort?: boolean; "no-ff"?: boolean }) {
   const { graph, wt } = app;
   if (o.abort) {
     const state = wt.mergeState();
@@ -799,6 +799,26 @@ export function merge(app: App, target: string | undefined, o: { abort?: boolean
   const theirsName = other.branch ?? graph.short(other.id);
   if (graph.ancestors(head).has(other.id)) {
     return { type: "merge-noop" as const, theirs: theirsName };
+  }
+  if (!o["no-ff"] && graph.ancestors(other.id).has(head)) {
+    // Only the other side moved: there is nothing on this side to weigh its
+    // statements against, so the branch moves on to it and no node is made.
+    const branch = wt.branch()!;
+    const before = app.headDocs();
+    const after = graph.docList(graph.node(other.id));
+    if (!app.store.casBranch(branch, head, other.id)) {
+      refuse(`${branch} has moved on since this worktree's head`, `gaggle checkout ${branch}`);
+    }
+    wt.setHead(other.id, branch);
+    wt.swap(after);
+    return {
+      type: "merge-ff" as const,
+      ours: branch,
+      theirs: theirsName,
+      head: view(app, graph.node(other.id)!, { body: false, refs: false }),
+      statements: graph.mergeList(other.id, head).map((n) => view(app, n, { body: false, refs: false })),
+      documents: [...new Set([...before.keys(), ...after.keys()])].filter((d) => before.get(d) !== after.get(d)).sort(),
+    };
   }
   const base = graph.mergeBase(head, other.id);
   const ours = graph.mergeList(head, other.id);

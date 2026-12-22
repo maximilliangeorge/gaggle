@@ -44,7 +44,7 @@ const COMMANDS: Record<string, { options: Options; usage: string }> = {
     usage: "gaggle branch [<name> [node]] | -d <name> | -m <old> <new>",
   },
   checkout: { options: {}, usage: "gaggle checkout <branch or node>" },
-  merge: { options: { abort: { type: "boolean" } }, usage: "gaggle merge <branch> | --abort" },
+  merge: { options: { abort: { type: "boolean" }, "no-ff": { type: "boolean" } }, usage: "gaggle merge <branch> [--no-ff] | --abort" },
   context: {
     options: {
       ...SCOPE,

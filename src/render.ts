@@ -246,6 +246,13 @@ export function renderText(r: Result): string {
       return `Aborted the merge of ${r.theirs}; working documents are back as they were.`;
     case "merge-noop":
       return `${r.theirs} is already part of this path; nothing to merge.`;
+    case "merge-ff":
+      return [
+        `${r.ours} had nothing of its own since ${r.theirs} split off, so it moved on to ${r.head.id} with no merge node (gaggle merge --no-ff for the manual pass).`,
+        `${plural(r.statements.length, "statement")} taken:`,
+        ...r.statements.map((n) => `  ${n.id} ${n.statement}`),
+        ...r.documents.map((d) => `  swapped ${d}`),
+      ].join("\n");
     case "merge": {
       const lines = [`Merging ${r.theirs} into ${r.ours}${r.base ? ` (they split after ${r.base})` : " (no shared node)"}.`, ""];
       lines.push("Statements to keep or supersede:");

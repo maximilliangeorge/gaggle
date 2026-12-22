@@ -109,3 +109,38 @@ test("merging a branch that is already on the path does nothing", () => {
   p.commit("b");
   expect(p.ok(["merge", "old"]).type).toBe("merge-noop");
 });
+
+test("a branch that only moved on the other side is merged by moving on to it, unless --no-ff asks for the manual pass", () => {
+  const side = () => {
+    const p = gaggleProject();
+    p.doc("plan.md", "base plan\n");
+    const base = p.commit("Shared start");
+    p.ok(["branch", "side"]);
+    p.doc("plan.md", "side plan\n");
+    const s1 = p.commit("Side: go wide");
+    const s2 = p.commit("Side: tidy", "--chore");
+    p.ok(["checkout", "main"]);
+    return { p, base, s1, s2 };
+  };
+  const { p, s1, s2 } = side();
+  const out = p.ok(["merge", "side"]);
+  expect(out.type).toBe("merge-ff");
+  expect(out.head.id).toBe(s2);
+  expect(out.statements.map((n: any) => n.id)).toEqual([s1]);
+  expect(out.documents).toEqual(["plan.md"]);
+  expect(p.doc("plan.md")).toBe("side plan\n");
+  const st = p.ok(["status"]);
+  expect(st.branch).toBe("main");
+  expect(st.head.id).toBe(s2);
+  expect(st.merge).toBe(null);
+  expect(p.ok(["branch"]).branches.map((b: any) => b.tip)).toEqual([s2, s2]);
+  // Merging again changes nothing.
+  expect(p.ok(["merge", "side"]).type).toBe("merge-noop");
+
+  const q = side();
+  const manual = q.p.ok(["merge", "side", "--no-ff"]);
+  expect(manual.type).toBe("merge");
+  expect(manual.oursStatements).toEqual([]);
+  expect(manual.theirsStatements.map((n: any) => n.id)).toEqual([q.s1]);
+  expect(q.p.doc("plan.md")).toBe("base plan\n");
+});

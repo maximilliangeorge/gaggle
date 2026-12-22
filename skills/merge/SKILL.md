@@ -7,6 +7,10 @@ description: Walk through a manual gaggle merge of two branches of reasoning. Us
 
 A gaggle merge is manual: the tool never combines documents and cannot see that two statements contradict. You read both sides, write the combined documents, and settle every listed statement. The merge ends with a merge node: a node with two parents.
 
+## When only the other branch moved
+
+If your branch has no nodes of its own since the other branch split off, `gaggle merge <branch>` moves your branch on to the other one's tip, swaps the working documents and makes no merge node: there is nothing on your side to weigh its statements against. It prints the statements taken. Tell the person which they are, and stop here. `gaggle merge <branch> --no-ff` asks for the manual pass anyway.
+
 ## Steps
 
 1. **Start.** On the receiving branch, with no unsaved document edits: `gaggle merge <branch>`. It prints:

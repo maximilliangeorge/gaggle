@@ -73,7 +73,7 @@ test("after checkout the notice follows that branch's own report, and a merge pu
   expect(hook(p)).toContain("1 statement behind");
   p.ok(["checkout", "main"]);
   expect(hook(p)).toBe("");
-  p.ok(["merge", "side"]);
+  p.ok(["merge", "side", "--no-ff"]);
   p.ok(["commit", "-m", "Take side in", "--keep-rest"]);
   expect(hook(p).trim()).toBe(`The report CONTEXT.md is 2 statements behind (written at ${at})`);
 });
