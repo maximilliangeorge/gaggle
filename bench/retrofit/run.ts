@@ -3,6 +3,7 @@
 // skill unattended (it stops at the plan) and checks the plan.
 //
 //   bun bench/retrofit/run.ts <path to project> [--model <m>] [--seed <n>] [--passages <n>] [--no-plant]
+//   bun bench/retrofit/run.ts stability <path to project> --docs <a.md,b.md> [--runs <n>] [--model <m>]
 //   bun bench/retrofit/run.ts resume <run folder>
 //   bun bench/retrofit/run.ts verdict <run folder> <good|edits|unusable> [notes]
 //
@@ -18,7 +19,7 @@ const repo = resolve(import.meta.dir, "..", "..");
 const benchDir = process.env.GAGGLE_BENCH_DIR ?? join(homedir(), ".gaggle-bench", "retrofit");
 const VERDICTS = ["good", "edits", "unusable"] as const;
 
-type Meta = { project: string; model?: string; seed: number; passages: number; plant: boolean; started: string };
+type Meta = { project: string; model?: string; seed: number; passages: number; plant: boolean; started: string; stability?: { docs: string[]; runs: number } };
 type Usage = { step: string; minutes: number; usd?: number };
 
 function fail(message: string): never {
@@ -78,10 +79,10 @@ function sample<T>(items: T[], n: number, random: () => number): T[] {
 
 // ---- steps ---------------------------------------------------------------
 
-function makeCopy(run: string, meta: Meta) {
-  const copy = join(run, "copy");
+function makeCopy(run: string, meta: Meta, name = "copy") {
+  const copy = join(run, name);
   if (existsSync(copy)) return;
-  console.log("  copying the project…");
+  console.log(`  copying the project (${name})…`);
   sh(run, "git", "clone", "--quiet", "--no-hardlinks", meta.project, copy);
   // No remote, so nothing in the copy can be pushed anywhere.
   for (const remote of sh(copy, "git", "remote").split("\n").filter(Boolean)) sh(copy, "git", "remote", "remove", remote);
@@ -208,6 +209,107 @@ Write ${out} as JSON:
 `, meta.model);
   if (!existsSync(out)) fail("The coverage check wrote no result.");
   readJson(out);
+}
+
+// ---- stability: the same few docs retrofitted several times ---------------
+
+// One retrofit of the chosen docs only, in a copy of its own, without decision
+// history. Small on purpose: it measures how much a plan changes from run to
+// run, at a fraction of a full run's cost.
+async function retrofitSample(run: string, meta: Meta, i: number) {
+  const plan = join(run, `plan-${i}.md`);
+  if (existsSync(plan)) return;
+  const copy = join(run, `copy-${i}`);
+  makeCopy(run, meta, `copy-${i}`);
+  await agent(run, `retrofit-${i}`, copy, `
+Retrofit this project into its context history. Follow the retrofit skill in ${join(repo, "skills", "retrofit", "SKILL.md")}
+exactly; statements are written as ${join(repo, "skills", "gaggle", "SKILL.md")} asks.
+
+No person is present. Act as if the person picked only these sources, and nothing else:
+${meta.stability!.docs.map((d) => `  - ${d}`).join("\n")}
+List every other doc as skipped ("not picked"). The person left decision history out, so do not read any doc's git history.
+Work through the skill up to and including the plan: write it to .gaggle/retrofit-plan.md, commit nothing to the
+context history, and stop there.
+`, meta.model);
+  const written = join(copy, ".gaggle", "retrofit-plan.md");
+  if (!existsSync(written)) fail(`Retrofit ${i} wrote no plan. Its reply is in ${join(run, `agent-retrofit-${i}.json`)}.`);
+  copyFileSync(written, plan);
+}
+
+async function comparePlans(run: string, meta: Meta) {
+  const out = join(run, "stability.json");
+  if (existsSync(out)) return;
+  const n = meta.stability!.runs;
+  await agent(run, "compare", run, `
+plan-1.md to plan-${n}.md in this folder are ${n} plans made separately from the same docs. Each lists numbered
+statements under Decisions. Compare them fact by fact.
+
+Build one list of the distinct facts that the plans state, taken over all of them. A fact is one thing that could
+change by itself; a fact with its reason, its condition or its exception is one fact. For every fact, say how each
+plan holds it:
+  "own"      a statement of that plan states this fact and no other
+  "bundled"  a statement of that plan states it together with other facts
+  "absent"   no statement of that plan states it
+Two statements state the same fact when a reader would act the same on both, whatever the wording.
+
+Write ${out} as JSON:
+  { "plans": [ { "plan": 1, "statements": <how many numbered statements under Decisions> } ],
+    "facts": [ { "fact": "<the fact, in one line>", "source": "<doc>", "in": { "1": "own", "2": "bundled", "3": "absent" } } ] }
+`, meta.model);
+  if (!existsSync(out)) fail("The comparison wrote no result.");
+  readJson(out);
+}
+
+function reportStability(run: string, meta: Meta) {
+  const { plans, facts }: { plans: any[]; facts: any[] } = readJson(join(run, "stability.json"));
+  const usage: Usage[] = existsSync(join(run, "usage.json")) ? readJson(join(run, "usage.json")) : [];
+  const usd = usage.reduce((sum, u) => sum + (u.usd ?? 0), 0);
+  const ids = plans.map((p) => String(p.plan));
+  const held = (f: any, id: string) => f.in?.[id] === "own" || f.in?.[id] === "bundled";
+  const inAll = facts.filter((f) => ids.every((id) => held(f, id)));
+  const inOne = facts.filter((f) => ids.filter((id) => held(f, id)).length === 1);
+  const sameForm = inAll.filter((f) => new Set(ids.map((id) => f.in[id])).size === 1);
+  const lines = [
+    `# Retrofit stability: ${basename(meta.project)}`,
+    "",
+    `Run ${basename(run)}, started ${meta.started}${meta.model ? `, model ${meta.model}` : ""}. ${ids.length} retrofits of ${meta.stability!.docs.join(", ")}, without decision history.`,
+    "",
+    "| Plan | Statements | Facts held | As a statement of their own | Bundled with other facts |",
+    "|---|---|---|---|---|",
+    ...plans.map((p) => {
+      const id = String(p.plan);
+      const own = facts.filter((f) => f.in?.[id] === "own").length;
+      const bundled = facts.filter((f) => f.in?.[id] === "bundled").length;
+      return `| ${id} | ${p.statements} | ${own + bundled} of ${facts.length} (${pct(own + bundled, facts.length)}) | ${own} | ${bundled} (${pct(bundled, own + bundled)}) |`;
+    }),
+    "",
+    "| Check | Result |",
+    "|---|---|",
+    `| Distinct facts over all plans | ${facts.length} |`,
+    `| Held by every plan | ${inAll.length} (${pct(inAll.length, facts.length)}) |`,
+    `| Held by one plan only | ${inOne.length} (${pct(inOne.length, facts.length)}) |`,
+    `| Held by every plan in the same form | ${sameForm.length} of ${inAll.length} (${pct(sameForm.length, inAll.length)}) |`,
+    `| Agent time and cost | ${usage.reduce((sum, u) => sum + u.minutes, 0).toFixed(1)} minutes${usd ? `, $${usd.toFixed(2)} at API prices` : ""} |`,
+    "",
+    "The facts are matched by one agent, so the figures measure its reading of the plans.",
+    "",
+    "## Facts held by one plan only",
+    "",
+    ...inOne.map((f) => `- plan ${ids.find((id) => held(f, id))} (${f.source}): ${f.fact}`),
+    "",
+  ];
+  writeFileSync(join(run, "stability.md"), lines.join("\n"));
+}
+
+async function runStability(run: string) {
+  const meta: Meta = readJson(join(run, "meta.json"));
+  console.log(`Run folder: ${run}`);
+  const runs = Array.from({ length: meta.stability!.runs }, (_, i) => i + 1);
+  for (const i of runs) makeCopy(run, meta, `copy-${i}`);
+  await Promise.all(runs.map((i) => retrofitSample(run, meta, i)));
+  await comparePlans(run, meta);
+  reportStability(run, meta);
+  console.log("\n" + readFileSync(join(run, "stability.md"), "utf8").split("\n## ")[0]);
 }
 
 const pct = (a: number, b: number) => (b === 0 ? "n/a" : `${Math.round((100 * a) / b)}%`);
@@ -356,20 +458,33 @@ const model = option("--model");
 const seed = Number(option("--seed") ?? 1);
 const passages = Number(option("--passages") ?? 30);
 const noPlant = flag("--no-plant");
+const docs = option("--docs");
+const runs = Number(option("--runs") ?? 3);
 
-if (args[0] === "verdict" && args[1] && args[2]) {
-  saveVerdict(resolve(args[1]), args[2], args.slice(3).join(" "));
-} else if (args[0] === "resume" && args[1]) {
-  await runAll(resolve(args[1]));
-} else if (args[0] && args.length === 1) {
-  const project = resolve(args[0]);
+function newRun(project: string, extra: Partial<Meta> = {}): string {
   if (!existsSync(join(project, ".git"))) fail(`${project} is not a git repository.`);
   if (benchDir.startsWith(repo + "/")) fail("The run folder must be outside this repository, so no result can be committed to it.");
   const started = new Date().toISOString();
   const run = join(benchDir, `${started.slice(0, 19).replace(/[-:]/g, "").replace("T", "-")}-${basename(project)}`);
   mkdirSync(run, { recursive: true });
-  writeJson(join(run, "meta.json"), { project, model, seed, passages, plant: !noPlant, started } satisfies Meta);
-  await runAll(run);
+  writeJson(join(run, "meta.json"), { project, model, seed, passages, plant: !noPlant, started, ...extra } satisfies Meta);
+  return run;
+}
+
+if (args[0] === "verdict" && args[1] && args[2]) {
+  saveVerdict(resolve(args[1]), args[2], args.slice(3).join(" "));
+} else if (args[0] === "resume" && args[1]) {
+  const run = resolve(args[1]);
+  await (readJson(join(run, "meta.json")).stability ? runStability(run) : runAll(run));
+} else if (args[0] === "stability" && args[1] && args.length === 2) {
+  const list = (docs ?? "").split(",").map((d) => d.trim()).filter(Boolean);
+  if (list.length === 0) fail("Name the docs to retrofit: --docs README.md,docs/design.md");
+  if (!(runs >= 2)) fail("--runs is at least 2.");
+  const project = resolve(args[1]);
+  for (const d of list) if (!existsSync(join(project, d))) fail(`${d} is not in ${project}.`);
+  await runStability(newRun(project, { plant: false, stability: { docs: list, runs } }));
+} else if (args[0] && args.length === 1) {
+  await runAll(newRun(resolve(args[0])));
 } else {
-  fail(readFileSync(import.meta.path, "utf8").split("\n").slice(4, 7).map((l) => l.slice(3)).join("\n"));
+  fail(readFileSync(import.meta.path, "utf8").split("\n").slice(4, 8).map((l) => l.slice(3)).join("\n"));
 }

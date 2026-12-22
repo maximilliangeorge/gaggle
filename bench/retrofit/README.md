@@ -28,3 +28,11 @@ Run folders live in `~/.gaggle-bench/retrofit/` (or `$GAGGLE_BENCH_DIR`), one pe
 This repository and its context history are public. Nothing about a project you run this on belongs in either: no name, path, doc text or result. The project's docs do go to the model provider, as in any session in that project.
 
 A step that already has its result is skipped, so `resume` continues a run that stopped part-way.
+
+## Stability, on a small sample
+
+```
+bun run bench:retrofit stability <path to project> --docs README.md,docs/design.md [--runs 3] [--model sonnet]
+```
+
+Retrofits only the named docs, several times, each in a copy of its own and without decision history, then has one agent match the plans fact by fact. `stability.md` in the run folder says how many statements each plan made, how many of the facts every plan holds, and how many facts each plan bundled into a statement with others. Nothing is planted and no verdict is asked. Four short docs and three runs take about six minutes; keep the sample small, since the cost grows with the docs.
