@@ -1,0 +1,9 @@
+parent 05c78053fcd17b13e9ac985d2ae4fedf6748747d2237a0e686c393f41c2c9c8c
+documents 63710bbabfa2e46fc34fe21dfb87853dd1a67eb0cb3ff4c131ce45be77407ecc
+code feat/conventions bc9c0a0a418f801ce68e612f803a178453c49337
+author claude with Maximillian
+date 2026-12-23T11:18:36Z
+
+Projects on one machine differ in their conventions, never in their gaggle version.
+
+Agreed 2026-12-23. All worktrees of a repository share one context history, so a version pinned in a file in git could have two versions writing to one store, and switching the code branch could change the version.

@@ -1,0 +1,10 @@
+parent 642c703e0d0897f2b7d006647d156ae724b59e79ee3404ca8b5cc80c1c81614d
+supersedes ef5cd219222ec56ad7dd8adf095029e33a4ec4fef15680c65593cad7217f4137
+documents 4f16deb92ea640486a2f4570c267ee5f938a0720ee932230c727ffd426acb502
+code main bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2
+author claude with Maximillian
+date 2026-12-22T14:01:00Z
+
+A local benchmark suite of our own is built for developing gaggle; claims made to others still rest only on public benchmarks.
+
+Said by the person 2026-12-22: no existing benchmark was found suitable, and 'while our own benchmark doesn't prove much to the world, it is helpful when testing and developing the tool.' Replaces ef5c ('no suite of its own is built'). b536 still holds: local results are not publicised. Planning started with the wayfinder skill on 2026-12-22.

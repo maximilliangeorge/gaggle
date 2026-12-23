@@ -1,0 +1,340 @@
+# Design
+
+State of the design after the ideation sessions of 2026-12-03 and 2026-12-04. The interview is complete; the user confirmed this document on 2026-12-04. Terms are defined in the corpus `vocabulary` of this project's context graph (`gaggle corpus`, then `gaggle show <its digest>`). This document, the spec and the decision records are working documents of that graph, in `.gaggle/files/` (moved there on 2026-12-17). The tool is called `gaggle`, with its store in `.gaggle/`. It was a working name until 2026-12-09, when the user said to assume it.
+
+## Problem
+
+Over many agent sessions, documents pile up and contradict each other. Agents add text instead of revising it, each session sees only part of the material, and nothing says which direction of thinking a statement belongs to. The problem is worst for explorations that deliberately run in several directions.
+
+## Idea
+
+A graph of reasoning modelled on git. Each node builds on its parent, a branch names one line of thinking, and an agent working from a node sees only that node's path. Other directions stay out of view unless asked for. Backtracking is moving the head to an earlier node and branching from there; nothing is deleted.
+ 
+## Agreed
+
+### Scope
+
+- A personal, single-user tool for now.
+- A command-line tool, written to feel like git. An agent is the main caller: every command prints plain text and has a `--json` option.
+- **Agents put gaggle's output in plain words for the person.** They say it is about gaggle and what it means, instead of passing on terms such as pinned, dirty or drifted, and say "the context history" and "a gaggle branch". "Context history" is the plain name for what gaggle keeps, as "version control" is for git; "context graph", or "the graph", is the technical name and stays in this document (2026-12-20). A line such as "the references are pinned to ebd6cbd and marked dirty" told a person nothing (2026-12-09). The rule lives in the gaggle skill. They also do not use gaggle's own names (digest, corpus, drift, chore) as if the person knew them: they say what the thing is and what it does for the person, and give the name once at most (2026-12-20).
+- **Interactive only at a terminal.** When a person runs a command at a terminal, gaggle may explain and ask, as `init` does after a clone ("origin has a context history: 142 nodes, 5 branches. Pull it? [Y/n]"). When an agent calls it, gaggle takes the default, prints what it did, and offers a flag for the other choice, such as `init --empty`.
+- The CLI is deterministic. No model runs inside it. Work that needs a model, such as writing a summary, lives in a set of agent skills shipped with gaggle.
+- Nodes are written by agents, either unattended or with the person present. **An agent commits without asking** and names each node it made in its reply (Q95, decided 2026-12-09). **The person green-lights every node by reading that reply:** no objection counts as approval, and an objection is settled by a node that supersedes the one objected to. Recording is the purpose of the tool, and a wrong node costs one superseding node. The rule lives in the gaggle skill, not the CLI; a project's own instructions win, and the retrofit skill keeps its approve-first plan.
+
+### Nodes
+
+- A node has a statement, an optional body, a list of references, an optional free-form label and an author. The tool enforces no list of labels.
+- The **statement** is a required one-line text, as a message is part of a git commit. A node can be a statement alone, with no document changed.
+- Nodes are never changed after they are made.
+- **Open statements:** a statement usually records what is agreed. One that records something not agreed (work that went past the graph, a finding that conflicts with a statement, a question, a proposal) carries the label `open` and supersedes nothing. It stays in the context beside the statements it conflicts with until a later node supersedes it. This is a convention of the skills. The CLI knows the label in one place only: `gaggle status` counts the open statements in the context, so every session sees them (2026-12-15).
+- **One fact per statement, and no status in the wording** (2026-12-15). After a week of real use, 16 statements amended an earlier one without superseding it, and 7 still began "Proposed" or "Next" after the thing was built. A statement is superseded whole, so one holding several facts gets amended instead of restated. The default conventions ask for one fact per statement, says an amendment always supersedes and restates, and keeps "proposed", "next" and "agreed" out of the wording: a proposal is an open statement of the thing itself, and agreeing to it is a node that supersedes it. They also say what not to record: what a file already says, such as the values in a config file.
+- **Notices from `commit`, never refusals** (2026-12-15). A statement over 160 characters draws a warning that it may hold several facts. After a commit with references, `commit` lists the statements in the context that reference the same file ("Also resting on `<file>`"), or only their number when more than five do, and prints the line that supersedes one afterwards: a chore with `--supersedes`. It lists and infers nothing, so superseding is still only ever set by the caller. A chore lists nothing. In the same way, a commit that supersedes no open statement lists the open statements in the context ("Open: …"), the five newest and the number of the rest, with the line that supersedes one, so that a result recorded without closing its proposal is seen (2026-12-20).
+- **Backfilled nodes:** a node written after the fact, from reading the result, carries the label `backfill`, and its body says when the work happened and what was read. Also a convention of the skills. A field for the date of the work was considered and left out: it serves a rare case, and the node would still sit after newer nodes on the path.
+- **Sources and premises are stated in prose** (2026-12-22). If a statement derives from a source or a premise, its body says so. Either may be something outside the graph, such as a file, a test run or a URL, or another node. The two words are not told apart: a premise leans towards a statement that is concluded from another, a source towards where something comes from, and the guidance treats them alike. A statement whose body names neither is taken as given: an agent treats it as fact unless the person says otherwise or one of its references has drifted. A reference that has not changed is no reason to doubt a statement; one that has changed is how a statement that no longer matches the code is caught. No field, label or vocabulary term marks any of this, and the tool checks nothing: it is guidance in the default conventions, in Max's wording.
+- **Superseding:** a node can name earlier nodes it replaces: `gaggle commit -m "<statement>" --supersedes a1b2`. The superseded node drops out of the context. Superseding is set when the node is made; the tool never infers it from the wording.
+- **Chores:** `gaggle commit --chore -m "fix typo"` marks a node as tidy-up only: one that no later session needs to read. It is left out of merge lists and out of the context, but its document changes still apply. A node without the flag counts as a statement, so an agent that forgets the flag only adds noise, and no real decision is lost. Making statements opt-in was considered and rejected, because a forgotten flag would let a real decision slip past merges unseen.
+- **Author:** a free-text line on every node. It is set with `--author` or the `GAGGLE_AUTHOR` environment variable, and otherwise taken from git's `user.name`. The skills set it to describe the situation, such as `claude (unattended)` or `claude with Max`. The CLI attaches no meaning to it.
+
+### Working documents
+
+- Working documents live in the worktree's `.gaggle/files/`. They are edited in place and have their own content on each branch.
+- Moving the head swaps the working documents to that head's versions.
+- Only files inside `.gaggle/files/` are swapped. Project files are never swapped, only referenced.
+- No staging step: `gaggle commit` saves every changed working document with the node. In git, staging lets you split a messy set of code edits into tidy commits. Here the main caller is an agent, which can just commit after each step. Staging would add a hidden state an agent can forget about ("edited, but not added"), and would leave half-saved edits behind when the head moves. Git itself offers the same shortcut as `git commit -a`. Staging can be added later if it is missed.
+
+### References and drift
+
+- A reference to a project file is pinned: in git, to the project's commit hash; in a plain folder, to a hash of the file's content, with a copy of the file kept in `objects/`. Either way it keeps its meaning after the file moves on.
+- A reference to a file with uncommitted code changes, or to a file git does not track, is marked `dirty` in the node, and **a copy of the content that was read is kept in `objects/`** (decided 2026-12-09, built 2026-12-15). The node names the copy on a `content <object> <file>` line of its own, so a gaggle from before the line existed still reads the reference. No warning is printed, since nothing is left for the agent to do. Agents commit a node after each step, before the code is committed, so this is the normal case: in one graph 128 of 161 references were dirty.
+- **Drift for a reference with a copy:** the file has drifted when a code commit since the pinned one touched it and left it other than as it was read. Committing the file exactly as it was read is not drift; neither is leaving it uncommitted while other files are committed. The line counts and the command that shows the change compare the copy with the file at the current commit. In git the comparison costs one call in the usual case.
+- A folder, and a file over 1 MB, get no copy: the reference is marked `dirty` and a warning is printed, as before. Its drift is compared from the pinned commit, so a file git did not track shows as wholly added once it is committed.
+- A node records the code branch and commit it was made on. Moving the head never switches the code branch.
+- **Drift** is a reference whose file has changed since it was pinned. `gaggle drift` lists the drifted references by file: the file, one line per node resting on it (`a1b2  "<statement>"  77c0b2 → e41a90  (+12 −3)`, with `as read` in place of the old version when a copy was kept), then the command that shows the change. One read of one change then settles every reference to the file; a flat list had put one file referenced by ten nodes on ten lines (2026-12-15). `gaggle status` gives both counts on one line ("100 drifted references in 43 files"), and every command that prints a reference marks it: `ref <file> 77c0b2 [drifted → e41a90]`.
+- Drift can warrant a review of the graph, but a code change alone never changes anything in the graph.
+- Drift is settled only by a chore that references the file at its current version: the confirmation a drift review writes after reading the statements resting on the file against the change. A reference stops counting as drifted once a later chore on the path references the same file at a newer version. A statement that references the file pins its own reference and settles nothing, and a statement that no longer holds is superseded, which takes it out of the list. Until 2026-12-20 any later reference settled the earlier ones, so a statement that rested on a file for its own reasons hid the drift of statements nobody had read against the change; on this project 252 references had gone quiet that way.
+- **A reference to a working document pins the version saved with the node** (built 2026-12-21 on the branch `working-document-refs`). Git does not hold a working document, so the reference keeps the document's content as the node saves it, on the same `content` line a dirty file gets; the code commit is still written and says nothing. The reference has drifted when the saved version at the head differs: an unsaved edit is not drift, and neither is a code commit or a code branch switch. Each graph branch compares with its own version, so `gaggle drift <branch>` uses that branch's documents. It is settled like any reference, by a chore that references the document again; for a document only its content counts as the version, not the code commit. A deleted document is drift marked `(deleted)`, settled by one more reference to it. The change is shown by `gaggle diff --doc <document> <node>`. Only one document can be referenced, not a folder of them. A reference made before this was built has no copy and never drifts, and an older gaggle reads a new one as a file that has not drifted.
+- A deleted file is drift like any other change, and `gaggle drift` marks it `(deleted)`. It is settled the same way: `--ref` accepts a missing file when a node on the path already rests on it and the deletion is committed in the project, and pins the reference to that commit. If the file comes back, that reference drifts (built 2026-12-17).
+
+### Context
+
+- The CLI gives the agent a set of commands for putting together the context a task needs. There is no single fixed context, and no model decides relevance.
+- The starting point is the nodes on the head's path, in order, minus superseded nodes and chores, plus any nodes named by ID from other branches.
+- `context` and `log` can be narrowed by label: `--label <l>` keeps nodes carrying any of the labels named, `--without-label <l>` drops them. The labels stay free-form; this only lets a label a project already uses shape what a session reads (2026-12-15).
+- Every command looks only at the head's path unless given `--all` or a branch name, so other directions stay out of view unless asked for.
+- Whether the files behind references are loaded is left to the layer that uses the tool.
+- The commands are listed under [Command reference](#command-reference).
+
+### Reports
+
+- A report is a summary of the context in readable prose, such as `CONTEXT.md`. A plain listing would only repeat `gaggle context`. It was called a bake until 2026-12-20.
+- **A report is written for people, and agents do not work from it (2026-12-20).** It serves someone who wants to read where the project stands without running gaggle, for example in the readable copy on GitHub. A session starts from `gaggle status` and `gaggle context`. Until then the gaggle skill had every session read the bake first and only then the newer statements, so agents worked from a second copy of the context that could be behind. What shortens a long context for agents is a digest.
+- **A report is written only when a person asks.** Neither `status` nor the gaggle skill suggests one because the context is long. From 2026-12-15 to 2026-12-20 `status` said "no bake" until one existed, and the skill suggested one at about 40 statements.
+- **Reports exist only as a skill.** The CLI has no `report` command. The report skill uses `log`, `commit --chore` and working documents.
+- **A report is a working document**, such as `.gaggle/files/CONTEXT.md`, whose first line names the node it was written at (`<!-- report at p7 -->`). The earlier line `<!-- baked at p7 -->` is still recognised. The skill commits it as a chore. It therefore has its own content per branch, swaps on checkout, is shared across worktrees through the graph, and never puts itself behind. No list of reports is kept; a report is just another working document. It is not in git, so a person browsing the repository sees it only through the project's readable copy.
+- **Stable wording through citations:** each paragraph ends with the nodes it rests on, as in `[p4 p6]`. On an update, only paragraphs citing a changed node are rewritten, new nodes are added, and every other paragraph stays exactly as it was. The skill works out which paragraphs are affected and checks afterwards that the rest are untouched.
+- **A report that is behind is a notice, not an action.** A report is behind once a non-chore node is added to the path or the head moves. Nodes on other branches, uncommitted edits and code changes never put it behind. Where a report exists, `status` has a line such as `Report: CONTEXT.md is 2 statements behind (written at p7)`; without one it says nothing. A hook shipped with the skills runs the same check (`gaggle log --since <node>`) after `commit`, `checkout` and `merge` and tells the agent, as in `The report CONTEXT.md is 2 statements behind (written at p7)`. The agent's work does not depend on it: at a natural stop it tells the person and offers an update.
+- A reference in a report shows only its pinned version, with no drift marker, so code commits never alter the file. It changes only when the graph moves.
+- **No separate cache.** Each branch keeps its own summary, so switching back restores it without a model call. Checking out an older node restores the summary as it was then, and the freshness check shows whether it still fits.
+
+### Corpora and digests
+
+Agreed and built 2026-12-17. [spec.md](spec.md) says how the gaps below are filled. The graph so far has one dimension, time. This adds a second, abstraction, so that a session can read a part of the reasoning through one node instead of through all of its nodes.
+
+- **A corpus** is a named part of the reasoning that nodes belong to. A node can be in several corpora: a rough sort of this graph's 200 statements found about one in five with two homes, and with exactly one corpus those would all end up at the top. A corpus exists only because nodes name it; no list of corpora is kept.
+- **A corpus is not a label and not a branch.** A label is a free-form mark the CLI attaches no meaning to, while the tool acts on a corpus. A branch says which version of the reasoning a session is in; a corpus says which part. With a corpus as a branch, one alternative that touches three corpora would need three branches kept together, superseding could not cross corpora, and a merge would run once per corpus. As a place on one path, a branch forks every corpus at once. The cost: two agents in different corpora still commit to the same tip.
+- **A digest** is the node that stands for a corpus. It is a concept of its own: the surface through which the rest of the graph reads that corpus's reasoning, and the premise other reasoning rests on.
+- **A digest is the one kind of node that rests on other nodes** (2026-12-22). It takes three forms: a summary of its parts, an index of its entries, or a conclusion from its premises. Every other node is a leaf: a statement taken as given, or a statement of fact that names an outside source in its body, its references or both. A conclusion is written as a digest only when its premises exist to reach it, since a digest hides what it takes; a premise that sessions need on its own stays a plain node, named in the conclusion's body. No conclusion has been written as a digest in real use yet.
+- **A digest lives in another corpus, and that is the only thing that puts its own corpus under that one.** No naming scheme fixes the levels. A corpus can sit under several corpora, so the levels need not form a strict pyramid. The nodes under a digest are either its parts, as in a summary or an index, or its premises, as in a conclusion (2026-12-22; until then only the part-whole relation was agreed).
+- **A node added to a corpus makes its digest stale, and every digest above it.** The CLI reports this at once at every level, as a lookup. A skill rewrites stale digests at the start of a session or when asked, and stops at the first level whose wording still holds.
+- **Until a stale digest is rewritten, the context shows it followed by the nodes added to its corpus since**, so a session never reads something wrong and no commit waits on a model.
+- **A node that names no corpus belongs to the top**, so a forgotten name still makes the top digest stale.
+- **A digest says two things separately:** the corpus it lives in, as any node does, and the corpus it stands for. With one way to say both, a digest of sync would count as one more node in sync and make itself stale. The digest of the top names no corpus on either side.
+- **A corpus has at most one current digest in each corpus it sits under.** A second one has to supersede the first, so "the digest of sync" in a given corpus always means one node.
+- **`gaggle context` folds a corpus only once a digest stands for it**, and shows that digest in place of the corpus's nodes. In a graph where no node names a corpus every node belongs to the top, so the output is what it is today and shrinks only as digests are written. `gaggle context --unfold sync` gives the nodes of sync in full and keeps every other corpus as its digest.
+- **A digest also goes stale when a node of its corpus is superseded**, including by a node that lives elsewhere, as when a statement is moved to another corpus.
+- **Nodes are committed naked, in no corpus, as the normal case.** Naming a corpus at commit is allowed and never asked for, so no session has to decide where a node goes while it works. A naked node belongs to the top and is shown in full, so it is never hidden and makes no digest but the top one stale.
+- **The digest is the node that places nodes in its corpus**, listing them itself. A corpus therefore begins with its first digest, written when a group at the top has grown too big, and the link from a digest to the nodes it stands for is in the node, not only in its prose. This is also how a graph whose nodes name no corpus takes corpora on: nodes are never changed, and restating every node would double the graph.
+- **Later nodes join a corpus through a new digest** that supersedes the old one and takes them in, so tidying up leaves no stale digest behind. When the top fills with digests, the same step places digests under a higher digest, and the levels grow upward.
+- **The CLI names no size at which to digest.** `status` says how many statements the context shows; the default conventions say past about 40.
+- **A tidy pass (2026-12-22)** is the one routine that brings the whole context history in order, held by the digest skill: rewrite the stale digests, check the corpus names against the vocabulary, take naked nodes into the corpora that exist, propose new groups and digest the ones the person agrees to. It runs on the gaggle branch `main`, with a person present. Before it, naked nodes were looked at only while a stale digest was rewritten, and this graph reached 238 of them.
+- **A tidy pass ends with a marker,** a chore labelled `tidy`, also when it folded nothing. `status` counts the naked nodes made since the last one, from the nodes alone, so every worktree and clone gives the same number. The number is not counted from the last digest: rewriting one digest says nothing about the naked nodes, and would have reset it to 0 here with all 238 still at the top.
+- **The pass is offered, never forced.** Past about 20 naked nodes since the last pass, or about 40 when none was made, the agent offers it in one line at the end of a task. Both numbers stand in the conventions.
+- **What a person has said or decided stays visible when a part is folded (2026-12-22)**, as a statement at the top or in the digest's own line, since a session that does not open a digest does not know what is under it. For each node the skill asks whether a session whose task touches it would open the digest from its line alone.
+- **A corpus is renamed by superseding its digest (2026-12-22)** with a digest of the new name. All its nodes belong to the new name from then on and the old name leads there; no node is rewritten and there is no command for it. A digest that supersedes the digests of two corpora joins them. An older gaggle shows the nodes of a renamed corpus in full.
+- **When a digest is warranted is a judgement the conventions hold.** A digest saves reading only in sessions whose task lies elsewhere, and costs a rewrite or a confirmation whenever its corpus changes. The defaults ask for a group that is settled, that most sessions read around, that comes to one line another line of reasoning could rest on, that has about 8 statements or more, and whose edge is clear; it keeps open statements, the part under work and what every session needs at the top. A digest that sessions keep unfolding, or that is stale more often than not, is undone.
+- **First use of the built commands** (2026-12-17): the three trial corpora were digested on the gaggle branch `digest-real` of this graph. The brief context went from 254 lines to 207, and from 28,165 characters to 22,379. A node added to drift marked its digest stale and was shown after it, and a confirmation cleared the mark.
+- **This graph's `main` digested (2026-12-17):** eight corpora (storage, drift, merge, bake, install, setup, commands, vocabulary; `bake` held the statements about reports and was renamed to `report` on 2026-12-22). The context went from 258 statements to 139.
+- **A digest that has grown is partitioned (2026-12-23)** when its corpus has layers: parts of the corpus get digests of their own, placed inside it, and the outer digest is rewritten over them. The top keeps its one line; a session that opens the corpus reads one line for each part. Size (about 40 nodes or 1,000 words of body) is a reason to look, not a reason to do it. It is a good idea when a task needs one part and not the whole, each part comes to a line of its own, the edges are clear, and the whole still comes to something. It is a bad idea for what is read as a whole, for an index, for a digest that is only wordy, for a part being reworked, for parts named by time or kind, and for parts that share no line, which belong side by side. The digest skill holds these tests.
+- **A node in a corpus and in one that sits under it is in the lower one only (2026-12-23).** Without this, partitioning made a corpus longer: its nodes had already joined the outer corpus, so opening it showed them all, plus the new lines. When the inner digest is undone by a chore, its nodes are directly in the outer corpus again.
+- **A rule is folded only when the digest's line states it (2026-12-23).** In a test on a made-up project, a tidy pass put a rule in a digest's body and left it out of the line, and both later sessions that needed it never read it and broke it. The skill now has the agent go through the nodes a second time, for rules and for what a person decided, before it commits a digest; in five more passes the rule was at the top or in the line, and was kept. Being read is not enough on its own: in the same tests, sessions that had read another fact set it aside, because its note also said that the tool does nothing with it.
+- **An index digest.** Where the nodes of a corpus are entries that are looked up by name, such as terms, the digest's line names every entry and its body gives each entry a paragraph. The digest skill says when this applies; the CLI knows nothing of it. First used for the vocabulary of this graph.
+- **No record of reads.** gaggle keeps no record of which nodes are read. A useful one needs the question each context call was run for, and so an option on every reading command; dropped 2026-12-17.
+- **A readable copy in git (2026-12-17).** A project can keep a generated copy of its working documents and digests on `main`, in `docs/`, for people who browse the repository without gaggle. It is optional. gaggle has no command for it: the material is the working documents and every command's `--json`; the recipe is one command the project owns; the trigger is whatever the project chooses. The setup skill offers to write a recipe and records it in a `Readable docs:` paragraph of the `CLAUDE.md` section. Each generated file starts with a line saying where to edit. This repository's recipe is `scripts/docs.ts`, run before a push of `main`.
+- **`gaggle status` reports corpora on one line**, as in "Corpora: 3 digests, 1 stale (sync); 12 naked nodes, 5 since the last tidy pass", or "not tidied yet" before the first pass. It is printed once there is a statement, so that a project without digests comes to its first pass at all.
+- **One new command, `gaggle corpus`,** lists each corpus with its digest, the number of nodes in it and what it sits under; `gaggle corpus sync` lists the nodes of sync alone, for a session that has already read the context. Nothing else is added beside the options on `commit` and `context`.
+- **A report stays as it is:** prose over whatever `gaggle context` shows, so it gets shorter as corpora are folded.
+- **A folded corpus shows as its digest's one line.** `gaggle show <digest>` gives the body and `--unfold` the nodes, so there are three depths to read at.
+- **A digest points at what it leaves out**, as in "with rules for branches that were deleted", without giving the rules. In the first trial this is what made an agent open the right corpus.
+- **A change is made to the node under a digest, never to the digest** (2026-12-22). A digest states only what the nodes under it state or what follows from them. When what changed sits behind a digest, the agent supersedes the node that changed with a plain statement; the digest goes stale and is rewritten from the nodes. Both the gaggle skill and the digest skill say so. `gaggle commit` refuses a plain statement that supersedes a current digest when that would bring back nodes the statement does not also supersede, and names the command that lists the corpus's nodes. A statement that supersedes the digest and every node under it is taken: it drops the corpus. `--unfold` lets the statement through with the nodes coming back, for a conclusion that is overturned while its premises hold; the tool cannot tell that case. A chore, a new digest, a merge node and a digest that is no longer current are not refused (built 2026-12-22). A first version refused every such statement and had no flag; trying the cases by hand showed both were wrong.
+- **A digest keeps the reason for each rejected direction**, since "why not X" otherwise needs an unfold.
+- **First trial, by hand** (2026-12-17): three corpora of this graph (storage, drift, merge; 50 of 239 statements) were digested on the gaggle branch `digest-trial`, and two fresh agents answered the same eight questions, one from the folded context and one from every statement. Both answered all eight correctly. The agent with the folded context opened all three corpora, each time because the digest said something was there without saying what ("with a few exceptions", "rules for branches that moved or were deleted"). So a digest worked as a signpost and misled nobody, but it saved nothing on questions that reach into every corpus. A digest's body was a little over half the size of the one-line statements it stood for (3,528 characters against 6,253); the saving is in the one line. One run, with digests and questions by the same author, and four of the eight questions aimed at details.
+- **Second trial** (2026-12-17): the same three corpora folded to one line each, and seven questions about reports (then called bakes), which sit in none of them. Both agents answered all seven correctly, and the one with the folded context opened no corpus. It read 20,965 characters against 26,444, a fifth less, with 50 of 239 statements folded. Same limits as the first trial.
+- **A digest is one line saying what its corpus comes to, with the full account in its body**, each paragraph citing the nodes it rests on, as in a report, so that only the paragraphs citing a changed node are rewritten.
+- A chore never makes a digest stale.
+- `commit` refuses a digest that would make a loop, such as the digest of storage placed in sync while the digest of sync lives in storage: each would make the other stale forever.
+- A merge is refused while two digests of the same corpus remain in the same place. Superseding one of each pair is enough: one merge node cannot be the new digest of two corpora, and nothing can be committed before the merge node. The digest left current is stale, and the digest skill rewrites it next.
+- **A digest that still holds is confirmed, not rewritten:** `gaggle commit --confirm <digest>` records, as a chore, that the digest still covers its corpus. Without it the tool would go on reporting that digest as stale, or the same text would be committed again.
+- **A digest skill** writes and rewrites digests, from the lowest stale one upward. When one is worth writing is in the conventions.
+- The nodes of one corpus, in path order, have no name of their own.
+
+### Conflicts
+
+- **Merging is manual.** These are ideas, not code, so the tool never combines documents. A merge ends when the merger commits documents they wrote themselves, in a node with two parents.
+- **A branch that only moved on the other side is merged by moving on to it** (2026-12-22): when the current branch has no nodes of its own since the other split off, `gaggle merge` moves the branch to the other tip, swaps the working documents and makes no merge node, as git's fast-forward does. Nothing is on this side to weigh the statements against, and the first real merge showed the manual pass adding nothing there. It prints the statements taken. `--no-ff` asks for the manual pass.
+- **What a merge sets up:** the working documents stay at the current branch's versions. The other branch's versions and the versions from before the split are put beside them, read-only. A document that exists on only one side is also only put beside them; the merger copies it in if wanted.
+- **Which statements a merge lists:** on each side, the nodes after the last node both branches share, minus chores and nodes that side already superseded. After a merge, the merge node is the new shared point, so settled statements do not come back.
+- **Settling them:** the merge commit is refused until every listed statement is kept or superseded. `--keep-rest` keeps every statement not named. The merge node records only what it supersedes.
+- **Contradicting statements** are settled in the same step. The tool cannot see that two statements contradict each other; it shows both sides, and the merger supersedes the losers.
+- `merge` refuses to start while working documents have uncommitted changes, and `merge --abort` restores everything to how it was.
+- **Two agents on one branch:** the second agent's node is kept, the branch stays with the first agent's node, and the second agent is told that its node sits off the branch, so that it can merge or start a new branch. This works like a rejected `git push`, except that the work is already saved.
+- **Copying across branches** is explicit: `cherry-pick` copies a node's statement, body and references, never its document edits.
+
+### Storage
+
+- Plain files, not a git repository. See [ADR 0001](adr/0001-plain-file-store-not-a-git-repository.md).
+- In a git project, the graph lives in the repository's shared git folder, `.git/gaggle/`, which every worktree sees. Each worktree's `.gaggle/` holds only its head and working documents, and is hidden from git through `.git/info/exclude`. Because that folder looks empty to a person, gaggle keeps a short `README.md` in it that points to `.git/gaggle/` and to `gaggle log`. See [ADR 0002](adr/0002-store-on-a-dedicated-git-branch.md).
+- `gaggle push` writes the graph onto a dedicated `gaggle` git branch, without checking that branch out, and pushes it. `gaggle pull` fetches it and takes in its nodes. There is no separate local save, because `.git/gaggle/` and the branch sit in the same `.git` folder.
+- Git repositories come first. Plain folders come later, with everything in `.gaggle/`.
+- **One seam for both kinds of project.** Everything that differs sits behind one interface: setting up the store at `init`, where the graph is stored, hiding `.gaggle/`, how a reference is pinned, how drift is detected, and syncing. The rest of gaggle never asks which kind of project it is in.
+- A node is a plain-text file in the style of a git commit: header lines, a blank line, the statement, then the body. Header lines: `parent` (two on a merge), `supersedes`, `chore`, `from` (on a cherry-pick), `documents`, `code`, `ref` (with `dirty` where it applies), `content` (the copy of a dirty file), `corpus`, `digest`, `takes`, `confirms`, `label`, `author`, `date`. Branch pointers and the head are one-line files holding a node ID.
+- A node's ID is the SHA-256 hash of its file. Commands print and accept the shortest unique prefix, never fewer than 4 characters.
+
+```
+.git/gaggle/      shared by every worktree
+├─ nodes/         one small text file per node, named by its hash
+├─ objects/       saved document versions and copies of dirty files, named by their hash
+└─ branches/      one pointer file per branch
+
+<worktree>/.gaggle/
+├─ README.md      says where the nodes are and how to read them
+├─ HEAD           the node this worktree works from
+├─ BRANCH         the branch the head is on (empty when detached)
+├─ merge/         during a merge only: state.json, theirs/ and base/ (read-only)
+└─ files/         working documents for that head
+```
+
+### Worktrees and parallel agents
+
+- All worktrees of a repository share one graph. Each has its own head and its own working documents.
+- **One graph per repository, named in the output** (2026-12-18). gaggle finds its graph through the git repository of the folder it runs in, so a monorepo has one graph and a session across two repositories has two, with no link between them. Rather than build for that edge case, `status` (first line) and `commit` (last line) print `Project: <folder>`, and the gaggle skill tells an agent to run gaggle from the repository the work belongs to and to check that line before committing.
+- Two worktrees may work from the same graph branch at once. A clash is handled as under Conflicts.
+- **A graph branch is paired with a code branch by convention only** (2026-12-21): the same name on both, in a git worktree of its own. The worktree keeps the pair together, since it has one code branch, one head and its own working documents. The tool keeps no link between the two and never moves one when the other moves. In a single checkout the pair comes apart on `git switch`, which leaves the head where it was.
+- **A notice for that slip** (built 2026-12-21): `gaggle status` says when the worktree sits across two pairs, as in "The code is on `try-x`, which has a gaggle branch of the same name, but this worktree is on the gaggle branch `main`". It shows only when the names differ, the code branch has a graph branch of its own name, and the graph branch has a code branch of its own name. A code branch with no graph branch of its name says nothing, and neither does a graph branch that has no code branch, so a quick fix and an exploration without code stay quiet. It is a notice and never a refusal. Dropped: comparing with the code branch the head node was made on, which also showed right after a correct pair was made; and comparing the two names alone, which showed for every unpaired branch. The JSON field is `pairedBranch`.
+
+### Implementation
+
+- TypeScript on Bun, compiled into a single file that runs without anything else installed.
+
+### Installation and updates
+
+Agreed 2026-12-07 after a grilling session on setup.
+
+- **One line installs everything:** `curl -fsSL https://raw.githubusercontent.com/maximilliangeorge/gaggle/main/install.sh | sh`. The script keeps a source clone in `~/.local/share/gaggle/src` (`GAGGLE_SRC`), builds it with Bun (required; the script points to bun.sh when it is missing), stamps the commit into the binary, and puts the binary in `~/.local/bin` (`GAGGLE_BIN_DIR`). It warns when that folder is not on PATH and never edits shell files. Running it again updates. Prebuilt release binaries can come later.
+- **The repository is a Claude Code plugin.** `install.sh` adds the source clone as a plugin source and installs `gaggle@gaggle`, or refreshes it on a later run. Without `claude` it prints the two commands. The plugin brings all skills and registers the two hooks (`hooks/hooks.json`), so no project's settings are edited.
+- **A session-start hook prints `gaggle status`** (2026-12-15) in any project whose repository holds a graph, and is silent elsewhere. The line in `CLAUDE.md` alone was tested for a week and was not enough: one day had 6 code commits and no node, and a feature built then appeared nowhere in the graph. The hook is `skills/gaggle/hooks/session-start.sh`; it finds the graph through the shared git folder, so it also works in a worktree that has never run gaggle. After the status it names the project's conventions file, when there is one (2026-12-23). Without the binary it gives the install line. The line in `CLAUDE.md` stays, for agents that do not load the plugin.
+- **`gaggle --version`** prints the stamped commit, or `dev` when run from source.
+- **`gaggle update`** fast-forwards the source clone and reruns its `install.sh`. With no clone, or a clone with local changes, it refuses with a hint and never resets or stashes anything.
+- **The update notice** appears only in `gaggle status`, as a warning: "gaggle 24a3bf4 is out of date (latest 9e1c0d2); run `gaggle update`". `status` reads the last result from `~/.local/share/gaggle/update-check`; when that is over a day old it starts a background `git ls-remote` of `main` and does not wait, so the next `status` shows the result. Offline, the old result stays and no retry happens that day. "Newer" means the source clone holds the stamped commit and `main` is ahead of it: a clone that has not fetched `main` yet counts as behind. A build ahead of `main`, or from a commit no clone holds, gets no notice, since `gaggle update` could not help it. `dev` builds never check; `GAGGLE_NO_UPDATE_CHECK=1` turns the check off. `gaggle update` writes the commit it reached into the same file, so a build newer than the last check is not called out of date.
+- **The hook without the binary:** in a project without `.gaggle/` the hook is silent. Where `.gaggle/` exists and `gaggle` is not on PATH, it tells the agent (after a gaggle command) that reports were not checked, with the install line.
+
+### Setup
+
+A **setup** skill gets a project ready, whatever state it is in, and is safe to run again. It runs only when a person asks; the gaggle skill suggests it when a command finds no graph.
+
+- It checks that `gaggle` runs (otherwise it gives the install line) and that the folder is a git repository (otherwise it stops; it never runs `git init`).
+- **No graph yet, or a fresh clone:** `gaggle init`, which pulls the remote's graph when there is one. It never deletes `.git/gaggle/`; `--empty` is explained only when asked for.
+- **Second worktree, or already set up:** `gaggle status`, then a report.
+- It keeps a marked section (`<!-- gaggle:start -->` … `<!-- gaggle:end -->`) in `CLAUDE.md`, and in `AGENTS.md` when that exists, pointing agents at the graph: added when missing, replaced on a rerun. The section also tells agents to say "the context history" and "a gaggle branch" to the person, since "the graph" alone left a person guessing (2026-12-09).
+- It copies the default conventions into a project that has none and commits them as a chore, leaves a file that is there untouched, and says in a line that updates leave it alone (2026-12-23).
+- It writes no report, sets no author and does not push. It ends by suggesting `gaggle push` (when there is a remote and the graph was never pushed), or a retrofit when the graph has no statements and the repository has docs.
+- **A readable copy, on request.** Setup asks once whether the project wants a generated copy of its gaggle documents in git, writes a recipe that fits the project, and records it in a `Readable docs:` paragraph inside the marked section, which later runs keep (see Corpora and digests, A readable copy in git).
+
+### Retrofit
+
+Agreed 2026-12-07. A **retrofit** skill seeds an empty graph from a project's existing docs. It runs only when a person asks, and needs the person present to approve its plan.
+
+- **Docs stay where they are.** Each node references the doc it came from, pinned at the current code commit, so drift reports later changes to it. A doc moves into `.gaggle/files/` only when the person asks. The retrofit edits no project file and makes no git commit.
+- **One node per decision**, not per document, so a single point can later be superseded on its own.
+- **Today's state only.** No earlier nodes are invented to be superseded; a rejected direction becomes a statement of its own. Code commits are not read for reasoning: their messages say what changed, not why.
+- **The docs' history, opt-in** (2026-12-20). With the inventory the skill measures each source's git history (commits, lines removed or rewritten, and its own estimate of how many changes of mind they hold, read from the removed lines; a list that only grew is not one) and offers it once, as **decision history**; the person picks the sources, or none, the default. A source that became a generated file is read only up to the commit that made it generated. For a chosen source each change of mind becomes a chain: the doc's earlier statements as nodes, each superseded by the next, ending in today's statement, committed in git order. Only what the doc said at some commit is taken; rewording is left out. A change of mind that several sources show is one chain, as agreeing decisions are one statement. Earlier versions are labelled `backfill` and their body names the commit and date, since a node cannot be dated or pinned in the past. Chains are shown under the decision they end in and approved by source.
+- **Code is a source of candidates, never of unconfirmed nodes.** A decision only the code shows ("Built with TypeScript on Bun") is proposed marked *inferred from code* and committed only if the person keeps it. Descriptions of the code are never proposed.
+- **An overview before anything else** (2026-12-20), since the person may not know what a retrofit is: two sentences on what it does, a passage from their own docs with the statements it becomes, a table with a row per doc (decisions, what needs their answer, decision history), three steps on what happens next with counts and no time estimate, then the decision-history question with one real change from their docs as a dated table.
+- **Plan first.** An inventory of sources with a verdict each, then the proposed statements, written to `.gaggle/retrofit-plan.md`. Open questions come first, labelled `open`, and are repeated in the final report. Contradictions between sources are shown with both sources and settled by the person; the skill never picks one. The person settles contradictions and open questions one by one and approves decisions by section ("docs/design.md, Storage: 9 decisions"), opening a section only to cut or reword single statements; a dry run on this repository gave 148 decisions, too many to approve line by line. Nothing is committed before the person approves. Unattended, it stops at the plan.
+- **Glossary terms** become one node each, so a term can be superseded on its own.
+- **Only into a graph with no statements.** Chores do not count, since setup leaves one with the conventions. With any other node in the graph it refuses, and prints the start-over line, `rm -rf .git/gaggle && gaggle init --empty`, which it never runs itself. The same line is the undo after a retrofit, printed in its report; it deletes the conventions too, so setup is run again afterwards. Docs added later go in by hand.
+- Nodes carry the author `claude (retrofit)`. What the skill tells the person at the end suggests `gaggle push`.
+
+### Conventions
+
+Agreed and built 2026-12-23. Until then the rules for statements were spread over the gaggle, digest and restate skills, which are installed once for the whole machine, so a gaggle update changed them in every project at the same moment and then called for a restate in each.
+
+- **What to record and how to word, read and group statements are a project's conventions,** in one working document, `.gaggle/files/conventions.md`. The rest of gaggle is the core, which conventions cannot change: nodes, branches, superseding, chores, the labels the CLI knows, drift and the commands. A rule belongs in the conventions when two projects could sensibly differ on it and every gaggle command would still mean the same.
+- **What wins, first to last:** the core, the project's own instructions such as `CLAUDE.md`, the conventions. An agent that finds the file contradicting the core follows the core and tells the person.
+- **gaggle ships defaults,** `skills/gaggle/conventions.md`, and a change to them is tested in the benchmark first. Setup copies them into a project as a chore, and an update never changes that copy, so no update calls for a restate. A project without the file follows the shipped defaults; the agent offers once, at the end of a task, to give it a copy.
+- **An agent reads the file at the start of every session,** after `gaggle status` and before the context. The session-start hook names it, and asks for the gaggle skill as well: a first wording that only named the file made small-task sessions record less than before, and one that asked for the file alone left superseded statements standing, since how to supersede is in the skill (tried 2026-12-23 on a made-up project). As a working document it follows the gaggle branch and travels with push and pull, and switching the code branch does not touch it, so other conventions are tried on a gaggle branch.
+- **Text only, one whole file:** no code hooks, and no layers that override each other. Sharing a set is copying a file, whose first line names its source and version. An agent shows the person what a set from elsewhere would change and waits for a yes.
+- **Every change to the file is committed with a statement** of what changed and why, labelled `conventions`, never as a chore. The person decides on a change; an agent only proposes one.
+- **What is new in the defaults** is read by comparing the two files; the statements labelled `conventions` say which differences the project chose. There is no command for it.
+- **A merge settles the conventions first,** with the person, and judges the other statements by the result.
+- **One gaggle version per machine.** Projects differ in their conventions instead. All worktrees of a repository share one graph, so a version pinned per project could have two versions writing to one store.
+
+### Restate
+
+Agreed 2026-12-16, changed 2026-12-23 with the conventions. A node is never changed, and its ID is the hash of its file, so nothing can rewrite the nodes a graph already holds. A **restate** skill does it softly instead: an agent reads the context, finds the statements that break one of the project's conventions, and commits new nodes that supersede them. The old nodes stay in the graph and drop out of the context.
+
+- **It checks against the project's conventions,** or the defaults where there is no file. In the defaults each convention on wording comes with a statement that breaks it and what replaces it. Until 2026-12-23 the skill held a dated table of its own.
+- **A pass ends with a marker**: a chore labelled `restate`, "Restated to the conventions as of 5b20", naming the newest node that changed them. The next pass checks the nodes before it only against what changed after that node. A marker from before 2026-12-23 names a date and counts as none. This is a convention of the skill; the CLI attaches no meaning to the label.
+- **It runs only when a person asks.** It is tidying, and no step in anything: old statements stay valid when a convention changes. When a new rule makes existing statements misleading, the agent names those and offers to bring only them in line.
+- **Scope:** the current branch's path, or every branch when the person asks, or only named statements. Superseding holds only on the path of the node that does it, so a statement that stands on several branches is restated on each, with the same wording where their conventions agree. A later merge of two such branches lists both copies.
+- **Plan first**, in `.gaggle/restate-plan.md`, approved by group as in a retrofit. The skill changes wording and shape, never meaning: whether a proposal was agreed, or which of two conflicting statements holds, goes to the person one by one. Unattended, it stops at the plan.
+- **Drift review runs first**, because a restated node references its files at their current version.
+- **The reasoning moves along:** the old body is carried into the new nodes, with the ID and date of the node restated, since the new node carries today's date.
+- Nodes carry the author `claude (restate)`. The report gives an undo per branch, which moves the branch back and keeps the restated nodes under another name; it suits only the time before the pass is built on or pushed.
+
+## Command reference
+
+Where a command means the same as in git, it takes git's name. Every command has `--json`.
+
+### Setting up and syncing
+
+| Command | What it does |
+|---|---|
+| `gaggle init` | Creates an empty graph with one branch, `main`; the first commit is the root. In a clone whose remote has a `gaggle` branch, pulls it instead (asks first at a terminal; `--empty` starts fresh). Outside git it stops and says to run `git init`, until plain folders are built. |
+| `gaggle push [remote]` | Writes the graph onto the `gaggle` branch and pushes it to `origin` or the named remote. |
+| `gaggle pull [remote]` | Fetches the `gaggle` branch and adds its nodes. A branch that moved on both sides keeps the local pointer, and the other is reported. |
+| `gaggle status` | The project folder whose graph it is, branch and head with its statement, changed working documents, code branch and commit (and the code commits made since the head node), drifted references and the files they are in, the number of statements the context shows, each report with how far it is behind (only where one exists), digests and which are stale, the naked nodes and how many were made since the last tidy pass, the number of open statements, and how far the graph is ahead of the last push. Warns when a newer gaggle is available. |
+| `gaggle update` | Updates gaggle and its plugin from the source clone. Says when the default conventions changed; a project's own file stays as it is. |
+| `gaggle --version` | The commit this binary was built from. |
+
+### Making nodes
+
+| Command | What it does |
+|---|---|
+| `gaggle commit -m "<statement>"` | Makes a node from the head and moves the branch on. Refuses when the head is not a branch's tip, and asks for `gaggle branch <name>` first, so no node is left that no branch reaches. It saves every changed working document. Options: `--body`, `--ref <file or URL>` (repeatable), `--supersedes <node>` (repeatable), `--chore`, `--label` (repeatable), `--author`, `--corpus <name>` (repeatable); for a digest `--digest-of <corpus>` with `--take <node>` (repeatable), or `--digest` for the top; `--confirm <digest>` for a chore saying a digest still holds; on a merge commit also `--keep <node>` (repeatable) and `--keep-rest`. Prints the new node's ID, and the statements that rest on the same files. |
+| `gaggle cherry-pick <node>` | Copies a node from another branch: same statement, body and references, plus a `from` line. Says so if the original also edited documents, which are not copied. |
+
+### Branches and moving
+
+| Command | What it does |
+|---|---|
+| `gaggle branch` | Lists every branch with its latest statement. |
+| `gaggle branch <name> [node]` | Makes a branch at the head or the given node. A branch made at the head takes the worktree along, so the next commit lands on it. |
+| `gaggle branch -d <name>` / `-m <old> <new>` | Removes or renames a branch pointer. Nodes are never deleted; a removed branch's nodes stay reachable by ID. |
+| `gaggle checkout <branch or node>` | Moves the head and swaps the working documents. Refuses while working documents have uncommitted changes. Never touches the code branch. |
+| `gaggle merge <branch>` | When only the other branch moved, moves this branch on to it with no merge node (`--no-ff` for the manual pass). Otherwise starts a manual merge: puts the other side's documents and the pre-split versions beside the working documents, and lists both sides' statements. The merge ends with `gaggle commit`, which is refused until every listed statement is kept (`--keep <node>`) or superseded (`--keep-rest` keeps the rest). `--abort` backs out. |
+
+### Building context
+
+All of these look only at the head's path unless given `--all` or a branch name.
+
+| Command | What it gives |
+|---|---|
+| `gaggle context` | Every statement and body on the path, superseded nodes and chores left out, and each corpus that has a digest shown as that digest's one line. `--unfold <corpus>` (repeatable) shows a corpus in full; `--brief` gives statements only; `--expand <node>` gives bodies only from that node on; `--with <node>` (repeatable) adds nodes named from elsewhere; `--label <l>` and `--without-label <l>` (repeatable) narrow it by label. |
+| `gaggle log` | The path, one statement per line. Newest first. Filters: `--label`, `--without-label`, `--author`, `--since <node>` (nodes on the path that are not on that node's path), `--after <date>`, `--before <date>`, `--no-chores`. |
+| `gaggle show <node>…` | Nodes in full, with body and references; for a digest also the nodes it takes and whether it is stale. |
+| `gaggle corpus [name]` | Every corpus with its digest, its number of nodes and what it sits under; with a name, also an earlier one, the statements of that corpus. |
+| `gaggle grep <text>` | Nodes whose statement or body matches. |
+| `gaggle diff <a> <b>` | Statements on one branch or node but not the other. With `--doc <document> <node> [node]`: how a working document changed between the version saved at one node and at another (the head by default). |
+| `gaggle refs <file>` | Nodes that reference the file. |
+| `gaggle drift` | References whose file has changed since it was pinned, by file, with the command that shows each change. |
+
+## Skills
+
+The first set of skills bundled with gaggle, shipped as the gaggle Claude Code plugin:
+
+- **gaggle:** the basics: what to do with each line of `status` at the start of a session, how to commit, supersede and mark a chore, how to set the author, and how to build context with the commands. It has the agent read the project's conventions, holds the defaults, and ships the session-start hook.
+- **report:** writes and updates a prose summary for people, when a person asks, and ships the hook that says when one is behind.
+- **digest:** writes and rewrites digests, from the lowest stale one upward, by what the conventions say is worth one, renames a corpus, and holds the tidy pass.
+- **merge:** walks through a manual merge: reading both sides, writing the documents, settling every statement.
+- **drift review:** works through `gaggle drift` file by file, supersedes the statements that no longer hold and settles the rest with a confirming chore.
+- **setup:** gets a project ready to use a graph (see Setup).
+- **retrofit:** seeds an empty graph from a project's existing docs (see Retrofit).
+- **restate:** brings the statements already in a graph in line with the project's conventions, when a person asks (see Restate).
+
+## Implementation choices
+
+Choices made while building the first version (2026-12-05), where the design above left a gap. Each is the loosest that worked and can be changed.
+
+- **The branch a worktree is on** is kept in `.gaggle/BRANCH` beside `HEAD`. `checkout <node>` detaches. A commit from a detached head is allowed only when exactly one branch has that head as its tip; otherwise it is refused with the `gaggle branch <name>` hint.
+- **Off-branch commits:** a commit always writes its node, then moves the branch only if it still points at the node the worktree started from (a compare-and-swap). If it does not, the worktree is left detached on the new node and told to branch and merge.
+- **Merge lists after a merge:** a merge node on one side that already took in part of the other side is that side's new shared point. The merge node and everything before it are not listed again. `diff` is a plain difference and does not apply this rule.
+- **Keeping statements in a merge** is done with `--keep <node>` on the merge commit; only supersedes are recorded in the merge node.
+- **Drift** compares the pinned commit with the project's current commit; uncommitted code edits are not drift. Superseded nodes are skipped.
+- **Pull** fast-forwards a branch that only moved on the remote, and moves a worktree's head along with it when the worktree has no unsaved edits. A remote branch whose tip this graph already had but whose name is gone here counts as deleted and is not recreated.
+- **Push** fetches first and refuses when the remote has nodes this graph lacks (`gaggle pull` first). The `gaggle` git branch gets one commit per push; history on it is a by-product, not a feature.
+- **Status** also says when the worktree's branch has moved on past its head (another worktree committed, or a pull moved it), with `gaggle checkout <branch>` to follow it.
+- **Code commits since the head node** (2026-12-15): `status` compares the code commit recorded on the head node with the current one and prints "6 commits since the head node was made (git log a1b1ad6..HEAD)". It is how a session that recorded nothing is noticed; the gaggle skill says to read that range and backfill what no node describes. The count is of commits the head node's commit does not hold, so a node made just before its own code was committed leaves a count of 1, and after a code branch switch it counts that branch's commits. The agent reads the range to tell; the tool does not guess.
+- **`log --json`, `context --brief --json` and the head in `status --json`** leave `refs` out, as they leave `body` out, since they do not load references. They used to print an empty list, which read as "no references" (2026-12-15).
+- **Terminal detection** can be forced with `GAGGLE_TTY=1` or `0`; `GAGGLE_DATE` fixes the date written into nodes. Both exist for tests.
+- **The hook for a report that is behind** is `skills/report/hooks/stale-check.sh`. It uses `gaggle log --since <node> --no-chores` and also runs after `cherry-pick` and `pull`, which can move the path too.
+
+## Open
+
+- **Branches in real use:** the first week of real use ran on one path. Proposals were written onto the main line as statements, not explored on gaggle branches, so branching and merging are still untested outside the test suite (2026-12-15).
+- **Ways to organise exploratory work** (2026-12-21): which ways suit gaggle is still being explored, so the gaggle skill gives no rule for when to branch. Candidates: a worktree with a code branch and a graph branch of the same name; a graph branch per alternative with no code; one worktree and graph branch per parallel agent, compared afterwards with `gaggle diff`; backtracking to an earlier node and branching from there. The first is tried on one real exploration before the status notice is built. The readme's section "Ways of working" gives each as a numbered example for people; it does not say which have been tried (2026-12-22).
+- **A reference to a whole working document drifts at nearly every edit of it** (2026-12-21): the reference pins the whole document, so a node resting on one paragraph of `design.md` drifts when any other paragraph changes. A reference cannot name a part of a document.
+- **Drift marks in `context`, `show` and `refs` compare a document with the head's saved version** (2026-12-21), also when they are asked about another branch; only `gaggle drift <branch>` uses that branch's documents.
+- **First trial of a paired worktree** (2026-12-21), on the branch `working-document-refs`. A new worktree starts on the graph branch `main` with its documents, so the pair takes two commands (`git worktree add -b <name>`, then `gaggle branch <name>`), and between them the worktree is on the wrong graph branch. A finding that belongs to the main line but is made in the worktree lands on the exploration's graph branch and reaches `main` only by a merge or a `cherry-pick`. The merge back was a fast-forward in git and a manual pass in gaggle, though `main` had no statements of its own; gaggle got a fast-forward the day after.
+- **Corpora and digests, not yet designed** (2026-12-17): a separate space that only borrows digests as premises without being a part of anything.
+- **A fairer test of the graph:** give a fresh agent a task with the graph and without it, instead of asking it to describe the project.
+
+## Rejected directions
+
+- A single slot per question, with one current answer that is overwritten in place.
+- A tree of questions and options with a status on each option.
+- Fixed layers of evidence, shared core and theses, with the same set of files per thesis.
+- A reference from a node to the nodes it rests on, reported as drifted when one is superseded (2026-12-22). Nodes are superseded for reasons that change nothing, such as a restate or a rewritten digest, so each would send an agent back over settled statements, and a written premise is never the whole reason a decision holds.
+- Named kinds of node, such as finding, decision and conclusion, in the vocabulary or as labels (2026-12-22). The kind is read from the prose.
+- Committing the graph on the code branches, or checking the `gaggle` branch out at `.gaggle/` (see ADR 0002).
+- A `report` command in the CLI; a report is written by a skill.
+- A stored list of reports and a separate summary cache.

@@ -1,0 +1,10 @@
+parent da4730ab3e39b206039d5ead6aa90f40eb11e0cf4daf5265199131d1860c480f
+supersedes 73961092592e41eb9379de7c7cf77434590cef17ead1da138ab5dfa5988b573d
+documents c309709477c4b9f849bd995d03581b756cc4349a81d84f7aecffb8a25114b3e4
+code feat/conventions 58913349fb2fcebb5692625e6405bcc40a8cc969
+author claude with Maximillian
+date 2026-12-23T11:42:58Z
+
+Say restate for superseding a statement with new ones that say the same thing in the form the project's conventions ask for, not migrate, rewrite or clean up.
+
+Definition: To supersede a statement with one or more new statements that say the same thing in the form the project's conventions ask for. Nodes are never rewritten. Changed 2026-12-23: it was the form gaggle asks for, before conventions belonged to the project.

@@ -1,0 +1,11 @@
+parent a58d339abaa901845f9a2380c24440c31831a2b5b844fa8dc858184189cae316
+supersedes eb5fcf9f24c5cf02a17b8bccc50f219ffcec7a0937ab9bb984b71ed314376d50
+documents c309709477c4b9f849bd995d03581b756cc4349a81d84f7aecffb8a25114b3e4
+code feat/conventions 58913349fb2fcebb5692625e6405bcc40a8cc969
+ref skills/digest/SKILL.md 58913349fb2fcebb5692625e6405bcc40a8cc969
+author claude with Maximillian
+date 2026-12-23T11:42:49Z
+
+A digest skill writes and rewrites digests, from the lowest stale one upward
+
+Changed 2026-12-23: when a digest is worth writing is said by the project's conventions, which the skill reads.

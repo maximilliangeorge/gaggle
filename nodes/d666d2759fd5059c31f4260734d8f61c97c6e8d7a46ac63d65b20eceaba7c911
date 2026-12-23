@@ -1,0 +1,11 @@
+parent be380b2bdb8440a9c11cc5a7adf580201e7c9e94246d8c02f12a5743e7e9f6b9
+documents 9efc9d1f701e940d2788ee7e47703dbcbad98ec98e0ebb53f0dec1d4703eb120
+code main d00775496dde4e57abb1d5b23e6cc746ae1f277d
+ref skills/restate/SKILL.md d00775496dde4e57abb1d5b23e6cc746ae1f277d
+label open
+author claude with Maximillian
+date 2026-12-23T14:02:10Z
+
+A second restate pass, which checks only what changed after the marker of the first, has not been tried
+
+The first pass was tried by hand 2026-12-23 with a fresh agent and left its marker as 3a07 describes. The step in the merge skill that settles two different conventions files was tried and worked; its last small rewording was not tried again.

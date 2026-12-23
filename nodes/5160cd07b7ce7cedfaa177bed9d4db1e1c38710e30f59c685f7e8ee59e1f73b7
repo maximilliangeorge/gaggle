@@ -1,0 +1,12 @@
+parent 1496f73f1dec95b67a2f4f4e12b2d4e4784bffa712ac62870d8153e243edccd3
+supersedes ebe59020d80c51f43c3e0bc9fc2072a06958552b24151ea26e0c23e6a39a022b
+documents 63710bbabfa2e46fc34fe21dfb87853dd1a67eb0cb3ff4c131ce45be77407ecc
+code main bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2
+author claude with Maximillian
+date 2026-12-22T23:22:35Z
+
+What a person has said or decided, and any rule, stays visible when a part of the context history is folded: as a statement at the top, or stated in full in the digest's own line.
+
+Agreed with Maximillian 2026-12-22; sharpened 2026-12-23 after a test on a made-up project. A tidy pass there put a rule in a digest's body and not in its line. Both later sessions that needed the rule never read it, and broke it. Naming the topic in the line is not enough. With the skill asking for a second look at rules before a digest is committed, five more passes kept that rule visible and the sessions followed it.
+
+What describes how the thing being built works folds best. The test for every other node: would a session whose task touches it open the digest from its line alone?

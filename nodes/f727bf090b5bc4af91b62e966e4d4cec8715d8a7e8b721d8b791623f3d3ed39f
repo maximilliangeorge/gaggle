@@ -1,0 +1,9 @@
+parent 478179c270752c345e9d6575c3cd13772fb70b84916ac2aa80c8df4b5107347a
+documents 2c2e449f08cb1c1b412811543574e1b73f54269a04614c5a124e60ad1cb79972
+code main bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2
+author claude with Maximillian
+date 2026-12-22T23:12:05Z
+
+Size is a reason to look at partitioning a digest, not a reason to do it: a task has to need one part of the corpus and not the whole.
+
+Agreed with Maximillian 2026-12-23: say when it is a good idea and when it is a bad one. Good when a task needs one part, each part comes to a line of its own with about 8 nodes or more, the edges are clear, and the whole still comes to something. Bad for what is read as a whole (steps, premises, a procedure), for an index, for a digest that is only wordy, for a part being reworked, for parts named by time or kind, and for parts that share no line, which belong side by side. The look comes at about 40 nodes or 1,000 words of body. The digest skill holds the tests.

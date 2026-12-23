@@ -1,0 +1,12 @@
+parent 67cd5a77eed7387af2fd75692c2fd514cb753c74b029a127caeb96ba56d044b9
+supersedes 232b4e90d881967f953848bf5b14fe4c112d1f9acf6f5ff1624b02e586854dfd
+documents b4a20d0315e3952a8145922b07e13a70513a59eec33f975330c1bcd08b88dd69
+code main bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2
+ref skills/gaggle/SKILL.md bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2 dirty
+content 900ace175467b39dac12fd87dd60c736d6e3f2a94ae8ec6992a660cd42f441c8 skills/gaggle/SKILL.md
+author claude with Max
+date 2026-12-22T12:47:56Z
+
+A statement whose body names no source and no premise is taken as given: an agent treats it as fact unless the person says otherwise.
+
+Max's wording of 2026-12-22 (he wrote axiomatic). It replaces the reader's guidance of 232b: no judging of kinds, no hint to grep for a superseded node's ID, and no separate rule about asking the person, which this default makes unnecessary. It is the guard against agents questioning settled statements.

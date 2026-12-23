@@ -1,0 +1,15 @@
+parent 2c0281a5902299f6f41df51bec7abd3e2eccd8c843d4865504111ab36cb6b8eb
+supersedes 135e60254dddee9c8a34306be459f5d97866991015dcc9c3bf15218c78585a4e
+supersedes 2c0281a5902299f6f41df51bec7abd3e2eccd8c843d4865504111ab36cb6b8eb
+documents e6da357125ac19095bc30ea0a22e67a6177fa89386927f54a875cee54cc2648c
+code main bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2
+ref src/commands.ts bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2 dirty
+ref test/cli/corpus.test.ts bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2 dirty
+content 5395ade416fb88cd60be9c4ef785526d7faf96ae5ed90761e97c04c0e024672c src/commands.ts
+content 3517d54a38ac036dcb9518304ae407482bff631ae53ba97f3ca1a6ced24c5215 test/cli/corpus.test.ts
+author claude with Max
+date 2026-12-22T14:29:43Z
+
+`gaggle commit` refuses a plain statement that supersedes a current digest when nodes under it would come back that the statement does not also supersede.
+
+Agreed by Max and built on 2026-12-22, after the first version (135e) was tried by hand and found too broad (2c02). A statement that supersedes the digest and every node under it drops the corpus and is taken. A digest that is no longer current is not refused, nor a chore, a new digest, a confirmation or a merge node. The reason for refusing is that the usual cause is a change written onto the digest's line while the node that changed still stands; 135e's claim that the harm cannot be undone was wrong, since a new digest of the same corpus folds the nodes again.

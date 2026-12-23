@@ -1,0 +1,11 @@
+parent e8a92df5dc4ab67373bfd075b51ebb23fb6b097c537e57dd0566eee4c2f616ca
+documents 9efc9d1f701e940d2788ee7e47703dbcbad98ec98e0ebb53f0dec1d4703eb120
+code main d00775496dde4e57abb1d5b23e6cc746ae1f277d
+ref skills/gaggle/hooks/session-start.sh d00775496dde4e57abb1d5b23e6cc746ae1f277d
+label open
+author claude with Maximillian
+date 2026-12-23T14:02:09Z
+
+In a clone where `gaggle init` has not been run, a session hears nothing of the context history from the session-start hook
+
+Seen 2026-12-23 with fresh agents in a clone of a made-up project: none of them started gaggle, though the project's CLAUDE.md asks for it. The hook looks for the store in the shared git folder, which a clone does not have before gaggle init pulls it. It was so before the conventions. Not proposed yet: a line from the hook when the remote-tracking gaggle branch is there and the store is not.

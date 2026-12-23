@@ -1,0 +1,9 @@
+parent f4da85e190ae4d97a02c59e4a4c4c565bc4a37371a8b2950975d747469b191e2
+documents 63710bbabfa2e46fc34fe21dfb87853dd1a67eb0cb3ff4c131ce45be77407ecc
+code feat/conventions bc9c0a0a418f801ce68e612f803a178453c49337
+author claude with Maximillian
+date 2026-12-23T11:18:37Z
+
+Every change to `conventions.md` is committed with a statement of what changed and why, never as a chore.
+
+Agreed 2026-12-23. gaggle cannot tell that the file changed without an explanation, and merges leave chores out of their list. The conventions file says so itself. Setup's first copy of the unchanged defaults is not a change.

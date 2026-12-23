@@ -1,0 +1,12 @@
+parent bf8b4612242886c6c19ba3b771160ad2d5d7d140778ffafa05a32a2061bcf98f
+supersedes 60acff58c13290f570860619701551d95c0c43e11970c5082a45b40bf8f37088
+documents 54258e33efbed89265402922134b50e0aacf37030c2c85dca73599ca7b21cb86
+code feat/conventions 803024f71579a774e5920072ef8c762803ad41ba
+ref skills/gaggle/SKILL.md 803024f71579a774e5920072ef8c762803ad41ba
+ref skills/gaggle/conventions.md 803024f71579a774e5920072ef8c762803ad41ba
+author claude with Maximillian
+date 2026-12-23T13:21:50Z
+
+What the person says or wrote for their agents, in `CLAUDE.md`, `AGENTS.md` or another file their tool loads, wins over gaggle's skills and over the conventions
+
+Maximillian decided this on 2026-12-23: those files are the primary way people configure their environment, and other files than CLAUDE.md count too. Before, the core came first. Between the skills and the conventions the skills still win. Where a rule asks for something gaggle cannot do, the agent does the nearest thing and says so; where it makes a part of gaggle stop working, the agent follows it and says once what is lost.

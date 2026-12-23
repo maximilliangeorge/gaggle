@@ -1,0 +1,12 @@
+parent b15347786d1daf018b062f02a9edb6b4eeff386333c9e15e0652e12580785cf1
+supersedes 026b1b0543e38fee2b35222e63f980e633df31fc3e02919ce369cb62f783ac95
+documents 54258e33efbed89265402922134b50e0aacf37030c2c85dca73599ca7b21cb86
+code feat/conventions 803024f71579a774e5920072ef8c762803ad41ba
+ref skills/gaggle/conventions.md 803024f71579a774e5920072ef8c762803ad41ba
+ref skills/gaggle/SKILL.md 803024f71579a774e5920072ef8c762803ad41ba
+author claude with Maximillian
+date 2026-12-23T13:53:18Z
+
+Sessions do as well with the conventions in a file of the project's own as with the rules in the skills
+
+Compared 2026-12-23 in gaggle's own benchmark: feat/writing-rule (bc9c0a0), which has the rules in the skills, against feat/conventions (803024f). The benchmark now gives a project the default conventions as setup does; for a version that ships none this changes nothing, so the earlier result of feat/writing-rule could be used. What sessions remembered came out level, which meets the bar of story 229. Both versions made the same kinds of mistakes. The version tested also holds the rule that the person's instructions win; the scenario has no instruction that contradicts gaggle, so that rule is tested only by hand.

@@ -1,0 +1,12 @@
+parent 7006d74ac358317061d84f1e8da7dbd10e2b3cdd2d45799787488bb7dab531a6
+supersedes b929dab7108fbae6c4a75f58a998e80023eb68c838b28914bf940d7c2c2afd83
+documents c309709477c4b9f849bd995d03581b756cc4349a81d84f7aecffb8a25114b3e4
+code feat/conventions 58913349fb2fcebb5692625e6405bcc40a8cc969
+ref skills/gaggle/hooks/session-start.sh 58913349fb2fcebb5692625e6405bcc40a8cc969
+ref test/cli/hook.test.ts 58913349fb2fcebb5692625e6405bcc40a8cc969
+author claude with Maximillian
+date 2026-12-23T11:42:48Z
+
+A session-start hook prints `gaggle status` in a project that has a context history, then asks for the gaggle skill and the project's conventions file, and is silent elsewhere
+
+The hook is from 2026-12-15, since the line in CLAUDE.md alone was not enough. The second part was built 2026-12-23 and is printed only where the file exists. It asks for both on purpose. Tried with fresh agents on a made-up project: a line that only named the file made small-task sessions record less than no line did, and one that asked for the file alone had them record a changed fact and leave the old statement standing, since the skill says how to supersede.

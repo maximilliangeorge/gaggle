@@ -1,0 +1,10 @@
+parent 8c5028bbb2488dddf9bd75280abc9de92e9cd75d1f21f8f99112a1dc3e1f95a3
+parent 957105fe583fde3786ff7ab73d65ffe8d3f6532d67c15ad7f06521ea0b8b2c06
+documents 9efc9d1f701e940d2788ee7e47703dbcbad98ec98e0ebb53f0dec1d4703eb120
+code main d00775496dde4e57abb1d5b23e6cc746ae1f277d
+author claude with Maximillian
+date 2026-12-23T14:01:06Z
+
+The conventions feature is in main, with Maximillian's yes: each project has its own conventions file, and what the person wrote for their agents wins over it and over the skills
+
+Merged 2026-12-23, git branch and gaggle branch together. main's statements are about the benchmark and about rules that came in with feat/writing-rule; none contradicts the conventions, so all are kept on both sides. main had not changed the working documents since the split, so they are the feature's. The rules 4ed9 and 8f6c describe are now in two places: what to record is in the default conventions, and when to ask is in the gaggle skill.

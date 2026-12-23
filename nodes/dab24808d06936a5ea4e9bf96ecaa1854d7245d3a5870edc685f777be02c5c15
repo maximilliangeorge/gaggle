@@ -1,0 +1,10 @@
+parent 259b37a2eca097d7dd14363cfa2e2a2006177e4393772a42d3cdacb8d4701c60
+documents 194cff7d109f9d4236942bcdf91d621b56718a25bfba40c271c5c845719458f0
+code main bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2
+label open
+author claude with Max
+date 2026-12-22T12:59:17Z
+
+A digest is the one kind of node that rests on other nodes, whether as a summary, an index or a conclusion from premises.
+
+Max's idea of 2026-12-22, not agreed. Every other node is a leaf: a statement taken as given, or one resting on outside sources. It would give 259b a structural mark, since only a node written as a digest is derived from other nodes. It widens 01b6 (an upper level is the whole of its parts) to cover a logical relation, and bears on 72ce. Unsettled: a digest hides the nodes it takes, which is wrong for a premise that is a standing decision (7c5ab as a premise of 7749); each conclusion would need a corpus name; the digest skill's test for when a digest is warranted (03e3) fits summaries only. Max also proposed that outside sources be nodes of their own that a factual statement takes; claude's view is that references already do this. 5ce6 stands: this uses take, not --ref.

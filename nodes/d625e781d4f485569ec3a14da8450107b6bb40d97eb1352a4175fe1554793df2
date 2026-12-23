@@ -1,0 +1,13 @@
+parent fe08bca343e91574907bb22394fc2cff1cf6d758b00895bf9f827cc3c170182d
+supersedes e586388611c17a32c25f065d20cb93ca5c47ccbf74587817ac1b72ab4a29a5dd
+documents 54258e33efbed89265402922134b50e0aacf37030c2c85dca73599ca7b21cb86
+code feat/conventions 803024f71579a774e5920072ef8c762803ad41ba
+ref skills/gaggle/hooks/session-start.sh 803024f71579a774e5920072ef8c762803ad41ba
+ref test/cli/hook.test.ts 803024f71579a774e5920072ef8c762803ad41ba
+corpus install
+author claude with Maximillian
+date 2026-12-23T13:21:51Z
+
+A session-start hook prints `gaggle status` in a project that has a context history, then asks for the gaggle skill, the conventions file and a lookup of the person's own rules, and is silent elsewhere
+
+The hook is from 2026-12-15, since the line in CLAUDE.md alone was not enough. The rest was built 2026-12-23 and is printed only where the conventions file exists. It asks for skill and file both: a line that only named the file made small-task sessions record less than no line did, and one that asked for the file alone had them leave the old statement standing, since the skill says how to supersede. The lookup is a grep for gaggle and the context history over the instruction files that exist. Tried with fresh agents on a made-up project: told that the person's instructions win, or told to read the files again, sessions still followed the skill where the two differ; shown only the matching lines after the conventions, nearly all followed them. A rule that names neither gaggle nor the context history is not found this way. The skill has the same step.

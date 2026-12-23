@@ -1,0 +1,13 @@
+parent cac193cefae17ee36e8dbe35f9ebe7f57b3f01fcb2d270f6b4146e4eb25101de
+documents 4f16deb92ea640486a2f4570c267ee5f938a0720ee932230c727ffd426acb502
+code main bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2
+ref src/commands.ts bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2 dirty
+ref test/cli/corpus.test.ts bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2 dirty
+content 53622e917d09d464bb06b6a4248b5886f1d8cc53ebe547e9f087aea4fc83f352 src/commands.ts
+content 7db82c21f4335a9ab05da639b31aa63005dfc304117e9a0cd30581dfaf334ffe test/cli/corpus.test.ts
+author claude with Max
+date 2026-12-22T13:28:18Z
+
+`gaggle commit` prints a notice, and never refuses, when a plain statement supersedes the digest of a corpus.
+
+Agreed by Max and built on 2026-12-22. The notice names the corpus and gaggle corpus <name>. A chore (unfolding for good), a new digest, a confirmation and a merge node draw none, nor does superseding the digest of the top, which hides nothing. It backs 3ceb for an agent that has not read the skill.

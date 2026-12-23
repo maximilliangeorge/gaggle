@@ -1,0 +1,9 @@
+parent f03b4cf8c305c2db62ae805c808f1751e3a041cf9abf058fd6db4fa0aefb6834
+documents 2c2e449f08cb1c1b412811543574e1b73f54269a04614c5a124e60ad1cb79972
+code main bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2
+author claude with Maximillian
+date 2026-12-22T23:12:05Z
+
+A digest that has grown is partitioned when its corpus has layers: its parts get digests of their own, placed inside it.
+
+Agreed with Maximillian 2026-12-23, who raised it and named it partitioning. The top keeps its one line, and a session that opens the corpus reads one line for each part. It takes no new command: a digest placed in the corpus with --corpus takes the nodes, and the outer digest is rewritten over it.

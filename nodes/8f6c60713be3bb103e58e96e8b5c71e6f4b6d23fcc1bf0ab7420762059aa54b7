@@ -1,0 +1,10 @@
+parent 4ed9d3edfc2e4bc9838f86e35f0f3c09e91479b65b31b52a15d6067beaaddc50
+documents 63710bbabfa2e46fc34fe21dfb87853dd1a67eb0cb3ff4c131ce45be77407ecc
+code main 4cc77ca6efa81169d0306b49c8bfe765609cbf52
+ref skills/gaggle/SKILL.md 4cc77ca6efa81169d0306b49c8bfe765609cbf52
+author claude with Maximillian
+date 2026-12-23T13:15:34Z
+
+When a request does not fit what the person said earlier, the agent asks first only if it would undo a decision they do not mention or a wrong guess is hard to take back
+
+Otherwise it takes the reading that fits, does the work and says what it chose; and when the person mentions the earlier decision, it does what they ask. Merged into main with Maximillian's yes on 2026-12-23. In the benchmark some sessions still act without mentioning the earlier decision, and some still ask when the person has said that they know.

@@ -1,0 +1,26 @@
+parent 5ecdb5139e41a8cf2fe22f5cefc08a44878d02ec53ad5512b7b8133a6fcc3ce8
+supersedes 5fb7da4a58bb7970fea27b9509ca4568fd98354c9d18aad7de58043874f98e8f
+documents e6da357125ac19095bc30ea0a22e67a6177fa89386927f54a875cee54cc2648c
+code main bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2
+digest merge
+takes b0e81f92ea1a1a8724190e27b83145335b4850651d120091fd2f39333fcda65b
+takes d9c0af5d63274fa648599839d7ca83283108db5401241911cd847a8bfe1ad385
+takes c4b521698cfe922e5e6589bdcd40c98c0cbab61a821359b638c25a9efcfc885d
+author claude (digest)
+date 2026-12-22T22:49:22Z
+
+A merge is manual unless the branch can simply move on: the tool lists each side's statements and refuses the merge node until each is kept or superseded.
+
+Merging is manual. The tool never combines documents and cannot see that two statements contradict each other: it shows both sides, and the merger supersedes the losers. A merge ends with a two-parent node holding documents the merger wrote. [5f77 9a89]
+
+merge refuses to start while working documents have uncommitted changes, and merge --abort restores everything. The working documents stay at the current branch's versions; the other branch's versions and the versions from before the split are put beside them, read-only. A document that exists on only one side is also only put beside them. [03c0 dab0 c813]
+
+A merge lists, on each side, the nodes after the last shared node, minus chores and nodes that side already superseded. The merge commit is refused until every listed statement is kept or superseded; --keep-rest keeps the rest, and the merge node records only what it supersedes. The agent asks the person when settling a statement is a judgement they have not made. [7f8e 4b77 ab76]
+
+After a merge the merge node is the new shared point, so settled statements do not come back. A merge node on one side that already took in part of the other side is that side's new shared point; diff does not apply this rule. [2f07 1086]
+
+When the current branch has no nodes of its own since the split, there is nothing to weigh the other side against: gaggle merge moves the branch on, with no merge node, swaps the documents and prints the statements taken. --no-ff asks for the manual pass all the same. [b0e8 d9c0]
+
+Two digests of one corpus from the two sides are refused until one of each pair is superseded; the one left is stale and is rewritten next. [c4b5]
+
+Kept outside this corpus: how exploratory work is organised with worktrees and branches, and the open statement that branching and merging are untested in real use.

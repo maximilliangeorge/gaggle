@@ -1,0 +1,11 @@
+parent 9d0fc7a583eb29167520bbec76011c017f37f5c19c24695ffa620982e4487d97
+documents 0d3af766809d5a7224dc49083f2a5cf1e9ff40485ccc6e566813097f60a5e4e7
+code main bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2
+ref skills/gaggle/SKILL.md bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2 dirty
+content 97512a6ae722d1068aedb59c50906eff2161fe01bd5f76850ef6a9036888a89e skills/gaggle/SKILL.md
+author claude with Max
+date 2026-12-22T12:26:05Z
+
+The gaggle skill asks the writer of a node to say in its body what the statement rests on: what was read or run, who chose it, or which statements it follows from.
+
+The Body bullet under Recording. Guidance in prose; the tool checks nothing. Wording by claude on 2026-12-22, from Max's point that the guidance should also nudge how a node in a chain of reasoning is phrased.

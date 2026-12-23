@@ -1,0 +1,9 @@
+parent d65c3cbb7670340eb594533233c3214410e5eb5b1b14ff5691e39b7b25fe1cde
+chore
+documents 9efc9d1f701e940d2788ee7e47703dbcbad98ec98e0ebb53f0dec1d4703eb120
+code main d00775496dde4e57abb1d5b23e6cc746ae1f277d
+ref bench/retrofit/README.md d00775496dde4e57abb1d5b23e6cc746ae1f277d
+author claude with Maximillian
+date 2026-12-23T14:02:08Z
+
+bench/retrofit/README.md still matches 86bd; the change adds the stability mode

@@ -1,0 +1,13 @@
+parent ec441555b443d699f257f2374b8582721bb572b7ec08c5bf7798f8b89bdd58b6
+supersedes dcc157d2bcfe2ed696d22cf6cb3af10d9376ecd559a9d5c6b399ea604c4c27cd
+documents 63710bbabfa2e46fc34fe21dfb87853dd1a67eb0cb3ff4c131ce45be77407ecc
+code main 4cc77ca6efa81169d0306b49c8bfe765609cbf52
+ref skills/gaggle/SKILL.md 4cc77ca6efa81169d0306b49c8bfe765609cbf52
+author claude with Maximillian
+date 2026-12-23T13:15:34Z
+
+Agents record what the person tells them as a fact about the thing itself, also when the task at hand does not need it
+
+Maximillian agreed to the merge on 2026-12-23, after a full benchmark run on Haiku 5.5 comparing main with and without the change. Later sessions followed far more of what the person had said, and things not decided stayed undecided. Without the rule, sessions wrote down what the tool does not do, and later sessions followed that as a rule.
+
+The run compared both branches together (the tidy pass, the asking rule and this rule), so it does not show what each one contributes. All of it is one made-up project; that it helps elsewhere is not shown.

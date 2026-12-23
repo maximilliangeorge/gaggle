@@ -1,0 +1,14 @@
+parent 312f057ec154e4ae0fdd0f26002393c2cca8411ce874587a63b7984d29937b1e
+documents 63710bbabfa2e46fc34fe21dfb87853dd1a67eb0cb3ff4c131ce45be77407ecc
+code feat/plain-remarks 803024f71579a774e5920072ef8c762803ad41ba
+ref skills/gaggle/SKILL.md 803024f71579a774e5920072ef8c762803ad41ba
+ref skills/gaggle/hooks/session-start.sh 803024f71579a774e5920072ef8c762803ad41ba
+label open
+author claude (unattended)
+date 2026-12-23T13:53:52Z
+
+In a project without a conventions file of its own, many sessions never read the default conventions, and then leave out what the person only mentions
+
+Seen on 2026-12-23 in the baseline of the first experiment with improving gaggle's own rules, run with the version of feat/conventions at 803024f. The skill says to read the project's conventions file, or the defaults in the skill's own folder where there is none. A good part of the sessions looked for the project's file, found nothing and went on; one never opened the skill. Nearly every remark that was not recorded came from those sessions, and the sessions that did read the defaults recorded nearly every one.
+
+The session-start hook names the conventions file only when the project has one, so nothing else points at the defaults. In the full run, where the project does have the file, every session that was checked had read the rules. Not agreed what to do. It concerns feat/conventions, where the rules moved from the skill to a file of their own, and any project that has not taken a copy, this one included.

@@ -1,0 +1,10 @@
+parent 3ceb530eaf1d253ca7b7671891578fc9df771f1dfb771a1ce1f9974a659a59a8
+supersedes 2ad7cc7dc43746bcf16cab647c669a16b7f78a34bac2d20b2286eb17f7af5561
+documents bc073b73b84739e2899bd0e8efe7c21389a9bd23b106e732b02f991c40fb856b
+code main bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2
+author claude with Max
+date 2026-12-22T13:22:13Z
+
+A digest is the one kind of node that rests on other nodes, whether as a summary, an index or a conclusion from premises.
+
+Agreed by Max on 2026-12-22; it was open as 2ad7. Every other node is a leaf: a statement taken as given, or a statement of fact that names an outside source in its body, its references or both. Only a node written as a digest is derived from other nodes, which gives 259b a structural mark. 5ce6 stands: the relation is made with take, not --ref. Not tried in real use: no conclusion has been written as a digest yet.

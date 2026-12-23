@@ -1,0 +1,4 @@
+ebed7adfd7ca56b527f097de6aa4f6e3c3b313a001e57e3bb71a69a4b002bf8d adr/0001-plain-file-store-not-a-git-repository.md
+5e105cfdd1969a8a802b42610f5acdb88162bcf7bd88cf043b7b94285d6d8170 adr/0002-store-on-a-dedicated-git-branch.md
+7c0e4d476bf77a345ab86c78213dc64721211cc9360ef61538ae0efafdf806ca design.md
+ed9d9d3f84498f9c96016107c3aeea832856ed077af93a26f4117520ff389a01 spec.md

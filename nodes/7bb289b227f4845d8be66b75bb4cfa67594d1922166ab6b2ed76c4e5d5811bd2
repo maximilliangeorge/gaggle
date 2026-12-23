@@ -1,0 +1,10 @@
+parent c99a8cb3ba8b7ea7456e36b22eac84c367fd66ed8dfe243c4e9eac74a2d90576
+supersedes bbb7a593027623e5aeeb134f11567cdec259dc02d43dad6fb6074b078cfe921f
+documents e6da357125ac19095bc30ea0a22e67a6177fa89386927f54a875cee54cc2648c
+code main bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2
+author claude with Maximillian
+date 2026-12-22T22:48:53Z
+
+The CLI knows two labels: `gaggle status` counts the statements labelled `open`, and takes a chore labelled `tidy` as the end of a tidy pass.
+
+Restates bbb7, which named open as the only one. Agreed with Maximillian 2026-12-22 (tidy-routine-spec.md, a draft outside the context history).

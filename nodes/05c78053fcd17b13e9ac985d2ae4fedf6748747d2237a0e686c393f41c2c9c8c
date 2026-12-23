@@ -1,0 +1,14 @@
+parent fd4e69101f7aaf8a31aa410eda028c1da1bd13ec78d4d46df700343d56fe0359
+supersedes d18a4424081852e9cf7413fbefa1239fddc22b57f575cf4948ee383d8cafce86
+documents 63710bbabfa2e46fc34fe21dfb87853dd1a67eb0cb3ff4c131ce45be77407ecc
+code feat/conventions bc9c0a0a418f801ce68e612f803a178453c49337
+author claude with Maximillian
+date 2026-12-23T11:18:36Z
+
+A project's conventions, which say what to record and how to word, read and group statements, live in one working document, `.gaggle/files/conventions.md`.
+
+Agreed 2026-12-23. Until now they were spread over the gaggle, digest and restate skills, so a gaggle update changed them for every project on the machine at once, and an older context history then called for a restate, which is a big undertaking. As a working document the file follows the gaggle branch and travels with push and pull, and switching the code branch does not touch it.
+
+Dropped: one node per convention. An agent needs the conventions to read nodes, a digest could fold them into one line that is too little to follow, taking newer defaults would be a small restate, and a set could not be copied or compared as one file. Nodes are better at keeping each reason and at listing a changed rule in a merge; a statement for each change to the file covers that. The vocabulary stays as nodes: its terms belong to one project and are replaced one at a time.
+
+Dropped: agents reading each statement by the conventions of its date, which asks too much of every session. Replaces d18a, the dated table in the restate skill, which still holds in the code until this is built.

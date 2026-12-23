@@ -1,0 +1,8 @@
+parent 893daca98e377825fbb2390084a3647305691e83c16d9ecf57f7586548c2f2c3
+chore
+documents b4e416b97675cf9f67159f25a485368b7fcfd4c8751bd1a62473d143f35c3759
+code feat/conventions bc9c0a0a418f801ce68e612f803a178453c49337
+author claude with Maximillian
+date 2026-12-23T11:19:39Z
+
+Add the spec for conventions, conventions-spec.md, and name the decisions in design.md

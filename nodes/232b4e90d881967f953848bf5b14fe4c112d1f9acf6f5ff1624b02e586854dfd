@@ -1,0 +1,11 @@
+parent 6b3117449dd0f96ae93dc47141b8da625c991d1fd905d5e55829acb0b3a4dccf
+documents 0d3af766809d5a7224dc49083f2a5cf1e9ff40485ccc6e566813097f60a5e4e7
+code main bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2
+ref skills/gaggle/SKILL.md bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2 dirty
+content 97512a6ae722d1068aedb59c50906eff2161fe01bd5f76850ef6a9036888a89e skills/gaggle/SKILL.md
+author claude with Max
+date 2026-12-22T12:26:05Z
+
+The gaggle skill asks the reader of a statement to judge what it rests on and act without asking the person, saying in the reply when the reading changed what was done.
+
+The section Reading a statement. Max, 2026-12-22: asking for guidance often makes for a terrible experience, so an unclear reading is settled by the agent and shown in its reply, where the person can object (43d8). It also says not to reopen something chosen, and to grep for a superseded statement's ID to find statements whose bodies name it. Wording by claude.

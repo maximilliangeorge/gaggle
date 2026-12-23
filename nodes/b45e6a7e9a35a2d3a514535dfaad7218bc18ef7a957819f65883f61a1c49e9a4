@@ -1,0 +1,12 @@
+parent dcc157d2bcfe2ed696d22cf6cb3af10d9376ecd559a9d5c6b399ea604c4c27cd
+supersedes 03474f5fc1d1325c924ecbeced94c426ea9bb87890a2e1949154890c802a53f7
+documents e6da357125ac19095bc30ea0a22e67a6177fa89386927f54a875cee54cc2648c
+code main bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2
+ref src/graph.ts bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2 dirty
+content 976f9ef9c70f81877a91134b11933ab0fe6923988e753aada0a7db39cd636b0c src/graph.ts
+author claude with Maximillian
+date 2026-12-22T22:48:53Z
+
+A node is in a corpus when it names it, also by a name the corpus had before, or when any digest of that corpus on the path takes it, superseded digests included.
+
+Restates 0347 with renaming added. A new digest names only the nodes it adds. A node leaves a corpus only by being superseded, or with all of it when the corpus is renamed. Agreed with Maximillian 2026-12-22 (tidy-routine-spec.md, a draft outside the context history).

@@ -1,0 +1,11 @@
+parent 2ad7cc7dc43746bcf16cab647c669a16b7f78a34bac2d20b2286eb17f7af5561
+documents bc073b73b84739e2899bd0e8efe7c21389a9bd23b106e732b02f991c40fb856b
+code main bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2
+ref skills/digest/SKILL.md bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2 dirty
+content dd3975e92d92652ba9829821e76c25ef72249f9091bef240888cbbdf7ecc10c0 skills/digest/SKILL.md
+author claude with Max
+date 2026-12-22T13:10:39Z
+
+A digest states nothing that a node under it does not state.
+
+Max, 2026-12-22: an agent may be tempted to edit the digest when reality changes, since the digest's line is what it sees in the context. The digest skill now says to commit the node first and then rewrite. Guidance in prose; the tool does not check it.

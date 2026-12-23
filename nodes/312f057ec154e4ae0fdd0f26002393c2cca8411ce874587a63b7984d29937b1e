@@ -1,0 +1,17 @@
+parent ccd353d91a76d611fc995026c9624dc6cb20976735974252cd9b1a1180580511
+documents 63710bbabfa2e46fc34fe21dfb87853dd1a67eb0cb3ff4c131ce45be77407ecc
+code feat/plain-remarks 803024f71579a774e5920072ef8c762803ad41ba
+ref skills/gaggle/conventions.md 803024f71579a774e5920072ef8c762803ad41ba
+label open
+author claude (unattended)
+date 2026-12-23T13:34:43Z
+
+A remark is weakened by the session's own doubt about its reach, which the rule for the body invites by asking for open doubts
+
+The suspected cause of ccd3, written before measuring. Label open until a try confirms or refutes it.
+
+Read: the notes and replies of the two failing sessions in the full run of 2026-12-23. In both, the headline states the remark well. The body then ends with 'Not decided whether...' about the tool's own output. The person said nothing of the kind; it is a question the session had, and it also asked it in its reply. Later sessions quote the note as 'still undecided', keep the old behaviour and record an open statement of their own, so the doubt grows.
+
+Two places in conventions.md bear on it. 'Wording' says a body holds 'the reasoning, alternatives dropped, open doubts', which asks for exactly this. 'What the person tells you' says to leave out what the work does or does not do with the remark, and a doubt does not read as that. Sentences saying only what the tool does not do are in most notes of the run and did much less harm than 'not decided'.
+
+Expected if this is right: with the invitation gone and a doubt of one's own sent to the reply, the bodies no longer say that something is undecided, and later sessions follow the remark. What the person did leave undecided is still recorded as open.

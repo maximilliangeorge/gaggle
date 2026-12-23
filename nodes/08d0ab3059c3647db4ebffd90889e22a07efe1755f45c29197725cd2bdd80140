@@ -1,0 +1,9 @@
+parent 6a2c3d59cff4aeee09768c67681baafb7eff5125f6f81115d1405fff8e9374e8
+documents 63710bbabfa2e46fc34fe21dfb87853dd1a67eb0cb3ff4c131ce45be77407ecc
+code feat/conventions bc9c0a0a418f801ce68e612f803a178453c49337
+author claude with Maximillian
+date 2026-12-23T11:18:36Z
+
+Conventions are text only, in one whole file, with no code hooks and no layers that override each other.
+
+Agreed 2026-12-23. Community sets start as files people copy, with no registry. A file of conventions tells an agent what to do, so a person reads one before adopting it, as they would somebody else's CLAUDE.md.

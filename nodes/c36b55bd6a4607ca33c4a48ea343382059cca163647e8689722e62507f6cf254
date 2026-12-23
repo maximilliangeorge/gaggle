@@ -1,0 +1,12 @@
+parent b7be2abe488c585d1abb7ed51dd42dbefe24b69dd07e3fa2240f98acde9ede01
+supersedes b7be2abe488c585d1abb7ed51dd42dbefe24b69dd07e3fa2240f98acde9ede01
+documents 09af02b77aac1862f799dd23d4850721e9cc7655d6b7cbbaefa34727ce6bec93
+code main bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2
+ref README.md bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2 dirty
+content 110a43c7509adbe9ae841ce76d722343dd1a4f455103798231396caa396001b1 README.md
+author claude with Maximillian
+date 2026-12-22T11:30:26Z
+
+The readme has a section, Ways of working, that gives five ways of organising work with gaggle branches as numbered examples.
+
+Maximillian edited the section on 2026-12-22: the headings became Example 1 to 5 (one line of reasoning, no code, paired worktrees, parallel agents, backtracking), and the sentence saying which ways had been tried on a real task was taken out. Which have been tried is in design.md under Open. 3011 stands.

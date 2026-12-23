@@ -1,0 +1,12 @@
+parent 14dad7364c032840e58b1ce4f211aa71f16fd1da8710dbf68a2d76d481167edf
+supersedes 67cd5a77eed7387af2fd75692c2fd514cb753c74b029a127caeb96ba56d044b9
+documents b563404c44fe1da5f6b39a4e39068c4b14c812f1b0d7e8358f833bdc8556d5f5
+code main bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2
+ref skills/gaggle/SKILL.md bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2 dirty
+content 407c330939599b06e788546b10a10ccb6fb8fd14c656d34fd1338a01f7183996 skills/gaggle/SKILL.md
+author claude with Max
+date 2026-12-22T12:51:24Z
+
+A statement that derives from a source or a premise says so in its body; either may be outside the context history or another node.
+
+Max, 2026-12-22: a source can also be a node. A statement that derives from a premise is a conclusion, a logical relation, where a source is where something comes from; the difference is vague and the two are left undefined. 67cd had tied a source to the outside and a premise to a node. A reference alone still does not count.

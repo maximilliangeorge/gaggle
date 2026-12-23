@@ -1,0 +1,14 @@
+parent e53f9358dac059a9e4b29bd7a8b53cdf26e70475fa9b35071ae436f0cb176551
+supersedes 642c703e0d0897f2b7d006647d156ae724b59e79ee3404ca8b5cc80c1c81614d
+documents c0df2fa508ddb53e7d4146eacb319f4803daa08eb92f5222748a73183f5e27f7
+code main bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2
+ref src/commands.ts bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2 dirty
+ref test/cli/corpus.test.ts bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2 dirty
+content e7d899845b2a26bdf02dcaf462865c290ab8fa31ba5359b7ce6f9989f8dbc716 src/commands.ts
+content 6c1f5a94ea784d574f9a2be9fe1cd8f3d44ed220479add9559751d32c7ce68f9 test/cli/corpus.test.ts
+author claude with Max
+date 2026-12-22T14:09:52Z
+
+`gaggle commit` refuses a plain statement that supersedes the digest of a corpus.
+
+Max, 2026-12-22: should it be allowed at all? 642c made it a notice. A notice comes after the harm, and this harm cannot be undone: the corpus is unfolded, the outdated node stands beside the new statement, and a superseded digest cannot be brought back, only written again. The refusal's hint is gaggle corpus <name>. A chore, a new digest, a confirmation, a merge node and the digest of the top are not refused. The 2026-12-15 rule that commit gives notices and never refuses is about how a statement is worded, where nothing is damaged. Max proposed a --force flag; it is not built, see the open statement that follows.

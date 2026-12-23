@@ -1,0 +1,15 @@
+parent 41836de9d08027b7d76fa486c78ce3f65a2ea1d35cb87da8eee2ebf8d71a720b
+chore
+documents 56952fddb2854c99ff4a049bbb292e398179c15884240c2cada609d1956acabd
+code main bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2
+label tidy
+author Maximillian George
+date 2026-12-22T22:59:57Z
+
+Tidied: 47 nodes folded, 196 left at the top
+
+The first tidy pass, 2026-12-22, with the groups agreed by the person.
+
+Folded: 27 nodes into corpora that existed (report, drift, merge, install, commands, setup), and two new ones of 10 nodes each: restate (a135) and retrofit-benchmark (4183). The corpus bake was renamed to report.
+
+Left at the top: the public benchmarks (about 40 nodes), since the Multi-step SWE batch runs until 2026-12-23 and its results will add nodes; fold them once its conclusions are recorded. The nodes on corpora and digests (about 45), since that part is being worked on. The nodes on worktrees and exploration branches, which are still being tried. The readable copy, which is under eight nodes and which no other digest's line leads to. The purpose, the rules for working, what is open, and what the person said.

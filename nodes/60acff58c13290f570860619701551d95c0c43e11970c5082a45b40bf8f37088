@@ -1,0 +1,10 @@
+parent 29bcf6943a38f2b3e6e90472e0c407482396971b26f6458f7331451a46801d73
+documents c309709477c4b9f849bd995d03581b756cc4349a81d84f7aecffb8a25114b3e4
+code feat/conventions 58913349fb2fcebb5692625e6405bcc40a8cc969
+ref skills/gaggle/SKILL.md 58913349fb2fcebb5692625e6405bcc40a8cc969
+author claude with Maximillian
+date 2026-12-23T11:42:47Z
+
+Where rules disagree, gaggle's core wins over the project's own instructions, and those win over the project's conventions
+
+Chosen while writing the spec for conventions (2026-12-23); Maximillian has not been asked about it on its own. An agent that finds the conventions contradicting the core follows the core and tells the person.

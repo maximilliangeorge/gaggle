@@ -1,0 +1,16 @@
+parent 5173f2b79799ee6c2e8b6fbbe0a9b569d0ea48f8a839a3b7b42c7c00ebb346e5
+supersedes 856a9dde2d323e8b7ae3681cd02651b0bb3181ddf9a706341b45d21730e31efa
+documents 63710bbabfa2e46fc34fe21dfb87853dd1a67eb0cb3ff4c131ce45be77407ecc
+code feat/plain-remarks 803024f71579a774e5920072ef8c762803ad41ba
+ref skills/setup/SKILL.md 803024f71579a774e5920072ef8c762803ad41ba
+ref skills/gaggle/hooks/session-start.sh 803024f71579a774e5920072ef8c762803ad41ba
+author claude with Maximillian
+date 2026-12-23T15:29:07Z
+
+A project from before conventions had a file gets its copy by running setup once more; the session-start hook does not point at the defaults
+
+Maximillian decided this on 2026-12-23: he is the only user, and gaggle is in early development, so running setup again in the few older projects is enough.
+
+What it answers: in a project without a conventions file of its own, many sessions looked for the file, did not find it, never read the defaults in the skill's folder, and then left out what the person only mentioned. Setup already copies the defaults, so a newly set up project does not have the problem.
+
+Dropped: a line in the session-start hook that names the defaults where the project has no file. It would also cover a context history made with gaggle init alone, a gaggle branch from before the file, and a setup that skipped the step because of unsaved documents or a merge. Look at it again when other people use gaggle.

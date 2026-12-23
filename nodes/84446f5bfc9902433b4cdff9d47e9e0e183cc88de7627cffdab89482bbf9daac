@@ -1,0 +1,9 @@
+parent c15cb851e4a1404281d696abe6da135a5c9647846dcac8e56a79b0e7e8dbe64e
+documents 63710bbabfa2e46fc34fe21dfb87853dd1a67eb0cb3ff4c131ce45be77407ecc
+code feat/conventions bc9c0a0a418f801ce68e612f803a178453c49337
+author claude with Maximillian
+date 2026-12-23T11:18:37Z
+
+Conventions are built before the program is moved into the plugin.
+
+Agreed 2026-12-23: the conventions decide what the plugin has to contain.

@@ -1,0 +1,11 @@
+parent 5aa189e9b276a6b43fc6b7f7b4809e63e3e534c64c408b9753dd92975aefb126
+documents bc073b73b84739e2899bd0e8efe7c21389a9bd23b106e732b02f991c40fb856b
+code main bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2
+ref skills/gaggle/SKILL.md bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2 dirty
+content 0fe99bed03ee7d5d643824dfe50f2a2804d7397bcfc73d7700ecf7886358fed9 skills/gaggle/SKILL.md
+author claude with Max
+date 2026-12-22T13:10:39Z
+
+When what changed sits behind a digest, the agent supersedes the node under it and never the digest.
+
+Max, 2026-12-22. Superseding the digest with a plain statement unfolds its corpus, so the outdated node returns to the context beside the new statement; writing the change into a new digest leaves the node under it saying the old thing. The gaggle skill says this under Superseding. The digest then goes stale (8c12) and the digest skill rewrites it.

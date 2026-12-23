@@ -1,0 +1,11 @@
+parent 436a953b6308cd20b57b62e77ca2661013b9c611e923179238c94612226e372c
+supersedes 1cb1e5da8efee43935328ff9bfc90d8e8faafdc9690aa8b43e7eee6c3157409e
+documents c309709477c4b9f849bd995d03581b756cc4349a81d84f7aecffb8a25114b3e4
+code feat/conventions 58913349fb2fcebb5692625e6405bcc40a8cc969
+ref skills/restate/SKILL.md 58913349fb2fcebb5692625e6405bcc40a8cc969
+author claude with Maximillian
+date 2026-12-23T11:42:48Z
+
+A restate pass ends with a chore labelled `restate` that names the node the conventions were last changed at, and the next pass checks older nodes only against what changed after it
+
+Built 2026-12-23. Before, the marker named the date of a row in the skill's table; such a marker now counts as none, since the two cannot be compared. The CLI attaches no meaning to the label.

@@ -1,0 +1,14 @@
+parent 06f1df3bafd1756ee262c52b94f502afd94b4cfcebe37d75c7d964425c262cdd
+supersedes 9490d9a7fde324e6352a707d02c62ee88ab83e9ae2baa8031fc098dc27239ebe
+documents e6da357125ac19095bc30ea0a22e67a6177fa89386927f54a875cee54cc2648c
+code main bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2
+ref src/render.ts bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2 dirty
+ref src/commands.ts bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2 dirty
+content 08a1b6c3d90352c1611586a7438d93c67450576b52797049de3275a2a87cf0cd src/render.ts
+content b12c68d47e12160af956a495615031e48fbdbfce89f6c41e32e9ff1f8388d608 src/commands.ts
+author claude with Maximillian
+date 2026-12-22T22:48:53Z
+
+`gaggle status` reports corpora on one line: the digests, the stale ones by name, and the naked nodes with how many were made since the last tidy pass.
+
+Restates 9490. Agreed with Maximillian 2026-12-22 (tidy-routine-spec.md, a draft outside the context history). Before the first pass the line ends with 'not tidied yet', and it is printed once there is a statement, so that a project with no digest comes to its first pass at all. The number is not counted from the last digest: a rewrite of one digest says nothing about the naked nodes, and here it would have hidden 238 of them.

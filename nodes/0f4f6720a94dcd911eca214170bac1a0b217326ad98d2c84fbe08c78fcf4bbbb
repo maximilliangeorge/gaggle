@@ -1,0 +1,13 @@
+parent d625e781d4f485569ec3a14da8450107b6bb40d97eb1352a4175fe1554793df2
+supersedes 62ae54cd98274acf209e6523c1992a58eb0286d49650a9c56b2f847df1ebb803
+documents 54258e33efbed89265402922134b50e0aacf37030c2c85dca73599ca7b21cb86
+code feat/conventions 803024f71579a774e5920072ef8c762803ad41ba
+ref skills/setup/SKILL.md 803024f71579a774e5920072ef8c762803ad41ba
+ref https://code.claude.com/docs/en/memory
+corpus setup
+author claude with Maximillian
+date 2026-12-23T13:21:51Z
+
+Setup keeps a marked section in the instruction files a project has, `CLAUDE.md`, `AGENTS.md` or both, and creates no `CLAUDE.md` beside an `AGENTS.md`
+
+Changed 2026-12-23 after Maximillian asked for AGENTS.md to be considered. Claude Code reads AGENTS.md only while the project has no CLAUDE.md, so the CLAUDE.md that setup used to create hid the project's own instructions. When CLAUDE.md takes in AGENTS.md or is a link to it, only AGENTS.md gets the section. With neither file, setup creates CLAUDE.md. A CLAUDE.md with nothing but the section, beside an AGENTS.md, is pointed out to the person with an offer to delete it. For the file of another tool, such as GEMINI.md or .cursor/rules, setup only offers to add the section.

@@ -1,0 +1,22 @@
+parent 764b49952984bdc09cd690e83083c3ce06b9652c55af9a1b18a878e5efe84e93
+chore
+documents c309709477c4b9f849bd995d03581b756cc4349a81d84f7aecffb8a25114b3e4
+code feat/conventions 58913349fb2fcebb5692625e6405bcc40a8cc969
+ref skills/gaggle/SKILL.md 58913349fb2fcebb5692625e6405bcc40a8cc969
+ref skills/digest/SKILL.md 58913349fb2fcebb5692625e6405bcc40a8cc969
+ref skills/restate/SKILL.md 58913349fb2fcebb5692625e6405bcc40a8cc969
+ref skills/retrofit/SKILL.md 58913349fb2fcebb5692625e6405bcc40a8cc969
+ref skills/setup/SKILL.md 58913349fb2fcebb5692625e6405bcc40a8cc969
+ref skills/report/SKILL.md 58913349fb2fcebb5692625e6405bcc40a8cc969
+ref skills/merge/SKILL.md 58913349fb2fcebb5692625e6405bcc40a8cc969
+ref skills/gaggle/hooks/session-start.sh 58913349fb2fcebb5692625e6405bcc40a8cc969
+ref README.md 58913349fb2fcebb5692625e6405bcc40a8cc969 dirty
+ref src/update.ts 58913349fb2fcebb5692625e6405bcc40a8cc969
+ref test/cli/update.test.ts 58913349fb2fcebb5692625e6405bcc40a8cc969
+content aff76d25e2659a9aa789d18ce2b0a0e729d7234ce8563eb3877cd9b4f7c43a60 README.md
+author claude (drift review)
+date 2026-12-23T11:43:31Z
+
+The skills, their hook, the README and src/update.ts still match the statements resting on them after the conventions moved into a file
+
+Read against the change: b006 e61c d544 97b4 b349 0ff0 d688 2095 1e67 f68a 0860 48fa 8883 8bc3 abd1 da20 3235 0de8 5cf2 259b 3ceb (gaggle skill; the rules among them moved word for word to skills/gaggle/conventions.md), fb3e d2bd dee1 (digest), 149c e489 b7b7 1d3e3 (restate), d25f (retrofit), d078 97ce e478 (setup), 0c2e0 da85 4373 124d (report), b7c4 (update), 0b37 c7c2 d855 ec76 (README).

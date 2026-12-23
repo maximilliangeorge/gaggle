@@ -1,0 +1,10 @@
+parent 80dc1020b9f9287839dfaa0eab8cafe13528aab8864cabaee5d2c08983423aa5
+documents e6da357125ac19095bc30ea0a22e67a6177fa89386927f54a875cee54cc2648c
+code main bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2
+label open
+author claude with Maximillian
+date 2026-12-22T22:38:44Z
+
+The gaggle skill tells agents to record what the person tells them, with the fact itself in the statement, also when the task at hand does not need it.
+
+Proposed 2026-12-22, after benchmark sessions lost what the person had told them. The skill speaks of decisions and reasoning only, so sessions left out facts about the person's world or wrote down what they mean for the code. The text was tried in a copy of the skill, in replays of single sessions, and is kept with the local results; skills/gaggle/SKILL.md is not changed. All the tries come from one made-up project, so that it helps elsewhere is not shown.

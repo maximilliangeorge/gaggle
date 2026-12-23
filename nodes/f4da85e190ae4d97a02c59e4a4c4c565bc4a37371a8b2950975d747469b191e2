@@ -1,0 +1,9 @@
+parent 08d0ab3059c3647db4ebffd90889e22a07efe1755f45c29197725cd2bdd80140
+documents 63710bbabfa2e46fc34fe21dfb87853dd1a67eb0cb3ff4c131ce45be77407ecc
+code feat/conventions bc9c0a0a418f801ce68e612f803a178453c49337
+author claude with Maximillian
+date 2026-12-23T11:18:37Z
+
+Conventions cannot change what the core means: nodes, branches, superseding, chores, the labels the CLI knows, drift and the commands.
+
+Agreed 2026-12-23. Otherwise the output of commands such as gaggle status would mean different things in different projects. The labels the CLI knows are named in 7bb2.

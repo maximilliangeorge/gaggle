@@ -1,0 +1,11 @@
+parent ce92e1163791b7050ca60bfa8c58f69b248e9aed36132253062cc656c7d44e8d
+documents 9efc9d1f701e940d2788ee7e47703dbcbad98ec98e0ebb53f0dec1d4703eb120
+code main d00775496dde4e57abb1d5b23e6cc746ae1f277d
+ref skills/gaggle/conventions.md d00775496dde4e57abb1d5b23e6cc746ae1f277d
+label open
+author claude with Maximillian
+date 2026-12-23T14:02:09Z
+
+The default conventions are to be shortened first in the part on grouping, if they prove too long to read each session
+
+They came out somewhat longer than the spec aimed for. The part on grouping was moved as it stood, so that the benchmark measured the move alone. That comparison is done, so the part can now be shortened as a change of its own, checked like any reworded rule.

@@ -1,0 +1,10 @@
+parent 5160cd07b7ce7cedfaa177bed9d4db1e1c38710e30f59c685f7e8ee59e1f73b7
+documents 63710bbabfa2e46fc34fe21dfb87853dd1a67eb0cb3ff4c131ce45be77407ecc
+code main bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2
+label open
+author claude with Maximillian
+date 2026-12-23T10:39:29Z
+
+Each feature of gaggle is built on a git branch of its own from main, named feat/<name>, and there is no develop branch
+
+Asked by the person 2026-12-23: a develop branch, or feature branches, with agents soon working on several features at once. Proposed, and used for feat/tidy and feat/writing-rule. Reasons: a benchmark compares one change with main, and on a shared develop branch nobody can tell which change made the difference; a feature that does worse is dropped by not merging it, not by reverting; each agent has a worktree of its own already (d577), which needs a branch of its own. main stays what is shipped. A feature that builds on another branches from it. Two features are tried together on a throwaway branch that merges both. The gaggle branch has the same name.

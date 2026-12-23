@@ -1,0 +1,13 @@
+parent b45e6a7e9a35a2d3a514535dfaad7218bc18ef7a957819f65883f61a1c49e9a4
+documents e6da357125ac19095bc30ea0a22e67a6177fa89386927f54a875cee54cc2648c
+code main bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2
+ref src/graph.ts bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2 dirty
+ref src/commands.ts bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2 dirty
+content 976f9ef9c70f81877a91134b11933ab0fe6923988e753aada0a7db39cd636b0c src/graph.ts
+content b12c68d47e12160af956a495615031e48fbdbfce89f6c41e32e9ff1f8388d608 src/commands.ts
+author claude with Maximillian
+date 2026-12-22T22:48:53Z
+
+A digest that supersedes the digest of a corpus with another name renames that corpus, and the old name leads to the new one from then on.
+
+Agreed with Maximillian 2026-12-22 (tidy-routine-spec.md, a draft outside the context history). Built the same day; there is no command for it. The rename is read from the nodes each time and no node is rewritten. It holds after the digest is itself superseded; a digest that supersedes the digests of two corpora joins them; the corpus stays where it lived unless it is placed. A digest with the same name as the one it supersedes is a rewrite, also when another branch renamed the corpus meanwhile: reading that as a rename back was the mistake the merge test found. An older gaggle shows the nodes of a renamed corpus in full.

@@ -1,0 +1,10 @@
+parent fd4e69101f7aaf8a31aa410eda028c1da1bd13ec78d4d46df700343d56fe0359
+documents 63710bbabfa2e46fc34fe21dfb87853dd1a67eb0cb3ff4c131ce45be77407ecc
+code main 8cc30020b68484abc4ee1ce297d6224b60081cee
+label open
+author claude with Maximillian
+date 2026-12-23T11:21:01Z
+
+Superseding a node that held several facts gives no reminder of the ones that still hold
+
+Seen in a benchmark run 2026-12-22: a session overturned a statement about the tool, and the person's fact in its body left the context with it. The same loss was seen in 9acd. Proposed, not agreed: commit --supersedes prints the old node in full.

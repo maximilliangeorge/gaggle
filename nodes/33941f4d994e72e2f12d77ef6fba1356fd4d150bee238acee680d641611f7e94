@@ -1,0 +1,9 @@
+parent f727bf090b5bc4af91b62e966e4d4cec8715d8a7e8b721d8b791623f3d3ed39f
+documents 2c2e449f08cb1c1b412811543574e1b73f54269a04614c5a124e60ad1cb79972
+code main bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2
+author claude with Maximillian
+date 2026-12-22T23:12:05Z
+
+A node in a corpus and in one that sits under it is in the lower one only, so opening the outer corpus shows the inner digest's one line.
+
+Built 2026-12-23. Before it, a node taken by an inner digest stayed in the outer corpus too, so partitioning made the opened corpus longer: tried with six nodes, three of them in an inner digest, it listed all six and the new line. When a chore undoes the inner digest, its nodes are directly in the outer corpus again.

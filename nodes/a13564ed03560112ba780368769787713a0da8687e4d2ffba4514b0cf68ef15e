@@ -1,0 +1,28 @@
+parent 42ae9ca7b3de954ff0af69c43d354231fea4f457ae1ef689cd47f244e3f594c2
+documents 56952fddb2854c99ff4a049bbb292e398179c15884240c2cada609d1956acabd
+code main bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2
+digest restate
+takes d24cde9fe04eb35eeafd9ef2589b9917c1bf662d98e71ebfc55719a59d2fd701
+takes d18a4424081852e9cf7413fbefa1239fddc22b57f575cf4948ee383d8cafce86
+takes 1cb1e5da8efee43935328ff9bfc90d8e8faafdc9690aa8b43e7eee6c3157409e
+takes 85b32d6b5d45eb23897ff560152534bca6b17c1b730113723fb8b29713ab0077
+takes 57cb9322289d38f6eadb5364fdd554e599d6afdea345c43546df1b1bf7473d59
+takes 9fcbc1d59b0c7b7f8b91bcfaf968ee138a7c05080561333b22ebae1398e9a721
+takes 149ce7dbbf0714a4de798b55c339de08d0a94790fe4c2ce037c35e8076685b6e
+takes e489fd2602932e9ecbe5e956aea217106d525d9da47689034294d8ddf62e92ac
+takes b7b7ca9baed1d8c1f2f4546140df3cb79cd031f7f5041ce66cc4a747c9c34064
+takes 1d3e3acc1ca553c1a68233ed942dd1a4570b17160ddca3728b2a4233f6eb7d69
+author claude (digest)
+date 2026-12-22T22:59:44Z
+
+A restate pass brings older statements in line with today's wording rules, only when a person asks.
+
+What it is. A skill that supersedes statements breaking a current convention with restated ones, since a node cannot be rewritten: its ID is the hash of its file. It plans first and is approved by group; anything that takes a decision goes to the person one by one. [d24c]
+
+The conventions. A dated table in the skill; a change to them adds a row. A pass ends with a chore labelled `restate` that names the date it is current to, and the next pass checks older nodes only against newer rows. The CLI attaches no meaning to the label. [d18a 1cb1]
+
+When it runs. When a person asks. It is offered after a `gaggle update` that changed the conventions: the command says that the skill's file changed and does not read the table. Nothing prompts a pass in a project that was not open at the update; the agent tells the person it holds for their other projects. [85b3 57cb]
+
+What it covers. The current gaggle branch, or every one when the person asks or the pass follows an update. Superseding holds only on one path, so a statement on several branches is restated on each in the same words, and a later merge lists both copies. No CLI flag was needed for this. [9fcb]
+
+Corpora and digests. A pass reads every corpus unfolded, since a statement behind a digest still stands. A restated node is committed in each corpus of the node it restates; left out, it would be naked and its fact would leave the corpus. A pass names no corpus and moves no naked node into one, which stays the digest skill's judgement. It ends by having that skill rewrite the digests it made stale, whose one line should not change: if it seems to, a restated statement changed meaning and the pass stops. A digest itself is never restated. [149c e489 b7b7 1d3e]

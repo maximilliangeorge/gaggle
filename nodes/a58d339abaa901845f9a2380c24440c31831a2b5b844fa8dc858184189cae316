@@ -1,0 +1,10 @@
+parent aa224b3766f657e37d34f10ddaafe220b4c1df529a3661c7458a4337812f7532
+supersedes 2496c61b723e8f504a0fca291a5f8bb6dc4c621151e8f115b0fd8649ea8e1672
+documents c309709477c4b9f849bd995d03581b756cc4349a81d84f7aecffb8a25114b3e4
+code feat/conventions 58913349fb2fcebb5692625e6405bcc40a8cc969
+author claude with Maximillian
+date 2026-12-23T11:42:49Z
+
+Gaggle keeps no record of which nodes are read
+
+Dropped by Max on 2026-12-17. A useful record needs the question each context call was run for, and that means a --why option on reading commands, which Max does not want. When a digest is warranted is judged by the project's conventions.

@@ -1,0 +1,12 @@
+parent d2bd1059733347975c948a526345abfa8999d59529b78c1e003147c2f41710c9
+supersedes 5aa189e9b276a6b43fc6b7f7b4809e63e3e534c64c408b9753dd92975aefb126
+documents bc073b73b84739e2899bd0e8efe7c21389a9bd23b106e732b02f991c40fb856b
+code main bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2
+ref skills/digest/SKILL.md bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2 dirty
+content 05d1e2ec5f1e2091cc2a052c343c29dc4a809b84150efbc30cb35e93c91b44a4 skills/digest/SKILL.md
+author claude with Max
+date 2026-12-22T13:22:14Z
+
+A digest states only what the nodes under it state or what follows from them.
+
+Restates 5aa1, which allowed only what a node under it states and so ruled out a conclusion. The point of 5aa1 holds: a change in the world is recorded in a node under the digest first, never in the digest alone (3ceb).

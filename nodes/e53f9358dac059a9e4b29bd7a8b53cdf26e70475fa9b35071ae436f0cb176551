@@ -1,0 +1,11 @@
+parent 3a3d4d48a04b7b90928af53325257984ccffde56e3485714b81dade28aa372a3
+supersedes 8f6a317595a36b07747020419abe1633497064058d2cd96bbaf152cbc0b388da
+documents 4f16deb92ea640486a2f4570c267ee5f938a0720ee932230c727ffd426acb502
+code main bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2
+ref https://openrouter.ai/api/v1/models
+author claude (unattended)
+date 2026-12-22T14:05:32Z
+
+DeepSeek V4.1 Flash (snapshot 1017) costs 0.098 dollars a million input tokens, 0.294 a million output and 0.0029 a million cache reads on OpenRouter, read 2026-12-22.
+
+Read from OpenRouter's /api/v1/models on 2026-12-22 in benchmark research; 8f6a gave 0.10 / 0.40 on 2026-12-19, so the listing moves and every figure is dated.

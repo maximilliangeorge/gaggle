@@ -1,0 +1,22 @@
+parent 47d532c9fd46d369e94328efeba0beb81c499cb5d19d8ec2d32262c4931d3d9f
+supersedes 181c296f2890f1f0720ba5caeedf78413acdf32931d816dea7c42fc7bdd4705a
+documents e6da357125ac19095bc30ea0a22e67a6177fa89386927f54a875cee54cc2648c
+code main bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2
+digest report
+takes 97a20bc1dc3a4cc5ba412996d1c4e567d68a162337ace296f6d062b372942d7a
+author claude (digest)
+date 2026-12-22T22:49:22Z
+
+A report is a prose summary of the context written for people, kept as a working document by a skill; agents do not work from it.
+
+A report is a summary of the context in readable prose, not a listing, written for people who want to read where the project stands. Report is the word for it, and in the skills it means nothing else; statements made before 2026-12-20 say bake, and so did this corpus until 2026-12-22. Reports exist only as a skill; the CLI has no command for them. [aba2 0c2e0 47d5 97a20 42f7]
+
+Agents do not work from a report: a session starts from gaggle status and gaggle context. A report is written only when a person asks, and neither gaggle status nor the gaggle skill suggests one because the context is long. [da20 da85]
+
+A report is a working document whose first line names the node it was written at, committed as a chore. A new one starts with a "report at" line, and the earlier "baked at" line is still recognised. No list of reports is kept; a report is found by its first line. Each branch keeps its own, and there is no separate summary cache. It is not in git, so a person browsing the repository reads it only through the project's readable copy. [fe7c 1cce 2cc4 03b2 124d]
+
+Each paragraph ends with the nodes it rests on, every statement in the context is covered by at least one paragraph's citation, and an update rewrites only the paragraphs that cite a changed node. A reference in a report shows only its pinned version, with no drift marker, so code commits never alter the file. [20df cb81 55f2]
+
+A report is behind once a non-chore node is added to the path or the head moves; other branches, uncommitted edits and code changes never put it behind. That is a notice, not an action: a hook says so after commit, checkout, merge, cherry-pick and pull, and the agent tells the person and offers an update at a natural stop, not after every node. [a57f 6a54 4373]
+
+Corpora leave a report unchanged: it is prose over whatever gaggle context shows, so it shortens as corpora are folded. [5d05]

@@ -1,0 +1,9 @@
+parent 026b1b0543e38fee2b35222e63f980e633df31fc3e02919ce369cb62f783ac95
+documents c309709477c4b9f849bd995d03581b756cc4349a81d84f7aecffb8a25114b3e4
+code feat/conventions 58913349fb2fcebb5692625e6405bcc40a8cc969
+author claude with Maximillian
+date 2026-12-23T11:42:58Z
+
+Conventions: a project's own rules for what to record and how to word, read and group statements, kept in one working document. Avoid: style guide.
+
+Named by Maximillian on 2026-12-23 while the split was designed. What is the same in every project is the core. gaggle's defaults are the conventions it ships, which a project without its own file follows.

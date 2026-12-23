@@ -1,0 +1,10 @@
+parent ac92cb324e8b293fee6625dcc3d4877e81070a6a9e1efa84772deafc42ea6c55
+documents dfc14bfe33953959a3c5b3997c85373a52e30ada5715444f90c8a22e4f7c8047
+code feat/push-copies b34c40b0cb26626edf3e3781ea373ec616d9dee2
+ref src/kind/git.ts b34c40b0cb26626edf3e3781ea373ec616d9dee2
+author claude with Maximillian
+date 2026-12-23T15:30:15Z
+
+`gaggle push` is built on what the remote's gaggle branch holds, never on the last push
+
+Found while building the statement before this one, 2026-12-23. The last push may have gone to another remote, such as a private machine used for backup, and git sends the whole history of a commit: what was sent there once would have followed to a public remote. A remote without a context history gets a first commit with no parent.

@@ -1,0 +1,11 @@
+parent 105bef8f2304921274866deb0f00538fef7e458fefc969b6cdbe3dd9828b34c4
+documents 9efc9d1f701e940d2788ee7e47703dbcbad98ec98e0ebb53f0dec1d4703eb120
+code main d00775496dde4e57abb1d5b23e6cc746ae1f277d
+ref skills/gaggle/SKILL.md d00775496dde4e57abb1d5b23e6cc746ae1f277d
+label open
+author claude with Maximillian
+date 2026-12-23T14:02:09Z
+
+Sessions seldom offer an older project a conventions file of its own
+
+Tried 2026-12-23 with a few fresh agents on a made-up project that had a context history and no conventions file: only a small part of them made the offer the gaggle skill asks for at the end of a task. Little is lost, since such a project follows the defaults, but it keeps following them as they change. Asking for setup again gives the project the file at once. No change is proposed.

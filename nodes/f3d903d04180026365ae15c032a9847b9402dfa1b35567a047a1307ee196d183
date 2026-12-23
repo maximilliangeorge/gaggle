@@ -1,0 +1,9 @@
+parent 01f97ede14ca72fdff4d4527f6aa5c5950209aa6ef64dd8f6c8b4b50843cf183
+chore
+documents 9efc9d1f701e940d2788ee7e47703dbcbad98ec98e0ebb53f0dec1d4703eb120
+code main d00775496dde4e57abb1d5b23e6cc746ae1f277d
+ref bench/retrofit/run.ts d00775496dde4e57abb1d5b23e6cc746ae1f277d
+author claude with Maximillian
+date 2026-12-23T14:02:08Z
+
+bench/retrofit/run.ts still matches the statements resting on it; its prompts name the default conventions now

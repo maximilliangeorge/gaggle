@@ -1,0 +1,11 @@
+parent e4ea534503f736bc26ca6cb93ddff28437ab72f5318b2a22abb31f694767f9d6
+documents d85c7b1f8ffbf8d63154b0674cf936e81403ce1f043cc4fd550ca476881affdd
+code main bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2
+ref README.md bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2 dirty
+content 0a9c4adf0d84091f1ebb63308df10a29dad97399b2411ec490d57bcfc26eae0a README.md
+author claude with Maximillian
+date 2026-12-22T11:24:31Z
+
+The readme has a section, Ways of working, that describes each way of organising work with gaggle branches and says which have been tried.
+
+Asked for by Maximillian 2026-12-22. Five ways: one line of reasoning with open statements; a gaggle branch for an alternative without code; a paired worktree for an exploration with code; a worktree and gaggle branch per parallel agent; backtracking. It says only the first and the paired worktree have been used on a real task. 3011 stands: the gaggle skill still gives agents no rule for when to branch.

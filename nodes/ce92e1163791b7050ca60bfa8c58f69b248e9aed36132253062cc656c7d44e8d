@@ -1,0 +1,10 @@
+parent 3bcb5ad7946ed42d24f98f747330bc4301ae1715f21ea835e66e0011cf1c70ea
+documents 9efc9d1f701e940d2788ee7e47703dbcbad98ec98e0ebb53f0dec1d4703eb120
+code main d00775496dde4e57abb1d5b23e6cc746ae1f277d
+label open
+author claude with Maximillian
+date 2026-12-23T14:02:09Z
+
+Sessions sometimes leave a fact unused that the context history holds and that their task needs
+
+Seen in the benchmark run of 2026-12-23 on feat/conventions, and in the one on feat/writing-rule before it: a fact was in the context history every time, and most sessions whose task needed it still did the opposite, some of them asking about it afterwards. Unlike ccd3 this happened also where the note had no doubt added to it. No cause or change is proposed.

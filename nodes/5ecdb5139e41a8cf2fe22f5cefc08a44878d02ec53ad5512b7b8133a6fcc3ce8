@@ -1,0 +1,29 @@
+parent ec648d7fed956d440554794dc235fd718f553c572ea9c9dc5ceb47eb8c2775f8
+supersedes 77cd65fd97c6ba2e2458f0b70c894e71420d3719d5c4228c3b7f10bac8680025
+documents e6da357125ac19095bc30ea0a22e67a6177fa89386927f54a875cee54cc2648c
+code main bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2
+digest drift
+takes 8e75098775f5498bea9acd7fe4702f7cd062a0e7f1d102b5ab006f607c42787f
+takes c9325ac73b6e813b6420c97f725d156058fc0a02db537b41426075b69dcb9f99
+takes 90048318cb90c95c1d53112a8a5a2c600ad7715e6245a5955f04f99853b1c068
+takes 424f8bf6d2687d0698672589571a8d6ca8af36f41dbf57b47667511b46a626a2
+takes 4be8723b048ea2dc659a3437e5a4fa9d63d32a66e5e9651c753735a2f47180f5
+takes f303124ed0e9eb63ef98e37038689babd3a07abe2a162b5e5cd3e19fa8c5dac1
+author claude (digest)
+date 2026-12-22T22:49:22Z
+
+A reference is pinned to the file as it was read, and drift is settled only by a chore that references the file again.
+
+A reference to a project file is pinned: in git to the project's commit hash, in a plain folder to a hash of the file's content with a copy kept in objects/. A node also records the code branch and commit it was made on, and moving the head never switches the code branch. [ca57 b8b0]
+
+Drift is a reference whose file has changed since it was pinned. It compares the pinned commit with the project's current commit; uncommitted code edits are not drift, and superseded nodes are skipped. A code change alone never changes anything in the graph. [4bfd 368b 83f7]
+
+A reference to a file with uncommitted changes, or to a file git does not track, keeps a copy of the file as it was read, named on a content line of the node. It has drifted when a code commit since the pinned one touched the file and left it other than as it was read. A warning is printed only when no copy can be kept, for a folder or a file over 1 MB; such a reference is compared from the pinned commit. The cases walked through, and why comparing with the working file was dropped, are in the nodes. [677d 10e4 1247]
+
+Drift is settled only by a chore that references the file at its current version: the confirmation a drift review writes after reading the statements resting on the file against the change. A reference stops counting as drifted once a later chore on the path references the same file at a newer version. A statement that references the file settles nothing: until 2026-12-20 it did, and a statement resting on a file for its own reasons hid the drift of statements nobody had read against the change. A statement that no longer holds is superseded with one node, and the file's other statements are confirmed with a separate chore. One chore can settle several drifted references to one file, and the agent asks the person when the change alters a decision they made. A deleted file is marked as deleted and settled the same way; how a missing file can be referenced is in its node. [3fc8 71ec d4b5 09b9 c772 b1a0]
+
+A reference to a working document, such as design.md, pins the version the node saves. It has drifted when the head's saved version differs: only the content counts, so unsaved edits and code commits are not drift, and each gaggle branch compares with its own version. gaggle diff --doc shows what changed between two nodes. One document can be referenced, a folder of them cannot. An older gaggle reads such a reference as a file that has not drifted. [8e75 9004 4be8 424f c932 f303]
+
+gaggle drift lists drifted references by file: the nodes resting on each file, then the command that shows the change. gaggle status gives the drifted references and the number of files they are in, and every command that prints a reference marks drift. After a commit with references, gaggle commit lists the statements in the context that reference the same files, up to five per file, and infers nothing. After a commit that supersedes no open statement it lists the open statements the same way, so a result recorded without closing its proposal is seen. [9515 9e9c 4bfd d944 da7a]
+
+Kept outside this corpus: two open statements about working documents, that a whole document drifts at nearly every edit of it, and which version context, show and refs compare with on another branch; and the rule that a node does not reference a generated file.

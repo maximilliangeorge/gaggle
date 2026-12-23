@@ -1,0 +1,20 @@
+parent f1fd979c605a672ca5b3277fece2eafb50c69979a88a8e31e2f132947cade6a8
+chore
+documents dfc14bfe33953959a3c5b3997c85373a52e30ada5715444f90c8a22e4f7c8047
+code feat/push-copies b34c40b0cb26626edf3e3781ea373ec616d9dee2
+ref skills/gaggle/conventions.md b34c40b0cb26626edf3e3781ea373ec616d9dee2
+ref skills/gaggle/SKILL.md b34c40b0cb26626edf3e3781ea373ec616d9dee2
+ref skills/setup/SKILL.md b34c40b0cb26626edf3e3781ea373ec616d9dee2
+ref skills/gaggle/hooks/session-start.sh b34c40b0cb26626edf3e3781ea373ec616d9dee2
+ref src/commands.ts b34c40b0cb26626edf3e3781ea373ec616d9dee2
+ref src/render.ts b34c40b0cb26626edf3e3781ea373ec616d9dee2
+ref src/kind/git.ts b34c40b0cb26626edf3e3781ea373ec616d9dee2
+ref src/app.ts b34c40b0cb26626edf3e3781ea373ec616d9dee2
+ref .gaggle/files/design.md b34c40b0cb26626edf3e3781ea373ec616d9dee2
+content 254a384fda7d9d7455ab6e9f0862d188109f41b3e1fd57e37b8d986305fbcc5e .gaggle/files/design.md
+author claude with Maximillian
+date 2026-12-23T15:30:41Z
+
+The skills, their hook, src/commands.ts, src/render.ts and design.md still match the statements resting on them after 803024f and b34c40b
+
+Read against both changes: the part on the person's own instructions, which 423e's successor records, and the push that leaves copies behind.

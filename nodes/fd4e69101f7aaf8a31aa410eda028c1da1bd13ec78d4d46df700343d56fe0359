@@ -1,0 +1,11 @@
+parent c2026341aa444316e20c328639d07d0660beaca2ea078cdeea20fa915dec4388
+supersedes c2026341aa444316e20c328639d07d0660beaca2ea078cdeea20fa915dec4388
+documents 63710bbabfa2e46fc34fe21dfb87853dd1a67eb0cb3ff4c131ce45be77407ecc
+code main 8cc30020b68484abc4ee1ce297d6224b60081cee
+ref CLAUDE.md 8cc30020b68484abc4ee1ce297d6224b60081cee
+author claude with Maximillian
+date 2026-12-23T10:51:07Z
+
+Each feature of gaggle is built on a git branch of its own from main, named feat/<name>, and there is no develop branch
+
+Agreed by the person 2026-12-23. Reasons: a benchmark compares one change with main, and on a shared develop branch nobody can tell which change made the difference; a feature that does worse is dropped by not merging it; agents working at the same time each have a worktree (d577), which needs a branch of its own. A feature that builds on another branches from it; two are tried together on a throwaway branch. feat/tidy and feat/writing-rule have no gaggle branch of their name, since their reasoning was recorded on main before the rule.

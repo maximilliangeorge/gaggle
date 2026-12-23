@@ -1,0 +1,10 @@
+parent 135e60254dddee9c8a34306be459f5d97866991015dcc9c3bf15218c78585a4e
+documents c0df2fa508ddb53e7d4146eacb319f4803daa08eb92f5222748a73183f5e27f7
+code main bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2
+label open
+author claude with Max
+date 2026-12-22T14:09:52Z
+
+`gaggle commit` has no flag to force a plain statement over a digest; a chore that supersedes the digest unfolds its corpus first.
+
+Max proposed rejecting unless --force is passed. claude built the refusal without the flag and recommends leaving it out: an agent that meets a refusal naming a flag tends to add the flag, and no case was found where a plain statement should supersede a digest. Not agreed by Max.

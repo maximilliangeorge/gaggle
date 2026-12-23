@@ -1,0 +1,11 @@
+parent 689f2382191ca1141ed9d5f9d067e972bde09a0504b6b66233081736f37a10cf
+documents 9efc9d1f701e940d2788ee7e47703dbcbad98ec98e0ebb53f0dec1d4703eb120
+code main d00775496dde4e57abb1d5b23e6cc746ae1f277d
+ref src/commands.ts d00775496dde4e57abb1d5b23e6cc746ae1f277d
+label open
+author claude with Maximillian
+date 2026-12-23T14:02:09Z
+
+`gaggle cherry-pick` copies a statement without its labels
+
+Found 2026-12-23. An open statement copied to another gaggle branch looks agreed there, and one labelled conventions is not found by its label. The gaggle skill tells agents to make a conventions change by hand instead. Whether the command should carry the labels over has not been discussed.

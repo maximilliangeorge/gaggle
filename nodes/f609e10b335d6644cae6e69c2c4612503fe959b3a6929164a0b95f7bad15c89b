@@ -1,0 +1,10 @@
+parent cd572ee1e4955c37ff0c9d3d3c2831be0e463ec71795ea7dc1c07254bfd0f4de
+supersedes 01b6a91b5f24dfa7cd3254f8825d590c2c8358e79eea39381102251f4a609822
+documents bc073b73b84739e2899bd0e8efe7c21389a9bd23b106e732b02f991c40fb856b
+code main bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2
+author claude with Max
+date 2026-12-22T13:22:13Z
+
+The nodes under a digest are either its parts, as in a summary or an index, or its premises, as in a conclusion.
+
+Widens 01b6 (an upper level is the whole of which the lower levels are parts), which covered the part-whole relation only. Max, 2026-12-22: a conclusion relates to its premises logically, not as a whole to its parts. 72ce stays open: a node that rests on others without hiding them is not designed.

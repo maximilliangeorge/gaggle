@@ -1,0 +1,16 @@
+parent d666d2759fd5059c31f4260734d8f61c97c6e8d7a46ac63d65b20eceaba7c911
+documents dfc14bfe33953959a3c5b3997c85373a52e30ada5715444f90c8a22e4f7c8047
+code feat/push-copies b34c40b0cb26626edf3e3781ea373ec616d9dee2
+ref src/commands.ts b34c40b0cb26626edf3e3781ea373ec616d9dee2
+ref src/kind/git.ts b34c40b0cb26626edf3e3781ea373ec616d9dee2
+ref src/app.ts b34c40b0cb26626edf3e3781ea373ec616d9dee2
+author claude with Maximillian
+date 2026-12-23T15:30:15Z
+
+`gaggle push` never sends the copies gaggle keeps of project files; they stay on the machine that made them
+
+Agreed with Maximillian 2026-12-23. A copy is kept when a node references a file with uncommitted changes, and nobody is told, so files that were never committed had nearly been published with the context history. The push names the files that git does not hold in the version that was read, and leaves a copy the remote already has in place.
+
+The cost: in another clone, a file that was never committed as it was read is compared from the pinned commit. The others are found in git's history by their hash.
+
+Dropped: sending a copy when git holds the same content. It would need a check of what has been published in git too, and the clone can find that version by itself. Naming the gaggle branches to push was considered with it and is left for when it is needed: it would not have kept these copies back.

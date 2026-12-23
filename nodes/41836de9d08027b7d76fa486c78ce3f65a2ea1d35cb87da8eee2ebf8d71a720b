@@ -1,0 +1,32 @@
+parent a13564ed03560112ba780368769787713a0da8687e4d2ffba4514b0cf68ef15e
+documents 56952fddb2854c99ff4a049bbb292e398179c15884240c2cada609d1956acabd
+code main bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2
+digest retrofit-benchmark
+takes 6d8dd1b3b707583318446fa8f84bfb200ceacab82577132c35da4eeccf3b72b3
+takes 01d7b9d4077421db02669822b1099a2fb23787eceec576f1aedc1a62fa706314
+takes 757678e339785d0a33faca3776e9b436c98fd8f33fb234ba1aba19e4f87fa5ff
+takes 6f3dd691c7612381e07d674f554cbd9689349cae034e4b2a3a298a3026461d4c
+takes da6fe744794fafaff3222cfee831bf9e69aad6304d4bb89a10c868426aa03b64
+takes 6199a9ef13503c35ab2a52167fc1e277f1f429f049945583476d799b96329e22
+takes b03cb241824fb671cabc43ebe169a8085d267e705b467ae71ab911bbc21505d0
+takes 4c03a53bed2b3813fff3320d70cf3b95abe48e6c31f2a671a1d2e583203fe934
+takes 117ddbe30d035a0e2d4d87fa421752160d4c9132d5669a25c7ac2556d9d75799
+takes 96252d731a9b4d75fecbcb3562e22a69521fcd86f6ffe666636404801ebc0963
+author claude (digest)
+date 2026-12-22T22:59:45Z
+
+The retrofit skill is checked by one script on throwaway copies of projects, ending with the person's verdict.
+
+Why it exists. No public benchmark covers retrofit, so the person tries the skill on private projects they know, as a sanity check. Claims to others still rest on public benchmarks. [6d8d]
+
+What a run is. A throwaway copy of a project with an empty context history. The skill stops at the plan, and the plan file is what is scored. [01d7]
+
+What is checked. Each statement against its source, sampled passages for coverage, planted items, and the person's judgement. A model judges the first two, so they show agreement between two agents; the planted items and the person have a real answer. One planted item is a change of mind in the copy's git history, to test decision history. A fact with its reason, condition or exception counts as one fact, and so does a definition or the same fact said twice. Stability across repeated runs was left out at first and has since become a mode of its own, described in the script's README. [7576 6f3d 9625]
+
+The person's verdict. A run ends by asking for good, usable with edits, or not usable, and free notes, after they have read a short review file; the node says what is in it. [b03c]
+
+Where it lives. One script, bench/retrofit/run.ts, makes the copy, plants, runs and checks, and writes a scorecard. It runs the skill from this checkout, so a change can be tried before it ships, and a stopped run can be resumed. The script is in this public repository and holds nothing from any private project. Runs and results live in ~/.gaggle-bench/, outside every repository: a git-ignored folder here was turned down, since one wrong ignore rule would publish it. [4c03 da6f 6199]
+
+What it has shown. One smoke test on this repository, on one model, showed that the script works, not how good the skill is; its cost, its numbers and the flaw it found in the planting are in the node. [117d]
+
+Outside this corpus: how it is run as a suite of the benchmark harness is an open question in the benchmark's own context history.

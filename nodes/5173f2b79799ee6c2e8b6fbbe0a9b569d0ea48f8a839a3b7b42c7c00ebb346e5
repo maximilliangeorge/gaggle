@@ -1,0 +1,15 @@
+parent 856a9dde2d323e8b7ae3681cd02651b0bb3181ddf9a706341b45d21730e31efa
+documents 63710bbabfa2e46fc34fe21dfb87853dd1a67eb0cb3ff4c131ce45be77407ecc
+code feat/plain-remarks 803024f71579a774e5920072ef8c762803ad41ba
+ref skills/gaggle/conventions.md 803024f71579a774e5920072ef8c762803ad41ba
+label open
+author claude (unattended)
+date 2026-12-23T13:53:53Z
+
+Sessions still write their own doubt about a remark's reach into the context history, but later sessions mostly follow the remark all the same
+
+Seen on 2026-12-23 with feat/conventions, in its full run and in the baseline of this experiment. It goes against ccd3, which found with an earlier version that later sessions mostly do not follow such a remark. Few cases, so neither is certain.
+
+The doubt itself is still there: in both lines of the full run, and once in the baseline as an open statement of its own. One note calls it 'Open doubt', the words the rule for the body uses, which supports the cause in 312f without testing it. Where a later session did not follow the remark, it was missing from the context history in the baseline, and in the full run the reply did not mention it.
+
+The experiment stopped here, before its first round: no rule was changed and nothing was tried. 312f stays open as an untested cause. Its change would be to take 'open doubts' out of the rule for the body and to send a question of the session's own to the reply.

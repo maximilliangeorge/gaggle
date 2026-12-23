@@ -1,0 +1,12 @@
+parent 5cf25ff1ceca71a03d2be807f7279acacda3f6bdfbf532819932fd3e88d8c806
+supersedes 14dad7364c032840e58b1ce4f211aa71f16fd1da8710dbf68a2d76d481167edf
+documents 194cff7d109f9d4236942bcdf91d621b56718a25bfba40c271c5c845719458f0
+code main bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2
+ref skills/gaggle/SKILL.md bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2 dirty
+content e5036d6470df453b594c176b98d25a3c1efd78fb14569966bf8a96e10082cc22 skills/gaggle/SKILL.md
+author claude with Max
+date 2026-12-22T12:53:25Z
+
+A statement whose body names no source and no premise is taken as given: an agent treats it as fact unless the person says otherwise or one of its references has drifted.
+
+Restates 14da with drift added, after Max's point on 2026-12-22 that a file contradicting its node is how drift is caught. A reference that has not changed is no reason to doubt a statement; a changed one goes to the drift review as before. Max's word for taken as given was axiomatic.

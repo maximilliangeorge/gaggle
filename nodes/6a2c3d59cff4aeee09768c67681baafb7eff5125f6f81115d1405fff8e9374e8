@@ -1,0 +1,9 @@
+parent 1e30b6d26c38c1257fff20396d0532bcb2fc453975db58ffd00641347aaae766
+documents 63710bbabfa2e46fc34fe21dfb87853dd1a67eb0cb3ff4c131ce45be77407ecc
+code feat/conventions bc9c0a0a418f801ce68e612f803a178453c49337
+author claude with Maximillian
+date 2026-12-23T11:18:36Z
+
+Setup copies gaggle's default conventions into a project, and an update never changes a project's copy.
+
+Agreed 2026-12-23. The cost, accepted: better defaults reach a project only when somebody asks for them. An agent then compares the two, and the person picks what to take and whether to restate anything.

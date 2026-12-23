@@ -1,0 +1,11 @@
+parent f609e10b335d6644cae6e69c2c4612503fe959b3a6929164a0b95f7bad15c89b
+documents bc073b73b84739e2899bd0e8efe7c21389a9bd23b106e732b02f991c40fb856b
+code main bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2
+ref skills/digest/SKILL.md bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2 dirty
+content 05d1e2ec5f1e2091cc2a052c343c29dc4a809b84150efbc30cb35e93c91b44a4 skills/digest/SKILL.md
+author claude with Max
+date 2026-12-22T13:22:14Z
+
+A conclusion is written as a digest only when its premises exist to reach it; a premise that sessions need on its own stays a plain node, named in the conclusion's body.
+
+A digest hides the nodes it takes. That is right for steps of reasoning and wrong for a standing decision: with 7c5ab (the CLI runs no model) taken by a conclusion about superseding, a session asking about something else would no longer see it. Proposed by claude on 2026-12-22 in place of a way to take without hiding; Max's view was that the point of a digest is to abstract the nodes under it. The plain form gets no stale report when the premise is superseded (5ce6).

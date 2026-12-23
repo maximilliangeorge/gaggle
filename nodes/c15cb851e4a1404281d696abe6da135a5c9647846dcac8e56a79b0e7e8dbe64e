@@ -1,0 +1,9 @@
+parent 9b7707a08a38abe4f0e50c8f84315a5360698cd7ce3edc8f89a08c7d5f3adcc7
+documents 63710bbabfa2e46fc34fe21dfb87853dd1a67eb0cb3ff4c131ce45be77407ecc
+code feat/conventions bc9c0a0a418f801ce68e612f803a178453c49337
+author claude with Maximillian
+date 2026-12-23T11:18:37Z
+
+gaggle ships its default conventions, and a change to them is tested in the benchmark first.
+
+From the discussion of 2026-12-23: the person asked for benchmarked, canonical defaults. The defaults are part of a gaggle version, so the benchmark compares two versions of them as it compares two commits today.

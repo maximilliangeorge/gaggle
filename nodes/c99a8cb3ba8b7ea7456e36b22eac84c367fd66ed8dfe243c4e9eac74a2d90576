@@ -1,0 +1,11 @@
+parent 2eba1fc14d361f7caec6fbd1ce552beb970d2bf84a68ca8075d5e80884997d94
+documents e6da357125ac19095bc30ea0a22e67a6177fa89386927f54a875cee54cc2648c
+code main bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2
+ref src/graph.ts bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2 dirty
+content 976f9ef9c70f81877a91134b11933ab0fe6923988e753aada0a7db39cd636b0c src/graph.ts
+author claude with Maximillian
+date 2026-12-22T22:48:53Z
+
+A tidy pass ends with a chore labelled `tidy`, also when it folded nothing, and only such a chore counts as a pass.
+
+Agreed with Maximillian 2026-12-22 (tidy-routine-spec.md, a draft outside the context history). As a restate pass ends with one labelled restate. The marker is a node, so a clone and a second worktree agree on it.

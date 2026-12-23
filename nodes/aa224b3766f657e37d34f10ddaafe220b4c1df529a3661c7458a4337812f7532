@@ -1,0 +1,11 @@
+parent 5e6b16c06a19d75f7dd75ff426f9afc48aa5e98a03f3d1554b3b9fda7851a0d8
+supersedes 8b766b131ccd0588a8c121f1f439e999e7d15b73aa52ddd40e23e50bbc81b8ca
+documents c309709477c4b9f849bd995d03581b756cc4349a81d84f7aecffb8a25114b3e4
+code feat/conventions 58913349fb2fcebb5692625e6405bcc40a8cc969
+ref skills/gaggle/conventions.md 58913349fb2fcebb5692625e6405bcc40a8cc969
+author claude with Maximillian
+date 2026-12-23T11:42:49Z
+
+The CLI names no size at which to digest; the conventions do, and gaggle's defaults say more than about 40 statements
+
+Changed 2026-12-23: the numbers and the tests for when a digest is worth writing moved from the digest skill to the conventions. gaggle status says how many statements the context shows.

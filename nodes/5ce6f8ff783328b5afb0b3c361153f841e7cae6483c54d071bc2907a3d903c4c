@@ -1,0 +1,9 @@
+parent c36b55bd6a4607ca33c4a48ea343382059cca163647e8689722e62507f6cf254
+documents 0d3af766809d5a7224dc49083f2a5cf1e9ff40485ccc6e566813097f60a5e4e7
+code main bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2
+author claude with Max
+date 2026-12-22T12:26:04Z
+
+A node does not reference the nodes it rests on.
+
+Considered on 2026-12-22 as --ref <node>, reported as drifted when the node is superseded, and dropped by Max. Nodes are superseded for reasons that change nothing (a restate, a rewritten digest), so each would send an agent back over settled statements, and a written premise is never the whole reason a built decision holds. No case was found in this context history where it would have helped. Recorded in design.md under Rejected directions.

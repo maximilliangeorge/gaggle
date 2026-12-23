@@ -1,0 +1,12 @@
+parent fae0d60f9fd8cd8746e53591608d68f15559e5a16af0edfcd1482c35f0672400
+documents c0df2fa508ddb53e7d4146eacb319f4803daa08eb92f5222748a73183f5e27f7
+code main bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2
+ref src/commands.ts bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2 dirty
+content e7d899845b2a26bdf02dcaf462865c290ab8fa31ba5359b7ce6f9989f8dbc716 src/commands.ts
+label open
+author claude with Max
+date 2026-12-22T14:22:45Z
+
+The refusal of a plain statement over a digest is too broad: it also stops a statement that drops a whole corpus and one that overturns a conclusion whose premises still hold.
+
+Found on 2026-12-22 by trying each case in a throwaway project, after Max asked for the approach to be grilled. Conflicts with 135e and fae0. (1) A statement that supersedes every node of a corpus and its digest together is refused, though no node would come back; the way round is two commits with a contradicting context in between. (2) A conclusion written as a digest (cd57) can be overturned while its premises stand; today that needs a chore to supersede the digest, so the new decision names nothing it replaced and the change is left out of merge lists. (3) The refusal fires on a digest that is no longer current. (4) 135e's body says a superseded digest cannot be brought back: wrong, a new digest of the same corpus with no --take folds the nodes again, since a superseded digest's takes still count (0347). Proposed: refuse only a current digest whose nodes would come back unsuperseded, and add an override flag for case 2, as Max first proposed.

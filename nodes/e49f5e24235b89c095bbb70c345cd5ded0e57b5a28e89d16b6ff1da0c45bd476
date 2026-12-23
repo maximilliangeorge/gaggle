@@ -1,0 +1,28 @@
+parent 77c30958f5d741012a9750b29c2f5ea2127967aa87a1c72fd2f7a50db908ea4e
+supersedes c2e55b6ad69cf9d046d83c6b2fd4b50d274930faec1b4aafcebd790f59219f04
+documents c309709477c4b9f849bd995d03581b756cc4349a81d84f7aecffb8a25114b3e4
+code feat/conventions 58913349fb2fcebb5692625e6405bcc40a8cc969
+digest setup
+takes 5e6b16c06a19d75f7dd75ff426f9afc48aa5e98a03f3d1554b3b9fda7851a0d8
+author claude (digest)
+date 2026-12-23T11:43:29Z
+
+Setup and retrofit run only when a person asks, edit no project file beyond a marked section, and never pick between contradicting sources.
+
+A setup skill gets a project ready whatever state it is in, and is safe to run again. It runs only when a person asks; the gaggle skill suggests it when a command finds no graph. [21cb 0db0]
+
+Setup stops when the folder is not a git repository and never runs git init. It runs gaggle init, which pulls the remote's graph when there is one, and never deletes .git/gaggle/. It keeps a marked section in CLAUDE.md, and in AGENTS.md when that exists, pointing agents at the graph. It writes no report, sets no author and does not push. It offers a readable copy of the documents once, and when the person wants it, writes a recipe that fits the project and records it in the marked section. [a1ae aac7 62ae 83e6 97ce]
+
+A retrofit skill seeds a graph from a project's existing docs. It runs only when a person asks and needs the person to approve its plan. It runs only into a graph without statements, where chores do not count since setup leaves one; otherwise it refuses and prints the start-over line, which it never runs itself. [05a5 5e6b]
+
+In a retrofit the docs stay where they are, and each node references the doc it came from. A retrofit edits no project file and makes no git commit. It makes one node per decision, not per document: a sentence that joins several rules is split, a fact keeps its reason, condition and exception, and the person settles what is still joined when approving the plan. By default it records today's state only: no earlier nodes are invented to be superseded. Its nodes carry the author claude (retrofit). [b849 6935 510f 295f 025b d25f e4ea]
+
+A retrofit opens with one overview, shown before extracting, since the person may not know what a retrofit is: two sentences on what it does, a passage from their own docs with the statements it becomes, a table with a row per doc (decisions, what needs their answer, decision history), and three steps on what happens next, with counts and no time estimate. [2f5f 3d42 8ac5 3c71]
+
+The overview ends by offering decision history, once: the git history of the docs the person picks, replayed with each change of mind as an earlier statement superseded by the next. It is put as derived from how the docs changed in git, with the number of statements it adds; leaving it out saves only the docs' current state, and that is the default. Code commits are never read for reasoning, because their messages say what changed, not why. [6e02 9e66 8e6d]
+
+The scope of a doc's history is measured first. It leads with the lines removed or rewritten, and the estimate comes from reading those lines, not from the count. A list or count that only grew is not a change of mind. A change that several sources show is one chain, listed under the source that shows it most fully. A source that became a generated file is read only up to the commit that made it generated. The earlier statements are labelled backfill and name their commit and date in the body, since a node cannot be dated or pinned in the past. [fd4b 2452 b856 e205 ff93]
+
+Code is a source of candidates only: a decision the code alone shows is committed only if the person keeps it, and descriptions of code are never proposed. The plan comes first; the person settles contradictions and open questions one by one and approves decisions by section. A retrofit never picks between contradicting sources, and unattended it stops at the plan. [d5a5 5d90 4963]
+
+Kept outside this corpus: that setup copies the default conventions into a project (6a2c), what a readable copy is and who owns its recipe, the benchmark of the retrofit skill, and the open statement that nothing tells a project its CLAUDE.md section is older than the text in the setup skill.

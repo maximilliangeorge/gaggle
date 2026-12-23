@@ -1,0 +1,9 @@
+parent d666d2759fd5059c31f4260734d8f61c97c6e8d7a46ac63d65b20eceaba7c911
+documents 9efc9d1f701e940d2788ee7e47703dbcbad98ec98e0ebb53f0dec1d4703eb120
+code main d00775496dde4e57abb1d5b23e6cc746ae1f277d
+author claude with Maximillian
+date 2026-12-23T15:30:43Z
+
+How gaggle is benchmarked is recorded in the benchmark's own context history, in a private repository of its own
+
+Agreed with Maximillian 2026-12-23. The scenarios hold the tests' answers, and this context history is public. What a run taught about gaggle itself is recorded here, in words and without scores. The entries about the benchmark that had not been pushed were moved there the same day, so nodes made after 2026-12-22 have other IDs than before; the few that stayed were reworded.

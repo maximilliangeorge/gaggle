@@ -1,0 +1,14 @@
+parent 9f73a7f159d9edc036c60ce66f3af629b57f1ec29765fb4c2fad6a27f1a4beb9
+supersedes fae0d60f9fd8cd8746e53591608d68f15559e5a16af0edfcd1482c35f0672400
+documents e6da357125ac19095bc30ea0a22e67a6177fa89386927f54a875cee54cc2648c
+code main bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2
+ref src/commands.ts bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2 dirty
+ref test/cli/corpus.test.ts bd2df6a561c0af3ac73dfdcb2e330e144c1c3ab2 dirty
+content 5395ade416fb88cd60be9c4ef785526d7faf96ae5ed90761e97c04c0e024672c src/commands.ts
+content 3517d54a38ac036dcb9518304ae407482bff631ae53ba97f3ca1a6ced24c5215 test/cli/corpus.test.ts
+author claude with Max
+date 2026-12-22T14:29:43Z
+
+`gaggle commit --unfold` lets a plain statement supersede a digest and brings the nodes under it back into the context.
+
+Agreed by Max and built on 2026-12-22; he first proposed it as --force and claude argued against a flag in fae0, wrongly. It is for a conclusion written as a digest (cd57) that is overturned while its premises hold: the tool cannot tell that case, and the way round, a chore, left the new decision naming nothing it replaced and out of merge lists. The name says what happens, so that an agent is less likely to add it unread. The refusal's hint gives the fix first and the flag only for when no node under the digest changed. The flag is refused anywhere else.
