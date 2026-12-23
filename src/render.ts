@@ -186,8 +186,9 @@ export function renderText(r: Result): string {
       }
       if (r.corpora) {
         const c = r.corpora;
+        const growth = c.sinceTidy === null ? ", not tidied yet" : c.sinceTidy ? `, ${c.sinceTidy} since the last tidy pass` : "";
         const stale = c.stale.length ? `, ${c.stale.length} stale (${c.stale.join(", ")})` : "";
-        lines.push(`Corpora: ${plural(c.digests, "digest")}${stale}; ${plural(c.naked, "naked node")}`);
+        lines.push(`Corpora: ${plural(c.digests, "digest")}${stale}; ${plural(c.naked, "naked node")}${growth}`);
       }
       if (r.open) lines.push(`Open: ${plural(r.open, "statement")} not agreed yet (gaggle context --label open --brief)`);
       lines.push(
@@ -287,7 +288,11 @@ export function renderText(r: Result): string {
       return lines.join("\n");
     }
     case "corpus":
-      return [...r.digests.map(contextLine), ...r.nodes.map((n) => `${n.id} ${n.statement}${marks(n, false)}`)].join("\n");
+      return [
+        ...(r.renamedFrom ? [`${r.renamedFrom} is now ${r.name}`] : []),
+        ...r.digests.map(contextLine),
+        ...r.nodes.map((n) => (n.digestOf !== undefined ? contextLine(n) : `${n.id} ${n.statement}${marks(n, false)}`)),
+      ].join("\n");
     case "grep":
       return r.nodes
         .map((n) => [`${n.id} ${n.statement}${marks(n)}`, ...n.matchingLines.map((l) => `    ${l.trim()}`)].join("\n"))

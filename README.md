@@ -19,11 +19,75 @@ gaggle status                          # branch, head, code, drift, context, ope
 gaggle commit -m "Use one store per project" --body "Why…" --ref src/store.ts
 gaggle context --brief                 # the agreed statements on this branch
 gaggle branch idea && gaggle commit -m "Try two stores"
-gaggle merge idea                      # a manual merge, guided by the merge skill
+gaggle merge idea                      # take the branch in; manual when both sides moved (the merge skill)
 gaggle push                            # push the context history onto the `gaggle` git branch
 ```
 
 `gaggle help` lists every command; every command takes `--json`.
+
+## Ways of working
+
+A gaggle branch is separate from a git branch: switching one never moves the other. That leaves several ways to organise work.
+
+### Example 1: One line of reasoning
+
+The default. Every session records on the gaggle branch `main`. Something not yet agreed is recorded as a statement with the label `open`, and a later node that supersedes it settles it.
+
+```
+gaggle commit -m "Drift is listed by file" --label open
+gaggle context --label open --brief    # what is still not agreed
+```
+
+### Example 2: No code
+
+Explore reasoning paths without disturbing what is agreed by giving each a dedicated gaggle branch. Working documents have their own content on each branch, so a design document can be rewritten there while `main` keeps its version.
+
+```
+gaggle branch flat-store               # the worktree moves onto it
+gaggle commit -m "Keep the store in one file"
+gaggle diff main flat-store            # statements on one branch and not the other
+gaggle checkout main                   # back, with main's documents
+```
+
+### Example 3: Paired worktrees
+
+When the alternative needs code too, give it a git worktree with a git branch and a gaggle branch of the same name. The worktree keeps the pair together, since it has one git branch, one gaggle branch and its own working documents. The pairing is a convention; gaggle does not enforce it.
+
+```
+git worktree add -b try-x ../project-try-x
+cd ../project-try-x
+gaggle branch try-x                    # a new worktree starts on main, so make the pair
+```
+
+In a single checkout the pair comes apart on `git switch`, which leaves the gaggle branch where it was. `gaggle status` says so when the git branch and the gaggle branch each have a namesake of the other kind and the names differ.
+
+To take the exploration in, merge both, from the main checkout:
+
+```
+git merge try-x
+gaggle merge try-x
+```
+
+When `main` has no nodes of its own since the split, `gaggle merge` moves it on to the branch and makes no merge node. Otherwise the merge is manual: every statement from both sides is kept or superseded. Afterwards remove the worktree and the git branch, and keep the gaggle branch as the record of what was tried:
+
+```
+git worktree remove ../project-try-x && git branch -d try-x
+```
+
+An exploration that is dropped is cleaned up the same way, without the merges. Its statements stay reachable on the gaggle branch, and `gaggle cherry-pick <node>` copies one finding from it to `main`.
+
+### Example 4: Parallel agents
+
+Give each agent a worktree and a gaggle branch of its own, as above. All worktrees share one context history, but an agent sees only the path of its own branch, so the agents do not sway each other. Compare the results with `gaggle diff <a> <b>` and merge the one that holds, or both.
+
+### Example 5: Backtracking
+
+To start again from before a decision, move to the earlier node and branch from there. Nothing is deleted: the first attempt stays on its own branch.
+
+```
+gaggle checkout a1b2
+gaggle branch second-try
+```
 
 ## Skills
 

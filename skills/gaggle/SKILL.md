@@ -5,7 +5,7 @@ description: Record and read reasoning in a project's context history, kept by g
 
 # gaggle
 
-`gaggle` keeps a project's **context history**: its decisions and what they rest on, session after session. Technically it is a git-style graph of reasoning, the **context graph**, and these instructions call it "the graph" where they describe how it works. Each **node** carries a one-line **statement**, an optional body and **references** to files. A **branch** names one line of thinking; the **head** is the node you work from. The **path** is the head's ancestry. Working documents live in `.gaggle/files/` and swap when the head moves. `gaggle help` lists every command; add `--json` to any command for structured output.
+`gaggle` keeps a project's **context history**: its decisions, what they rest on, and what the person has told it, session after session. Technically it is a git-style graph of reasoning, the **context graph**, and these instructions call it "the graph" where they describe how it works. Each **node** carries a one-line **statement**, an optional body and **references** to files. A **branch** names one line of thinking; the **head** is the node you work from. The **path** is the head's ancestry. Working documents live in `.gaggle/files/` and swap when the head moves. `gaggle help` lists every command; add `--json` to any command for structured output.
 
 ## Talking to the person
 
@@ -25,7 +25,7 @@ The person does not read gaggle's output and may not know its terms. When you te
    - **"N commits since the head node was made":** code was committed after the last node. Read the `git log` range on that line. Work in it that no node describes was done by a session that recorded nothing: record it now as backfilled nodes (below), before your own task. If the nodes already describe it, go on.
    - **Drift:** run the **drift review** skill before relying on the drifted statements.
    - **A `Report:` line saying a report is behind:** nothing your work depends on. At a natural stop, tell the person that the summary written for readers is that many statements behind, and offer to update it (the **report** skill).
-   - **"Corpora: … N stale":** a digest no longer covers its part of the reasoning. Run the **digest** skill before relying on that part. With no digests and more than about 40 statements, every session pays for reading the whole list: the same skill says when grouping is worth it.
+   - **"Corpora: … N stale":** a digest no longer covers its part of the reasoning. Run the **digest** skill before relying on that part. Naked nodes, which are in no part yet, are not for the start of a session: see "Finishing a task".
    - **Open:** read them (`gaggle context --label open --brief`) and tell the person which ones touch your task.
    - **A merge in progress:** run the **merge** skill.
 
@@ -39,12 +39,26 @@ Every command looks only at the head's path. Reach wider on purpose:
 
 - `gaggle context <branch>` or `--all` for another branch or the whole graph.
 - `gaggle context --with <node>` to borrow one node from elsewhere.
-- A line such as `a1b2 [digest of sync, 22 nodes] …` stands for a whole part of the reasoning, a corpus. `gaggle show a1b2` gives the full account; `gaggle corpus sync` lists the statements behind it, and `gaggle context --unfold sync` shows the context with them in full. Open a corpus only when your task reaches into it. The **digest** skill writes these.
+- A line such as `a1b2 [digest of sync, 22 nodes] …` stands for a whole part of the reasoning, a corpus. `gaggle show a1b2` gives the full account; `gaggle corpus sync` lists the statements behind it, and `gaggle context --unfold sync` shows the context with them in full. A digest among them stands for a part of that part: open it the same way. Open a corpus only when your task reaches into it. The **digest** skill writes these.
 - `gaggle context --label <l>` for only the statements with a label, and `--without-label <l>` to leave a label out, when the path is long and your task needs one part of it.
 - `gaggle grep <text>`, `gaggle log --label <l> --author <a> --since <node>`, `gaggle show <node>…` for lookups.
 - `gaggle diff <a> <b>` to compare two branches; `gaggle refs <file>` for the decisions resting on a file.
 
 Whether to open the files behind references is your call; a reference printed with `[drifted → …]` points at a file that has changed since.
+
+### Reading a statement
+
+A statement whose body names no source and no premise is taken as given. Treat it as fact unless the person says otherwise, or a file attached to it with `--ref` has changed since: gaggle reports that as drift, and the **drift review** skill checks the statement against the change. A statement that derives from a source or a premise is only as good as that source or premise.
+
+## When a request does not fit the context history
+
+What a person asks for and what they said earlier can point to different results, and they may not have noticed. Never settle that silently. This holds only where the earlier statement would change the result: one that just answers a detail is followed without a word.
+
+- **They mention the earlier decision, or plainly know of it:** do what they ask, without asking again, and supersede the decision.
+- **The request would undo a decision they do not mention, or a wrong guess is hard to take back** (it reaches other people, removes something, costs money): ask before you do that part, and give the reason the decision was made. Do the rest.
+- **The request can be read in two ways and a wrong guess is easy to undo:** take the reading that fits what they said before, do the work, and tell them what you chose and why.
+
+Say it near the top of your reply, in a sentence or two that they can answer with yes or no, and in their words: what they said and about when, never only a node's ID. "The dates have the day first, as you asked for in March, though your example has the month first. Is that right?" Record their answer, so that no later session asks again.
 
 ## Recording
 
@@ -59,11 +73,20 @@ gaggle commit -m "<statement>" [--body "<why>"] [--ref <file or URL>]…
 - **Statement**: one line that stands alone when read in a list of others. It records what is now agreed, not what you did ("Use one store per project", not "Looked at stores"). For something that exists but is not agreed, see Open statements.
 - **One fact per statement.** A statement is superseded whole, so one that holds five facts has to be restated in full when one of them changes, and in practice is amended instead. Not "The store is plain files, one per node, named by hash, and never changed", but four statements. `commit` prints a notice for a statement over 160 characters; split it next time.
 - **No status in the wording.** Never write "proposed", "next", "for now" or "agreed" into a statement: the words stay after they stop being true. A proposal is an open statement of the thing itself (see Open statements), and agreeing to it is a node that supersedes it.
-- **Body**: the reasoning, alternatives dropped, open doubts.
+- **Body**: the reasoning, alternatives dropped, open doubts. If the statement derives from a source or a premise, say so here. A source or premise may be something outside the context history, such as a file, a test run or a URL, or another node, named by ID.
 - **References**: the files and URLs the statement rests on. A file is pinned to the current code commit. When the file has uncommitted changes, gaggle keeps a copy of what you read and checks drift against that, so you can commit a node before the code is committed. A warning about `dirty` or "not tracked by git" now appears only for a folder or a very large file, which cannot be copied: say in the body what you read. Do not reference a generated file, such as a copy of the gaggle documents that a project writes into `docs/`: it changes each time it is regenerated, so the reference drifts with nothing decided. Say in the body which working document the statement rests on.
 - **Documents**: edit `.gaggle/files/` in place; `commit` saves every change with the node. There is no staging.
 - **Labels**: `--label <word>` to group nodes your own way. No list is enforced.
 - **Corpus**: leave it out. A node is committed in no corpus, and the **digest** skill places it later.
+
+### What the person tells you
+
+The person says a thing once and expects it to be known from then on. When they mention something that will still hold after today, such as a fact about their world, a rule, a promise or how something is done, record it. Do so also when your task does not need it, when it asks for no change, and when they say that your work has nothing to do with it: that is about today's work, and a later task may be the one that needs it.
+
+- **State what they said, about the thing itself,** in their terms. Not "The planner takes no account of closing days", but "The warehouse is closed on the first Monday of the month".
+- **Word it so that a later reader can tell a decision from a fact.** For a decision, say who made it, and give the reason in the body: "The owner decided that prices are never printed on the packing list". For a fact, state it and stop. When you cannot tell which it is, write it as a fact.
+- **Leave out what the work does or doesn't do with it today,** in the body too. That changes, and later it reads like a rule: "the planner does not use this" keeps the next session from using it. Only when the person decided against using it, and said why, is that a decision to record.
+- **Test the statement alone:** would somebody who reads only that line, with another task in hand, know what the person told you? If the fact is only in the body, turn the two around.
 
 ### What not to record
 
@@ -76,6 +99,8 @@ When a statement replaces earlier ones, name them: `--supersedes <node>` (repeat
 An amendment always supersedes and restates. If you are about to write "in place of", "goes back to", "no longer", "stays" or "is out", an earlier statement is changing: find it, supersede it, and state the whole fact as it now stands.
 
 To find what your new statement replaces, look where it is likely to be, not through the whole context: `gaggle refs <file>` for the statements resting on the file you are about to reference, or `gaggle grep <word>`. After a commit with `--ref`, gaggle lists the statements that rest on the same file ("Also resting on …"), or gives their number when more than five do. Read that list every time. If your node replaced one and you forgot to say so, settle it at once with the line gaggle prints: `gaggle commit --chore -m "<old> is replaced by <new>" --supersedes <old>`.
+
+**Never change a digest without first reading the nodes under it and making the change there.** A digest is a line such as `a1b2 [digest of <name>, 22 nodes] …`, and it only reports what those nodes say or what follows from them. `gaggle corpus <name>` lists them. Supersede the one that changed with a plain statement; gaggle then reports the digest as stale, and the **digest** skill rewrites it from the nodes. `commit` refuses a plain statement that supersedes a digest while nodes under it would come back. Two cases are not a mistake: when the whole part is dropped, supersede the digest and every node under it in one statement; when a conclusion is overturned and the nodes under it still hold, add `--unfold`.
 
 ### Open statements
 
@@ -113,6 +138,8 @@ Set the author to describe the situation, through `GAGGLE_AUTHOR` or `--author`:
 ## Finishing a task
 
 **Before you say a task is done**, check that the work and the context history still agree. Where they don't, settle it, by fixing the work or superseding the statement, rather than leaving both. Ask the person when in doubt.
+
+**Offer to tidy up** when the context history has grown. Look at the `Corpora:` line of `gaggle status`: more than about 20 naked nodes "since the last tidy pass", or more than about 40 where it says "not tidied yet". Then tell the person so in one line at the end of your reply, and offer it: "31 decisions in the context history are not grouped yet; shall I tidy them?" On yes, run the tidy pass of the **digest** skill. Offer it once in a session, and carry on as usual when they decline. Make no offer when no person is present, or on another gaggle branch than `main`.
 
 ## Branching and backtracking
 

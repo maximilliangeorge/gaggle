@@ -1,6 +1,6 @@
 ---
 name: restate
-description: Bring the statements already in gaggle's context history in line with how gaggle asks for them to be written now, by superseding the ones that break a convention with restated ones. Use only when a person asks to restate, clean up, tidy or migrate an existing context history, for example after `gaggle update` changed the conventions. Needs the person present to approve the plan.
+description: Bring the statements already in gaggle's context history in line with how gaggle asks for them to be written now, by superseding the ones that break a convention with restated ones. Use only when a person asks to restate or reword the statements of an existing context history, or to migrate it to newer conventions, for example after `gaggle update` changed the conventions. Needs the person present to approve the plan.
 ---
 
 # restate
@@ -22,6 +22,7 @@ Each has the date it came in. A graph restated after that date has already been 
 | 2026-12-15 | No status in the wording. | "Proposed: drift is listed by file." | "Drift is listed by file." Labelled `open` if it is still a proposal, unlabelled if it was agreed or built. |
 | 2026-12-15 | The graph does not record what a file already says. | One node per value in a config file. | One node for the decision around them, referencing the file, superseding them all. |
 | 2026-12-15 | A chore holds no fact. | A chore saying "default timeout set to 30 s". | A statement node for the fact. A chore cannot be superseded into the context, so the new node only names it in its body. |
+| 2026-12-23 | A statement of what a person said tells a decision from a fact, and leaves out what the work does with it today. | "The planner takes no account of closing days", or a body that adds "the planner does not use this" to a fact. | "The warehouse is closed on the first Monday of the month." For a decision, who made it: "The owner decided that prices are never printed on the packing list", with the reason in the body. |
 
 When gaggle changes how statements are written, a row is added here. That row is the migration, and `gaggle update` says when the table has changed.
 

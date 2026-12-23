@@ -112,6 +112,16 @@ type ViewOpts = {
   corp?: Corpora;
 };
 
+// The corpora renamed on the head's path, for views that do not work out the
+// corpora themselves: a node keeps the name it was committed with.
+const renameCache = new WeakMap<App, { head: string | undefined; map: Map<string, string> }>();
+function renames(app: App): Map<string, string> {
+  const head = app.wt.head();
+  let c = renameCache.get(app);
+  if (!c || c.head !== head) renameCache.set(app, (c = { head, map: app.graph.renames(app.graph.path(head)) }));
+  return c.map;
+}
+
 function view(app: App, n: Node, o: ViewOpts = {}): NodeView {
   const g = app.graph;
   const v: NodeView = {
@@ -132,10 +142,11 @@ function view(app: App, n: Node, o: ViewOpts = {}): NodeView {
   if (n.code) v.code = n.code;
   if (o.refs !== false) v.refs = n.refs.map((r) => refView(app, n, r, o.settled ?? new Set()));
   if (o.documents) v.documents = [...g.docList(n).keys()];
-  const corpora = o.corp?.of.get(n.id) ?? n.corpora;
+  const now = (c: string) => (o.corp?.renamed ?? renames(app)).get(c) ?? c;
+  const corpora = o.corp?.of.get(n.id) ?? [...new Set(n.corpora.map(now))];
   if (corpora.length) v.corpora = corpora;
   if (n.digest !== undefined) {
-    v.digestOf = n.digest === TOP ? null : n.digest;
+    v.digestOf = n.digest === TOP ? null : now(n.digest);
     if (n.takes.length) v.takes = n.takes.map((t) => g.short(t));
     const d = o.corp?.digests.find((x) => x.node.id === n.id);
     if (d) v.digest = digestView(g, d);
@@ -287,6 +298,7 @@ export function status(app: App) {
   const sup = app.graph.supersededBy(path);
   const ctx = app.graph.context(path);
   const corp = app.graph.corpora(path);
+  const naked = ctx.filter((n) => !corp.of.has(n.id) && n.digest === undefined);
   const drifted = driftEntries(app, path);
   const code = app.kind.code();
   // Code commits made since the head node: work that the path may not record.
@@ -319,11 +331,13 @@ export function status(app: App) {
     // What `context` shows; open statements are counted on the whole path.
     statements: ctx.filter((n) => !corp.hidden.has(n.id)).length,
     corpora:
-      corp.names.length || corp.digests.length
+      ctx.length || corp.names.length
         ? {
             digests: corp.digests.length,
             stale: corp.digests.filter((d) => d.stale).map((d) => place(d.of)),
-            naked: ctx.filter((n) => !corp.of.has(n.id) && n.digest === undefined).length,
+            naked: naked.length,
+            // Naked nodes made since the last tidy pass; null before the first.
+            sinceTidy: app.graph.sinceTidy(path, naked),
           }
         : null,
     open: ctx.filter((n) => n.labels.includes(OPEN)).length,
@@ -470,6 +484,7 @@ export type CommitOpts = {
   digest?: boolean;
   take?: string[];
   confirm?: string;
+  unfold?: boolean;
 };
 
 function corpusName(name: string): string {
@@ -481,7 +496,7 @@ function corpusName(name: string): string {
 // will sit on: `parents` are the head and, in a merge, the other side.
 function corpusLines(app: App, o: CommitOpts, supersedes: string[], parents: string[], warnings: string[]) {
   const g = app.graph;
-  const corpora = [...new Set((o.corpus ?? []).map(corpusName))];
+  let corpora = [...new Set((o.corpus ?? []).map(corpusName))];
   if (o.digest && o["digest-of"]) refuse("--digest is the digest of the top; --digest-of names a corpus", "use one of the two");
   const digest = o.digest ? TOP : o["digest-of"] !== undefined ? corpusName(o["digest-of"]) : undefined;
   if (digest !== undefined && o.chore) refuse("a digest is a statement, not a chore", "leave out --chore");
@@ -509,6 +524,16 @@ function corpusLines(app: App, o: CommitOpts, supersedes: string[], parents: str
     }
   }
 
+  // A digest of a corpus with another name renames it, so the corpus stays
+  // where it lived unless the digest is placed somewhere on purpose.
+  const plain = { id: "(new)", parents, supersedes, chore: false, corpora, digest, takes } as unknown as Node;
+  const named = digest && (g.renames([...nodes, plain]).get(digest) ?? digest);
+  const from = before.digests.filter((d) => named && d.of !== TOP && d.of !== named && supersedes.includes(d.node.id));
+  if (from.length && !corpora.length) {
+    const places = new Set(from.map((d) => d.places.filter((c) => c !== TOP && c !== named).join("\n")));
+    if (places.size === 1) corpora = [...places][0]!.split("\n").filter(Boolean);
+  }
+
   const fake = { id: "(new)", parents, supersedes, chore: !!o.chore || !!confirms, corpora, digest, takes, confirms } as Node;
   const after = g.corpora([...nodes, fake]);
   const name = (n: Node) => (n === fake ? "this one" : g.short(n.id));
@@ -523,15 +548,17 @@ function corpusLines(app: App, o: CommitOpts, supersedes: string[], parents: str
   for (const c of g.digestClashes(after)) {
     if (known.has(`${c.of} ${c.place}`)) continue;
     const old = c.nodes.filter((n) => n !== fake);
+    const add = `--supersedes ${g.short(old[0]!.id)}`;
     throw new Refusal(
       `${place(c.of)} would have two digests in ${place(c.place)}: ${c.nodes.map(name).join(" and ")}`,
-      `add --supersedes ${g.short(old[0]!.id)}`,
+      digest !== undefined && digest !== c.of ? `${digest} is now ${c.of}: use --digest-of ${c.of} ${add}` : `add ${add}`,
     );
   }
   if (digest !== undefined) {
+    for (const d of from) warnings.push(`${d.of} is now ${named}, ${d.nodes === 1 ? "1 node" : `${d.nodes} nodes`}`);
     const mine = (after.of.get(fake.id) ?? [TOP]).map(place).sort().join(", ");
     for (const s of supersedes) {
-      const old = before.digests.find((d) => d.node.id === s && d.of === digest);
+      const old = before.digests.find((d) => d.node.id === s && (d.of === named || from.includes(d)));
       const theirs = old?.places.map(place).sort().join(", ");
       if (old && theirs !== mine) warnings.push(`${g.short(s)} lived in ${theirs}; this digest is in ${mine}`);
     }
@@ -590,6 +617,37 @@ export function commit(app: App, o: CommitOpts) {
   const supersedes = [...new Set((o.supersedes ?? []).map((s) => app.graph.resolve(s).id))];
   const merge = app.wt.mergeState();
   const extraParents: string[] = [];
+  // A plain statement that supersedes a current digest unfolds its corpus. It
+  // is refused when that brings back nodes the statement does not also
+  // supersede, since the usual cause is a change written onto the digest's
+  // line while the node that changed still stands under it. `--unfold` says
+  // the nodes are meant to come back, as when a conclusion is overturned and
+  // its premises hold. A chore, a new digest and a merge node supersede a
+  // digest for reasons of their own.
+  const plain = !merge && !o.chore && !o.digest && o["digest-of"] === undefined && o.confirm === undefined;
+  if (o.unfold && !plain) refuse("--unfold goes with a plain statement that supersedes a digest", "leave out --unfold");
+  if (plain && supersedes.length) {
+    const g = app.graph;
+    const path = g.path(app.wt.head()!);
+    const before = g.corpora(path);
+    const gone = before.digests.filter((d) => d.of !== TOP && supersedes.includes(d.node.id));
+    if (o.unfold && !gone.length) refuse("--unfold goes with a plain statement that supersedes a digest", "leave out --unfold");
+    if (gone.length && !o.unfold) {
+      const fake = { id: "(new)", parents: [path.at(-1)!.id], supersedes, chore: false, corpora: [], takes: [] } as unknown as Node;
+      const after = g.corpora([...path, fake]);
+      const live = new Set([...before.members.values()].flat().map((n) => n.id));
+      const back = [...before.hidden].filter((id) => live.has(id) && !after.hidden.has(id) && !supersedes.includes(id));
+      if (back.length) {
+        const d = gone[0]!;
+        refuse(
+          `${g.short(d.node.id)} is the digest of ${d.of}: superseding it with a plain statement would bring back ${back.length === 1 ? "1 node" : `${back.length} nodes`} under it`,
+          `gaggle corpus ${d.of}, then supersede the node that changed; if none of them changed, add --unfold`,
+        );
+      }
+    }
+  } else if (o.unfold) {
+    refuse("--unfold goes with a plain statement that supersedes a digest", "leave out --unfold");
+  }
   if (merge) {
     if (app.wt.head() !== merge.ours) refuse("the head moved during the merge", "gaggle merge --abort");
     const kept = new Set((o.keep ?? []).map((k) => app.graph.resolve(k).id));
@@ -881,8 +939,8 @@ export function context(
   o: ScopeOpts & LabelOpts & { brief?: boolean; expand?: string; with?: string[]; unfold?: string[] },
 ) {
   const { nodes, label } = app.scope(target, o.all);
-  const names = app.graph.corpora(nodes).names;
-  for (const u of o.unfold ?? []) if (!names.includes(u)) refuse(`no corpus named ${u} on ${label}`, "gaggle corpus");
+  const known = app.graph.corpora(nodes);
+  for (const u of o.unfold ?? []) if (!known.names.includes(known.renamed.get(u) ?? u)) refuse(`no corpus named ${u} on ${label}`, "gaggle corpus");
   const corp = app.graph.corpora(nodes, o.unfold);
   // A corpus shows as its digest's one line; the body is one `show` away.
   const ctx = byLabel(app.graph.context(nodes), o).filter((n) => !corp.hidden.has(n.id));
@@ -961,7 +1019,8 @@ export function corpus(app: App, name: string | undefined) {
     return {
       type: "corpus-list" as const,
       scope: label,
-      corpora: corp.names.map((c) => ({
+      // A corpus whose digest was undone and whose nodes went elsewhere is gone.
+      corpora: corp.names.filter((c) => corp.members.get(c)!.length || digestsOf(c).length).map((c) => ({
         name: c,
         nodes: corp.members.get(c)!.length,
         digests: digestsOf(c),
@@ -970,10 +1029,13 @@ export function corpus(app: App, name: string | undefined) {
       top: { naked: corp.members.get(TOP)!.filter((n) => n.digest === undefined).length, digests: digestsOf(TOP) },
     };
   }
+  const asked = name;
+  name = corp.renamed.get(name) ?? name;
   if (!corp.names.includes(name)) refuse(`no corpus named ${name} on ${label}`, "gaggle corpus");
   return {
     type: "corpus" as const,
     name,
+    renamedFrom: asked === name ? undefined : asked,
     digests: corp.digests.filter((d) => d.of === name).map((d) => view(app, d.node, { body: false, refs: false, corp })),
     nodes: corp.members.get(name)!.map((n) => view(app, n, { body: false, refs: false, corp })),
   };
