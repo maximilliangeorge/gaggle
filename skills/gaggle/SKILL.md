@@ -7,6 +7,14 @@ description: Record and read reasoning in a project's context history, kept by g
 
 `gaggle` keeps a project's **context history**: its decisions, what they rest on, and what the person has told it, session after session. Technically it is a git-style graph of reasoning, the **context graph**, and these instructions call it "the graph" where they describe how it works. Each **node** carries a one-line **statement**, an optional body and **references** to files. A **branch** names one line of thinking; the **head** is the node you work from. The **path** is the head's ancestry. Working documents live in `.gaggle/files/` and swap when the head moves. `gaggle help` lists every command; add `--json` to any command for structured output.
 
+## The person's instructions come first
+
+What the person says in the session, and what they wrote for their agents, wins over these skills and over the project's conventions. They wrote it in `CLAUDE.md`, `AGENTS.md` or whatever file your tool loads (`GEMINI.md`, `.cursor/rules/`), for the project or for all their projects. Before you record anything, go through those instructions for a rule on it, and follow it as written:
+
+- "Ask me before you record anything": show the statement and wait, though the conventions say to commit without asking.
+- "The label `open` marks what is agreed here": use it so, though these skills use it for what is not agreed, and tell them once what stops working (`gaggle status` counts those as undecided).
+- "Correct the old node": gaggle cannot edit a node. Do the nearest thing it can, a node that supersedes it, and say so.
+
 ## Talking to the person
 
 The person does not read gaggle's output and may not know its terms. When you tell them something about it:
@@ -21,8 +29,15 @@ The person does not read gaggle's output and may not know its terms. When you te
 
 1. `gaggle status`: branch, head, unsaved documents, code, drift, context, open statements, merge in progress. The gaggle plugin prints it when a session starts; run it yourself if you do not see it.
 2. **The project's conventions:** read `.gaggle/files/conventions.md` in full. They say what to record, how a statement is worded and read, and when statements are grouped. Where the project has no such file, read the defaults instead: `conventions.md` in this skill's own folder. Follow them for the whole session.
-3. `gaggle context --brief`, then `gaggle context --expand <node>` for the recent part in full. Work from the context history itself, never from a report (a prose summary a project may keep for people, such as `.gaggle/files/CONTEXT.md`): it is a copy for readers and can be behind.
-4. Act on what `status` reports:
+3. **The person's own rules for the context history.** Look them up, also when you have read the files already:
+
+   ```
+   grep -n -i "gaggle\|context history" CLAUDE.md .claude/CLAUDE.md CLAUDE.local.md AGENTS.md ~/.claude/CLAUDE.md 2>/dev/null
+   ```
+
+   Each rule it finds wins over this skill and over the conventions, also where it changes what a label means or how statements are replaced. The section between the `gaggle:start` and `gaggle:end` markers is gaggle's own and holds no rule of theirs.
+4. `gaggle context --brief`, then `gaggle context --expand <node>` for the recent part in full. Work from the context history itself, never from a report (a prose summary a project may keep for people, such as `.gaggle/files/CONTEXT.md`): it is a copy for readers and can be behind.
+5. Act on what `status` reports:
    - **"N commits since the head node was made":** code was committed after the last node. Read the `git log` range on that line. Work in it that no node describes was done by a session that recorded nothing: record it now as backfilled nodes (the conventions say how), before your own task. If the nodes already describe it, go on.
    - **Drift:** run the **drift review** skill before relying on the drifted statements.
    - **A `Report:` line saying a report is behind:** nothing your work depends on. At a natural stop, tell the person that the summary written for readers is that many statements behind, and offer to update it (the **report** skill).
@@ -30,7 +45,7 @@ The person does not read gaggle's output and may not know its terms. When you te
    - **Open:** read them (`gaggle context --label open --brief`) and tell the person which ones touch your task.
    - **A merge in progress:** run the **merge** skill.
 
-Done when you have read the conventions and can name the head and the statements your task rests on.
+Done when you have read the conventions, know which rules of the person's own go before them, and can name the head and the statements your task rests on.
 
 **One graph per repository.** gaggle uses the graph of the git repository you run it from, and `status` and `commit` print that repository's folder on their `Project:` line. In a session that spans two repositories, each has its own graph: run gaggle from inside the repository the work belongs to, and check the `Project:` line before you commit. A reference cannot reach into the other repository; name it with a URL or in the body.
 
@@ -49,11 +64,7 @@ Whether to open the files behind references is your call; a reference printed wi
 
 ## Conventions
 
-The conventions are the project's own, while these skills are the same everywhere. What wins, first to last:
-
-1. How gaggle works, as these skills describe it: nodes, branches, superseding, chores, the labels `open` and `tidy`, drift and the commands. Where a conventions file contradicts that, follow the skill and tell the person.
-2. The project's own instructions, such as `CLAUDE.md`.
-3. The conventions.
+The conventions are the project's own, while these skills are the same everywhere. The person's instructions win over both. Where the conventions contradict how gaggle works, as these skills describe it (nodes, branches, superseding, chores, the labels `open` and `tidy`, drift and the commands), follow the skill and tell the person.
 
 Each gaggle branch has its own conventions: read the file again after a `gaggle checkout` that swapped it. To try others, use a gaggle branch, so that `main` keeps its conventions and its statements.
 

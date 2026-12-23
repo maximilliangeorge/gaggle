@@ -179,3 +179,19 @@ test("the session-start notice names the project's conventions file, also in a w
   // Named after the status, which is what an agent acts on first.
   expect(out.indexOf("On branch main at")).toBeLessThan(out.indexOf(file(second)));
 });
+
+test("the session-start notice gives a command that finds the person's own rules for the context history", () => {
+  const p = gaggleProject();
+  p.doc("conventions.md", "# Conventions\n");
+  p.commit("Add gaggle's default conventions", "--chore");
+  const lookup = () => sessionStart(p.dir).match(/grep -n .*$/m)?.[0] ?? "";
+  // A file is named only when it is there: a project with AGENTS.md alone is not told of a CLAUDE.md.
+  p.write("AGENTS.md", "Prices are in kronor.\nAsk before you add to the context history.\n");
+  expect(lookup()).toContain(join(realpathSync(p.dir), "AGENTS.md"));
+  expect(lookup()).not.toContain(join(realpathSync(p.dir), "CLAUDE.md"));
+  p.write("CLAUDE.md", "In gaggle, `open` marks what is agreed.\n");
+  const found = Bun.spawnSync(["sh", "-c", lookup()], { cwd: p.dir }).stdout.toString();
+  expect(found).toContain("Ask before you add");
+  expect(found).toContain("`open` marks what is agreed");
+  expect(found).not.toContain("kronor");
+});

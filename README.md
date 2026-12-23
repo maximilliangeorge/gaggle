@@ -102,6 +102,8 @@ Setup puts gaggle's [defaults](skills/gaggle/conventions.md) there. From then on
 
 A project without the file follows the defaults that come with the installed gaggle.
 
+What you write in `CLAUDE.md`, `AGENTS.md` or another file of instructions for your agents always wins, over the conventions and over gaggle's own skills. For example: "Ask me before you record anything in the context history." Name gaggle or the context history in such a rule, since that is what your agents look for.
+
 ## Skills
 
 The plugin ships eight skills: **gaggle** (recording and reading), **report** (a prose summary for people; agents work from the context history itself), **digest** (folding a part of a long graph into one node), **merge**, **drift-review** (settling references whose files changed), **setup** and **retrofit** (seeding an empty graph from a project's existing docs) and **restate** (bringing older statements in line with the project's conventions), plus two hooks: one prints `gaggle status` when a session starts and names the project's conventions, the other reports stale summaries.

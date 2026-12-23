@@ -2,11 +2,11 @@
 
 # Conventions
 
-What this project records in its context history, and how its statements are worded, read and grouped. How the commands work is the same in every project: the gaggle skill says it, and wins where this file contradicts it.
+What this project records in its context history, and how its statements are worded, read and grouped. How the commands work is the same in every project: the gaggle skill says it, and wins where this file contradicts it. What the person says, or wrote in `CLAUDE.md`, `AGENTS.md` or another file of instructions, wins over both.
 
 ## Recording
 
-Commit without asking the person first. In your reply, name each node you made by its ID and statement, so they can object. That reply is how the person approves: no objection means the node stands, and when they object you record a node that supersedes it. A project's own instructions on asking win over this rule.
+Commit without asking the person first, unless their instructions say to ask: then show the statement and wait for a yes. In your reply, name each node you made by its ID and statement, so they can object. That reply is how the person approves: no objection means the node stands, and when they object you record a node that supersedes it.
 
 Commit after each step of reasoning, not at the end of the session, and keep doing so while you build: a decision made while writing code is a step too.
 
