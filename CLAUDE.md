@@ -22,10 +22,11 @@ These files are working documents: `git status` does not show them, and an edit 
 
 ## Branches
 
-- Each feature is built on a git branch of its own, made from `main` and named `feat/<name>`. There is no `develop` branch: `main` is what ships, and a feature is compared with it alone.
+- Each feature is built on a git branch of its own, made from `main` and named `feat/<name>`. There is no `develop` branch: `main` is what ships, and a feature is compared with the last release on it.
 - Each agent works in a git worktree of its own, so that several can work at once: `git worktree add -b feat/<name> ../gaggle-<name> main`, then `gaggle branch feat/<name>` in it, which gives the reasoning a gaggle branch of the same name. The main checkout stays on `main`.
 - A feature that needs another one branches from that one. To try two together, merge both into a branch made for the trial and thrown away after it.
-- Merge into `main` only when the person says so. Afterwards remove the worktree and the git branch, and keep the gaggle branch.
+- Finished features are merged into a release candidate, `release/<version>`, made from `main` for that one release. New features still branch from `main`, not from the candidate. The candidate is checked as a whole, since features that work alone can disturb each other.
+- Only a release candidate is merged into `main`, and only when the person says so. Afterwards remove the worktrees and the git branches of what went in, and keep the gaggle branches.
 
 The tool's name is `gaggle`. It was a working name until 2026-12-09, when the user said to assume it.
 
