@@ -20,6 +20,13 @@ These files are working documents: `git status` does not show them, and an edit 
 - TypeScript on Bun. `bun test` runs every test, `bun run typecheck` checks types, `bun run build` compiles `dist/gaggle`. `bun run gaggle <args>` runs the source.
 - Tests live at the two seams the spec names: the CLI (`test/cli/`, through `test/helpers.ts`) and the project-kind contract (`test/kind/contract.ts`). A new project kind must pass the contract unchanged.
 
+## Branches
+
+- Each feature is built on a git branch of its own, made from `main` and named `feat/<name>`. There is no `develop` branch: `main` is what ships, and a feature is compared with it alone.
+- Each agent works in a git worktree of its own, so that several can work at once: `git worktree add -b feat/<name> ../gaggle-<name> main`, then `gaggle branch feat/<name>` in it, which gives the reasoning a gaggle branch of the same name. The main checkout stays on `main`.
+- A feature that needs another one branches from that one. To try two together, merge both into a branch made for the trial and thrown away after it.
+- Merge into `main` only when the person says so. Afterwards remove the worktree and the git branch, and keep the gaggle branch.
+
 The tool's name is `gaggle`. It was a working name until 2026-12-09, when the user said to assume it.
 
 ## Working with the user
