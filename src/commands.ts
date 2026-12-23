@@ -470,6 +470,7 @@ export type CommitOpts = {
   digest?: boolean;
   take?: string[];
   confirm?: string;
+  unfold?: boolean;
 };
 
 function corpusName(name: string): string {
@@ -590,6 +591,37 @@ export function commit(app: App, o: CommitOpts) {
   const supersedes = [...new Set((o.supersedes ?? []).map((s) => app.graph.resolve(s).id))];
   const merge = app.wt.mergeState();
   const extraParents: string[] = [];
+  // A plain statement that supersedes a current digest unfolds its corpus. It
+  // is refused when that brings back nodes the statement does not also
+  // supersede, since the usual cause is a change written onto the digest's
+  // line while the node that changed still stands under it. `--unfold` says
+  // the nodes are meant to come back, as when a conclusion is overturned and
+  // its premises hold. A chore, a new digest and a merge node supersede a
+  // digest for reasons of their own.
+  const plain = !merge && !o.chore && !o.digest && o["digest-of"] === undefined && o.confirm === undefined;
+  if (o.unfold && !plain) refuse("--unfold goes with a plain statement that supersedes a digest", "leave out --unfold");
+  if (plain && supersedes.length) {
+    const g = app.graph;
+    const path = g.path(app.wt.head()!);
+    const before = g.corpora(path);
+    const gone = before.digests.filter((d) => d.of !== TOP && supersedes.includes(d.node.id));
+    if (o.unfold && !gone.length) refuse("--unfold goes with a plain statement that supersedes a digest", "leave out --unfold");
+    if (gone.length && !o.unfold) {
+      const fake = { id: "(new)", parents: [path.at(-1)!.id], supersedes, chore: false, corpora: [], takes: [] } as unknown as Node;
+      const after = g.corpora([...path, fake]);
+      const live = new Set([...before.members.values()].flat().map((n) => n.id));
+      const back = [...before.hidden].filter((id) => live.has(id) && !after.hidden.has(id) && !supersedes.includes(id));
+      if (back.length) {
+        const d = gone[0]!;
+        refuse(
+          `${g.short(d.node.id)} is the digest of ${d.of}: superseding it with a plain statement would bring back ${back.length === 1 ? "1 node" : `${back.length} nodes`} under it`,
+          `gaggle corpus ${d.of}, then supersede the node that changed; if none of them changed, add --unfold`,
+        );
+      }
+    }
+  } else if (o.unfold) {
+    refuse("--unfold goes with a plain statement that supersedes a digest", "leave out --unfold");
+  }
   if (merge) {
     if (app.wt.head() !== merge.ours) refuse("the head moved during the merge", "gaggle merge --abort");
     const kept = new Set((o.keep ?? []).map((k) => app.graph.resolve(k).id));

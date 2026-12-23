@@ -1,11 +1,13 @@
 ---
 name: digest
-description: Write or rewrite a digest, the node that stands for a corpus (a named part of the reasoning in gaggle's context history), so the context shows that part as one line. Use when `gaggle status` reports a stale digest, when the context has grown past about 40 statements and a group of them belongs together, or when asked to digest, fold, group or tidy a context history.
+description: Write or rewrite a digest, the node that stands for a corpus (a named part of the reasoning in gaggle's context history), so the context shows that part as one line. Use when `gaggle status` reports a stale digest, when the context has grown past about 40 statements and a group of them belongs together, or when asked to digest, fold, group or tidy a context history, to rename a part of it, or to partition a digest that has grown too big.
 ---
 
 # digest
 
 A **corpus** is a named part of the reasoning that nodes belong to. A **digest** is the node that stands for a corpus: one line saying what the corpus comes to, and a body with the full account. Once a digest stands for a corpus, `gaggle context` shows that one line in place of the corpus's nodes. A node in no corpus is **naked**: it belongs to the top and is shown in full.
+
+A digest is the one kind of node that rests on other nodes. It takes three forms: a summary of its parts (most of this skill), an index of its entries, or a conclusion from its premises. Each has a section below.
 
 The CLI writes no digest and judges none. It records which nodes a digest takes and reports when a digest is **stale**: a node joined its corpus, or a node of its corpus was superseded, after the digest was written.
 
@@ -13,7 +15,7 @@ The CLI writes no digest and judges none. It records which nodes a digest takes 
 
 - `gaggle context`: a corpus as its digest's one line, as in `a1b2 [digest of sync, 22 nodes] <statement>`.
 - `gaggle show <digest>`: the digest's body.
-- `gaggle corpus <name>` for the statements of one corpus, or `gaggle context --unfold <name>` for the whole context with that corpus in full.
+- `gaggle corpus <name>` for the statements of one corpus, or `gaggle context --unfold <name>` for the whole context with that corpus in full. A digest inside the corpus shows there as its own one line, `[digest of push, 9 nodes]`: open it the same way.
 
 Open a corpus when the task reaches into it, or when the digest points at something it leaves out that the task needs. `gaggle corpus` lists every corpus with its digest and what it sits under.
 
@@ -104,7 +106,17 @@ For such a corpus, write an **index digest**:
 
 Use it only when both hold: the entries are parallel (each could be read without the others), and sessions need to know which entries exist far more often than they need any one in full. A corpus of reasoning that leads somewhere gets an ordinary digest; listing its nodes' topics in the line says nothing.
 
-`gaggle commit` warns when the line passes 160 characters, as an index line often does. Keep each name short and let the warning stand. When the line no longer fits one screen line or two, split the corpus.
+`gaggle commit` warns when the line passes 160 characters, as an index line often does. Keep each name short and let the warning stand. When the line no longer fits one screen line or two, the entries belong in more than one index, side by side: never partition an index, since a name moved a level down is no longer seen.
+
+## A conclusion as a digest
+
+A digest can also stand for a line of reasoning: the nodes under it are premises, and its line is what follows from them. The tests under "When a digest is warranted" are for summaries and do not apply here: two premises are enough, at any length of context. Write a conclusion as a digest when the premises exist to reach it, so that sessions need the conclusion and not the steps.
+
+- **A premise that sessions need on its own is not taken.** A digest hides what it takes. A standing decision or a rule for working stays a plain node: write the conclusion as a plain node too, and name the premise in its body.
+- **The line states the conclusion,** and the body gives the argument, each step ending with the premises it rests on.
+- **Name the corpus after what is concluded.**
+- **When a premise is superseded, the digest is stale.** Read the conclusion against the change. If it still follows, confirm it. If it does not, rewrite it, and name the new conclusion in your reply like any node: a conclusion that changes is a decision that changes.
+- **When the conclusion is overturned and the premises still hold,** supersede the digest with a plain statement and `--unfold`: the premises come back into the context as nodes of their own.
 
 ## When the top fills with digests
 

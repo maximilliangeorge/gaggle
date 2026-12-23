@@ -292,3 +292,53 @@ test("corpus lists each corpus in text, and a second worktree sees the same fold
   p.ok(["checkout", "main"], { cwd: other });
   expect(statements(p.ok(["context"], { cwd: other }))).toEqual(statements(p.ok(["context"])));
 });
+
+test("a plain statement that supersedes a digest is refused while nodes under it would come back", () => {
+  let { p, ids } = withSync();
+  const refused = p.run(["commit", "-m", "Push writes two git branches", "--supersedes", ids.d!]);
+  expect(refused.code).toBe(1);
+  expect(refused.json.error.reason).toContain(`${ids.d} is the digest of sync`);
+  expect(refused.json.error.reason).toContain("2 nodes");
+  expect(refused.json.error.hint).toContain("gaggle corpus sync");
+  expect(refused.json.error.hint).toContain("--unfold");
+  // Nothing was recorded, and the digest still stands.
+  expect(statements(p.ok(["context"]))).not.toContain("Push writes two git branches");
+  expect(statements(p.ok(["context"]))).toContain("Syncing goes through one git branch");
+  // Superseding the node under the digest is the way.
+  expect(p.ok(["commit", "-m", "Push writes two git branches", "--supersedes", ids.s1!]).warnings).toEqual([]);
+
+  // A new digest and a chore supersede a digest for reasons of their own.
+  ({ p, ids } = withSync());
+  const d2 = p.ok(["commit", "-m", "Syncing, again", "--digest-of", "sync", "--supersedes", ids.d!]);
+  expect(d2.warnings).toEqual([]);
+  // The digest that was replaced is no longer current, so superseding it again hides nothing.
+  p.ok(["commit", "-m", "An unrelated statement", "--supersedes", ids.d!]);
+  expect(p.ok(["commit", "--chore", "-m", "sync is read in full again", "--supersedes", d2.node.id]).warnings).toEqual([]);
+});
+
+test("a statement that supersedes a digest and every node under it drops the corpus", () => {
+  const { p, ids } = withSync();
+  const partly = p.run(["commit", "-m", "Syncing is removed", "--supersedes", ids.d!, "--supersedes", ids.s1!]);
+  expect(partly.json.error.reason).toContain("1 node under it");
+  p.ok(["commit", "-m", "Syncing is removed", "--supersedes", ids.d!, "--supersedes", ids.s1!, "--supersedes", ids.s2!]);
+  expect(statements(p.ok(["context"]))).toEqual(["Root idea", "Nodes never change", "Syncing is removed"]);
+});
+
+test("--unfold lets a plain statement supersede a digest and brings its nodes back", () => {
+  const { p, ids } = withSync();
+  const out = p.ok(["commit", "-m", "A different decision", "--supersedes", ids.d!, "--unfold"]);
+  expect(out.node.supersedes).toEqual([ids.d]);
+  expect(statements(p.ok(["context"]))).toEqual([
+    "Root idea",
+    "Push writes one git branch",
+    "Pull never moves a local pointer",
+    "Nodes never change",
+    "A different decision",
+  ]);
+  // The flag means nothing anywhere else.
+  for (const args of [[], ["--supersedes", ids.other!], ["--chore"]]) {
+    const r = p.run(["commit", "-m", "Some statement", "--unfold", ...args]);
+    expect(r.code).toBe(1);
+    expect(r.json.error.hint).toBe("leave out --unfold");
+  }
+});

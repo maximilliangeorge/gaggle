@@ -39,12 +39,16 @@ Every command looks only at the head's path. Reach wider on purpose:
 
 - `gaggle context <branch>` or `--all` for another branch or the whole graph.
 - `gaggle context --with <node>` to borrow one node from elsewhere.
-- A line such as `a1b2 [digest of sync, 22 nodes] …` stands for a whole part of the reasoning, a corpus. `gaggle show a1b2` gives the full account; `gaggle corpus sync` lists the statements behind it, and `gaggle context --unfold sync` shows the context with them in full. Open a corpus only when your task reaches into it. The **digest** skill writes these.
+- A line such as `a1b2 [digest of sync, 22 nodes] …` stands for a whole part of the reasoning, a corpus. `gaggle show a1b2` gives the full account; `gaggle corpus sync` lists the statements behind it, and `gaggle context --unfold sync` shows the context with them in full. A digest among them stands for a part of that part: open it the same way. Open a corpus only when your task reaches into it. The **digest** skill writes these.
 - `gaggle context --label <l>` for only the statements with a label, and `--without-label <l>` to leave a label out, when the path is long and your task needs one part of it.
 - `gaggle grep <text>`, `gaggle log --label <l> --author <a> --since <node>`, `gaggle show <node>…` for lookups.
 - `gaggle diff <a> <b>` to compare two branches; `gaggle refs <file>` for the decisions resting on a file.
 
 Whether to open the files behind references is your call; a reference printed with `[drifted → …]` points at a file that has changed since.
+
+### Reading a statement
+
+A statement whose body names no source and no premise is taken as given. Treat it as fact unless the person says otherwise, or a file attached to it with `--ref` has changed since: gaggle reports that as drift, and the **drift review** skill checks the statement against the change. A statement that derives from a source or a premise is only as good as that source or premise.
 
 ## Recording
 
@@ -59,7 +63,7 @@ gaggle commit -m "<statement>" [--body "<why>"] [--ref <file or URL>]…
 - **Statement**: one line that stands alone when read in a list of others. It records what is now agreed, not what you did ("Use one store per project", not "Looked at stores"). For something that exists but is not agreed, see Open statements.
 - **One fact per statement.** A statement is superseded whole, so one that holds five facts has to be restated in full when one of them changes, and in practice is amended instead. Not "The store is plain files, one per node, named by hash, and never changed", but four statements. `commit` prints a notice for a statement over 160 characters; split it next time.
 - **No status in the wording.** Never write "proposed", "next", "for now" or "agreed" into a statement: the words stay after they stop being true. A proposal is an open statement of the thing itself (see Open statements), and agreeing to it is a node that supersedes it.
-- **Body**: the reasoning, alternatives dropped, open doubts.
+- **Body**: the reasoning, alternatives dropped, open doubts. If the statement derives from a source or a premise, say so here. A source or premise may be something outside the context history, such as a file, a test run or a URL, or another node, named by ID.
 - **References**: the files and URLs the statement rests on. A file is pinned to the current code commit. When the file has uncommitted changes, gaggle keeps a copy of what you read and checks drift against that, so you can commit a node before the code is committed. A warning about `dirty` or "not tracked by git" now appears only for a folder or a very large file, which cannot be copied: say in the body what you read. Do not reference a generated file, such as a copy of the gaggle documents that a project writes into `docs/`: it changes each time it is regenerated, so the reference drifts with nothing decided. Say in the body which working document the statement rests on.
 - **Documents**: edit `.gaggle/files/` in place; `commit` saves every change with the node. There is no staging.
 - **Labels**: `--label <word>` to group nodes your own way. No list is enforced.
@@ -76,6 +80,8 @@ When a statement replaces earlier ones, name them: `--supersedes <node>` (repeat
 An amendment always supersedes and restates. If you are about to write "in place of", "goes back to", "no longer", "stays" or "is out", an earlier statement is changing: find it, supersede it, and state the whole fact as it now stands.
 
 To find what your new statement replaces, look where it is likely to be, not through the whole context: `gaggle refs <file>` for the statements resting on the file you are about to reference, or `gaggle grep <word>`. After a commit with `--ref`, gaggle lists the statements that rest on the same file ("Also resting on …"), or gives their number when more than five do. Read that list every time. If your node replaced one and you forgot to say so, settle it at once with the line gaggle prints: `gaggle commit --chore -m "<old> is replaced by <new>" --supersedes <old>`.
+
+**Never change a digest without first reading the nodes under it and making the change there.** A digest is a line such as `a1b2 [digest of <name>, 22 nodes] …`, and it only reports what those nodes say or what follows from them. `gaggle corpus <name>` lists them. Supersede the one that changed with a plain statement; gaggle then reports the digest as stale, and the **digest** skill rewrites it from the nodes. `commit` refuses a plain statement that supersedes a digest while nodes under it would come back. Two cases are not a mistake: when the whole part is dropped, supersede the digest and every node under it in one statement; when a conclusion is overturned and the nodes under it still hold, add `--unfold`.
 
 ### Open statements
 
