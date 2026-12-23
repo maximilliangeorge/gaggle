@@ -71,7 +71,8 @@ const COMMANDS: Record<string, { options: Options; usage: string }> = {
   },
   show: { options: {}, usage: "gaggle show <node>…" },
   corpus: { options: {}, usage: "gaggle corpus [name]" },
-  grep: { options: SCOPE, usage: "gaggle grep <text> [branch or node] [--all]" },
+  // Case never matters; -i is taken because agents type it out of habit, and a refusal they do not see reads as "nothing found".
+  grep: { options: { ...SCOPE, "ignore-case": { type: "boolean", short: "i" } }, usage: "gaggle grep <text>[\\|<text>]… [branch or node] [--all]" },
   diff: { options: { doc: { type: "string" } }, usage: "gaggle diff <a> [b] | --doc <document> <node> [node]" },
   refs: { options: SCOPE, usage: "gaggle refs <file> [branch or node] [--all]" },
   drift: { options: SCOPE, usage: "gaggle drift [branch or node] [--all]" },
