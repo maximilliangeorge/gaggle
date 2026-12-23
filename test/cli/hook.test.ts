@@ -1,7 +1,7 @@
 // The staleness hook shipped with the report skill, run after commit, checkout
 // and merge the way an agent's harness would run it.
 import { expect, test } from "bun:test";
-import { chmodSync, mkdirSync, writeFileSync } from "node:fs";
+import { chmodSync, mkdirSync, realpathSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { GIT_ENV, gaggleProject, gitProject, tempDir, type Project } from "../helpers";
 
@@ -157,4 +157,25 @@ test("a session in a project with a graph starts with gaggle status; other proje
   // A git project without a graph, and a folder outside git, are left alone.
   expect(sessionStart(gitProject().dir)).toBe("");
   expect(sessionStart(tempDir())).toBe("");
+});
+
+test("the session-start notice names the project's conventions file, also in a worktree new to gaggle", () => {
+  const p = gaggleProject();
+  p.commit("Here we are");
+  // Without the file it ends with the status, as before.
+  const without = sessionStart(p.dir);
+  expect(without).toContain("Context: 1 statement");
+  expect(without).not.toContain("conventions");
+  p.doc("conventions.md", "# Conventions\n");
+  p.commit("Add gaggle's default conventions", "--chore");
+  const file = (dir: string) => join(realpathSync(dir), ".gaggle/files/conventions.md");
+  expect(sessionStart(p.dir)).toContain(file(p.dir));
+  mkdirSync(join(p.dir, "sub"));
+  expect(sessionStart(join(p.dir, "sub"))).toContain(file(p.dir));
+  const second = join(tempDir(), "second");
+  p.git("worktree", "add", "-q", second, "-b", "feature");
+  const out = sessionStart(second);
+  expect(out).toContain(file(second));
+  // Named after the status, which is what an agent acts on first.
+  expect(out.indexOf("On branch main at")).toBeLessThan(out.indexOf(file(second)));
 });

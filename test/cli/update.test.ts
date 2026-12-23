@@ -133,17 +133,21 @@ test("update reruns the installer when the binary is older than the clone", () =
   expect(installed()).toBe(o.head());
 });
 
-test("update says when the conventions for statements changed", () => {
+test("update says when the default conventions changed, and that projects keep their own", () => {
   const { o, env } = sourceClone();
   const before = o.head();
-  o.work.write("skills/restate/SKILL.md", "a new row\n");
-  o.work.codeCommit("add a convention");
+  o.work.write("skills/gaggle/conventions.md", "a new rule\n");
+  o.work.codeCommit("change a default");
   o.work.git("push", "-q", "origin", "main");
   const r = runGaggle(tempDir(), ["update"], { env: { ...env, GAGGLE_TEST_VERSION: before } });
   expect(r.json).toMatchObject({ commits: 1, conventionsChanged: true });
+  const said = runGaggle(tempDir(), ["update"], { env: { ...env, GAGGLE_TEST_VERSION: before }, text: true });
+  expect(said.stdout).toContain("default conventions changed");
+  expect(said.stdout).toContain("keeps it as it is");
+  expect(said.stdout).not.toContain("restate");
   // An update that leaves the conventions alone says nothing about them.
   const after = o.head();
-  o.work.write("new.txt", "x\n");
+  o.work.write("skills/restate/SKILL.md", "other steps\n");
   o.work.codeCommit("something else");
   o.work.git("push", "-q", "origin", "main");
   const text = runGaggle(tempDir(), ["update"], { env: { ...env, GAGGLE_TEST_VERSION: after }, text: true });
