@@ -53,5 +53,8 @@ if [ -f "$conventions" ]; then
     echo "Then look up the person's own rules for the context history, also when you have read these files already: grep -n -i \"gaggle\\|context history\"$own"
     echo "Each rule it finds wins over the skill and the conventions, for example one to ask before recording."
   fi
+  # Without this line, sessions read the conventions and then only searched the
+  # statements, and missed what they had no word for.
+  echo "Then read every statement: gaggle context --brief, not cut short or filtered. A search finds only what you already thought of, and what the person said earlier may bear on your task under another word."
 fi
 exit 0

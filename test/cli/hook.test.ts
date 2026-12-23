@@ -172,6 +172,8 @@ test("without a conventions file of its own, a project's session-start notice na
   expect(out).not.toContain(".gaggle/files/conventions.md");
   // The person's own rules are looked up here too.
   expect(out).toContain("grep -n");
+  // Last it asks for the whole list: told of the conventions alone, sessions read those and searched the rest.
+  expect(out.lastIndexOf("gaggle context --brief")).toBeGreaterThan(out.indexOf("grep -n"));
   // Once the project has its own file, only that one is named.
   p.doc("conventions.md", "# Conventions\n");
   p.commit("Add gaggle's default conventions", "--chore");
@@ -191,6 +193,7 @@ test("the session-start notice names the project's conventions file, also in a w
   p.git("worktree", "add", "-q", second, "-b", "feature");
   const out = sessionStart(second);
   expect(out).toContain(file(second));
+  expect(out).toContain("gaggle context --brief");
   // Named after the status, which is what an agent acts on first.
   expect(out.indexOf("On branch main at")).toBeLessThan(out.indexOf(file(second)));
 });
