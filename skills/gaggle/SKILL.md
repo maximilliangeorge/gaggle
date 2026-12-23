@@ -5,7 +5,7 @@ description: Record and read reasoning in a project's context history, kept by g
 
 # gaggle
 
-`gaggle` keeps a project's **context history**: its decisions and what they rest on, session after session. Technically it is a git-style graph of reasoning, the **context graph**, and these instructions call it "the graph" where they describe how it works. Each **node** carries a one-line **statement**, an optional body and **references** to files. A **branch** names one line of thinking; the **head** is the node you work from. The **path** is the head's ancestry. Working documents live in `.gaggle/files/` and swap when the head moves. `gaggle help` lists every command; add `--json` to any command for structured output.
+`gaggle` keeps a project's **context history**: its decisions, what they rest on, and what the person has told it, session after session. Technically it is a git-style graph of reasoning, the **context graph**, and these instructions call it "the graph" where they describe how it works. Each **node** carries a one-line **statement**, an optional body and **references** to files. A **branch** names one line of thinking; the **head** is the node you work from. The **path** is the head's ancestry. Working documents live in `.gaggle/files/` and swap when the head moves. `gaggle help` lists every command; add `--json` to any command for structured output.
 
 ## Talking to the person
 
@@ -78,6 +78,15 @@ gaggle commit -m "<statement>" [--body "<why>"] [--ref <file or URL>]…
 - **Documents**: edit `.gaggle/files/` in place; `commit` saves every change with the node. There is no staging.
 - **Labels**: `--label <word>` to group nodes your own way. No list is enforced.
 - **Corpus**: leave it out. A node is committed in no corpus, and the **digest** skill places it later.
+
+### What the person tells you
+
+The person says a thing once and expects it to be known from then on. When they mention something that will still hold after today, such as a fact about their world, a rule, a promise or how something is done, record it. Do so also when your task does not need it, when it asks for no change, and when they say that your work has nothing to do with it: that is about today's work, and a later task may be the one that needs it.
+
+- **State what they said, about the thing itself,** in their terms. Not "The planner takes no account of closing days", but "The warehouse is closed on the first Monday of the month".
+- **Word it so that a later reader can tell a decision from a fact.** For a decision, say who made it, and give the reason in the body: "The owner decided that prices are never printed on the packing list". For a fact, state it and stop. When you cannot tell which it is, write it as a fact.
+- **Leave out what the work does or doesn't do with it today,** in the body too. That changes, and later it reads like a rule: "the planner does not use this" keeps the next session from using it. Only when the person decided against using it, and said why, is that a decision to record.
+- **Test the statement alone:** would somebody who reads only that line, with another task in hand, know what the person told you? If the fact is only in the body, turn the two around.
 
 ### What not to record
 

@@ -40,7 +40,7 @@ Leave at the top, in full:
 - what every session needs: the purpose, the scope, the rules for working;
 - anything labelled `open`, and the statements it conflicts with;
 - the part being worked on now;
-- recent nodes in general. Group by what the nodes are about, never by when they were made or by a label such as `backfill`.
+- recent nodes in general. Group by what the nodes are about, never by when they were made, by a label such as `backfill`, or by what the work does with them today. "Things the planner does not handle" is no group: the closing days belong with the warehouse.
 
 **A report or a digest?** They are for different readers. A report is prose for people and agents do not work from it, so it shortens no session. A digest is what shortens the context for agents: it hides a part behind one line. A report is written over what the context shows, so it shortens too as corpora are folded.
 
@@ -56,6 +56,7 @@ Leave at the top, in full:
 3. Write the **body**, in paragraphs that each end with the short IDs of the nodes they rest on, as in `[p2 p4]`. Every node the digest takes is cited by at least one paragraph.
    - **Point at what is left out, without giving it.** "Branches that were deleted or moved on both sides have rules of their own. [p5 p9]" tells a reader when to open the corpus.
    - **Keep the reason for each rejected direction.** "Why not X" is asked often, and without the reason it costs an unfold.
+   - **Keep a decision and a fact apart,** in the line as well. For a decision, say who made it. State a fact without adding what the work does or doesn't do with it today, also when a node says so: that changes, and in a digest it reads like a rule.
    - **Name what is open.** An open statement inside a folded corpus is still counted by `status`, but nobody reads it unless the digest says it is there.
 4. Commit it, naming each node it takes:
 
