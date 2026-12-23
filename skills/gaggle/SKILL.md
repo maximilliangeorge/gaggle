@@ -50,6 +50,16 @@ Whether to open the files behind references is your call; a reference printed wi
 
 A statement whose body names no source and no premise is taken as given. Treat it as fact unless the person says otherwise, or a file attached to it with `--ref` has changed since: gaggle reports that as drift, and the **drift review** skill checks the statement against the change. A statement that derives from a source or a premise is only as good as that source or premise.
 
+## When a request does not fit the context history
+
+What a person asks for and what they said earlier can point to different results, and they may not have noticed. Never settle that silently. This holds only where the earlier statement would change the result: one that just answers a detail is followed without a word.
+
+- **They mention the earlier decision, or plainly know of it:** do what they ask, without asking again, and supersede the decision.
+- **The request would undo a decision they do not mention, or a wrong guess is hard to take back** (it reaches other people, removes something, costs money): ask before you do that part, and give the reason the decision was made. Do the rest.
+- **The request can be read in two ways and a wrong guess is easy to undo:** take the reading that fits what they said before, do the work, and tell them what you chose and why.
+
+Say it near the top of your reply, in a sentence or two that they can answer with yes or no, and in their words: what they said and about when, never only a node's ID. "The dates have the day first, as you asked for in March, though your example has the month first. Is that right?" Record their answer, so that no later session asks again.
+
 ## Recording
 
 Commit without asking the person first. In your reply, name each node you made by its ID and statement, so they can object. That reply is how the person approves: no objection means the node stands, and when they object you record a node that supersedes it. A project's own instructions on asking win over this rule.
