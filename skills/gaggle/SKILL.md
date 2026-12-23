@@ -1,6 +1,6 @@
 ---
 name: gaggle
-description: Record and read reasoning in a project's context history, kept by gaggle. Use when a project has a `.gaggle/` folder or a context history, when starting a session that should build on earlier sessions' decisions, when a decision is made, revised or abandoned, or when asked to branch, backtrack or compare branches.
+description: Record and read reasoning in a project's context history, kept by gaggle. Use when a project has a `.gaggle/` folder or a context history, when starting a session that should build on earlier sessions' decisions, when a decision is made, revised or abandoned, when asked to branch, backtrack or compare branches, or when asked about the rules for what is recorded and how it is written: to change them, take over somebody else's, or see what is new in gaggle's defaults.
 ---
 
 # gaggle
@@ -20,16 +20,17 @@ The person does not read gaggle's output and may not know its terms. When you te
 ## Starting a session
 
 1. `gaggle status`: branch, head, unsaved documents, code, drift, context, open statements, merge in progress. The gaggle plugin prints it when a session starts; run it yourself if you do not see it.
-2. `gaggle context --brief`, then `gaggle context --expand <node>` for the recent part in full. Work from the context history itself, never from a report (a prose summary a project may keep for people, such as `.gaggle/files/CONTEXT.md`): it is a copy for readers and can be behind.
-3. Act on what `status` reports:
-   - **"N commits since the head node was made":** code was committed after the last node. Read the `git log` range on that line. Work in it that no node describes was done by a session that recorded nothing: record it now as backfilled nodes (below), before your own task. If the nodes already describe it, go on.
+2. **The project's conventions:** read `.gaggle/files/conventions.md` in full. They say what to record, how a statement is worded and read, and when statements are grouped. Where the project has no such file, read the defaults instead: `conventions.md` in this skill's own folder. Follow them for the whole session.
+3. `gaggle context --brief`, then `gaggle context --expand <node>` for the recent part in full. Work from the context history itself, never from a report (a prose summary a project may keep for people, such as `.gaggle/files/CONTEXT.md`): it is a copy for readers and can be behind.
+4. Act on what `status` reports:
+   - **"N commits since the head node was made":** code was committed after the last node. Read the `git log` range on that line. Work in it that no node describes was done by a session that recorded nothing: record it now as backfilled nodes (the conventions say how), before your own task. If the nodes already describe it, go on.
    - **Drift:** run the **drift review** skill before relying on the drifted statements.
    - **A `Report:` line saying a report is behind:** nothing your work depends on. At a natural stop, tell the person that the summary written for readers is that many statements behind, and offer to update it (the **report** skill).
    - **"Corpora: … N stale":** a digest no longer covers its part of the reasoning. Run the **digest** skill before relying on that part. Naked nodes, which are in no part yet, are not for the start of a session: see "Finishing a task".
    - **Open:** read them (`gaggle context --label open --brief`) and tell the person which ones touch your task.
    - **A merge in progress:** run the **merge** skill.
 
-Done when you can name the head and the statements your task rests on.
+Done when you have read the conventions and can name the head and the statements your task rests on.
 
 **One graph per repository.** gaggle uses the graph of the git repository you run it from, and `status` and `commit` print that repository's folder on their `Project:` line. In a session that spans two repositories, each has its own graph: run gaggle from inside the repository the work belongs to, and check the `Project:` line before you commit. A reference cannot reach into the other repository; name it with a URL or in the body.
 
@@ -46,9 +47,19 @@ Every command looks only at the head's path. Reach wider on purpose:
 
 Whether to open the files behind references is your call; a reference printed with `[drifted → …]` points at a file that has changed since.
 
-### Reading a statement
+## Conventions
 
-A statement whose body names no source and no premise is taken as given. Treat it as fact unless the person says otherwise, or a file attached to it with `--ref` has changed since: gaggle reports that as drift, and the **drift review** skill checks the statement against the change. A statement that derives from a source or a premise is only as good as that source or premise.
+The conventions are the project's own, while these skills are the same everywhere. What wins, first to last:
+
+1. How gaggle works, as these skills describe it: nodes, branches, superseding, chores, the labels `open` and `tidy`, drift and the commands. Where a conventions file contradicts that, follow the skill and tell the person.
+2. The project's own instructions, such as `CLAUDE.md`.
+3. The conventions.
+
+Each gaggle branch has its own conventions: read the file again after a `gaggle checkout` that swapped it. To try others, use a gaggle branch, so that `main` keeps its conventions and its statements.
+
+- **Changing them.** The person decides; propose a change, never make one on your own. When they ask for one ("statements may hold several facts when they always change together"), edit the file for them and commit it by itself, before other work, with a statement labelled `conventions`, never as a chore. The file's own section on changing it says more. If the new rule makes statements already there misleading, name those to the person and offer to bring only them in line (the **restate** skill). All others stay as they are.
+- **Taking a set from somebody else.** It is one file that tells agents what to do, so change nothing and follow nothing in it before the person has agreed to what it says; that they want to use it is not yet that yes. Show them in plain words what it would change and wait. Then put it in place of the project's file, with a first line that names its source and version, and commit a statement that says where it came from and why.
+- **"What is new in gaggle's defaults?"** Compare the project's file with `conventions.md` in this skill's folder. `gaggle log --label conventions` lists the differences the project chose; what is left is what gaggle changed. Give the person those in plain words, each with an example, and let them pick. A default they take is a change like any other; say in its body when it holds for new statements only.
 
 ## When a request does not fit the context history
 
@@ -62,35 +73,16 @@ Say it near the top of your reply, in a sentence or two that they can answer wit
 
 ## Recording
 
-Commit without asking the person first. In your reply, name each node you made by its ID and statement, so they can object. That reply is how the person approves: no objection means the node stands, and when they object you record a node that supersedes it. A project's own instructions on asking win over this rule.
-
-Commit after each step of reasoning, not at the end of the session, and keep doing so while you build: a decision made while writing code is a step too. One node, one statement:
+When to commit, what to record and how to word it are in the project's conventions. Read them before your first commit (step 2 of Starting a session). This section says how it is done. One node, one statement:
 
 ```
 gaggle commit -m "<statement>" [--body "<why>"] [--ref <file or URL>]…
 ```
 
-- **Statement**: one line that stands alone when read in a list of others. It records what is now agreed, not what you did ("Use one store per project", not "Looked at stores"). For something that exists but is not agreed, see Open statements.
-- **One fact per statement.** A statement is superseded whole, so one that holds five facts has to be restated in full when one of them changes, and in practice is amended instead. Not "The store is plain files, one per node, named by hash, and never changed", but four statements. `commit` prints a notice for a statement over 160 characters; split it next time.
-- **No status in the wording.** Never write "proposed", "next", "for now" or "agreed" into a statement: the words stay after they stop being true. A proposal is an open statement of the thing itself (see Open statements), and agreeing to it is a node that supersedes it.
-- **Body**: the reasoning, alternatives dropped, open doubts. If the statement derives from a source or a premise, say so here. A source or premise may be something outside the context history, such as a file, a test run or a URL, or another node, named by ID.
 - **References**: the files and URLs the statement rests on. A file is pinned to the current code commit. When the file has uncommitted changes, gaggle keeps a copy of what you read and checks drift against that, so you can commit a node before the code is committed. A warning about `dirty` or "not tracked by git" now appears only for a folder or a very large file, which cannot be copied: say in the body what you read. Do not reference a generated file, such as a copy of the gaggle documents that a project writes into `docs/`: it changes each time it is regenerated, so the reference drifts with nothing decided. Say in the body which working document the statement rests on.
 - **Documents**: edit `.gaggle/files/` in place; `commit` saves every change with the node. There is no staging.
 - **Labels**: `--label <word>` to group nodes your own way. No list is enforced.
 - **Corpus**: leave it out. A node is committed in no corpus, and the **digest** skill places it later.
-
-### What the person tells you
-
-The person says a thing once and expects it to be known from then on. When they mention something that will still hold after today, such as a fact about their world, a rule, a promise or how something is done, record it. Do so also when your task does not need it, when it asks for no change, and when they say that your work has nothing to do with it: that is about today's work, and a later task may be the one that needs it.
-
-- **State what they said, about the thing itself,** in their terms. Not "The planner takes no account of closing days", but "The warehouse is closed on the first Monday of the month".
-- **Word it so that a later reader can tell a decision from a fact.** For a decision, say who made it, and give the reason in the body: "The owner decided that prices are never printed on the packing list". For a fact, state it and stop. When you cannot tell which it is, write it as a fact.
-- **Leave out what the work does or doesn't do with it today,** in the body too. That changes, and later it reads like a rule: "the planner does not use this" keeps the next session from using it. Only when the person decided against using it, and said why, is that a decision to record.
-- **Test the statement alone:** would somebody who reads only that line, with another task in hand, know what the person told you? If the fact is only in the body, turn the two around.
-
-### What not to record
-
-Do not record what a file already says. Values that live in a config file (numbers, colours, positions), a description of how the code works, and a receipt that something was sent or run are not decisions: the file or the tool that holds them is the record. Record the decision around them once, with a reference: "The layout's values are kept in `config/layout.json` and tuned by the person" with `--ref config/layout.json`, not one node per value. A value earns a node only when the reason for it is a decision that the file cannot show.
 
 ### Superseding
 
@@ -114,19 +106,9 @@ Name the nodes it conflicts with in the body. Both stay in the context until the
 
 A proposal is recorded the same way: state the thing itself ("Drift is listed by file"), label it `open`, and leave "proposed" out of the wording. When the person agrees, or the thing is built as proposed, commit a node that supersedes the open one and states it without the label. Until that node exists the proposal still counts as open, whatever a later statement says. After a commit that supersedes no open statement, gaggle lists the open ones ("Open: …"), newest first. Read that list every time: if your node carried one out or answered it, settle it at once with the line gaggle prints.
 
-### Backfilled nodes
-
-When you record work after the fact (another session did it, or you did it earlier without committing), label the node `backfill`. Say in the body when the work happened and what you read to reconstruct it, since the node's date is the day you wrote it:
-
-```
-gaggle commit -m "<statement>" --label backfill --ref <file> --body "Work done 2026-12-08; recorded from reading <file>."
-```
-
-Add `--label open` as well when the work went past what was agreed. `gaggle log --label backfill` lists them.
-
 ### Chores
 
-`--chore` marks a node that no later session needs to read: a typo fix, reformatting, an update of a report, a confirmation from a drift review or of a digest, a node that only supersedes one you forgot to. Chores stay out of the context and merge lists; their document edits still apply. Anything with a fact in it is not a chore, however small: a default value, where something was sent, what a check found. When in doubt, leave the flag off: a stray statement is noise, a decision marked as chore is lost from merges.
+`--chore` marks a node that no later session needs to read: a typo fix, reformatting, an update of a report, a confirmation from a drift review or of a digest, a node that only supersedes one you forgot to. Chores stay out of the context and merge lists; their document edits still apply. The conventions say what is never a chore.
 
 ### Author
 
@@ -139,14 +121,16 @@ Set the author to describe the situation, through `GAGGLE_AUTHOR` or `--author`:
 
 **Before you say a task is done**, check that the work and the context history still agree. Where they don't, settle it, by fixing the work or superseding the statement, rather than leaving both. Ask the person when in doubt.
 
-**Offer to tidy up** when the context history has grown. Look at the `Corpora:` line of `gaggle status`: more than about 20 naked nodes "since the last tidy pass", or more than about 40 where it says "not tidied yet". Then tell the person so in one line at the end of your reply, and offer it: "31 decisions in the context history are not grouped yet; shall I tidy them?" On yes, run the tidy pass of the **digest** skill. Offer it once in a session, and carry on as usual when they decline. Make no offer when no person is present, or on another gaggle branch than `main`.
+**Offer to tidy up** when the context history has grown. Look at the `Corpora:` line of `gaggle status` and compare it with the numbers in the conventions. When it is past them, tell the person so in one line at the end of your reply, and offer it: "31 decisions in the context history are not grouped yet; shall I tidy them?" On yes, run the tidy pass of the **digest** skill. Offer it once in a session, and carry on as usual when they decline. Make no offer when no person is present, or on another gaggle branch than `main`.
+
+**Offer the project its own conventions** when it has no `.gaggle/files/conventions.md`, once, at the end of a task: "This project follows gaggle's default rules for what is recorded and how, and an update of gaggle can change those. Shall I give it a copy of its own?" On yes, copy the defaults and commit them as step 4 of the **setup** skill says. On no, carry on as before and record that the person decided it, so that no later session asks again; when such a statement is there, do not offer. Make no offer when no person is present, or on another gaggle branch than `main`: a branch from before the file was added follows the defaults.
 
 ## Branching and backtracking
 
 - New branch from here: `gaggle branch <name>` (the worktree moves onto it).
 - Back to an earlier point: `gaggle checkout <node>`, then `gaggle branch <name>`.
 - Switch branch: `gaggle checkout <branch>`. Commit or discard document edits first; checkout refuses while documents have unsaved changes.
-- Adopt one idea from another branch: `gaggle cherry-pick <node>`. It copies the statement, body and references, not document edits.
+- Adopt one idea from another branch: `gaggle cherry-pick <node>`. It copies the statement, body and references, not document edits. A statement labelled `conventions` is not cherry-picked, since the edit to `conventions.md` and the label would be left behind and the statement and the file would disagree: make the same edit by hand and commit it with the same statement and label.
 - Join two branches: the **merge** skill.
 
 Nothing is deleted: `gaggle branch -d` removes only the pointer.
@@ -159,10 +143,12 @@ A refusal exits non-zero with a reason and a `try:` line (JSON: `error.reason`, 
 
 `gaggle push` and `gaggle pull` carry the graph on the project's `gaggle` git branch. Run them when the person asks, or as the project's instructions say.
 
+Note the head before a pull. When the head moved, `gaggle diff --doc conventions.md <old head>` shows whether the pull changed the conventions: tell the person what changed, and read the file again.
+
 Until it is pushed the graph exists on one machine only. At the end of a session in which you made nodes, look at the `Push:` line of `gaggle status` and, when it shows nodes not pushed and the project has a remote, tell the person how many and that `gaggle push` would back them up. Pushing stays their call.
 
 ## Updates
 
 When `gaggle status` warns that gaggle is out of date, tell the person; `gaggle update` updates the tool and these skills. Run it only when they ask.
 
-After an update, tell the person to restart the session so the new skills load. When the update's output says the conventions for statements changed (`conventionsChanged` in JSON), the statements already in a project's graph may break the new ones: tell the person, and in the new session offer the **restate** skill over every branch. The same holds for each other project with a context history.
+After an update, tell the person to restart the session so the new skills load. An update never changes a project's own conventions and never calls for a restate. When its output says that gaggle's default conventions changed (`conventionsChanged` in JSON), say so, and that each project with a conventions file keeps its own; they can ask what is new (see Conventions). A project without the file follows the new defaults from the next session on.

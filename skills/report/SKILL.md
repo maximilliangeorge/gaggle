@@ -17,7 +17,7 @@ A report is committed as a chore, so each branch keeps its own and it swaps on c
 
 ## Where people read it
 
-A working document is not in git, so a report does not show up for someone browsing the repository. It reaches them through the project's readable copy, when the project keeps one (the **setup** skill, step 5): the recipe copies working documents, the report with them. If the person wants the report on GitHub and the project has no readable copy, say so and offer to set one up.
+A working document is not in git, so a report does not show up for someone browsing the repository. It reaches them through the project's readable copy, when the project keeps one (the **setup** skill, step 6): the recipe copies working documents, the report with them. If the person wants the report on GitHub and the project has no readable copy, say so and offer to set one up.
 
 ## Format
 

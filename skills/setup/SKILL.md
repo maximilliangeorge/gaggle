@@ -23,7 +23,18 @@ Gets the project to the point where `gaggle status` works and agents are pointed
 
    Done when `gaggle status` succeeds. Note the branch, the head and how many nodes it reports.
 
-4. **The pointer.** Make sure `CLAUDE.md` at the repository root holds this section, exactly, between the markers:
+4. **The conventions.** What a project records and how its statements are worded, read and grouped is kept in a file of its own, `.gaggle/files/conventions.md`.
+   - **The file is there:** change nothing, whatever it holds.
+   - **It is missing:** look at `gaggle status` first. With unsaved working documents or a merge in progress, leave this step out and tell the person why: the commit would save the other edits too. Otherwise copy gaggle's defaults, `conventions.md` in the gaggle skill's folder (`../gaggle/` from this one), as they are, and commit them:
+
+     ```
+     cp "<the gaggle skill's folder>/conventions.md" .gaggle/files/conventions.md
+     gaggle commit --chore -m "Add gaggle's default conventions"
+     ```
+
+   Done when the file is there and `gaggle status` shows no unsaved working documents.
+
+5. **The pointer.** Make sure `CLAUDE.md` at the repository root holds this section, exactly, between the markers:
 
    ```
    <!-- gaggle:start -->
@@ -39,11 +50,11 @@ Gets the project to the point where `gaggle status` works and agents are pointed
    - Markers missing: add the section at the end of the file.
    - No `CLAUDE.md`: create it with only this section.
 
-   - A `Readable docs:` paragraph between the markers (step 5 writes it) is the project's own: keep it as it is, after the text above.
+   - A `Readable docs:` paragraph between the markers (step 6 writes it) is the project's own: keep it as it is, after the text above.
 
    If an `AGENTS.md` exists at the root, give it the same section the same way. Do not create an `AGENTS.md`.
 
-5. **A readable copy in git (optional).** Working documents and digests live in the graph, so a person browsing the repository without gaggle sees none of them. A project can keep a generated copy in git for those readers. Skip this step when the section already holds a `Readable docs:` paragraph, or when the graph has no working documents and no digests yet. Otherwise ask once: "Do you want a readable copy of the gaggle documents kept in git, for people who browse the repository?" If no, go on.
+6. **A readable copy in git (optional).** Working documents and digests live in the graph, so a person browsing the repository without gaggle sees none of them. A project can keep a generated copy in git for those readers. Skip this step when the section already holds a `Readable docs:` paragraph, or when the graph has no digests yet and no working documents besides `conventions.md`. Otherwise ask once: "Do you want a readable copy of the gaggle documents kept in git, for people who browse the repository?" If no, go on.
 
    gaggle has no command for this, because how the copy is made differs from project to project. It has three parts, and the project owns the last two:
 
@@ -66,9 +77,9 @@ Gets the project to the point where `gaggle status` works and agents are pointed
 
    Done when the recipe has run once, a second run changes nothing, and the paragraph is in place. Do not commit the result.
 
-6. **Tell the person**, in a few lines: what was done (graph created, graph pulled, or already in place), the branch and head, whether the pointer was added, updated or already current, and the recipe and its trigger if a readable copy was set up. End with these suggestions, as they apply:
+7. **Tell the person**, in a few lines: what was done (graph created, graph pulled, or already in place), the branch and head, whether the conventions were added or already there, whether the pointer was added, updated or already current, and the recipe and its trigger if a readable copy was set up. When you added the conventions, say what that means for them: "This project now has its own rules for what is recorded and how, in `.gaggle/files/conventions.md`. Updates of gaggle leave them alone, so tell me if you want something different." End with these suggestions, as they apply:
    - "Run `gaggle push` to push the context history onto origin's `gaggle` git branch": only when `gaggle status` reports the graph was never pushed and `git remote` lists a remote.
-   - "Ask for a retrofit to seed the context history from the existing docs": when the graph has no nodes and the repository has docs (a `docs/` folder, decision records, or a README beyond a few lines).
+   - "Ask for a retrofit to seed the context history from the existing docs": when the graph has no statements (`gaggle log --all --no-chores` lists nothing) and the repository has docs (a `docs/` folder, decision records, or a README beyond a few lines).
 
 ## Left out on purpose
 
