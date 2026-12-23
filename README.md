@@ -89,9 +89,24 @@ gaggle checkout a1b2
 gaggle branch second-try
 ```
 
+## Conventions
+
+How gaggle works is the same in every project. What is worth recording, how a statement is worded and read, and when statements are grouped are the project's own **conventions**, in one file: `.gaggle/files/conventions.md`. Agents read it at the start of a session and follow it.
+
+Setup puts gaggle's [defaults](skills/gaggle/conventions.md) there. From then on the file changes only when you change it: `gaggle update` leaves it alone, so an update never changes the rules under a project or asks you to rework old statements.
+
+- **Change a rule** by telling your agent ("statements may hold several facts when they always change together"). It edits the file and records what changed and why.
+- **Try other rules** on a gaggle branch. Each branch has its own file, and `gaggle checkout main` brings yours back.
+- **Use somebody else's rules** by putting their file in place of yours. It tells your agents what to do, so read it first, as you would somebody else's `CLAUDE.md`. The first line says where a set comes from.
+- **After an update,** ask your agent what is new in gaggle's defaults, and take what you like.
+
+A project without the file follows the defaults that come with the installed gaggle.
+
+What you write in `CLAUDE.md`, `AGENTS.md` or another file of instructions for your agents always wins, over the conventions and over gaggle's own skills. For example: "Ask me before you record anything in the context history." Name gaggle or the context history in such a rule, since that is what your agents look for.
+
 ## Skills
 
-The plugin ships eight skills: **gaggle** (recording and reading), **report** (a prose summary for people; agents work from the context history itself), **digest** (folding a part of a long graph into one node), **merge**, **drift-review** (settling references whose files changed), **setup** and **retrofit** (seeding an empty graph from a project's existing docs) and **restate** (bringing older statements in line with the current conventions), plus two hooks: one prints `gaggle status` when a session starts, the other reports stale summaries.
+The plugin ships eight skills: **gaggle** (recording and reading), **report** (a prose summary for people; agents work from the context history itself), **digest** (folding a part of a long graph into one node), **merge**, **drift-review** (settling references whose files changed), **setup** and **retrofit** (seeding an empty graph from a project's existing docs) and **restate** (bringing older statements in line with the project's conventions), plus two hooks: one prints `gaggle status` when a session starts and names the project's conventions, the other reports stale summaries.
 
 ## Develop
 

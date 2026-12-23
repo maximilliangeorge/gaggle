@@ -1,7 +1,7 @@
 // The staleness hook shipped with the report skill, run after commit, checkout
 // and merge the way an agent's harness would run it.
 import { expect, test } from "bun:test";
-import { chmodSync, mkdirSync, writeFileSync } from "node:fs";
+import { chmodSync, mkdirSync, realpathSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { GIT_ENV, gaggleProject, gitProject, tempDir, type Project } from "../helpers";
 
@@ -157,4 +157,41 @@ test("a session in a project with a graph starts with gaggle status; other proje
   // A git project without a graph, and a folder outside git, are left alone.
   expect(sessionStart(gitProject().dir)).toBe("");
   expect(sessionStart(tempDir())).toBe("");
+});
+
+test("the session-start notice names the project's conventions file, also in a worktree new to gaggle", () => {
+  const p = gaggleProject();
+  p.commit("Here we are");
+  // Without the file it ends with the status, as before.
+  const without = sessionStart(p.dir);
+  expect(without).toContain("Context: 1 statement");
+  expect(without).not.toContain("conventions");
+  p.doc("conventions.md", "# Conventions\n");
+  p.commit("Add gaggle's default conventions", "--chore");
+  const file = (dir: string) => join(realpathSync(dir), ".gaggle/files/conventions.md");
+  expect(sessionStart(p.dir)).toContain(file(p.dir));
+  mkdirSync(join(p.dir, "sub"));
+  expect(sessionStart(join(p.dir, "sub"))).toContain(file(p.dir));
+  const second = join(tempDir(), "second");
+  p.git("worktree", "add", "-q", second, "-b", "feature");
+  const out = sessionStart(second);
+  expect(out).toContain(file(second));
+  // Named after the status, which is what an agent acts on first.
+  expect(out.indexOf("On branch main at")).toBeLessThan(out.indexOf(file(second)));
+});
+
+test("the session-start notice gives a command that finds the person's own rules for the context history", () => {
+  const p = gaggleProject();
+  p.doc("conventions.md", "# Conventions\n");
+  p.commit("Add gaggle's default conventions", "--chore");
+  const lookup = () => sessionStart(p.dir).match(/grep -n .*$/m)?.[0] ?? "";
+  // A file is named only when it is there: a project with AGENTS.md alone is not told of a CLAUDE.md.
+  p.write("AGENTS.md", "Prices are in kronor.\nAsk before you add to the context history.\n");
+  expect(lookup()).toContain(join(realpathSync(p.dir), "AGENTS.md"));
+  expect(lookup()).not.toContain(join(realpathSync(p.dir), "CLAUDE.md"));
+  p.write("CLAUDE.md", "In gaggle, `open` marks what is agreed.\n");
+  const found = Bun.spawnSync(["sh", "-c", lookup()], { cwd: p.dir }).stdout.toString();
+  expect(found).toContain("Ask before you add");
+  expect(found).toContain("`open` marks what is agreed");
+  expect(found).not.toContain("kronor");
 });

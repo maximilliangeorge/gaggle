@@ -56,3 +56,27 @@ test("init in a second worktree sets it up instead of making a second graph", ()
   expect(out.worktreeCreated).toBe(true);
   expect(q.doc("plan.md")).toBe("start\n");
 });
+
+test("a document committed by a chore counts as no statement, swaps on checkout and reaches a second worktree", () => {
+  const p = gaggleProject();
+  p.doc("conventions.md", "one fact per statement\n");
+  p.commit("Add gaggle's default conventions", "--chore");
+  // Setup leaves a graph like this one, and a retrofit may still start from it.
+  expect(p.ok(["log", "--all", "--no-chores"]).nodes).toEqual([]);
+  expect(p.ok(["log", "--all"]).nodes).toHaveLength(1);
+
+  p.ok(["branch", "trial"]);
+  p.doc("conventions.md", "several facts\n");
+  p.commit("A statement may hold several facts", "--label", "conventions");
+  p.ok(["checkout", "main"]);
+  expect(p.doc("conventions.md")).toBe("one fact per statement\n");
+
+  const dir = join(tempDir(), "second");
+  p.git("worktree", "add", "-q", "-b", "code-2", dir);
+  const q = new Project(dir);
+  q.ok(["status"]);
+  expect(q.doc("conventions.md")).toBe("one fact per statement\n");
+  q.ok(["checkout", "trial"]);
+  expect(q.doc("conventions.md")).toBe("several facts\n");
+  expect(p.doc("conventions.md")).toBe("one fact per statement\n");
+});

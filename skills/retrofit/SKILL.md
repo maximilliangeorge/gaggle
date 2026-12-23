@@ -5,15 +5,15 @@ description: Seed gaggle's empty context history from a project's existing docs,
 
 # retrofit
 
-Reads a project's existing docs and turns what they agree on into nodes, so the graph starts from the project's real state instead of from nothing. It runs once, into an empty graph, with the person approving every statement before anything is committed.
+Reads a project's existing docs and turns what they agree on into nodes, so the graph starts from the project's real state instead of from nothing. It runs once, into a graph that has no statements yet, with the person approving every statement before anything is committed.
 
 The project's docs stay where they are and are not edited. Each node **references** the doc it came from, pinned at the current code commit, so `gaggle drift` reports when that doc changes later.
 
 ## Steps
 
-1. **An empty graph.** `gaggle log --all --json`. If `gaggle status` says there is no graph, stop and suggest the **setup** skill. If `nodes` is not empty, stop and say:
+1. **A graph with no statements.** `gaggle log --all --no-chores --json`. If `gaggle status` says there is no graph, stop and suggest the **setup** skill. Chores do not count: setup leaves one, with the project's conventions. If `nodes` is not empty, stop and say:
 
-   > The context history already has <n> nodes. Retrofit only starts from an empty one. To start over, run this yourself; it deletes the context history for every worktree and cannot be undone:
+   > The context history already has <n> statements. Retrofit only starts from an empty one. To start over, run this yourself; it deletes the context history for every worktree, the project's conventions with it, and cannot be undone. Then ask for setup again, which puts gaggle's default conventions back:
    > `rm -rf .git/gaggle && gaggle init --empty`
 
    Never run that line yourself. Docs added after a retrofit go in by hand, as ordinary commits with `--ref` (the gaggle skill).
@@ -71,9 +71,9 @@ The project's docs stay where they are and are not edited. Each node **reference
 
    Sort the table by decisions. Give counts of answers and groups, never a time estimate. Sources with nothing to read share a row, and a source whose changes another row already counts says so. Keep commit and line counts out of the overview: they go in the plan's Decision history part. Leave the decision-history question out when no source has a change of mind. The person picks the sources whose history to include, or none, which is the default; without an answer it is none. Suggest the sources whose changes are real decisions.
 
-3. **Extract.** Turn each source into candidate statements, written as the gaggle skill asks: one line that stands alone and states what is agreed.
+3. **Extract.** Turn each source into candidate statements. What to record and how a statement is worded are the project's conventions: `.gaggle/files/conventions.md`, or gaggle's defaults, `conventions.md` in the gaggle skill's folder (`../gaggle/` from this one), where the project has none. Read them first; where they ask for something else than the points below, they win.
    - **One node per decision**, not per document. A doc of 30 points gives about 30 statements.
-   - **One fact per statement.** A sentence or bullet in a doc often holds several rules, joined by "and", a semicolon or a list. Split them: "`merge` refuses to start while documents have unsaved edits, and `merge --abort` restores everything" is two statements. A fact keeps its reason, its condition and its exception: "Branch names have no length limit, since a limit would refuse names agents already use" is one. Never join facts to keep the plan short: the person approves by section, so the count costs them little, and a statement of three facts has to be restated whole when one changes.
+   - **One fact per statement,** as gaggle's defaults ask. A sentence or bullet in a doc often holds several rules, joined by "and", a semicolon or a list. Split them: "`merge` refuses to start while documents have unsaved edits, and `merge --abort` restores everything" is two statements. A fact keeps its reason, its condition and its exception: "Branch names have no length limit, since a limit would refuse names agents already use" is one. Never join facts to keep the plan short: the person approves by section, so the count costs them little, and a statement of three facts has to be restated whole when one changes.
    - **Today's state only**, unless the person chose a source's history. Do not invent earlier nodes in order to supersede them. A rejected direction is a statement of its own: "Not a `report` command in the CLI; a report is written by a skill."
    - **History, for the sources the person chose.** Walk the source's diffs oldest first (`git log -p --reverse --follow -- <file>`). Where a commit changes what a statement says, the old wording and the new one are two versions in a **chain**, which ends in today's statement. A statement the doc dropped with no replacement ends its chain in a statement of the rejected direction ("Not X"). Take only what the doc said at some commit, never a step between two commits, and leave out changes of wording alone, and lists or counts that only grew. A statement that never changed has no chain.
    - **Agreeing histories:** a change of mind that several chosen sources show is one chain, listed under the source that shows it most fully, with the others in parentheses. Its nodes reference every one of them, and a version's body names the commit in each source where it changed.
@@ -150,9 +150,9 @@ The project's docs stay where they are and are not edited. Each node **reference
    - how many nodes were committed, from how many sources;
    - the open questions again, each with its node ID, and `gaggle log --label open` to find them later;
    - how each contradiction was settled;
-   - the undo line from step 1, saying it deletes the whole context history;
+   - the undo line from step 1, saying it deletes the whole context history, the project's conventions with it, so setup is run again afterwards;
    - a suggestion: `gaggle push` when there is a remote.
 
 ## Left out on purpose
 
-Retrofit edits no project file, makes no git commit and does not push. It never reads code commits for reasoning, and reads a doc's history only when the person chose it. Project docs are referenced, never moved into `.gaggle/files/`; a doc moves there only if the person asks. It does not run on a graph that has nodes, so there is no merging an import into existing work.
+Retrofit edits no project file, makes no git commit and does not push. It never reads code commits for reasoning, and reads a doc's history only when the person chose it. Project docs are referenced, never moved into `.gaggle/files/`; a doc moves there only if the person asks. It does not run on a graph that has statements, so there is no merging an import into existing work.

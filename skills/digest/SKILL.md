@@ -25,26 +25,11 @@ Nodes are committed naked. Do not name a corpus while working, and do not digest
 
 **What it costs and what it saves.** A digest saves the reading of its corpus's statements in every session whose task lies elsewhere. It costs the writing, a rewrite or a confirmation each time the corpus changes (at every level above it too), and one more step for every session that does reach into the corpus. In one graph, folding 50 of 250 statements into three digests cut the brief context by a fifth. So a digest pays only when its corpus is read around far more often than it is read into or changed.
 
-Digest a group when all of these hold:
-
-- **The context is too long to read at the start of a session.** `gaggle status` shows more than about 40 statements. Below that, nothing needs folding.
-- **The group is settled.** Its nodes have not been added to or superseded for some sessions, and no open statement sits among them. A part under active work makes its digest stale with every node, and a stale digest shows the new nodes anyway, so it saves nothing and costs a rewrite each time.
-- **Most sessions do not need it node by node.** Ask of the last few tasks: would each have opened this corpus? If most would, leave it in full. How the store lays out its files is read around; the rules for writing a statement are read by every session.
-- **It comes to something.** You can write one line that another line of reasoning could rest on. If the best line is "Various decisions about X", the group is a topic, not a whole, and a digest of it tells a reader nothing but to open it.
-- **Nothing a person said gets lost behind it.** What a person has said or decided stays visible: as a statement at the top, or in the digest's own line. What describes how the thing you build works folds best.
-- **It is big enough for the one line to matter:** about 8 statements or more. Folding three statements into one saves two lines and adds a node to maintain.
-- **Its edge is clear.** A node that belongs to two groups stays shown until both are digested. When a third of a group's nodes also belong elsewhere, the groups are cut wrong: cut again before digesting.
-
-Leave at the top, in full:
-
-- what every session needs: the purpose, the scope, the rules for working;
-- anything labelled `open`, and the statements it conflicts with;
-- the part being worked on now;
-- recent nodes in general. Group by what the nodes are about, never by when they were made, by a label such as `backfill`, or by what the work does with them today. "Things the planner does not handle" is no group: the closing days belong with the warehouse.
+**The project's conventions say which groups to digest and what to leave at the top,** under the heading on grouping: `.gaggle/files/conventions.md`, or gaggle's defaults, `conventions.md` in the gaggle skill's folder (`../gaggle/` from this one), where the project has none. Read them before you choose a group. Wherever this skill names a number or a judgement that they set differently, they win.
 
 **A report or a digest?** They are for different readers. A report is prose for people and agents do not work from it, so it shortens no session. A digest is what shortens the context for agents: it hides a part behind one line. A report is written over what the context shows, so it shortens too as corpora are folded.
 
-**Start with the oldest settled part,** and stop when the context is readable again. Tell the person which groups you see, with the line each would come to and why it meets the points above, and digest the ones they agree to. A node that belongs to two groups goes into both: name it in each digest.
+**Start with the oldest settled part,** and stop when the context is readable again. Tell the person which groups you see, with the line each would come to and why it meets the conventions, and digest the ones they agree to. A node that belongs to two groups goes into both: name it in each digest.
 
 **Undo a digest that does not pay.** If sessions keep unfolding a corpus, or its digest is stale more often than not, it was folded too early: unfold it for good (see Refusals) and say so to the person.
 
@@ -72,7 +57,7 @@ Done when `gaggle context --brief` shows the digest's line and none of the nodes
 
 `gaggle status` names the stale ones ("Corpora: 3 digests, 1 stale (sync); 12 naked nodes"). Until a stale digest is rewritten the context shows it with the nodes that joined since, so nothing is read wrongly; rewrite at the start of a session or when asked, not after every node.
 
-**Never change a digest without first reading the nodes under it and making the change there.** A digest says only what those nodes say or what follows from them. When something changed and no node records it yet, commit that node first, superseding the node it replaces, and then rewrite the digest.
+**Never change a digest without first reading the nodes under it and making the change there.** A digest says only what those nodes say or what follows from them. When something changed and no node records it yet, commit that node first, worded as the conventions ask, superseding the node it replaces, and then rewrite the digest.
 
 Work from the lowest stale digest upward. `gaggle corpus` shows what sits under what. For each:
 
@@ -116,7 +101,7 @@ gaggle commit --chore --label tidy -m "Tidied: <n> nodes folded, <n> left at the
 
 Tell the person in plain words what is now behind one line, what was renamed or partitioned and how much is still shown in full, so they can object.
 
-Done when `gaggle status` reports no stale digest, the marker is made, and you can say for every node still at the top since the last pass why it stays: every session needs it, it is `open`, it is being worked on, or it fits no group yet.
+Done when `gaggle status` reports no stale digest, the marker is made, and you can say for every node still at the top since the last pass why it stays: the conventions keep it there (every session needs it, it is `open`, it is being worked on), or it fits no group yet.
 
 ## Partitioning a digest
 
@@ -182,7 +167,7 @@ Use it only when both hold: the entries are parallel (each could be read without
 
 ## A conclusion as a digest
 
-A digest can also stand for a line of reasoning: the nodes under it are premises, and its line is what follows from them. The tests under "When a digest is warranted" are for summaries and do not apply here: two premises are enough, at any length of context. Write a conclusion as a digest when the premises exist to reach it, so that sessions need the conclusion and not the steps.
+A digest can also stand for a line of reasoning: the nodes under it are premises, and its line is what follows from them. The tests in the conventions for which groups to digest are for summaries and do not apply here: two premises are enough, at any length of context. Write a conclusion as a digest when the premises exist to reach it, so that sessions need the conclusion and not the steps.
 
 - **A premise that sessions need on its own is not taken.** A digest hides what it takes. A standing decision or a rule for working stays a plain node: write the conclusion as a plain node too, and name the premise in its body.
 - **The line states the conclusion,** and the body gives the argument, each step ending with the premises it rests on.

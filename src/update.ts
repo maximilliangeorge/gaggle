@@ -89,7 +89,8 @@ function git(src: string, args: string[]): { ok: boolean; out: string } {
   return { ok: r.exitCode === 0, out: r.stdout.toString().trim() };
 }
 
-const RESTATE_SKILL = "skills/restate/SKILL.md";
+// The defaults a project without a conventions file of its own follows, and setup copies.
+const DEFAULT_CONVENTIONS = "skills/gaggle/conventions.md";
 
 // Pulls the source clone and reruns its installer, which rebuilds the binary
 // and refreshes the plugin.
@@ -116,9 +117,9 @@ export function update(env: Env) {
   // Count from the build's commit when the clone knows it, else from where the clone was.
   const counted = git(src, ["cat-file", "-e", `${from}^{commit}`]).ok ? from : before;
   const count = git(src, ["rev-list", "--count", `${counted}..${after}`]);
-  // The restate skill holds the conventions for statements. When this update
-  // changed it, graphs written before may need restating.
-  const conventions = !git(src, ["diff", "--quiet", counted, after, "--", RESTATE_SKILL]).ok;
+  // Said so that the person can look at what is new; a project's own file is
+  // never touched.
+  const conventions = !git(src, ["diff", "--quiet", counted, after, "--", DEFAULT_CONVENTIONS]).ok;
   return {
     type: "update" as const,
     from,

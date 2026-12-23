@@ -4,8 +4,10 @@
 # In a project that keeps a context history, prints `gaggle status` so that every
 # session sees the graph before it starts work: the head, code commits made
 # since the head node, drift, whether a report is behind, and open
-# statements. A harness that runs it as a session-start hook adds what it
-# prints to the agent's context. Everywhere else it is silent.
+# statements. Then it names the project's conventions file, if there is one, and
+# the person's own instructions, which win over it. A
+# harness that runs it as a session-start hook adds what it prints to the
+# agent's context. Everywhere else it is silent.
 #
 # Set GAGGLE to use a gaggle other than the one on PATH.
 
@@ -25,4 +27,23 @@ fi
 echo
 echo '$ gaggle status'
 "$GAGGLE" status 2>&1
+# Looked for after `gaggle status`, which puts the working documents in place in
+# a new worktree.
+top=$(git rev-parse --show-toplevel 2>/dev/null)
+conventions="$top/.gaggle/files/conventions.md"
+if [ -f "$conventions" ]; then
+  # A command that shows only their lines on this. Told to read the files again,
+  # sessions did, and still followed the skill where the two differ.
+  own=
+  for file in CLAUDE.md .claude/CLAUDE.md CLAUDE.local.md AGENTS.md; do
+    [ -f "$top/$file" ] && own="$own \"$top/$file\""
+  done
+  [ -f "$HOME/.claude/CLAUDE.md" ] && own="$own \"$HOME/.claude/CLAUDE.md\""
+  echo
+  echo "Before you start, whatever the task, open the gaggle skill and read this project's conventions: $conventions. The skill says how to record, and how to replace what is no longer true. The conventions say what to record, also of what the person only mentions, and how statements are worded and read."
+  if [ -n "$own" ]; then
+    echo "Then look up the person's own rules for the context history, also when you have read these files already: grep -n -i \"gaggle\\|context history\"$own"
+    echo "Each rule it finds wins over the skill and the conventions, for example one to ask before recording."
+  fi
+fi
 exit 0

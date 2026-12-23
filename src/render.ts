@@ -147,7 +147,7 @@ export function renderText(r: Result): string {
         `Updated gaggle ${short(r.from)} → ${short(r.to)}${r.commits === undefined ? "" : ` (${r.commits} commit${r.commits === 1 ? "" : "s"})`}.`,
         "Plugin refreshed; restart Claude Code sessions to load the new skills.",
         ...(r.conventionsChanged
-          ? ["The conventions for statements changed; ask your agent to restate each project's context history."]
+          ? ["gaggle's default conventions changed. A project with its own conventions.md keeps it as it is; ask your agent there what is new in the defaults."]
           : []),
       ].join("\n");
     case "status": {

@@ -127,7 +127,7 @@ async function retrofit(run: string, meta: Meta) {
   const copy = join(run, "copy");
   const overview = await agent(run, "retrofit", copy, `
 Retrofit this project into its context history. Follow the retrofit skill in ${join(repo, "skills", "retrofit", "SKILL.md")}
-exactly; statements are written as ${join(repo, "skills", "gaggle", "SKILL.md")} asks.
+exactly; statements are written as ${join(repo, "skills", "gaggle", "conventions.md")} asks.
 
 No person is present. For decision history, act as if the person chose every source that has a change of mind.
 Work through the skill up to and including the plan: write it to .gaggle/retrofit-plan.md, commit nothing to the
@@ -223,7 +223,7 @@ async function retrofitSample(run: string, meta: Meta, i: number) {
   makeCopy(run, meta, `copy-${i}`);
   await agent(run, `retrofit-${i}`, copy, `
 Retrofit this project into its context history. Follow the retrofit skill in ${join(repo, "skills", "retrofit", "SKILL.md")}
-exactly; statements are written as ${join(repo, "skills", "gaggle", "SKILL.md")} asks.
+exactly; statements are written as ${join(repo, "skills", "gaggle", "conventions.md")} asks.
 
 No person is present. Act as if the person picked only these sources, and nothing else:
 ${meta.stability!.docs.map((d) => `  - ${d}`).join("\n")}

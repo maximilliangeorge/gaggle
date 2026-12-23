@@ -1,35 +1,30 @@
 ---
 name: restate
-description: Bring the statements already in gaggle's context history in line with how gaggle asks for them to be written now, by superseding the ones that break a convention with restated ones. Use only when a person asks to restate or reword the statements of an existing context history, or to migrate it to newer conventions, for example after `gaggle update` changed the conventions. Needs the person present to approve the plan.
+description: Bring the statements already in gaggle's context history in line with the project's conventions for how statements are worded, by superseding the ones that break a convention with restated ones. Use only when a person asks to restate or reword the statements of an existing context history, or agrees to bring named statements in line with a convention they just changed. Needs the person present to approve the plan.
 ---
 
 # restate
 
-A node is never changed after it is made, so a graph written under older habits keeps them. This skill reads every statement on the path, also those folded behind a digest, finds the statements that break a convention in the list below, and replaces each with new nodes that **supersede** it. Nothing is deleted: the old nodes stay in the graph and drop out of the context.
+A node is never changed after it is made, so a graph written under other conventions keeps their wording. This skill reads every statement on the path, also those folded behind a digest, finds the statements that break one of the project's conventions, and replaces each with new nodes that **supersede** it. Nothing is deleted: the old nodes stay in the graph and drop out of the context.
 
 It changes wording and shape, never meaning. Where restating a statement would take a decision, the person decides.
 
+A restate is tidying. Nothing calls for one: not an update of gaggle, and not a change to the conventions, whose old statements stay valid as they are.
+
 ## The conventions
 
-Each has the date it came in. A graph restated after that date has already been checked against it.
+They are the project's own: `.gaggle/files/conventions.md`, or gaggle's defaults, `conventions.md` in the gaggle skill's folder (`../gaggle/` from this one), where the project has none. Read the file in full before anything else. In gaggle's defaults each convention on wording comes with a statement that breaks it and what replaces it; in a file without such examples, take the rule as it is written.
 
-| Since | Convention | A statement that breaks it | What replaces it |
-|---|---|---|---|
-| 2026-12-05 | A statement stands alone when read in a list. | "The hook is silent without `.gaggle/`", in a graph that now has two hooks. | The same statement with the thing named: "The staleness hook is silent without `.gaggle/`." |
-| 2026-12-05 | A revision supersedes what it revises. | "The store goes back to one file per node", with the earlier statement still in the context. Or half of a statement that a later one has replaced or repeats. | One node that supersedes both and states the whole fact as it now stands. For a half, the old statement without it. |
-| 2026-12-09 | A statement that is not agreed carries the label `open`. | A question or an unagreed finding with no label. | The same statement, labelled `open`. |
-| 2026-12-15 | One fact per statement. | "The store is plain files, one per node, named by hash, and never changed." | One node per fact, each superseding the old node. |
-| 2026-12-15 | No status in the wording. | "Proposed: drift is listed by file." | "Drift is listed by file." Labelled `open` if it is still a proposal, unlabelled if it was agreed or built. |
-| 2026-12-15 | The graph does not record what a file already says. | One node per value in a config file. | One node for the decision around them, referencing the file, superseding them all. |
-| 2026-12-15 | A chore holds no fact. | A chore saying "default timeout set to 30 s". | A statement node for the fact. A chore cannot be superseded into the context, so the new node only names it in its body. |
-| 2026-12-23 | A statement of what a person said tells a decision from a fact, and leaves out what the work does with it today. | "The planner takes no account of closing days", or a body that adds "the planner does not use this" to a fact. | "The warehouse is closed on the first Monday of the month." For a decision, who made it: "The owner decided that prices are never printed on the packing list", with the reason in the body. |
-
-When gaggle changes how statements are written, a row is added here. That row is the migration, and `gaggle update` says when the table has changed.
+- **Check what can be seen in a statement:** what is worth recording and how it is worded. When to commit, when to group and how to read a statement are not checked.
+- **A chore that holds a fact** cannot be superseded into the context. The fact gets a statement of its own, which names the chore in its body.
+- **A change made for new statements only** is not a reason to restate older ones. The body of the statement labelled `conventions` says so.
+- **Where the project has no file,** offer first to give it one (step 4 of the **setup** skill), so that the pass has something to be measured against that an update does not change.
 
 ## Scope
 
 - **The current branch**, by default: the statements on the head's path.
-- **Every branch**, when the person asks for all of them or the pass follows a `gaggle update`. Superseding holds only on the path of the node that does it, so a statement that stands on three branches is restated three times, once on each, with the same wording.
+- **Every branch**, when the person asks for all of them. Each branch is checked against its own conventions. Superseding holds only on the path of the node that does it, so a statement that stands on three branches is restated three times, once on each, with the same wording where their conventions agree.
+- **Named statements only**, when the pass follows a changed convention and the person agreed to bring just those in line. Skip steps 2 and 3, make the plan of those alone, and leave no marker: the rest was not checked.
 
 ## Steps
 
@@ -39,19 +34,19 @@ When gaggle changes how statements are written, a row is added here. That row is
    - `gaggle corpus` lists the corpora and their digests. Note them: step 3 unfolds each one, and step 6 rewrites the digests this pass makes stale. A digest that is stale already is no reason to stop; it is rewritten once, at the end.
    - `gaggle branch` lists the branches. Covering the current branch only: say which branches the pass leaves alone. Covering every branch: note the current one, to come back to. Nodes that no branch reaches are left alone.
 
-2. **What is already done.** `gaggle log <branch> --label restate`, for each branch covered. Each earlier pass ended with a chore that names a date:
+2. **What is already done.** `gaggle log <branch> --label restate`, for each branch covered. Each earlier pass ended with a chore that names the node the conventions were last changed at:
 
    ```
-   7c1e  Restated to the conventions of 2026-12-15  (chore)
+   7c1e  Restated to the conventions as of 5b20  (chore)
    ```
 
-   With such a node on the path, check the nodes before it only against conventions newer than its date, and the nodes after it (`gaggle log --since 7c1e --no-chores`) against all of them. With none, check everything.
+   With such a node on the path, `gaggle log <branch> --since 5b20 --label conventions` lists what changed in the conventions after it. Check the nodes before the marker only against those changes, and the nodes after it (`gaggle log <branch> --since 7c1e --no-chores`) against the whole file. When it lists nothing, only the nodes after the marker are left to check. With no marker, or with one that names a date ("Restated to the conventions of 2026-12-15", from before conventions were a file), check everything.
 
-3. **Read.** `gaggle context <branch> --unfold <corpus>…`, naming every corpus from step 1, for the statements and bodies, and `gaggle log <branch>` for the chores, for each branch covered. Without `--unfold` a corpus shows as its digest's one line, and the statements behind it, which still stand, are never checked. Reading needs no checkout. Do not read with `--all`: it leaves out a statement that any one branch has superseded, though it still stands on the others. A statement on several branches is one finding; note the branches it stands on. For each statement, ask which rows of the table it breaks. Use the tools to find the other half of a pair: `gaggle refs <file>` for statements resting on the same file, `gaggle grep <word>` for an earlier statement on the same subject.
+3. **Read.** `gaggle context <branch> --unfold <corpus>…`, naming every corpus from step 1, for the statements and bodies, and `gaggle log <branch>` for the chores, for each branch covered. Without `--unfold` a corpus shows as its digest's one line, and the statements behind it, which still stand, are never checked. Reading needs no checkout. Do not read with `--all`: it leaves out a statement that any one branch has superseded, though it still stands on the others. A statement on several branches is one finding; note the branches it stands on. For each statement, ask which conventions it breaks. Use the tools to find the other half of a pair: `gaggle refs <file>` for statements resting on the same file, `gaggle grep <word>` for an earlier statement on the same subject.
 
    Leave alone:
-   - a long statement that holds one fact;
-   - wording you would have chosen differently that breaks no row;
+   - a long statement that holds one fact, or as many as the conventions allow;
+   - wording you would have chosen differently that breaks no convention;
    - superseded nodes. They are already out of the context;
    - digests. A digest says what its corpus comes to, so its one line may hold several facts, and only the digest skill rewrites it.
 
@@ -99,11 +94,13 @@ When gaggle changes how statements are written, a row is added here. That row is
    - **Several nodes for one old node:** every one names the old node with `--supersedes`.
    - **The date** on a restated node is today's, so the body gives the date of the node it restates.
 
-   End the pass with the marker, using the date of the newest row in the table above:
+   End the pass with the marker. It names the newest node on the path that changed the conventions: the first line of `gaggle log <branch> --label conventions`, or, when nothing has changed them, the chore that added the file ("Add gaggle's default conventions" in `gaggle log <branch>`):
 
    ```
-   GAGGLE_AUTHOR="claude (restate)" gaggle commit --chore --label restate -m "Restated to the conventions of <date>"
+   GAGGLE_AUTHOR="claude (restate)" gaggle commit --chore --label restate -m "Restated to the conventions as of <node>"
    ```
+
+   In a project with no conventions file there is no such node: name the defaults and their date, as the first line of the file gives them. The next pass then checks everything.
 
    Every branch covered gets its own marker. Commit the marker also when nothing needed restating, so the next pass can skip what this one read. Delete `.gaggle/restate-plan.md`.
 
