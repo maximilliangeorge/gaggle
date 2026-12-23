@@ -125,3 +125,57 @@ test("a branch deleted here is not brought back by a pull", () => {
   expect(out.notRecreated).toEqual(["gone"]);
   expect(p.ok(["branch"]).branches.map((b: any) => b.name)).toEqual(["main"]);
 });
+
+test("push leaves copies of project files behind, says which ones git does not hold, and a clone finds the others in git", () => {
+  const { p, bare } = withRemote();
+  p.write("src/a.ts", "one\n");
+  p.write("answers.txt", "the answer\n");
+  p.doc("plan.md", "plan\n");
+  p.commit("a.ts does one thing", "--ref", "src/a.ts", "--ref", ".gaggle/files/plan.md");
+  p.commit("The answers are written", "--ref", "answers.txt");
+  // A commit that is refused leaves its copy in the store; it is not sent either.
+  p.write("other.txt", "refused\n");
+  expect(p.run(["commit", "-m", "x", "--ref", "other.txt", "--ref", "no-such-file"]).code).toBe(1);
+  p.git("add", "src/a.ts");
+  p.git("commit", "-q", "-m", "a.ts");
+  p.git("push", "-q", "origin", "main");
+
+  expect(p.ok(["push"]).keptHere).toEqual(["answers.txt"]);
+  const text = p.ok(["push"], { text: true });
+  expect(text).toContain("Not sent: what was read of 1 file that git does not hold in that version (answers.txt)");
+  const history = sh(p.dir, ["git", "--git-dir", bare, "log", "-p", "--format=", "gaggle"]);
+  expect(history).toContain("+plan");
+  for (const s of ["+the answer", "+refused", "+one"]) expect(history).not.toContain(s);
+
+  // In a clone nothing has drifted, and a later change is still counted from what was read.
+  const c = clone(bare);
+  c.ok(["init"]);
+  expect(c.ok(["drift"]).drifted).toEqual([]);
+  c.write("src/a.ts", "one\ntwo\n");
+  c.write("answers.txt", "another answer\n");
+  c.codeCommit();
+  const d = c.ok(["drift"]).drifted;
+  expect(d.map((e: any) => [e.target, e.added, e.removed, e.content !== undefined])).toEqual([
+    ["src/a.ts", 1, 0, true],
+    // Never recorded as it was read: the change is counted from the pinned commit.
+    ["answers.txt", 1, 0, false],
+  ]);
+  // Here, where the copy is, it is counted from what was read.
+  p.write("answers.txt", "another answer\n");
+  p.codeCommit();
+  expect(p.ok(["drift"]).drifted.find((e: any) => e.target === "answers.txt")).toMatchObject({ added: 1, removed: 1 });
+});
+
+test("a copy an older gaggle sent to one remote does not reach another through history", () => {
+  const { p, bare } = withRemote();
+  p.write("answers.txt", "the answer\n");
+  p.commit("The answers are written", "--ref", "answers.txt");
+  p.ok(["push"]);
+  // What an older gaggle left as its last push: a gaggle branch holding the copy.
+  const blob = p.git("hash-object", "-w", "answers.txt").trim();
+  const tree = sh(p.dir, ["sh", "-c", `printf '100644 blob ${blob}\\tanswers.txt\\n' | git mktree`]).trim();
+  p.git("update-ref", "refs/heads/gaggle", p.git("commit-tree", tree, "-p", "gaggle", "-m", "old").trim());
+  p.commit("Something new");
+  p.ok(["push"]);
+  expect(sh(p.dir, ["git", "--git-dir", bare, "log", "-p", "--format=", "gaggle"])).not.toContain("the answer");
+});

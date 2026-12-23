@@ -5,7 +5,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { Refusal } from "../../src/errors";
 import type { ProjectKind } from "../../src/kind/types";
-import { Store } from "../../src/store";
+import { sha256, Store } from "../../src/store";
 
 export interface KindFixture {
   // A fresh project of this kind with one recorded file, README.md.
@@ -16,8 +16,10 @@ export interface KindFixture {
   record(): void;
   // Paths the project itself reports as changed (git: git status).
   visibleChanges(): string[];
-  // Adds an empty remote and returns its name.
+  // Adds an empty remote, one more each time, and returns its name.
   addRemote(): string;
+  // Whether this content was ever sent to the remote, in what it holds now or in its past.
+  remoteHolds(remote: string, content: string): boolean;
   // A second copy of the project that shares this project's remote.
   cloneFromRemote(): KindFixture;
 }
@@ -168,6 +170,42 @@ export function projectKindContract(name: string, make: () => KindFixture) {
       k2.pushGraph(remote);
       const back = k.fetchGraph(remote)!;
       expect([...back.keys()].filter((p) => p.startsWith("nodes/"))).toHaveLength(2);
+    });
+
+    test("a push leaves withheld objects behind, also from an earlier push to another remote", () => {
+      const f = make();
+      const k = f.kind();
+      const first = f.addRemote();
+      const store = new Store(k.storeDir);
+      store.create();
+      store.putNode("author a\ndate d\n\nA statement\n");
+      const kept = store.putObject("document text\n");
+      const secret = store.putObject("secret\n");
+      expect([...k.pushGraph(first, new Set([secret]))]).toEqual([secret]);
+      expect([...k.fetchGraph(first)!.keys()].filter((p) => p.startsWith("objects/"))).toEqual([`objects/${kept}`]);
+      // Sent once, it stays there: leaving it out now would only take it from new clones.
+      expect([...k.pushGraph(first)]).toEqual([]);
+      expect([...k.pushGraph(first, new Set([secret]))]).toEqual([]);
+      expect(k.fetchGraph(first)!.has(`objects/${secret}`)).toBe(true);
+      // Another remote gets neither the object nor the history that holds it.
+      const second = f.addRemote();
+      expect([...k.pushGraph(second, new Set([secret]))]).toEqual([secret]);
+      expect(f.remoteHolds(second, "secret\n")).toBe(false);
+      expect(f.remoteHolds(second, "document text\n")).toBe(true);
+    });
+
+    test("finds a recorded version of a file by its hash, and no unrecorded one", () => {
+      const f = make();
+      f.write("a.txt", "one\n");
+      f.record();
+      f.write("a.txt", "two\n");
+      f.record();
+      f.write("a.txt", "never recorded\n");
+      const k = f.kind();
+      expect(Buffer.from(k.recorded("a.txt", sha256("one\n"))!).toString()).toBe("one\n");
+      expect(Buffer.from(k.recorded("a.txt", sha256("two\n"))!).toString()).toBe("two\n");
+      expect(k.recorded("a.txt", sha256("never recorded\n"))).toBe(null);
+      expect(k.recorded("other.txt", sha256("one\n"))).toBe(null);
     });
   });
 }

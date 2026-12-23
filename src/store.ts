@@ -104,6 +104,11 @@ export class Store {
     return existsSync(join(this.objectsDir, id));
   }
 
+  objectIds(): string[] {
+    if (!existsSync(this.objectsDir)) return [];
+    return readdirSync(this.objectsDir).filter((n) => /^[0-9a-f]{64}$/.test(n));
+  }
+
   // Takes in a graph's files (as laid out in the store: nodes/<id>,
   // objects/<id>, branches/<name>). Nodes and objects whose content does not
   // match their name are skipped. Branch pointers are returned, not applied.

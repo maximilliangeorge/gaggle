@@ -126,8 +126,17 @@ export function renderText(r: Result): string {
       }
       return `Made an empty context history in ${r.store} with branch ${r.branch}. The first commit becomes the root.`;
     }
-    case "push":
-      return `Pushed the context history (${r.nodes} nodes, ${r.branches} branches) to ${r.remote}'s gaggle branch.`;
+    case "push": {
+      const lines = [`Pushed the context history (${r.nodes} nodes, ${r.branches} branches) to ${r.remote}'s gaggle branch.`];
+      if (r.keptHere.length) {
+        const n = r.keptHere.length;
+        const names = r.keptHere.slice(0, 5).join(", ") + (n > 5 ? ` and ${n - 5} more` : "");
+        lines.push(
+          `Not sent: what was read of ${n} file${n === 1 ? "" : "s"} that git does not hold in that version (${names}). The copies stay on this machine; the nodes and the file names are sent.`,
+        );
+      }
+      return lines.join("\n");
+    }
     case "pull": {
       const lines = [`Pulled from ${r.remote}: ${r.newNodes} new node${r.newNodes === 1 ? "" : "s"}.`];
       if (r.created.length) lines.push(`New branches: ${r.created.join(", ")}`);

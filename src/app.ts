@@ -137,10 +137,22 @@ export class App {
     }
     const key = `${ref.pin} ${ref.content ?? ""} ${ref.target}`;
     if (!this.driftMemo.has(key)) {
-      const read = ref.content && this.store.hasObject(ref.content) ? this.store.getObject(ref.content) : undefined;
-      this.driftMemo.set(key, this.kind.drift(ref.target, ref.pin, read));
+      this.driftMemo.set(key, this.kind.drift(ref.target, ref.pin, this.readCopy(ref)));
     }
     return this.driftMemo.get(key)!;
+  }
+
+  // What was read for a reference to a file with uncommitted changes. A push
+  // leaves the copy behind, so in another clone it is looked up among the
+  // versions the project recorded since, and kept once it is found.
+  private readCopy(ref: Ref): Uint8Array | undefined {
+    if (!ref.content) return undefined;
+    if (!this.store.hasObject(ref.content)) {
+      const found = this.kind.recorded(ref.target, ref.content);
+      if (!found) return undefined;
+      this.store.putObject(found);
+    }
+    return this.store.getObject(ref.content);
   }
 
   // A project file's content, or null for a folder or a file too large to keep a copy of.
