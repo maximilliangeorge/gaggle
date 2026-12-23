@@ -1045,15 +1045,18 @@ export function grep(app: App, text: string | undefined, target: string | undefi
   if (!text) refuse("give the text to search for", "gaggle grep <text>");
   const { nodes, label } = app.scope(target, o.all);
   const sup = app.graph.supersededBy(nodes);
-  const needle = text.toLowerCase();
-  const hits = nodes.filter((n) => n.statement.toLowerCase().includes(needle) || n.body.toLowerCase().includes(needle));
+  // `a\|b` is either one, as in grep; anything else is plain text.
+  const needles = text.toLowerCase().split("\\|").filter(Boolean);
+  if (!needles.length) refuse("give the text to search for", "gaggle grep <text>");
+  const matches = (s: string) => needles.some((x) => s.toLowerCase().includes(x));
+  const hits = nodes.filter((n) => matches(n.statement) || matches(n.body));
   return {
     type: "grep" as const,
     scope: label,
     text,
     nodes: hits.map((n) => {
       const v = view(app, n, { refs: false, supersededBy: sup });
-      return { ...v, matchingLines: n.body.split("\n").filter((l) => l.toLowerCase().includes(needle)) };
+      return { ...v, matchingLines: n.body.split("\n").filter(matches) };
     }),
   };
 }

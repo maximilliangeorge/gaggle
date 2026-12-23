@@ -81,6 +81,25 @@ test("show prints nodes in full, from any branch", () => {
   expect(text).toContain("The limit matters.");
 });
 
+test("grep takes -i and \\| as agents type them for the usual grep", () => {
+  const p = gaggleProject();
+  p.commit("Pull never moves a local pointer");
+  p.commit("Refunds go to the card", "--body", "Cash is not kept.\nNothing else.");
+  p.commit("Names are at most 40 characters");
+  // Case never mattered, so -i changes nothing.
+  expect(p.ok(["grep", "-i", "PULL"]).nodes).toEqual(p.ok(["grep", "pull"]).nodes);
+  const either = p.ok(["grep", "-i", "pointer\\|cash"]);
+  expect(statements(either).sort()).toEqual(["Pull never moves a local pointer", "Refunds go to the card"]);
+  expect(either.nodes.flatMap((n: any) => n.matchingLines)).toEqual(["Cash is not kept."]);
+  // An empty side would match every node.
+  expect(statements(p.ok(["grep", "cash\\|"]))).toEqual(["Refunds go to the card"]);
+  expect(p.run(["grep", "\\|"]).code).not.toBe(0);
+  // Everything else is still plain text.
+  p.commit("Usage is <a|b>, not a.b");
+  expect(statements(p.ok(["grep", "a|b"]))).toEqual(["Usage is <a|b>, not a.b"]);
+  expect(statements(p.ok(["grep", "a.b"]))).toEqual(["Usage is <a|b>, not a.b"]);
+});
+
 test("grep finds statements and bodies on the path, or everywhere with --all", () => {
   const { p } = twoDirections();
   expect(statements(p.ok(["grep", "limit"]))).toEqual(["Main says yes, with a limit"]);
