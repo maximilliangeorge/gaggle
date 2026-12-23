@@ -70,7 +70,7 @@ The CLI is deterministic and runs no model. Everything that needs judgement, suc
 36. As an agent, I want `gaggle context --expand <node>` to give bodies only from that node on, so that I can read the recent reasoning in full and the older part in brief.
 37. As an agent, I want `gaggle log` to list the path one statement per line, filterable by label, author, date and `--since <node>`, so that I can find what changed and when.
 38. As an agent, I want `gaggle show <node>…` to print nodes in full with body and references, so that I can read one decision completely.
-39. As an agent, I want `gaggle grep <text>` to find nodes whose statement or body matches, so that I can look up earlier reasoning on a topic.
+39. As an agent, I want `gaggle grep <text>` to find nodes whose statement or body matches, and to take `-i` and `a\|b` as I type them for the usual grep, so that I can look up earlier reasoning on a topic.
 40. As an agent, I want `gaggle diff <a> <b>` to list statements on one branch or node but not the other, so that I can compare two directions.
 41. As an agent, I want `gaggle refs <file>` to list nodes that reference a file, so that I can see which decisions rest on it.
 42. As an agent, I want every context command to look only at the head's path unless given `--all` or a branch name, so that other directions stay out of view unless I ask for them.
@@ -115,6 +115,8 @@ The CLI is deterministic and runs no model. Everything that needs judgement, suc
 ### Syncing
 
 60. As a person, I want `gaggle push [remote]` to write the graph onto a dedicated `gaggle` git branch and push it, without checking that branch out, so that the graph is backed up and travels with the project.
+60a. As a person whose repository is public, I want `gaggle push` to leave behind the copies gaggle keeps of files I had not committed, also when an earlier push sent them to another remote, and to name the files that git does not hold as they were read, so that a private file is not published because a node referenced it.
+60b. As an agent in another clone, I want a copy that was left behind to be looked up among the versions git recorded, so that drift is still checked against what was read.
 61. As a person, I want `gaggle pull [remote]` to fetch the `gaggle` branch and add its nodes, so that work from another machine joins my graph.
 62. As a person, I want a branch that moved on both sides to keep the local pointer and report the other, so that pulling never silently discards my direction.
 63. As a person, I want nodes never to appear in code pull requests, so that code review stays about code.
@@ -143,9 +145,9 @@ The CLI is deterministic and runs no model. Everything that needs judgement, suc
 77a. As a person with a report written under the earlier name, I want its first line `<!-- baked at <node> -->` still recognised beside `<!-- report at <node> -->`, so that it keeps working.
 78. As an agent, I want a **merge** skill that walks me through reading both sides, writing the combined documents and settling every statement, so that merges are done consistently.
 79. As an agent, I want a **drift review** skill that works through `gaggle drift` and supersedes each statement that no longer holds and settles the rest with a confirming chore, so that drift gets resolved rather than ignored.
-80. As a person, I want the project's `CLAUDE.md` to point agents at the graph and the gaggle skill, so that new sessions start from the context history without searching.
+80. As a person, I want the project's `CLAUDE.md` or `AGENTS.md` to point agents at the graph and the gaggle skill, so that new sessions start from the context history without searching. Where a project has only an `AGENTS.md`, setup creates no `CLAUDE.md`, which would keep Claude Code from reading it.
 81. As a person adopting gaggle in an existing project, I want a **retrofit** skill that reads the project's docs, proposes one statement per decision with a reference to its source, calls out open questions and contradictions, and commits only what I approve into an empty graph, so that the graph starts from the project's real state. I want it to offer, with the scope of work measured first, to replay the git history of the docs I pick as earlier statements superseded in order, so that the graph keeps how the docs changed their mind.
-81a. As a person whose graph was written under older conventions, I want a **restate** skill that finds the statements breaking a current convention, proposes restated ones in a plan I approve by group, and supersedes the old ones, so that a graph follows a change to gaggle though its nodes are never rewritten. I want `gaggle update` to say when the conventions changed, so that I know to ask for it.
+81a. As a person whose graph was written under other conventions, I want a **restate** skill that finds the statements breaking one of the project's conventions, proposes restated ones in a plan I approve by group, and supersedes the old ones, so that a graph can be tidied though its nodes are never rewritten. Stories 223 to 227 say when and against what.
 81b. As a person whose docs live in the context history, I want the **setup** skill to offer, once, a generated copy of the working documents and digests kept in git, written by a recipe the project owns and named in a `Readable docs:` paragraph of the `CLAUDE.md` section, so that people who browse the repository without gaggle can read them. The CLI has no command for it.
 
 ### Corpora and digests
@@ -171,7 +173,7 @@ Specified and built 2026-12-17. The examples use a corpus named `sync`.
 98. As an agent, I want a digest to be stale once a node joins its corpus or a node of its corpus is superseded after the digest was written, and never because of a chore, so that the mark means the corpus changed.
 99. As an agent, I want a digest to be stale also while a digest living in its corpus is stale, so that a change at the bottom is reported at every level at once.
 100. As an agent, I want `gaggle commit --confirm <digest>` to record that a digest still covers its corpus, as a chore, so that rewriting can stop at the first level whose wording still holds without committing the same text again.
-101. As an agent, I want `gaggle status` to report corpora on one line ("Corpora: 3 digests, 1 stale (sync); 12 naked nodes"), and to leave the line out when the path has no corpus and no digest, so that a stale digest is seen at the start of every session.
+101. As an agent, I want `gaggle status` to report corpora on one line ("Corpora: 3 digests, 1 stale (sync); 12 naked nodes"), also when the path has no corpus and no digest (story 125), so that a stale digest is seen at the start of every session.
 102. As an agent, I want the number of statements `status` gives to be the number `gaggle context` shows, and the number of open statements to count the whole path, so that the size tells me when to digest and no open statement is hidden by a fold.
 103. As an agent, I want `gaggle corpus` to list each corpus with its digest, whether the digest is stale, the number of nodes in it and what it sits under, so that I see the levels in one call.
 104. As an agent, I want `gaggle corpus sync` to list the nodes of sync one statement per line, so that I can open one corpus without reading the rest of the context again.
@@ -190,6 +192,164 @@ The digest skill:
 114. As an agent, I want the skill to take the naked nodes that belong to a corpus into the rewritten digest, and to place digests under a higher digest when the top fills with them, so that the levels grow as the project does.
 115. As an agent, I want the **gaggle** skill to say how to read at three depths (the digest's line in the context, `gaggle show` for its body, `--unfold` or `gaggle corpus <name>` for the nodes), so that a session opens a corpus only when its task reaches into it.
 115a. As an agent, I want the digest skill to write an index digest for a corpus whose nodes are entries looked up by name, with every entry named in the line and a paragraph per entry in the body, so that a session knows from the context which entries exist.
+
+### The growth number in `status`
+
+116. As an agent, I want `gaggle status` to say how many naked nodes were added since the last tidy pass ("238 naked nodes, 31 since the last tidy pass"), so that I can tell a context history that was tidied last week from one nobody has tidied.
+117. As an agent, I want the number counted from the latest marker on the head's path, a chore labelled `tidy`, and not from the latest digest, so that rewriting one stale digest does not hide that nobody has looked at the naked nodes.
+118. As an agent, I want the number to count statements only, and to leave out chores, superseded nodes and digests, so that it matches what the count of naked nodes beside it counts.
+119. As an agent, I want a node counted when it is not an ancestor of the latest marker, so that after a merge the nodes that came in from the other branch count as new.
+120. As an agent, I want the line to say "not tidied yet" when the path has no marker, so that a context history nobody has tidied, with or without digests, shows it.
+121. As an agent, I want the words left out when the number is 0, so that a tidy context history has a short line.
+122. As an agent, I want the number in `gaggle status --json` as a field of its own beside the count of naked nodes, and null before the first pass, so that a skill or a hook can read it without parsing text.
+123. As a person with two worktrees or a fresh clone, I want the number worked out from the nodes alone, the marker being one of them, with no file that remembers the last pass, so that every checkout gives the same number.
+124. As a person, I want the CLI to name no size at which the number is too high and to refuse nothing because of it, so that when to tidy stays a judgement of the skills.
+125. As a person with a context history that has no corpus and no digest, I want `status` to print the `Corpora:` line all the same once there is a statement ("0 digests; 82 naked nodes, not tidied yet"), so that a new project comes to its first pass at all.
+
+### Renaming a corpus
+
+126. As an agent, I want a digest of `report` that supersedes a digest of `bake` to rename the corpus, so that a corpus can follow a term that changed.
+127. As an agent, I want every node that was in `bake` to be in `report` and no longer in `bake`, whether it named `bake` at its commit or a digest of `bake` took it, so that the rename leaves no node in two corpora.
+128. As an agent, I want the renaming digest to need no `--take` for the nodes already in the corpus, so that a rename is one commit with one `--supersedes`.
+129. As an agent, I want `gaggle context` after a rename to show the one line of the new digest and none of the nodes under it, so that a rename does not unfold the corpus.
+130. As an agent, I want `gaggle corpus` after a rename to list the new name and not the old one, so that the list holds no corpus without nodes of its own.
+131. As an agent, I want `commit` to print a notice when it renames ("bake is now report, 18 nodes"), so that a rename never happens without being seen. It never refuses.
+132. As an agent, I want the renaming digest to live where the old one lived unless I place it, with the notice that exists today when it moves, so that a rename does not also move the corpus by accident.
+133. As an agent, I want a node committed later with `--corpus bake` to join `report`, so that an old name used out of habit still reaches the corpus and makes its digest stale.
+134. As an agent, I want a digest that lives in `bake` to live in `report` after the rename, so that a corpus under a renamed one stays under it.
+135. As an agent, I want `gaggle corpus bake` after a rename to list the nodes of `report` and say that `bake` is now `report`, so that the old name still leads somewhere.
+136. As an agent, I want a rename of a rename followed (`bake`, then `report`, then `summary`), so that the old names all lead to the current one.
+137. As an agent, I want one digest that supersedes the digests of two corpora to join them under its name, so that two groups that were cut wrong can be made one.
+138. As an agent, I want the rename to hold once the renaming digest is on the path, also after that digest is itself superseded, so that a later rewrite of the digest does not bring the old name back.
+139. As an agent, I want the rule that a corpus has one current digest in each place to apply to the new name, so that a rename onto a corpus that already has a digest is refused until that digest is superseded too.
+140. As an agent merging, I want a path where one side renamed `bake` and the other side wrote a new digest of `bake` to be refused as two digests of the same corpus, so that the merge is settled the way every such merge is.
+141. As an agent, I want the nodes themselves left unchanged by a rename, so that nodes are still never changed after they are made.
+142. As a person running an older gaggle on a context history with a rename, I want it to show the renamed corpus's nodes in full, so that an older version shows more and never less.
+143. As an agent, I want `log`, `grep`, `refs`, `drift` and `diff` to see every node as before, so that a rename changes names and nothing the tool checks.
+144. As an agent, I want `--json` to give the new name in a node's `corpora` and in the digest's `digestOf`, so that a caller never has to follow a rename itself.
+
+### The tidy pass in the digest skill
+
+145. As an agent, I want the digest skill to hold one named routine, the tidy pass, with its steps in a fixed order, so that a pass is the same whoever runs it.
+146. As an agent, I want the pass to start by rewriting the stale digests from the lowest one upward, so that the corpora are right before nodes are added to them.
+147. As an agent, I want the pass to compare each corpus name with the vocabulary next, and to propose a rename where the term has changed, so that a corpus does not keep a word the project has dropped.
+148. As an agent, I want the pass to then go through the naked nodes and take each one that belongs to an existing corpus into that corpus's digest, so that a corpus collects its nodes without first going stale.
+149. As an agent, I want the pass to rewrite the paragraphs of a digest that the taken nodes touch, and never to confirm a digest over a node its body does not already state, so that a digest keeps saying only what the nodes under it say.
+150. As an agent, I want the pass to end by proposing new groups among the naked nodes that are left, each with the one line it would come to and why it is worth a digest, so that the person decides on the line and not on a topic name.
+151. As a person, I want the agent to digest only the groups I agree to, so that no part of the reasoning is hidden behind a line I have not read.
+152. As an agent, I want the tests the skill already has for a group (settled, read around, comes to one line, about 8 statements or more, a clear edge) to apply unchanged, so that a pass does not fold what should stay shown.
+153. As an agent, I want the pass to leave at the top what every session needs, anything labelled `open` and the part being worked on, so that the count of naked nodes is never driven to zero.
+154. As an agent, I want the pass to leave statements worded as they are, so that restating stays the restate skill's work and a pass adds digests and nothing else.
+155. As an agent, I want the pass done when `gaggle status` reports no stale digest, the marker is made, and every naked node since the last pass was either taken, put in a group the person answered on, or left at the top for a reason I can give, so that I know when to stop.
+156. As a person, I want the agent to tell me at the end what it folded, what it renamed and how many nodes it left at the top, in plain words, so that I can object to any of it.
+157. As a person, I want to ask for a tidy pass at any time, whatever the growth number says, so that the routine is never the only way in.
+168. As a person, I want what I said or decided to stay visible when a part is folded, as a statement at the top or in the digest's own line, so that no session misses it because it did not open a digest. What describes how the thing we build works is what folds best.
+169. As an agent, I want to test each digest's line before I commit it, by asking for every node under it whether a session whose task touches that node would open the digest from its line alone, so that a node nobody would look for there stays at the top.
+170. As an agent, I want the pass to end with a chore labelled `tidy` that says what was folded and what was left at the top, also when nothing was folded, so that the growth number starts again and the next session does not offer the same pass.
+171. As an agent, I want a prompt that gives permission beforehand ("tidy it up, fold what you think fits") to count as the person's agreement to the groups, so that a person who does not want to be asked is not asked.
+
+### Partitioning a digest
+
+172. As an agent, I want a node that is in a corpus and in one that sits under it to count as in the lower one only, so that opening the outer corpus shows the inner digest's one line in place of the nodes it covers.
+173. As an agent, I want a part made in one commit, `gaggle commit --digest-of push --corpus sync --take <node>…`, also when the nodes are in `sync` already, so that partitioning needs no new command and changes no node.
+174. As an agent, I want `gaggle corpus sync` to mark a digest in its list as `[digest of push, 9 nodes]`, so that I see what can be opened further.
+175. As an agent, I want a chore that supersedes the inner digest to put its nodes directly in the outer corpus again, and the outer digest to be stale until it is rewritten, so that partitioning can be undone without the nodes returning to the top.
+176. As an agent, I want `gaggle corpus` to leave out a corpus that has no nodes and no digest, so that an undone part does not stay in the list.
+177. As an agent, I want the digest skill to say when partitioning is a good idea and when it is a bad one, with size as a reason to look and not a reason to do it, so that layers are made only where a session needs one part of the whole.
+178. As a person, I want a partition proposed with the outer line and the line of each part, and made only when I agree, so that nothing I said ends up two lines away without my knowing.
+
+### The offer in the gaggle skill
+
+158. As a person, I want the agent to tell me in one line, at the end of a task, when more than about 20 nodes were added since the last tidy pass, or about 40 are there and none was ever made, and to offer a pass, so that tidying comes up as often as the context history grows.
+159. As a person, I want the offer made at a natural stop, with the count of nodes not pushed, and never at the start of a session, so that it does not stand between me and the task I came for.
+160. As a person, I want the offer in plain words ("31 decisions are not grouped yet; shall I tidy them?"), without gaggle's own names, so that I can answer without knowing what a digest is.
+161. As a person, I want the offer made once in a session and not repeated after I decline, so that it stays a notice.
+162. As a person, I want the agent to carry on when I decline, with nothing refused later because of it, so that tidying is never a gate.
+163. As an agent on a gaggle branch other than `main`, I want to make no offer and run no tidy pass, so that two branches do not each write a digest of the same corpus and block their merge.
+164. As an agent on another gaggle branch, I want a stale digest still rewritten as today when I rely on that part, so that the restriction covers the tidy pass and nothing else.
+165. As an agent working unattended, I want to make no offer and run no tidy pass, so that no group is folded without a person agreeing to its line.
+166. As an agent, I want the numbers 20 and 40 written in the conventions and nowhere in the CLI, so that they can be changed in one line when the offer turns out to nag or to come too late.
+167. As an agent, I want the session-start step of the gaggle skill to say that a stale digest is rewritten at the start and naked nodes are offered at the end, so that the two triggers are not confused.
+
+### Conventions
+
+Specified and built 2026-12-23. gaggle is split in two. The **core** is the same everywhere: nodes, branches, superseding, chores, the labels the CLI knows, drift and the commands. The **conventions** are the project's own: what is worth recording, how a statement is worded, how one is read, and when statements are grouped. They live in one working document, `.gaggle/files/conventions.md`, which an agent reads at the start of a session. Until then the rules were spread over the skills, so an update changed them in every project on the machine at once and called for a restate in each.
+
+#### Working by the conventions
+
+179. As an agent, I want one file that holds all of a project's conventions, so that I read every statement in one way and never ask which gaggle version it was written with.
+180. As an agent, I want the gaggle skill to have me read that file after `gaggle status` and before the context, so that I know how to read the statements when I get to them.
+181. As an agent, I want the session-start notice to name the file, or gaggle's defaults when the project has none, so that I do not depend on having opened the skill to know which conventions to read.
+182. As an agent in a project without the file, I want to follow the defaults that ship with gaggle, so that a project made before this change works as it does today.
+183. As an agent, I want the other skills that write or judge statements (digest, retrofit, restate, merge) to use the project's file where they now carry rules of their own, so that two skills never ask for different things.
+184. As an agent, I want the skills to keep what is the same in every project, which is how each command and procedure works, so that a conventions file does not have to explain gaggle.
+185. As an agent, I want the core to win where a conventions file contradicts it, and to tell the person about the contradiction, so that an odd file cannot make `gaggle status` mean something else.
+186. As a person, I want what I say and what I write in `CLAUDE.md`, `AGENTS.md` or another file my agents load to win over gaggle's skills and over the conventions, so that the place where I configure my agents holds for gaggle too.
+187. As a person, I want the default conventions to ask for the same things as the skills do today, so that moving them changes nothing in how my agents work.
+
+#### Getting the file
+
+188. As a person, I want setup to put the default conventions into my project, so that I start from something tested without having to choose.
+189. As a person, I want setup to say in a line that the project now has its own conventions and that updates leave them alone, so that I know where to look if I want something different.
+190. As a person, I want setup to leave a conventions file that is already there untouched, so that running it again is as safe as it is today.
+191. As an agent, I want setup to commit the unchanged defaults, so that a second worktree and a clone get the file and `gaggle checkout` is not refused over an unsaved document.
+192. As a person, I want to run a retrofit after setup, so that the conventions file does not count as work already in the context history.
+193. As a person with an older project, I want the agent to offer once, at the end of a task, to give the project its own conventions, so that I can fix them before an update of gaggle changes the defaults it follows.
+194. As a person, I want nothing refused because I declined that offer, so that it stays an offer.
+195. As an agent on a gaggle branch that split off before the file was added, I want to follow the defaults there, so that an old branch is still workable.
+
+#### Updating gaggle
+
+196. As a person, I want an update of gaggle to leave every project's conventions as they are, so that updating is safe in a project I have not opened for months.
+197. As a person, I want an update never to call for a restate, so that I am not handed a big job in each project.
+198. As a person, I want `gaggle update` to say when the default conventions changed, and that my projects keep their own, so that I know there is something to look at if I want to.
+199. As a person, I want to ask "what is new in gaggle's defaults?" and get the differences from my project's file in plain words, each with an example, so that I can take the ones I like.
+200. As a person, I want the agent to tell apart what my project changed on purpose from what gaggle changed since, so that taking a new default does not undo a choice of mine.
+201. As a person, I want to take a new default for new statements only, so that old statements stay as they are.
+202. As a person, I want the agent to say when a rule I take makes existing statements misleading, and which ones, so that only those are restated and only if I agree.
+
+#### Changing the conventions
+
+203. As a person, I want to say "statements may hold several facts when they always change together" and have the agent change the file, so that I do not have to edit it myself.
+204. As an agent, I want each change to the file committed with a statement of what changed and why, so that the reason is in the context and a merge lists it.
+205. As an agent, I want that statement to supersede the earlier one when it changes the same convention again, so that the context holds one current reason and not a series.
+206. As an agent, I want the file itself to carry this rule, so that it also holds where the gaggle skill was not opened.
+207. As an agent, I want to commit a change to the conventions by itself, before other work, so that it does not ride along on an unrelated statement or a chore.
+208. As a person, I want the agent to propose a change to the conventions and not make one on its own, so that the rules of my project do not shift without me.
+209. As an agent, I want to find every change to the conventions with one command, so that a restate or a comparison starts from the reasons and not from a guess.
+
+#### Experimenting
+
+210. As a person, I want to try other conventions on a gaggle branch, so that `main` keeps both its conventions and its statements.
+211. As a person, I want the conventions to swap when the agent checks out another gaggle branch, so that each branch is always read by its own.
+212. As a person, I want switching the code branch to leave the conventions alone, so that git work never changes how my context history is read.
+213. As a person with two worktrees on two gaggle branches, I want each to follow its own branch's conventions, so that an experiment can run beside the normal work.
+214. As a person, I want to give up an experiment by going back to `main`, so that trying costs nothing.
+215. As an agent merging two branches whose conventions differ, I want the conventions settled first, with the person, so that the merged statements are judged by one set.
+216. As an agent, I want a merge to list the statements about changed conventions with the others to settle, so that a changed rule is not missed among the documents.
+217. As an agent, I want to know that a cherry-picked statement about a convention does not bring the edit to the file with it, so that the statement and the file do not end up disagreeing.
+
+#### Sharing
+
+218. As a person, I want to take over a set of conventions by putting one file in place of another, so that there is nothing to install.
+219. As a person, I want the file's first line to say where the set comes from and which version it is, so that I can tell a tested default from somebody's experiment.
+220. As a person, I want the agent to show me what a set from somebody else would change and to wait for my yes, so that no stranger's instructions reach my agents unread.
+221. As a person, I want the agent to tell me when a pull changed the conventions, so that a change made on another machine or by somebody else does not pass unseen.
+222. As somebody who wrote a set of my own, I want to publish it as a plain file anywhere, so that sharing needs no registry and no permission.
+
+#### Restating
+
+223. As a person, I want a restate to happen only when I ask for one, so that it is tidying and not a step in anything.
+224. As an agent, I want a restate to check statements against the project's conventions, so that it brings them in line with this project's rules and not with gaggle's.
+225. As an agent, I want each default convention to come with a statement that breaks it and what replaces it, so that the restate skill needs no list of its own.
+226. As an agent, I want the chore that ends a restate to name the node the conventions were last changed at, so that the next pass checks older statements only against what changed after it.
+227. As an agent, I want a pass that finds a marker from before this change, which names a date, to check every statement once, so that nothing is skipped because the two kinds of marker cannot be compared.
+
+#### Keeping the defaults good
+
+228. As the maintainer of gaggle, I want the defaults to be one file in the repository, so that a change to them is a commit that the benchmark can compare with the one before.
+229. As the maintainer, I want the move of the rules into the file to score no worse in the benchmark than the skills did before it, so that the split does not cost the quality it is meant to protect.
+230. As the maintainer, I want the default file kept short, so that reading it in every session costs about what reading the same rules in the skill costs today.
 
 ## Implementation Decisions
 
@@ -215,7 +375,7 @@ The CLI is split into a few deep modules, each with a small interface hiding a l
    - count the code versions recorded since an earlier one;
    - push and pull the graph (git: write the graph onto the `gaggle` branch with git's low-level commands without checking it out, then push; fetch and unpack on pull); report whether a remote already has a graph, for `init`.
    The git implementation is built now. The plain-folder implementation comes later and must pass the same contract tests.
-6. **Skills.** Eight skills (gaggle, report, digest, merge, drift review, setup, retrofit, restate) and two hooks. The digest skill adds no hook, since `gaggle status` carries the notice. The report hook is a small deterministic script that runs `gaggle log --since <node>` for each report it finds and prints a notice when one is behind. The session-start hook prints `gaggle status` in a project that holds a graph. Neither holds model logic; the judgement lives in the skill text.
+6. **Skills.** Eight skills (gaggle, report, digest, merge, drift review, setup, retrofit, restate) and two hooks. The digest skill adds no hook, since `gaggle status` carries the notice. The report hook is a small deterministic script that runs `gaggle log --since <node>` for each report it finds and prints a notice when one is behind. The session-start hook prints `gaggle status` in a project that holds a graph, and names the project's conventions file, or gaggle's defaults when there is none. Neither holds model logic; the judgement lives in the skill text.
 
 ### Behaviour decided beyond design.md
 
@@ -233,7 +393,10 @@ Made 2026-12-17 while writing the stories above. The design names the rules; the
 
 - **Header lines.** `corpus <name>` (repeatable) says where a node lives. `digest <name>` says which corpus it stands for; a bare `digest` line marks the digest of the top. `takes <node>` (repeatable) names the nodes a digest places in its corpus. `confirms <node>` names the digest a chore confirms. The parser skips lines it does not know, so a gaggle from before these lines reads such a graph as it reads one today: every node in full, digests as ordinary statements.
 - **Options on `commit`:** `--corpus <name>`, `--digest-of <name>`, `--digest`, `--take <node>`, `--confirm <digest>`. A corpus name is one word of letters, digits, `-` and `_`.
-- **Membership adds up.** A node is in a corpus when it names it, or when any digest of that corpus on the path takes it, superseded digests included. A new digest names only the nodes it adds. A node leaves a corpus only by being superseded.
+- **Membership adds up.** A node is in a corpus when it names it, or when any digest of that corpus on the path takes it, superseded digests included. A new digest names only the nodes it adds. A node leaves a corpus only by being superseded, or with all of it when the corpus is renamed.
+- **Renaming.** A digest of B that supersedes a digest of A renames A to B on every path that holds it, current or superseded: A reads as B on `corpus` and `digest` lines and through `takes`, and in `--json`. Renames are followed in a chain. A digest with the same name as the one it supersedes is a rewrite, also where another branch renamed the corpus. The renaming digest lives where the old one lived unless `--corpus` places it. `commit` prints "bake is now report, 18 nodes".
+- **The tidy marker** is a chore with the label `tidy`; a statement with that label is none. The growth number is the naked statements that are not ancestors of the latest marker on the path. In `--json` it is `corpora.sinceTidy`, null before the first pass, and `corpora` is null only while the path has no statement.
+- **Corpora under corpora.** Where a node is in two corpora and one of them sits under the other, through any number of levels, it is in the lower one only: for `corpus`, `context`, `--json` and staleness. A corpus without a current digest sits under nothing; where its last digest lived in another corpus that the node is also in, the node is in that one.
 - **When a node joins.** A node that names a corpus joins at its own commit. A node a digest takes joins at that digest's commit.
 - **What a digest covers.** The path up to the digest, or up to the latest chore on the path that confirms it. A digest is stale when, after that point, a node that is not a chore joined its corpus or a node of its corpus was superseded, or when a current digest living in its corpus is stale.
 - **Which nodes the context leaves out.** A node that is in at least one corpus, where every corpus it is in has a current digest and every current digest of each covers the point at which the node joined. Everything else is shown, so a doubt always shows more, never less.
@@ -243,9 +406,36 @@ Made 2026-12-17 while writing the stories above. The design names the rules; the
 - **`--confirm` makes its node a chore** without `--chore`, and is refused for a node that is not a current digest on the path.
 - **Naked nodes in `status`** are counted without digests.
 
+### Conventions: choices beyond design.md
+
+Made 2026-12-23 while writing and building the stories above.
+
+- **What moved.** A rule belongs in the conventions when two projects could sensibly differ on it and every gaggle command would still mean the same.
+
+  | Conventions | Stays in the skills |
+  |---|---|
+  | What to record and what not, including what the person tells the agent | How to commit, reference, supersede, branch, merge, push and pull |
+  | How a statement and its body are worded: one fact, no status words, sources and premises | What `open`, `tidy`, `--chore` and `--supersedes` do |
+  | How a statement is read, such as one that names no source being taken as given | What to do with each line of `gaggle status` |
+  | When to commit, and whether to ask the person first | How to talk to the person about gaggle |
+  | Labels a project uses beyond the ones the CLI knows, such as `backfill` | What to do when a request does not fit the context history |
+  | When a digest is worth writing, and the numbers behind the offer to tidy up | How a digest is written, rewritten, confirmed, partitioned and renamed, and the steps of a tidy pass |
+- **The first line** of the file is a comment that names the set and its date, `<!-- conventions: gaggle defaults, 2026-12-23 -->`. A project that changes the file adds "changed in this project"; a set from elsewhere names its own source. The line is for people and agents, and the CLI does not read it.
+- **The rest is prose under headings,** in no fixed format. The defaults have a heading for recording, wording, reading, grouping and changing the conventions.
+- **The defaults are `skills/gaggle/conventions.md`,** beside the gaggle skill, so they arrive with any way of installing the skills. With no file in the project they hold, which is the one case where an update changes the rules under a project.
+- **What wins,** first to last: the person's instructions (said in the session, or in `CLAUDE.md`, `AGENTS.md` or another file their tool loads), the core, the conventions.
+- **Setup's commit** of the unchanged defaults is a chore, "Add gaggle's default conventions", since nothing is decided by it. With unsaved working documents or a merge in progress setup leaves the step out, because the commit would save the other edits too.
+- **Retrofit** refuses when the graph has a node that is not a chore (`gaggle log --all --no-chores`).
+- **A declined offer** (story 193) is recorded as a statement, which is what keeps a later session from offering again.
+- **A statement about a changed convention** carries the label `conventions`, so that `gaggle log --label conventions` lists them. The CLI attaches no meaning to it.
+- **Cherry-pick copies neither the document edit nor the label,** so a statement labelled `conventions` is not cherry-picked: the agent makes the same edit by hand and commits it with the same statement and label.
+- **After a pull,** `gaggle diff --doc conventions.md <old head>` shows whether the conventions changed.
+- **The marker of a restate** reads "Restated to the conventions as of <node>", naming the newest node on the path that changed them, or the chore that added the file when none has. A marker with a date counts as none. Bringing only named statements in line leaves no marker.
+- **`gaggle update`** compares the default file between the two commits. The JSON field `conventionsChanged` keeps its name. The first update to a version with this file is judged by the program from before it.
+
 ### Q95, settled after the first version
 
-- **Q95, who writes nodes:** decided on 2026-12-09. An agent commits without asking and names each node in its reply. The rule is in the gaggle skill, and the CLI behaves the same either way.
+- **Q95, who writes nodes:** decided on 2026-12-09. An agent commits without asking and names each node in its reply. The rule is in the default conventions, and the CLI behaves the same either way.
 
 ## Testing Decisions
 
@@ -261,7 +451,8 @@ A test checks what a user of gaggle can observe: command output, JSON fields, ex
 - Interactive paths are tested by forcing terminal mode and feeding the answer on standard input.
 - The staleness hook is tested the same way: run it after `commit`, `checkout` and `merge` and check its notice.
 - Key scenarios to cover end to end: branching from an earlier node and checking out back and forth with documents swapping; superseding and chores dropping out of the context; a full merge with refusal until settled, `--keep-rest` and `--abort`; two worktrees committing on one branch; drift appearing after a code commit, staying after a later statement on the same file and being settled by a chore; a commit listing the open statements; init after a clone at a terminal and from an agent; push and pull with a branch moved on both sides.
-- Corpora and digests, end to end: a path whose nodes name no corpus prints the same `context` and `status` as before; a digest taking nodes folds them to one line; a node in two corpora stays shown until both are digested; a node added to a corpus marks its digest stale, and every digest above, and is shown after it; superseding a node of a corpus marks the digest stale, and a chore does not; `--confirm` clears the mark on one level and on those above it; a second digest in the same place is refused until it supersedes the first; a loop of corpora is refused; `--unfold` opens one corpus and leaves the others folded; a merge with a digest of the same corpus on both sides is refused until one is superseded; `cherry-pick` of a digest copies no corpus; two worktrees and a clone after `pull` see the same folds.
+- Corpora and digests, end to end: a path whose nodes name no corpus prints the same `context` and `status` as before; a digest taking nodes folds them to one line; a node in two corpora stays shown until both are digested; a node added to a corpus marks its digest stale, and every digest above, and is shown after it; superseding a node of a corpus marks the digest stale, and a chore does not; `--confirm` clears the mark on one level and on those above it; a second digest in the same place is refused until it supersedes the first; a loop of corpora is refused; a digest inside a digest folds its nodes there too, a change in one part leaves the other parts alone, a part can be partitioned again, and undoing it gives the nodes back to the outer corpus; `--unfold` opens one corpus and leaves the others folded; a merge with a digest of the same corpus on both sides is refused until one is superseded; `cherry-pick` of a digest copies no corpus; two worktrees and a clone after `pull` see the same folds.
+- Conventions, end to end: an update that changes the default file says so and one that changes only a skill does not; the session-start hook names the file after the status, also from a subfolder and in a new worktree, and without a file names gaggle's defaults and not the missing file; it also prints a command that finds the person's lines about the context history, naming only the instruction files that exist; a graph with only a chore lists no nodes with `log --all --no-chores`; a document committed by a chore swaps on checkout and is there in a second worktree.
 
 ### Seam 2: the project kind
 
@@ -272,7 +463,7 @@ A test checks what a user of gaggle can observe: command output, JSON fields, ex
 ### Not tested directly
 
 - The graph, store and worktree modules have no tests of their own; they are covered through the CLI seam.
-- The skills' prose is not unit-tested. The hook is tested through the CLI seam. Skill behaviour is checked by trying the skills in real sessions.
+- The skills' prose is not unit-tested. The hook is tested through the CLI seam. The text of the default conventions is not tested either. Skill behaviour is checked by trying the skills in real sessions, and a change to the default conventions is compared in the benchmark with the version before it.
 
 ### Prior art
 
@@ -287,8 +478,12 @@ The first version's tests set the pattern: a small helper (`test/helpers.ts`) ma
 - A `report` command in the CLI, a stored list of reports, or a separate summary cache.
 - Any model running inside the CLI.
 - Fixed schemas, fixed sets of files, or an enforced list of labels.
-- A stored list of corpora, a command that creates or renames one, and any size at which the CLI asks for a digest.
+- A stored list of corpora, a command that creates or renames one (a rename is a digest), splitting one in two, and any size at which the CLI asks for a digest or a tidy pass.
 - Writing or rewriting a digest in the CLI; that is the digest skill.
+- Different gaggle versions for different projects.
+- Conventions that run code, sets that build on or override each other, and a file per topic.
+- A registry of sets, a command that installs one, and any check of a set by the CLI.
+- A command that compares a project's file with the defaults.
 - A separate line of reasoning that only borrows digests as premises without being a part of anything. It is open in the design.
 
 ## Further Notes

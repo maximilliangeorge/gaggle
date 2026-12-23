@@ -3,7 +3,7 @@
 
 **A reference is pinned to the file as it was read, and drift is settled only by a chore that references the file again.**
 
-Digest `77cd`.
+Digest `5ecd`.
 
 A reference to a project file is pinned: in git to the project's commit hash, in a plain folder to a hash of the file's content with a copy kept in objects/. A node also records the code branch and commit it was made on, and moving the head never switches the code branch. [ca57 b8b0]
 
@@ -13,7 +13,11 @@ A reference to a file with uncommitted changes, or to a file git does not track,
 
 Drift is settled only by a chore that references the file at its current version: the confirmation a drift review writes after reading the statements resting on the file against the change. A reference stops counting as drifted once a later chore on the path references the same file at a newer version. A statement that references the file settles nothing: until 2026-12-20 it did, and a statement resting on a file for its own reasons hid the drift of statements nobody had read against the change. A statement that no longer holds is superseded with one node, and the file's other statements are confirmed with a separate chore. One chore can settle several drifted references to one file, and the agent asks the person when the change alters a decision they made. A deleted file is marked as deleted and settled the same way; how a missing file can be referenced is in its node. [3fc8 71ec d4b5 09b9 c772 b1a0]
 
+A reference to a working document, such as design.md, pins the version the node saves. It has drifted when the head's saved version differs: only the content counts, so unsaved edits and code commits are not drift, and each gaggle branch compares with its own version. gaggle diff --doc shows what changed between two nodes. One document can be referenced, a folder of them cannot. An older gaggle reads such a reference as a file that has not drifted. [8e75 9004 4be8 424f c932 f303]
+
 gaggle drift lists drifted references by file: the nodes resting on each file, then the command that shows the change. gaggle status gives the drifted references and the number of files they are in, and every command that prints a reference marks drift. After a commit with references, gaggle commit lists the statements in the context that reference the same files, up to five per file, and infers nothing. After a commit that supersedes no open statement it lists the open statements the same way, so a result recorded without closing its proposal is seen. [9515 9e9c 4bfd d944 da7a]
+
+Kept outside this corpus: two open statements about working documents, that a whole document drifts at nearly every edit of it, and which version context, show and refs compare with on another branch; and the rule that a node does not reference a generated file.
 
 ## Statements
 
@@ -35,3 +39,9 @@ gaggle drift lists drifted references by file: the nodes resting on each file, t
 - `d4b5` A drift review supersedes a statement that no longer holds with one node and confirms the file's other statements with a separate chore.
 - `b1a0` A deleted file is drift that `gaggle drift` marks as deleted, and a chore that references it once more settles the earlier references.
 - `da7a` After a commit that supersedes no open statement, `gaggle commit` lists the open statements: the five newest, the number of the rest, and the line that supersedes one.
+- `8e75` A reference to a working document pins the version the node saves, and has drifted when the head's saved version differs.
+- `c932` A reference to a working document is written with the lines a dirty file gets, so an older gaggle reads it as a file that has not drifted.
+- `9004` For a working document only its content counts as the version a reference holds, not the code commit.
+- `4be8` `gaggle diff --doc <document> <node> [node]` shows how a working document changed between the versions saved at two nodes, the head by default.
+- `424f` A folder of working documents cannot be referenced; one document can.
+- `f303` References to working documents, as built on the branch working-document-refs, are taken into main.

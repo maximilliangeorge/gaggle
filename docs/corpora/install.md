@@ -3,17 +3,17 @@
 
 **One install line builds gaggle from a source clone, and gaggle update fast-forwards that clone and never resets it.**
 
-Digest `6224`.
+Digest `a01a`.
 
 gaggle is written in TypeScript on Bun and compiled into a single file that runs without anything else installed. gaggle --version prints the commit the binary was built from, or dev when run from source. [4d39 dd79]
 
 One curl … install.sh | sh line installs everything, and running it again updates. The script keeps a source clone in ~/.local/share/gaggle/src, builds it with Bun and puts the binary in ~/.local/bin. It warns when that folder is not on PATH and never edits shell files. [cb0e 466e ca31]
 
-gaggle update fast-forwards the source clone and reruns install.sh; with no clone, or with local changes in it, it refuses, and it never resets or stashes. The update notice appears only in gaggle status, from a background check at most once a day; GAGGLE_NO_UPDATE_CHECK=1 turns it off. An agent tells the person when gaggle is out of date and runs gaggle update only when they ask. [d9f0 a767 b349]
+gaggle update fast-forwards the source clone and reruns install.sh; with no clone, or with local changes in it, it refuses, and it never resets or stashes. The update notice appears only in gaggle status, from a background check at most once a day; It appears only when the source clone holds the build's commit and main is ahead of it, and an update records the commit it reached, so a build ahead of main or a fresh one is not called out of date. GAGGLE_NO_UPDATE_CHECK=1 turns it off. An agent tells the person when gaggle is out of date and runs gaggle update only when they ask. [d9f0 a767 b349 aa28c b7c4]
 
-The repository is a Claude Code plugin that brings all skills and registers two hooks, so no project's settings are edited. A session-start hook prints gaggle status in any project whose repository holds a gaggle graph, and is silent elsewhere; the test that led to it is in its node. The hook is silent in a project without .gaggle/; where .gaggle/ exists and gaggle is not on PATH, it tells the agent, with the install line. [f5f2 b929 1a1b]
+The repository is a Claude Code plugin that brings all skills and registers two hooks, so no project's settings are edited. A session-start hook prints gaggle status in a project that has a context history, then asks for the gaggle skill, the conventions the project follows (its own file, or gaggle's defaults where it has none), a lookup of the person's own rules for the context history, which win over both, and the whole list of statements; it is silent elsewhere. Why it asks for all four is in its node. The hook is silent in a project without .gaggle/; where .gaggle/ exists and gaggle is not on PATH, it tells the agent, with the install line. [f5f2 fdae 1a1b]
 
-Kept outside this corpus: what gaggle update says about the restate skill, and the rule that a push to main ships to everyone who installs or updates.
+Kept outside this corpus: what gaggle update says about the default conventions, and the rule that a push to main ships to everyone who installs or updates.
 
 ## Statements
 
@@ -26,5 +26,7 @@ Kept outside this corpus: what gaggle update says about the restate skill, and t
 - `a767` The update notice appears only in `gaggle status`, from a background check at most once a day; `GAGGLE_NO_UPDATE_CHECK=1` turns it off.
 - `1a1b` The hook is silent in a project without `.gaggle/`; where `.gaggle/` exists and `gaggle` is not on PATH, it tells the agent with the install line.
 - `b349` An agent tells the person when gaggle is out of date and runs `gaggle update` only when they ask.
-- `b929` A session-start hook prints `gaggle status` in any project whose repository holds a gaggle graph, and is silent elsewhere.
 - `f5f2` The repository is a Claude Code plugin that brings all skills and registers two hooks, so no project's settings are edited.
+- `b7c4` `gaggle update` records the commit it reached, so `gaggle status` does not call a new build out of date from an older check.
+- `aa28c` The update notice appears only when the source clone holds the build's commit and main is ahead of it.
+- `fdae` The session-start hook asks for the skill, the conventions the project follows, a lookup of the person's own rules and the whole list of statements, after `gaggle status`, and is silent where there is no context history

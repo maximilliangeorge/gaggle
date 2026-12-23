@@ -3,15 +3,15 @@
 
 **Setup and retrofit run only when a person asks, edit no project file beyond a marked section, and never pick between contradicting sources.**
 
-Digest `4939`.
+Digest `a909`.
 
 A setup skill gets a project ready whatever state it is in, and is safe to run again. It runs only when a person asks; the gaggle skill suggests it when a command finds no graph. [21cb 0db0]
 
-Setup stops when the folder is not a git repository and never runs git init. It runs gaggle init, which pulls the remote's graph when there is one, and never deletes .git/gaggle/. It keeps a marked section in CLAUDE.md, and in AGENTS.md when that exists, pointing agents at the graph. It writes no bake, sets no author and does not push. [a1ae aac7 62ae 83e6]
+Setup stops when the folder is not a git repository and never runs git init. It runs gaggle init, which pulls the remote's graph when there is one, and never deletes .git/gaggle/. It keeps a marked section, pointing agents at the graph, in the instruction files the project has: CLAUDE.md, AGENTS.md or both. It creates a CLAUDE.md only where there is neither, since Claude Code reads AGENTS.md only while there is no CLAUDE.md. It writes no report, sets no author and does not push. It offers a readable copy of the documents once, and when the person wants it, writes a recipe that fits the project and records it in the marked section. [a1ae aac7 0f4f 83e6 97ce]
 
-A retrofit skill seeds an empty graph from a project's existing docs. It runs only when a person asks and needs the person to approve its plan. It runs only into an empty graph; otherwise it refuses and prints the start-over line, which it never runs itself. [05a5 ebbe]
+A retrofit skill seeds a graph from a project's existing docs. It runs only when a person asks and needs the person to approve its plan. It runs only into a graph without statements, where chores do not count since setup leaves one; otherwise it refuses and prints the start-over line, which it never runs itself. [05a5 5e6b]
 
-In a retrofit the docs stay where they are, and each node references the doc it came from. A retrofit edits no project file and makes no git commit. It makes one node per decision, not per document, and by default records today's state only: no earlier nodes are invented to be superseded. Its nodes carry the author claude (retrofit). [b849 6935 510f 295f 025b]
+In a retrofit the docs stay where they are, and each node references the doc it came from. A retrofit edits no project file and makes no git commit. It makes one node per decision, not per document: a sentence that joins several rules is split, a fact keeps its reason, condition and exception, and the person settles what is still joined when approving the plan. By default it records today's state only: no earlier nodes are invented to be superseded. Its nodes carry the author claude (retrofit). [b849 6935 510f 295f 025b d25f e4ea]
 
 A retrofit opens with one overview, shown before extracting, since the person may not know what a retrofit is: two sentences on what it does, a passage from their own docs with the statements it becomes, a table with a row per doc (decisions, what needs their answer, decision history), and three steps on what happens next, with counts and no time estimate. [2f5f 3d42 8ac5 3c71]
 
@@ -21,7 +21,7 @@ The scope of a doc's history is measured first. It leads with the lines removed 
 
 Code is a source of candidates only: a decision the code alone shows is committed only if the person keeps it, and descriptions of code are never proposed. The plan comes first; the person settles contradictions and open questions one by one and approves decisions by section. A retrofit never picks between contradicting sources, and unattended it stops at the plan. [d5a5 5d90 4963]
 
-Kept outside this corpus: the open statement that nothing tells a project its CLAUDE.md section is older than the text in the setup skill.
+Kept outside this corpus: that setup copies the default conventions into a project (6a2c), what a readable copy is and who owns its recipe, the benchmark of the retrofit skill, and the open statement that nothing tells a project its CLAUDE.md section is older than the text in the setup skill.
 
 ## Statements
 
@@ -29,7 +29,6 @@ Kept outside this corpus: the open statement that nothing tells a project its CL
 - `0db0` Setup runs only when a person asks; the gaggle skill suggests it when a command finds no graph.
 - `a1ae` Setup stops when the folder is not a git repository and never runs `git init`.
 - `aac7` Setup runs `gaggle init`, which pulls the remote's graph when there is one, and never deletes `.git/gaggle/`.
-- `62ae` Setup keeps a marked section in `CLAUDE.md`, and in `AGENTS.md` when that exists, pointing agents at the graph.
 - `83e6` Setup writes no bake, sets no author and does not push.
 - `05a5` A retrofit skill seeds an empty graph from a project's existing docs; it runs only when a person asks and needs the person to approve its plan.
 - `b849` In a retrofit the docs stay where they are, and each node references the doc it came from.
@@ -38,8 +37,8 @@ Kept outside this corpus: the open statement that nothing tells a project its CL
 - `d5a5` In a retrofit, code is a source of candidates only: a decision the code alone shows is committed only if the person keeps it, and descriptions of code are never proposed.
 - `5d90` A retrofit writes a plan first; the person settles contradictions and open questions one by one and approves decisions by section.
 - `4963` A retrofit never picks between contradicting sources, and unattended it stops at the plan.
-- `ebbe` A retrofit runs only into an empty graph; otherwise it refuses and prints the start-over line, which it never runs itself.
 - `025b` Retrofit nodes carry the author `claude (retrofit)`.
+- `97ce` The setup skill offers a readable copy once, writes a recipe that fits the project, and records it in a `Readable docs:` paragraph of the `CLAUDE.md` section.
 - `295f` A retrofit records today's state only by default; no earlier nodes are invented to be superseded.
 - `6e02` A retrofit offers once to replay the git history of the docs the person picks, each change of mind an earlier statement superseded by the next.
 - `8e6d` A retrofit never reads code commits for reasoning: their messages say what changed, not why.
@@ -53,3 +52,7 @@ Kept outside this corpus: the open statement that nothing tells a project its CL
 - `3c71` The retrofit overview says what happens next in three steps, with counts of answers and groups and no time estimate.
 - `9e66` The option to replay the docs' history is put to the person as decision history: derived from how the docs changed in git, with the number of statements it adds, and leaving it out saves only the docs' current state.
 - `e205` A source that became a generated file has its history read only up to the commit that made it generated.
+- `d25f` The retrofit skill writes one fact per statement, splitting a doc sentence that joins several rules; a fact keeps its reason, condition and exception.
+- `e4ea` The retrofit skill's one-fact rule stays as worded: two wordings showed no effect on a small sample, and the person settles joined facts when approving the plan.
+- `5e6b` A retrofit runs only into a context history without statements; otherwise it refuses and prints the start-over line, which it never runs itself
+- `0f4f` Setup keeps a marked section in the instruction files a project has, `CLAUDE.md`, `AGENTS.md` or both, and creates no `CLAUDE.md` beside an `AGENTS.md`
