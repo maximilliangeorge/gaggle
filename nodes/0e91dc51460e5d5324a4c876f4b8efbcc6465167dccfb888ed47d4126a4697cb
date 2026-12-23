@@ -1,0 +1,9 @@
+parent c0b812168e1017658787f89aad0a39ae6a295f96400c54218277055c730517e5
+chore
+documents 824b82402c2848605ab11b3da901767c583df470610b8be8a99efb45ead3f235
+code main feaea0efdd0d43fa7bfe2ab2a6023847570aa47d
+ref test/cli/context.test.ts feaea0efdd0d43fa7bfe2ab2a6023847570aa47d
+author claude with Maximillian
+date 2026-12-23T16:27:01Z
+
+test/cli/context.test.ts still matches fb66 and 37e2: the merge added the search test and left the long-output test as it was

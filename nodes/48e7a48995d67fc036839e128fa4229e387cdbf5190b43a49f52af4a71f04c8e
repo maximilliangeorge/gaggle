@@ -1,0 +1,12 @@
+parent fdae702077f1f695dc5ddea00f797fbe88e931be0e170695ef6176dd7c7e41e2
+documents 617400259c2daad71380e90fbd0c722ca48d296111c9725686e95458460684c8
+code feat/default-conventions-hook eb0ada81b68abf30562de9882e8fe50af1825e50
+ref src/main.ts eb0ada81b68abf30562de9882e8fe50af1825e50
+ref src/commands.ts eb0ada81b68abf30562de9882e8fe50af1825e50
+label open
+author claude with Maximillian
+date 2026-12-23T15:39:33Z
+
+Agents write `gaggle grep -i` and `a\|b` as they would for grep: the first is refused and the second finds nothing, so a search that failed reads as nothing found
+
+Seen 2026-12-23 in fresh sessions, many of which hide error output with 2>/dev/null. The search ignores case already, so -i could simply be accepted; alternatives could be accepted too, or the empty answer could say that the text is searched for as it stands. No change is made.

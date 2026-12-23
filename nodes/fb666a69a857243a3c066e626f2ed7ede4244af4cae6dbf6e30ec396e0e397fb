@@ -1,0 +1,11 @@
+parent def814261b4960a03e1b48f96473593a1af406226592c6b9bc9a1f4bd830fb97
+documents dfc14bfe33953959a3c5b3997c85373a52e30ada5715444f90c8a22e4f7c8047
+code main f867107792a601dea2ebe22f1f932f3932f2d727
+ref test/cli/context.test.ts f867107792a601dea2ebe22f1f932f3932f2d727
+label open
+author claude with Maximillian
+date 2026-12-23T16:05:23Z
+
+The test for output longer than a pipe's buffer fails on Linux, where one command argument cannot be that long
+
+Found 2026-12-23. The test in test/cli/context.test.ts gives a body of 200,000 characters as an argument, and Linux refuses it with E2BIG: a single argument there holds at most 128 KiB. It fails before the output it is about is ever read, so it says nothing against gaggle on Linux. It failed the same way before and after feat/writing-rule was merged; every other test passed. A way out that keeps what it tests: build the long output from several nodes with shorter bodies.

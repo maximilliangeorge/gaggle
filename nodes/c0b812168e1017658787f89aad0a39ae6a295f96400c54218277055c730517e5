@@ -1,0 +1,10 @@
+parent a01a079e5f96a46d72e2714c28b0cdd6826c0ae2ecaf101e629250c42eea896c
+parent fb666a69a857243a3c066e626f2ed7ede4244af4cae6dbf6e30ec396e0e397fb
+documents 824b82402c2848605ab11b3da901767c583df470610b8be8a99efb45ead3f235
+code main feaea0efdd0d43fa7bfe2ab2a6023847570aa47d
+author claude with Maximillian
+date 2026-12-23T16:26:59Z
+
+gaggle's test for output longer than a pipe's buffer, found failing on Linux by a session on the PC, is an open finding on main
+
+Brings in fb66, made on the PC while the start message and the search were merged here. It touches nothing they changed; both sides stand.

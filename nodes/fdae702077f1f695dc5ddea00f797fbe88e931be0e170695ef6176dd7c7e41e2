@@ -1,0 +1,16 @@
+parent 2cccb67aaf360a706ee0fd47ba5874775d13e53a020a7b691075dbb6466d3312
+supersedes 2cccb67aaf360a706ee0fd47ba5874775d13e53a020a7b691075dbb6466d3312
+documents 617400259c2daad71380e90fbd0c722ca48d296111c9725686e95458460684c8
+code feat/default-conventions-hook eb0ada81b68abf30562de9882e8fe50af1825e50
+ref skills/gaggle/hooks/session-start.sh eb0ada81b68abf30562de9882e8fe50af1825e50
+ref test/cli/hook.test.ts eb0ada81b68abf30562de9882e8fe50af1825e50
+author claude with Maximillian
+date 2026-12-23T15:39:33Z
+
+The session-start hook asks for the skill, the conventions the project follows, a lookup of the person's own rules and the whole list of statements, after `gaggle status`, and is silent where there is no context history
+
+Changed 2026-12-23 after trying 2ccc. Naming the defaults did what was expected: every session read the conventions and none left a remark out. But later sessions then read the whole list less often than before and searched it instead, and some missed a remark that was there. The same shows in projects with a file of their own, so it comes from pointing at the conventions, not from the defaults. The last line therefore asks for the list, unfiltered.
+
+Still as in 2ccc and d625: the missing file is not named, since its absence was taken for 'no conventions'; skill and file are asked for together; the lookup shows the person's matching lines. Projects with their own conventions file get the new last line too.
+
+Expected, written before measuring: most later sessions read the whole list again, and follow more of the remarks that were recorded.

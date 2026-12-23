@@ -1,0 +1,12 @@
+parent 870e492a58141e8776a9522930a52b14602ec3ded38e323cc2efb3865f365262
+chore
+documents 824b82402c2848605ab11b3da901767c583df470610b8be8a99efb45ead3f235
+code main a3e5d80688c620ca3477e958c0679246dd99090b
+ref src/commands.ts a3e5d80688c620ca3477e958c0679246dd99090b
+ref skills/gaggle/hooks/session-start.sh a3e5d80688c620ca3477e958c0679246dd99090b
+ref .gaggle/files/design.md a3e5d80688c620ca3477e958c0679246dd99090b
+content 40ca625ecc86888df1d09da5dcfa78ceed15a46404313c4acfa775bfb63edf7b .gaggle/files/design.md
+author claude with Maximillian
+date 2026-12-23T16:25:31Z
+
+src/commands.ts, the session-start hook and design.md still match ac92, 37e2, fdae and the statements 4d17 confirmed, after the merges of 2026-12-23

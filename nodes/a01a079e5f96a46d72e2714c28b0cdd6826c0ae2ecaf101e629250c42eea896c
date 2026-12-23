@@ -1,0 +1,20 @@
+parent 27116fbf0a8ed931f4946f201853dca5bee97dee7b41c2c170124d9c10ec2dc8
+supersedes f25f5d3ffd05ac6ff73f40523755adb2dd9987d23a5e3a39cfd6a4054bfe6803
+documents 824b82402c2848605ab11b3da901767c583df470610b8be8a99efb45ead3f235
+code main a3e5d80688c620ca3477e958c0679246dd99090b
+digest install
+takes fdae702077f1f695dc5ddea00f797fbe88e931be0e170695ef6176dd7c7e41e2
+author claude with Maximillian
+date 2026-12-23T16:25:32Z
+
+One install line builds gaggle from a source clone, and gaggle update fast-forwards that clone and never resets it.
+
+gaggle is written in TypeScript on Bun and compiled into a single file that runs without anything else installed. gaggle --version prints the commit the binary was built from, or dev when run from source. [4d39 dd79]
+
+One curl … install.sh | sh line installs everything, and running it again updates. The script keeps a source clone in ~/.local/share/gaggle/src, builds it with Bun and puts the binary in ~/.local/bin. It warns when that folder is not on PATH and never edits shell files. [cb0e 466e ca31]
+
+gaggle update fast-forwards the source clone and reruns install.sh; with no clone, or with local changes in it, it refuses, and it never resets or stashes. The update notice appears only in gaggle status, from a background check at most once a day; It appears only when the source clone holds the build's commit and main is ahead of it, and an update records the commit it reached, so a build ahead of main or a fresh one is not called out of date. GAGGLE_NO_UPDATE_CHECK=1 turns it off. An agent tells the person when gaggle is out of date and runs gaggle update only when they ask. [d9f0 a767 b349 aa28c b7c4]
+
+The repository is a Claude Code plugin that brings all skills and registers two hooks, so no project's settings are edited. A session-start hook prints gaggle status in a project that has a context history, then asks for the gaggle skill, the conventions the project follows (its own file, or gaggle's defaults where it has none), a lookup of the person's own rules for the context history, which win over both, and the whole list of statements; it is silent elsewhere. Why it asks for all four is in its node. The hook is silent in a project without .gaggle/; where .gaggle/ exists and gaggle is not on PATH, it tells the agent, with the install line. [f5f2 fdae 1a1b]
+
+Kept outside this corpus: what gaggle update says about the default conventions, and the rule that a push to main ships to everyone who installs or updates.

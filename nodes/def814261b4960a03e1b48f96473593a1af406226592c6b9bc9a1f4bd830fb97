@@ -1,0 +1,10 @@
+parent f9c761ec383c04a2dff53690030f1ad85376d6242c7830c0b9dbde165083da16
+parent 4d17aad63eb54cd293b539db1dd1320c2be6db6e76fcf0cca12bab5065a4494d
+documents dfc14bfe33953959a3c5b3997c85373a52e30ada5715444f90c8a22e4f7c8047
+code main f867107792a601dea2ebe22f1f932f3932f2d727
+author claude with Maximillian
+date 2026-12-23T15:54:37Z
+
+The push that leaves copies of project files behind is in main, with Maximillian's yes
+
+Merged 2026-12-23, git branch and gaggle branch together. main had only the statement on where the benchmark is recorded, which contradicts nothing in the feature; the documents are the feature's.

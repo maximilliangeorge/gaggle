@@ -1,0 +1,11 @@
+parent a9e01b2b4e95792d41414c2e7917dd04746ba23ba4d235a751ad9bb52912b759
+parent 37e2986443c51f1b06c5502f6aa334ecdb69640e824dac343f7db512cd74fb5f
+supersedes 48e7a48995d67fc036839e128fa4229e387cdbf5190b43a49f52af4a71f04c8e
+documents 824b82402c2848605ab11b3da901767c583df470610b8be8a99efb45ead3f235
+code main a3e5d80688c620ca3477e958c0679246dd99090b
+author claude with Maximillian
+date 2026-12-23T16:24:24Z
+
+`gaggle grep` with `-i` and `a\|b` is in main, with Maximillian's yes
+
+Agreed 2026-12-23. 37e2 is what 48e7 asked for, so 48e7 is settled.

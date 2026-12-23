@@ -1,0 +1,10 @@
+parent def814261b4960a03e1b48f96473593a1af406226592c6b9bc9a1f4bd830fb97
+parent e74fb21d57a962ae28dc3c2aabc76043065ac4ac2b5d7a27ebe896245405e9f9
+documents 016655ea0ea9250cdeb82b164a8bf66f1770ec25fe7fe8c80da2c0a6a5d7a775
+code main a3e5d80688c620ca3477e958c0679246dd99090b
+author claude with Maximillian
+date 2026-12-23T16:24:24Z
+
+The new session-start message is in main: it names the conventions a project follows and asks for the whole list of statements, with Maximillian's yes
+
+Maximillian agreed on 2026-12-23 to merge if the full run showed nothing worse; it did not. Both sides' statements stand. In design.md and spec.md the two sides changed different passages, and both changes are taken in. 48e7 is settled by the merge of feat/grep-alternatives, which follows.

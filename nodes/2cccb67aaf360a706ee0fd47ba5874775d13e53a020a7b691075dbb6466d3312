@@ -1,0 +1,16 @@
+parent d666d2759fd5059c31f4260734d8f61c97c6e8d7a46ac63d65b20eceaba7c911
+supersedes d625e781d4f485569ec3a14da8450107b6bb40d97eb1352a4175fe1554793df2
+documents ae741a1518aa095fdeec45f12a598887420a2aa90fb0610942ffba3d7fa6b25e
+code feat/default-conventions-hook 9c6f665044a4b0ff2b148597a2b0d964126f9169
+ref skills/gaggle/hooks/session-start.sh 9c6f665044a4b0ff2b148597a2b0d964126f9169
+ref test/cli/hook.test.ts 9c6f665044a4b0ff2b148597a2b0d964126f9169
+author claude with Maximillian
+date 2026-12-23T15:33:55Z
+
+A session-start hook prints `gaggle status` in a project that has a context history, then asks for the gaggle skill, the conventions the project follows and a lookup of the person's own rules, and is silent elsewhere
+
+Maximillian asked for this on 2026-12-23, beside running setup again in the older projects. The conventions it names are the project's own file, or gaggle's defaults where the project has none; before, it named nothing in that case. Fresh sessions in projects without the file often looked for it, found nothing, never read the defaults, and then left out what the person only mentioned.
+
+The missing file is not named, since its absence was taken for 'no conventions'. It asks for skill and file both, and for the lookup, for the reasons in d625: a line that only named the file made small-task sessions record less, one that asked for the file alone left old statements standing, and sessions followed the person's rules mostly when shown the matching lines.
+
+Expected, written before measuring: nearly every session in such a project reads the conventions, and remarks are left out less often. What the person left undecided stays open.

@@ -1,0 +1,14 @@
+parent f9c761ec383c04a2dff53690030f1ad85376d6242c7830c0b9dbde165083da16
+documents f9b3e3c6fda8c098b3dda465e3c06a6fd2ca751a10dd857eaeb12f50cd43ab0e
+code feat/grep-alternatives 2d52b74e2e06b664604dee08e1843dba18f8886f
+ref src/commands.ts 2d52b74e2e06b664604dee08e1843dba18f8886f
+ref src/main.ts 2d52b74e2e06b664604dee08e1843dba18f8886f
+ref test/cli/context.test.ts 2d52b74e2e06b664604dee08e1843dba18f8886f
+author claude with Maximillian
+date 2026-12-23T15:53:53Z
+
+`gaggle grep` takes `-i` and `a\|b` as the usual grep does, and searches for anything else as plain text
+
+Maximillian agreed on 2026-12-23. Agents type both out of habit: of the searches fresh sessions made in earlier runs, many used -i, which was refused, and a good part used a\|b, which found nothing. Error output is often hidden, so a failed search read as nothing found. Case never mattered, so -i changes nothing.
+
+Dropped: regular expressions as a whole, since sessions almost never wrote any other pattern, and a statement with a dot or a bracket in it is easier to find as plain text. The same finding is recorded as open in 48e7 on the gaggle branch feat/default-conventions-hook; supersede that one when the two meet.

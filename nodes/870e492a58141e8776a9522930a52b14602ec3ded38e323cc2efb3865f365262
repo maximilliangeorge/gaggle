@@ -1,0 +1,19 @@
+parent 2d36b7ad3ef7e96147ce2c61a72de24f103792c56f3d95496d6fe829daf5d058
+parent 4c23b882786a4c96179d4e371f0df45f449447c96c20b280829a7979265c4a4c
+supersedes ccd353d91a76d611fc995026c9624dc6cb20976735974252cd9b1a1180580511
+supersedes 312f057ec154e4ae0fdd0f26002393c2cca8411ce874587a63b7984d29937b1e
+supersedes 5173f2b79799ee6c2e8b6fbbe0a9b569d0ea48f8a839a3b7b42c7c00ebb346e5
+documents 824b82402c2848605ab11b3da901767c583df470610b8be8a99efb45ead3f235
+code main a3e5d80688c620ca3477e958c0679246dd99090b
+ref skills/gaggle/conventions.md a3e5d80688c620ca3477e958c0679246dd99090b
+label open
+author claude with Maximillian
+date 2026-12-23T16:25:11Z
+
+A session's own doubt about a remark, or what the tool does with it, still ends up in the note, and now and then a later session does not follow the remark because of it
+
+What is left of the first self-improvement experiment (feat/plain-remarks), and the combined position of ccd3, 312f and 5173. Seen 2026-12-23: with an earlier version most later sessions did not follow such a remark (ccd3); since the conventions have a file of their own, and more so since sessions read the whole list, nearly all do. The few that did not quoted the note: it said that the tool has nothing to do with the matter.
+
+Suspected cause, not tested: 'Wording' in conventions.md says a body holds 'the reasoning, alternatives dropped, open doubts', which asks for the session's own doubt, though 'What the person tells you' says to leave such things out. The change to try: take 'open doubts' out of the rule for the body, and send a question of the session's own to the reply. What the person left undecided must stay open.
+
+The experiment changed no rule. Its baseline showed that many sessions never read the conventions, which was fixed first (4c23, a9e0). conventions.md is main's; the other side split off before it was added.

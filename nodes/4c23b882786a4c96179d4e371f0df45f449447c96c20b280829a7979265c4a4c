@@ -1,0 +1,11 @@
+parent 73e77ed85145626462c1f36b8d3adf400cced00c518f49d687ce53c9e04508ea
+supersedes 73e77ed85145626462c1f36b8d3adf400cced00c518f49d687ce53c9e04508ea
+documents 63710bbabfa2e46fc34fe21dfb87853dd1a67eb0cb3ff4c131ce45be77407ecc
+code feat/plain-remarks 803024f71579a774e5920072ef8c762803ad41ba
+ref skills/setup/SKILL.md 803024f71579a774e5920072ef8c762803ad41ba
+author claude with Maximillian
+date 2026-12-23T15:33:57Z
+
+A project from before conventions had a file gets its copy by running setup once more, and until then the session-start hook names gaggle's defaults
+
+Maximillian decided on 2026-12-23 to do both, after first choosing setup alone. The hook is built on the branch feat/default-conventions-hook, and also covers a context history made with gaggle init alone, a gaggle branch from before the file, and a setup that skipped the step.

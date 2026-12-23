@@ -1,0 +1,16 @@
+parent e0dec370b873bdb9a332d8c182f9a4bd931c310c7705e30c1e0a80f3ab59a1b3
+supersedes dc8c0a8323ce0efaaaddb97541a72bf397e9249c580c513e3ec59ff9f689b7da
+supersedes e0dec370b873bdb9a332d8c182f9a4bd931c310c7705e30c1e0a80f3ab59a1b3
+documents 617400259c2daad71380e90fbd0c722ca48d296111c9725686e95458460684c8
+code feat/default-conventions-hook eb0ada81b68abf30562de9882e8fe50af1825e50
+ref skills/gaggle/hooks/session-start.sh eb0ada81b68abf30562de9882e8fe50af1825e50
+author claude with Maximillian
+date 2026-12-23T16:24:14Z
+
+With the new session-start message every session reads the whole list of statements, and later sessions follow more of what the person had mentioned
+
+Read on 2026-12-23, after small tries in projects without a conventions file and a full run in a project with one, compared with main. What e0de expected held: nothing got worse beyond what one session more or less can explain, and the gain was largest late in a long history, where sessions had searched the list instead of reading it. It costs no more than before.
+
+What was to be watched: somewhat fewer sessions open the gaggle skill, but none of the histories read afterwards held an outdated statement beside its replacement. A limit kept only in a body was missed in an old history; with statements written by today's conventions it was not. What still goes wrong now and then: a session does not follow a remark because its note says that the tool has nothing to do with it.
+
+All of it is one made-up project on one small model, so it is not shown for other kinds of work.

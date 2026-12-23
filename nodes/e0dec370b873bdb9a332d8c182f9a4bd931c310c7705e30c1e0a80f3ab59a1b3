@@ -1,0 +1,10 @@
+parent dc8c0a8323ce0efaaaddb97541a72bf397e9249c580c513e3ec59ff9f689b7da
+documents 617400259c2daad71380e90fbd0c722ca48d296111c9725686e95458460684c8
+code feat/default-conventions-hook eb0ada81b68abf30562de9882e8fe50af1825e50
+label open
+author claude with Maximillian
+date 2026-12-23T15:52:36Z
+
+The new session-start message is expected to make nothing worse in a project with a conventions file, and to have more of the person's remarks followed late in a long history
+
+Written before the full run on 2026-12-23, against main, which the branch was made from. The message now asks every session for the whole list of statements, so remarks that a search misses should be followed more often. To watch: whether sessions that skip the gaggle skill leave old statements standing, and whether a limit kept only in a body is missed more, since the list shows headlines. Open until the run is read.

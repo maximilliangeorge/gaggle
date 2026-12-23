@@ -1,0 +1,12 @@
+parent 48e7a48995d67fc036839e128fa4229e387cdbf5190b43a49f52af4a71f04c8e
+documents 617400259c2daad71380e90fbd0c722ca48d296111c9725686e95458460684c8
+code feat/default-conventions-hook eb0ada81b68abf30562de9882e8fe50af1825e50
+ref skills/gaggle/hooks/session-start.sh eb0ada81b68abf30562de9882e8fe50af1825e50
+author claude with Maximillian
+date 2026-12-23T15:43:36Z
+
+Asked for the whole list at session start, fresh sessions in projects without a conventions file read it and follow nearly all of what the person had mentioned
+
+The outcome of fdae, tried 2026-12-23 on the same moments as the version before it. Every session read the conventions and the whole list, every remark was recorded, and later sessions followed nearly all of them; what the person left undecided was still recorded as open. The one that did not follow a remark quoted the note's own body, which said that the tool does not set it: the problem of notes that say what the tool does with a remark is smaller, not gone.
+
+Two things to watch in a full run: about half of the sessions now do not open the gaggle skill, though the message asks for it, and other limits the person had named were not followed more often than before. Tried on one made-up project with few tries.
