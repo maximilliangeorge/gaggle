@@ -31,6 +31,7 @@ Digest a group when all of these hold:
 - **The group is settled.** Its nodes have not been added to or superseded for some sessions, and no open statement sits among them. A part under active work makes its digest stale with every node, and a stale digest shows the new nodes anyway, so it saves nothing and costs a rewrite each time.
 - **Most sessions do not need it node by node.** Ask of the last few tasks: would each have opened this corpus? If most would, leave it in full. How the store lays out its files is read around; the rules for writing a statement are read by every session.
 - **It comes to something.** You can write one line that another line of reasoning could rest on. If the best line is "Various decisions about X", the group is a topic, not a whole, and a digest of it tells a reader nothing but to open it.
+- **Nothing a person said gets lost behind it.** What a person has said or decided stays visible: as a statement at the top, or in the digest's own line. What describes how the thing you build works folds best.
 - **It is big enough for the one line to matter:** about 8 statements or more. Folding three statements into one saves two lines and adds a node to maintain.
 - **Its edge is clear.** A node that belongs to two groups stays shown until both are digested. When a third of a group's nodes also belong elsewhere, the groups are cut wrong: cut again before digesting.
 
@@ -50,6 +51,7 @@ Leave at the top, in full:
 ## Writing a digest
 
 1. Read the nodes in full: `gaggle show <node>…` for each one the digest will take.
+   Then go through them once more for what a person said or decided, and for rules that a later session could break. For each, the digest's line has to state the rule itself, or the node stays at the top. Neither a mention in the body nor a topic in the line counts: "rules for publishing" does not tell a session that results never leave the machine, and it will not know to look. Ask of every other node: would a session whose task touches this open the digest from its line alone? If not, better the line, or leave the node at the top.
 2. Write the **statement**: one line saying what the corpus comes to, which stands alone as a premise. Not "Notes on syncing", but "The graph travels on one git branch, and pulling never discards a local direction".
 3. Write the **body**, in paragraphs that each end with the short IDs of the nodes they rest on, as in `[p2 p4]`. Every node the digest takes is cited by at least one paragraph.
    - **Point at what is left out, without giving it.** "Branches that were deleted or moved on both sides have rules of their own. [p5 p9]" tells a reader when to open the corpus.
@@ -63,11 +65,13 @@ gaggle commit --digest-of sync --take p2 --take p4 --take p5 -m "<statement>" --
 
 The digest lives at the top unless you place it: `--corpus <name>` puts it in another corpus, and that is what puts sync under that one. Set the author to `claude (digest)`.
 
-Done when `gaggle context --brief` shows the digest's line and none of the nodes it took.
+Done when `gaggle context --brief` shows the digest's line and none of the nodes it took, and you can point to where each rule and each thing a person decided among them is still visible.
 
 ## Rewriting stale digests
 
 `gaggle status` names the stale ones ("Corpora: 3 digests, 1 stale (sync); 12 naked nodes"). Until a stale digest is rewritten the context shows it with the nodes that joined since, so nothing is read wrongly; rewrite at the start of a session or when asked, not after every node.
+
+**Never change a digest without first reading the nodes under it and making the change there.** A digest says only what those nodes say or what follows from them. When something changed and no node records it yet, commit that node first, superseding the node it replaces, and then rewrite the digest.
 
 Work from the lowest stale digest upward. `gaggle corpus` shows what sits under what. For each:
 
@@ -93,6 +97,73 @@ If it does not hold, rewrite it the same way and go up again.
 Confirm only a digest whose account already says what changed under it. A node that joined the digest's own corpus is hidden once the digest is confirmed, so confirm over it only when the body already states what the node states; otherwise rewrite.
 
 Done when `gaggle status` reports no stale digest.
+
+## The tidy pass
+
+One routine that brings the whole context history in order. Run it when a person asks, or accepts the offer the gaggle skill makes at the end of a task. It runs only on the gaggle branch `main` (two branches that each write a digest of one corpus block their merge) and never unattended. Leave every statement worded as it is: restating is the **restate** skill's work.
+
+1. **Rewrite the stale digests,** as above.
+2. **Check the corpus names** against the project's vocabulary. Where a term has changed, rename the corpus (below).
+3. **Take naked nodes into the corpora that exist.** Go through all of them on the first pass, and through those made since the last one after that. Give each corpus its new digest, with the paragraphs rewritten that the taken nodes touch. Check the digest's line again: a node it does not lead to stays at the top.
+4. **Look at the digests that have grown,** past about 40 nodes or 1,000 words of body, and propose to partition the ones that lend themselves to it (below).
+5. **Propose new groups** among the naked nodes that are left. Give the person the line each would come to and what it holds, and digest only the groups they agree to. "Tidy it up, fold what you think fits" is agreement given beforehand.
+6. **Leave the marker,** also when nothing was folded. `gaggle status` counts new naked nodes from it, and without it the next session offers the same pass again:
+
+```
+gaggle commit --chore --label tidy -m "Tidied: <n> nodes folded, <n> left at the top" --body "<what was folded, renamed, and left at the top and why>"
+```
+
+Tell the person in plain words what is now behind one line, what was renamed or partitioned and how much is still shown in full, so they can object.
+
+Done when `gaggle status` reports no stale digest, the marker is made, and you can say for every node still at the top since the last pass why it stays: every session needs it, it is `open`, it is being worked on, or it fits no group yet.
+
+## Partitioning a digest
+
+To **partition** a digest is to give parts of its corpus digests of their own, inside it. The top keeps its one line, and a session that opens the corpus reads a line for each part and opens only the one it needs.
+
+Size is a reason to look, not a reason to partition. Past about 40 nodes or 1,000 words of body, ask whether the corpus has layers.
+
+**A good idea when all of these hold:**
+
+- **A task needs one part, not the whole.** Name the last few tasks that opened the corpus, or the likely next ones: each lands in one part.
+- **Each part comes to something.** It has a line of its own that another line of reasoning could rest on, and about 8 nodes or more. Nodes that fit no part stay directly in the corpus; if that is most of them, there are no parts yet.
+- **The edges are clear.** Few nodes belong to two parts, and a change in one part seldom touches another. That is the other gain: a new node then makes one short digest stale, and the outer one often only needs a confirmation.
+- **The whole still comes to something.** The outer line holds over all the parts and leads a session to them.
+
+**A bad idea when any of these holds:**
+
+- **It is read as a whole:** steps that follow from each other, the premises of a conclusion, a procedure. Whoever opens it would open every part.
+- **It is looked up by name:** an index, such as a vocabulary.
+- **It is only wordy.** Shorten the body first.
+- **It is being reworked,** so the edges will move. Wait until it settles.
+- **The parts would be named by time or by kind** ("early decisions", "open questions", "the rest") and not by what they are about.
+- **The parts share no line** beyond "various things about X". They are separate subjects: tell the person, and give them digests side by side at the top.
+
+Each layer is one more step before a session reaches a node, and one more line that has to lead to it. So check a rule or a thing a person said at both levels: the outer line states it, or the node goes back to the top. Two layers are enough until one part has itself grown so that all of the above holds for it.
+
+Propose it to the person as you would a new group, with the outer line and the line of each part. Then work from the inside out:
+
+1. Commit a digest for each part, placed in the corpus with `--corpus`, taking its nodes:
+
+```
+gaggle commit --digest-of push --corpus sync --take p2 --take p4 … -m "<statement>" --body "<account>"
+```
+
+2. Rewrite the outer digest, superseding the old one. A part's paragraphs move to its own digest; the outer body keeps a sentence or two for each part, citing the part's digest, and full paragraphs only for the nodes directly in the corpus.
+
+Done when `gaggle corpus sync` shows one line for each part and none of the nodes in it, and `gaggle status` reports no stale digest.
+
+To undo a part, supersede its digest with a chore. Its nodes are then directly in the outer corpus again; rewrite the outer digest to take their account back in.
+
+## Renaming a corpus
+
+A digest that supersedes the digest of a corpus with another name renames that corpus: every node of it belongs to the new name, and the old name leads there. Name no nodes with `--take` that are already in it:
+
+```
+gaggle commit --digest-of report --supersedes <digest of bake> -m "<statement>" --body "<account>"
+```
+
+`commit` says so ("bake is now report, 18 nodes"). If you see that line without having meant a rename, supersede the new digest with one of the old name. Superseding the digests of two corpora in one digest joins them.
 
 ## An index digest
 

@@ -25,7 +25,7 @@ The person does not read gaggle's output and may not know its terms. When you te
    - **"N commits since the head node was made":** code was committed after the last node. Read the `git log` range on that line. Work in it that no node describes was done by a session that recorded nothing: record it now as backfilled nodes (below), before your own task. If the nodes already describe it, go on.
    - **Drift:** run the **drift review** skill before relying on the drifted statements.
    - **A `Report:` line saying a report is behind:** nothing your work depends on. At a natural stop, tell the person that the summary written for readers is that many statements behind, and offer to update it (the **report** skill).
-   - **"Corpora: … N stale":** a digest no longer covers its part of the reasoning. Run the **digest** skill before relying on that part. With no digests and more than about 40 statements, every session pays for reading the whole list: the same skill says when grouping is worth it.
+   - **"Corpora: … N stale":** a digest no longer covers its part of the reasoning. Run the **digest** skill before relying on that part. Naked nodes, which are in no part yet, are not for the start of a session: see "Finishing a task".
    - **Open:** read them (`gaggle context --label open --brief`) and tell the person which ones touch your task.
    - **A merge in progress:** run the **merge** skill.
 
@@ -119,6 +119,8 @@ Set the author to describe the situation, through `GAGGLE_AUTHOR` or `--author`:
 ## Finishing a task
 
 **Before you say a task is done**, check that the work and the context history still agree. Where they don't, settle it, by fixing the work or superseding the statement, rather than leaving both. Ask the person when in doubt.
+
+**Offer to tidy up** when the context history has grown. Look at the `Corpora:` line of `gaggle status`: more than about 20 naked nodes "since the last tidy pass", or more than about 40 where it says "not tidied yet". Then tell the person so in one line at the end of your reply, and offer it: "31 decisions in the context history are not grouped yet; shall I tidy them?" On yes, run the tidy pass of the **digest** skill. Offer it once in a session, and carry on as usual when they decline. Make no offer when no person is present, or on another gaggle branch than `main`.
 
 ## Branching and backtracking
 

@@ -15,7 +15,7 @@ function withSync(): { p: Project; ids: Record<string, string> } {
   return { p, ids };
 }
 
-test("a path whose nodes name no corpus prints what it printed before", () => {
+test("a path whose nodes name no corpus prints its context as before", () => {
   const p = gaggleProject();
   p.commit("Root idea", "--body", "Why.");
   p.commit("Second idea");
@@ -24,9 +24,8 @@ test("a path whose nodes name no corpus prints what it printed before", () => {
   expect(ctx.nodes[0].corpora).toBeUndefined();
   expect(ctx.nodes[0].digestOf).toBeUndefined();
   const status = p.ok(["status"]);
-  expect(status.corpora).toBeNull();
+  expect(status.corpora).toEqual({ digests: 0, stale: [], naked: 2, sinceTidy: null });
   expect(status.statements).toBe(2);
-  expect(p.ok(["status"], { text: true })).not.toContain("Corpora:");
   expect(p.ok(["context", "--brief"], { text: true })).toMatch(/^[0-9a-f]{4,} Root idea\n[0-9a-f]{4,} Second idea\n$/);
 });
 
@@ -41,7 +40,7 @@ test("a digest that takes nodes folds them to its one line", () => {
   expect(p.ok(["context", "--brief"], { text: true })).toContain(`${ids.d} [digest of sync, 2 nodes] Syncing goes through one git branch`);
   const status = p.ok(["status"]);
   expect(status.statements).toBe(3);
-  expect(status.corpora).toEqual({ digests: 1, stale: [], naked: 2 });
+  expect(status.corpora).toEqual({ digests: 1, stale: [], naked: 2, sinceTidy: null });
   expect(p.ok(["status"], { text: true })).toContain("Corpora: 1 digest; 2 naked nodes");
 });
 
@@ -188,6 +187,69 @@ test("a change at the bottom is reported at every level, and --confirm stops it 
   expect(added && d2).toBeTruthy();
 });
 
+// Six nodes digested as big, then three of them as small, inside big.
+function partitioned(): { p: Project; f: string[]; ids: Record<string, string> } {
+  const p = gaggleProject();
+  const f = [1, 2, 3, 4, 5, 6].map((i) => p.commit(`Fact ${i}`));
+  const take = (...i: number[]) => i.flatMap((n) => ["--take", f[n - 1]!]);
+  const ids: Record<string, string> = {};
+  ids.old = p.commit("Big in one line", "--digest-of", "big", ...take(1, 2, 3, 4, 5, 6));
+  ids.small = p.commit("Small in one line", "--digest-of", "small", "--corpus", "big", ...take(1, 2, 3));
+  ids.big = p.commit("Big, partitioned", "--digest-of", "big", "--supersedes", ids.old);
+  return { p, f, ids };
+}
+
+test("a digest inside a digest folds its nodes there too", () => {
+  const { p, f, ids } = partitioned();
+  expect(statements(p.ok(["context"]))).toEqual(["Big, partitioned"]);
+  expect(p.ok(["status"]).corpora.stale).toEqual([]);
+  // Opening big gives small's one line in place of the nodes small covers.
+  expect(statements(p.ok(["corpus", "big"]))).toEqual(["Fact 4", "Fact 5", "Fact 6", "Small in one line"]);
+  expect(p.ok(["corpus", "big"], { text: true })).toContain(`${ids.small} [digest of small, 3 nodes] Small in one line`);
+  expect(statements(p.ok(["context", "--unfold", "big"]))).toEqual(["Fact 4", "Fact 5", "Fact 6", "Small in one line", "Big, partitioned"]);
+  expect(statements(p.ok(["corpus", "small"]))).toEqual(["Fact 1", "Fact 2", "Fact 3"]);
+  expect(statements(p.ok(["context", "--unfold", "big", "--unfold", "small"]))).toHaveLength(8);
+  expect(p.ok(["show", f[0]!]).nodes[0].corpora).toEqual(["small"]);
+  expect(p.ok(["corpus"]).corpora.map((c: any) => [c.name, c.nodes, c.under])).toEqual([
+    ["big", 4, ["the top"]],
+    ["small", 3, ["big"]],
+  ]);
+});
+
+test("a change in one part of a partitioned digest leaves the other parts alone", () => {
+  const { p, f, ids } = partitioned();
+  const other = p.commit("Other in one line", "--digest-of", "other", "--corpus", "big", "--take", f[3]!, "--take", f[4]!);
+  p.ok(["commit", "-m", "big still holds", "--confirm", ids.big!]);
+  p.commit("Fact 1, revised", "--supersedes", f[0]!, "--corpus", "small");
+  expect(p.ok(["status"]).corpora.stale.sort()).toEqual(["big", "small"]);
+  expect(statements(p.ok(["context"]))).toContain("Fact 1, revised");
+  p.commit("Small, revised", "--digest-of", "small", "--corpus", "big", "--supersedes", ids.small!);
+  expect(p.ok(["status"]).corpora.stale).toEqual(["big"]);
+  p.ok(["commit", "-m", "big still holds", "--confirm", ids.big!]);
+  expect(p.ok(["status"]).corpora.stale).toEqual([]);
+  expect(statements(p.ok(["context"]))).toEqual(["Big, partitioned"]);
+  expect(other).toBeDefined();
+});
+
+test("a part can be partitioned again, also when the outer digest took its nodes", () => {
+  const { p, f, ids } = partitioned();
+  p.commit("Tiny in one line", "--digest-of", "tiny", "--corpus", "small", "--take", f[0]!);
+  expect(statements(p.ok(["corpus", "small"]))).toEqual(["Fact 2", "Fact 3", "Tiny in one line"]);
+  expect(statements(p.ok(["corpus", "big"]))).toEqual(["Fact 4", "Fact 5", "Fact 6", "Small in one line"]);
+  expect(ids.small).toBeDefined();
+});
+
+test("superseding the inner digest with a chore puts its nodes back in the outer one", () => {
+  const { p, ids } = partitioned();
+  p.commit("small is read as part of big again", "--chore", "--supersedes", ids.small!);
+  expect(statements(p.ok(["context"]))).toEqual(["Big, partitioned"]);
+  expect(p.ok(["status"]).corpora.stale).toEqual(["big"]);
+  p.commit("Big, whole again", "--digest-of", "big", "--supersedes", ids.big!);
+  expect(p.ok(["corpus"]).corpora.map((c: any) => [c.name, c.nodes])).toEqual([["big", 6]]);
+  expect(statements(p.ok(["corpus", "big"]))).toEqual(["Fact 1", "Fact 2", "Fact 3", "Fact 4", "Fact 5", "Fact 6"]);
+  expect(p.ok(["status"]).corpora.stale).toEqual([]);
+});
+
 test("a digest that moves place draws a notice, never a refusal", () => {
   const { p, ids } = threeLevels();
   const r = p.ok(["commit", "-m", "Syncing, moved", "--digest-of", "sync", "--supersedes", ids.d!]);
@@ -263,7 +325,7 @@ test("cherry-pick copies a digest as a plain statement and says so", () => {
   expect(r.node.digestOf).toBeUndefined();
   expect(r.node.body).toBe("The full account. [s1 s2]");
   expect(r.warnings[0]).toContain("copied as a plain statement");
-  expect(p.ok(["status"]).corpora).toBeNull();
+  expect(p.ok(["status"]).corpora.digests).toBe(0);
 });
 
 test("superseding a digest with a plain node unfolds its corpus for good", () => {
