@@ -250,8 +250,39 @@ export async function init(cwd: string, env: Record<string, string | undefined>,
 export function push(app: App, remoteArg: string | undefined) {
   const remote = remoteArg ?? app.kind.defaultRemote();
   if (!remote) refuse("this project has no remote", "git remote add origin <url>");
-  app.kind.pushGraph(remote);
-  return { type: "push" as const, remote, nodes: app.store.nodeIds().length, branches: app.store.branchNames().length };
+  const { documents, copies } = objectsByUse(app);
+  // Only what the documents need is sent. Anything else in the store is a copy
+  // of a project file, which may be private or was never meant to be recorded.
+  const stay = app.kind.pushGraph(remote, new Set(app.store.objectIds().filter((id) => !documents.has(id))));
+  // The files whose change another clone cannot show: git has no such version.
+  const unrecorded = new Set([...copies].filter(([id, path]) => stay.has(id) && !app.kind.recorded(path, id)).map(([, path]) => path));
+  return {
+    type: "push" as const,
+    remote,
+    nodes: app.store.nodeIds().length,
+    branches: app.store.branchNames().length,
+    keptHere: [...unrecorded].sort(),
+  };
+}
+
+// The stored objects the working documents are made of, and the copies of
+// project files (object → path) kept for references to uncommitted changes.
+function objectsByUse(app: App) {
+  const documents = new Set<string>();
+  const copies = new Map<string, string>();
+  for (const id of app.store.nodeIds()) {
+    const n = app.graph.node(id);
+    if (n.documents) {
+      documents.add(n.documents);
+      for (const version of app.graph.docList(n).values()) documents.add(version);
+    }
+    for (const r of n.refs) {
+      if (!r.content) continue;
+      if (app.docPath(r.target) !== undefined) documents.add(r.content);
+      else copies.set(r.content, r.target);
+    }
+  }
+  return { documents, copies };
 }
 
 export function pull(app: App, remoteArg: string | undefined) {
@@ -1151,7 +1182,8 @@ function driftEntries(app: App, nodes: Node[], docs?: DocList): DriftEntry[] {
         ...(doc !== undefined ? { diff: docDiffs.get(docKey)! } : {}),
         ...((doc !== undefined ? d.to === "none" : d.added === 0 && !app.fileExists(r.target)) ? { deleted: true } : {}),
         ...(r.dirty ? { dirty: true } : {}),
-        ...(r.content ? { content: r.content } : {}),
+        // Without the copy, the change is counted from the pinned commit.
+        ...(r.content && (doc !== undefined || app.store.hasObject(r.content)) ? { content: r.content } : {}),
       });
     }
   });

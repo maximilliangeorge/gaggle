@@ -42,6 +42,10 @@ export interface ProjectKind {
   // has then drifted only if it was recorded since with other content.
   drift(path: string, pin: string, read?: Uint8Array): DriftInfo | null;
 
+  // The content of the version of a file with this SHA-256, if the project has
+  // ever recorded one, on any of its branches.
+  recorded(path: string, sha256: string): Uint8Array | null;
+
   // How many versions the project has recorded since `commit` (git: commits
   // on the current branch that `commit` does not hold), or null if unknown.
   commitsSince(commit: string): number | null;
@@ -55,9 +59,11 @@ export interface ProjectKind {
   // Fetches the graph from a remote; null when the remote has no graph.
   fetchGraph(remote: string): GraphFiles | null;
 
-  // Writes the local graph to the remote. Throws a Refusal when the remote
-  // has moved on and must be pulled first.
-  pushGraph(remote: string): void;
+  // Writes the local graph to the remote, and nothing it held before. Throws a
+  // Refusal when the remote has moved on and must be pulled first. Objects in
+  // `withhold` are not sent, unless the remote has them already; returns the
+  // ones that stayed behind.
+  pushGraph(remote: string, withhold?: Set<string>): Set<string>;
 
   // IDs of the nodes included in the last push, or null if never pushed.
   pushedNodeIds(): Set<string> | null;

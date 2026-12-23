@@ -5,7 +5,7 @@ import { createHash } from "node:crypto";
 import { appendFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
 import { dirname, isAbsolute, join, resolve } from "node:path";
 import { Refusal } from "../errors";
-import { listFiles } from "../store";
+import { listFiles, sha256 } from "../store";
 import type { CodeState, DriftInfo, GraphFiles, Pin, ProjectKind } from "./types";
 
 const GRAPH_REF = "refs/heads/gaggle";
@@ -55,6 +55,7 @@ export class GitKind implements ProjectKind {
   readonly storeDir: string;
   readonly worktreeDir: string;
   private commonDir: string;
+  private versions = new Map<string, Map<string, Uint8Array>>();
 
   constructor(readonly root: string) {
     const common = gitOk(root, ["rev-parse", "--git-common-dir"]).trim();
@@ -145,6 +146,37 @@ export class GitKind implements ProjectKind {
     return { to: head, ...numstat(out), diff };
   }
 
+  recorded(path: string, id: string): Uint8Array | null {
+    // Every version is read once: many references rest on the same few files.
+    if (!this.versions.has(path)) {
+      const log = git(this.root, ["log", "--format=", "--raw", "--no-abbrev", "--no-renames", "-m", "--branches", "--remotes", ...(this.headCommit() ? ["HEAD"] : []), "--", path]);
+      // `:<mode> <mode> <blob before> <blob after> <status>\t<path>`; 000… stands for no file.
+      const blobs = log.out.split("\n").filter((l) => l.startsWith(":")).flatMap((l) => l.split(" ").slice(2, 4));
+      const found = new Map<string, Uint8Array>();
+      for (const data of this.blobs([...new Set(blobs)].filter((b) => !/^0+$/.test(b)))) found.set(sha256(data), data);
+      this.versions.set(path, found);
+    }
+    return this.versions.get(path)!.get(id) ?? null;
+  }
+
+  // The content of these blobs, in order, read by one process. A blob this clone lacks is empty.
+  private blobs(ids: string[]): Uint8Array[] {
+    if (ids.length === 0) return [];
+    const buf = git(this.root, ["cat-file", "--batch"], ids.join("\n") + "\n").raw;
+    let pos = 0;
+    return ids.map(() => {
+      const nl = buf.indexOf(10, pos);
+      const size = Number(buf.subarray(pos, nl).toString().split(" ")[2]);
+      if (Number.isNaN(size)) {
+        pos = nl + 1;
+        return new Uint8Array();
+      }
+      const data = new Uint8Array(buf.subarray(nl + 1, nl + 1 + size));
+      pos = nl + 1 + size + 1;
+      return data;
+    });
+  }
+
   commitsSince(commit: string): number | null {
     const r = git(this.root, ["rev-list", "--count", `${commit}..HEAD`]);
     return r.code === 0 ? Number(r.out.trim()) : null;
@@ -195,23 +227,11 @@ export class GitKind implements ProjectKind {
         return { sha: meta.split(" ")[2]!, path };
       });
     const files: GraphFiles = new Map();
-    if (entries.length === 0) return files;
-    // One cat-file process for every blob.
-    const r = git(this.root, ["cat-file", "--batch"], entries.map((e) => e.sha).join("\n") + "\n");
-    let pos = 0;
-    const buf = r.raw;
-    for (const e of entries) {
-      const nl = buf.indexOf(10, pos);
-      const header = buf.subarray(pos, nl).toString();
-      const size = Number(header.split(" ")[2]);
-      const start = nl + 1;
-      files.set(e.path, new Uint8Array(buf.subarray(start, start + size)));
-      pos = start + size + 1;
-    }
+    this.blobs(entries.map((e) => e.sha)).forEach((data, i) => files.set(entries[i]!.path, data));
     return files;
   }
 
-  pushGraph(remote: string): void {
+  pushGraph(remote: string, withhold: Set<string> = new Set()): Set<string> {
     const remoteHasGraph = this.fetch(remote);
     const tracking = this.trackingRef(remote);
     if (remoteHasGraph) {
@@ -226,27 +246,24 @@ export class GitKind implements ProjectKind {
       }
     }
 
-    const tree = this.writeTree();
-    const parents: string[] = [];
-    const local = this.refExists(GRAPH_REF) ? gitOk(this.root, ["rev-parse", GRAPH_REF]).trim() : null;
-    if (local) parents.push(local);
-    if (remoteHasGraph) {
-      const theirs = gitOk(this.root, ["rev-parse", tracking]).trim();
-      const contained = local && git(this.root, ["merge-base", "--is-ancestor", theirs, local]).code === 0;
-      if (!contained) parents.push(theirs);
-    }
-    const localTree = local ? gitOk(this.root, ["rev-parse", `${local}^{tree}`]).trim() : null;
-    let commit = local;
-    if (!local || localTree !== tree || parents.length > 1) {
-      const args = ["commit-tree", tree, ...parents.flatMap((p) => ["-p", p]), "-m", "context history"];
-      commit = gitOk(this.root, args).trim();
-      gitOk(this.root, ["update-ref", GRAPH_REF, commit]);
-    }
+    const there = remoteHasGraph ? this.treeNames(tracking, "objects") : new Set<string>();
+    const stay = new Set([...withhold].filter((id) => !there.has(id) && existsSync(join(this.storeDir, "objects", id))));
+    const tree = this.writeTree(stay);
+    // Built on what this remote has, never on the last push: that one may have
+    // gone to another remote, and its history would be sent along.
+    const theirs = remoteHasGraph ? gitOk(this.root, ["rev-parse", tracking]).trim() : null;
+    const theirTree = theirs ? gitOk(this.root, ["rev-parse", `${theirs}^{tree}`]).trim() : null;
+    const commit =
+      theirs && theirTree === tree
+        ? theirs
+        : gitOk(this.root, ["commit-tree", tree, ...(theirs ? ["-p", theirs] : []), "-m", "context history"]).trim();
+    gitOk(this.root, ["update-ref", GRAPH_REF, commit]);
     const r = git(this.root, ["push", "-q", remote, `${GRAPH_REF}:${GRAPH_REF}`]);
     if (r.code !== 0) {
       throw new Refusal(`${remote} rejected the push: ${r.err.trim()}`, `gaggle pull ${remote}`);
     }
-    gitOk(this.root, ["update-ref", tracking, commit!]);
+    gitOk(this.root, ["update-ref", tracking, commit]);
+    return stay;
   }
 
   pushedNodeIds(): Set<string> | null {
@@ -269,8 +286,10 @@ export class GitKind implements ProjectKind {
   }
 
   // Writes the store's files as a git tree, without touching any index or worktree.
-  private writeTree(): string {
-    const files = listFiles(this.storeDir).filter((f) => !f.endsWith(".lock") && !f.includes(".tmp-"));
+  private writeTree(without: Set<string>): string {
+    const files = listFiles(this.storeDir).filter(
+      (f) => !f.endsWith(".lock") && !f.includes(".tmp-") && !(f.startsWith("objects/") && without.has(f.slice("objects/".length))),
+    );
     const hashes = files.length
       ? gitOk(this.root, ["hash-object", "-w", "--no-filters", "--stdin-paths"], files.map((f) => join(this.storeDir, f)).join("\n") + "\n")
           .trim()
