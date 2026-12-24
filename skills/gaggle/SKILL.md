@@ -79,6 +79,13 @@ What a person asks for and what they said earlier can point to different results
 - **They mention the earlier decision, or plainly know of it:** do what they ask, without asking again, and supersede the decision.
 - **The request would undo a decision they do not mention, or a wrong guess is hard to take back** (it reaches other people, removes something, costs money): ask before you do that part, and give the reason the decision was made. Do the rest.
 - **The request can be read in two ways and a wrong guess is easy to undo:** take the reading that fits what they said before, do the work, and tell them what you chose and why.
+- **The task has you change something that an earlier decision is about, and the decision was never carried out there:** the person decided it already, so do not only report the gap or record it as open.
+  - *What is missing is small, in the part you are changing, and easy to undo:* carry it out, in a commit of its own where you commit code, say so, and ask whether to keep it. "The footer is fixed. I also added the page number you decided on in March, since it was missing there. Shall I keep it?"
+  - *It is large, hard to take back, or seen by other people:* finish the task without it, and ask whether to add it now.
+  - *Something since then speaks against it,* for example somebody plainly changed that part on purpose: finish the task without it, and ask whether the decision still holds.
+  - *It reaches parts that your task leaves alone:* name those and leave them.
+
+  When no person is present, carry out the small ones, say so, and leave the rest. A statement labelled `open` is not a decision.
 
 Say it near the top of your reply, in a sentence or two that they can answer with yes or no, and in their words: what they said and about when, never only a node's ID. "The dates have the day first, as you asked for in March, though your example has the month first. Is that right?" Record their answer, so that no later session asks again.
 
