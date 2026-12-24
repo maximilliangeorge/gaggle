@@ -1,0 +1,11 @@
+parent 5aec8374c23ab457c9ba1a89cc7712762e5140abdf2a0e80a8db06fe3773b47b
+supersedes b50bdb2273bc461604950b8702a86466b606e58a35b222bdcc98cf14abbc092f
+documents 89376c37388b0261c1ac6c7466dc1d7055d0095293b26f73fc06cda47920f427
+code release/0.1.1 decb2e67dad46b5621ea692b7955aa0181054849
+ref skills/gaggle/SKILL.md decb2e67dad46b5621ea692b7955aa0181054849
+author claude with Maximillian
+date 2026-12-24T09:57:10Z
+
+An agent told by the session-start hook that a clone has not pulled its context history runs `gaggle init` itself, without asking the person, as Maximillian agreed
+
+Agreed 2026-12-24. In such a clone init creates nothing new, it pulls what exists. A person's own rule to ask first still wins.

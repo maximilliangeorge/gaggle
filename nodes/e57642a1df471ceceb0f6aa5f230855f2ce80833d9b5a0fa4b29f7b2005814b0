@@ -1,0 +1,10 @@
+parent 3cc62edc6a97fd0a77de2f5f3383f9154ae7e91e5160b9f5406297b471ad4ed0
+parent fb7e8e1de748c5c8a6d581e11287ae810c642332233b6385eef29627a85ad2b5
+documents 89376c37388b0261c1ac6c7466dc1d7055d0095293b26f73fc06cda47920f427
+code release/0.1.1 decb2e67dad46b5621ea692b7955aa0181054849
+author claude with Maximillian
+date 2026-12-24T09:20:51Z
+
+`gaggle cherry-pick` with labels is in the release candidate release/0.1.1, beside the notice for clones
+
+Both sides edited design.md and spec.md in different places; the combined files hold both. The whole suite passed on the candidate (157 tests) and so did the type check.

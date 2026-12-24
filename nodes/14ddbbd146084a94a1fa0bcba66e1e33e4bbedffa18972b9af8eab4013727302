@@ -1,0 +1,13 @@
+parent c36cdc1b11e5c2facd015ae634c7e53d117979cada91aa316ab29cdbc3ebf392
+documents 914529d937a3acd53a8a82bffc366df1917dbf4af1170e38c603274c11ed2bf2
+code feat/cherry-pick-labels 6ede4abddab9399c2e10539b54f148b3975e3aa5
+ref src/commands.ts 6ede4abddab9399c2e10539b54f148b3975e3aa5
+ref test/cli/rename.test.ts 6ede4abddab9399c2e10539b54f148b3975e3aa5
+author claude (unattended)
+date 2026-12-24T09:19:26Z
+
+`gaggle cherry-pick` leaves the labels of a chore behind and says so, since they mark work done on the branch the chore was made on
+
+The copy of a chore is a statement, as before. status counts only a chore labelled tidy as the end of a tidy pass (c99a), so a copied tidy label would not have reset the count, but gaggle log --label tidy would list a pass that never ran on this branch. A copied restate label would do more harm: the restate skill finds earlier passes with gaggle log --label restate and would skip statements it never checked.
+
+Dropped: keeping the copy a chore with its labels, which would end a tidy pass here; and a list of labels that are not copied, since the CLI would then have to know restate as well. A useful label on a chore, such as backfill, is lost too, and the warning names it.

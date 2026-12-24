@@ -1,0 +1,11 @@
+parent d7c40c815513f27628b93f664427a1e97d14decb891cf5c5748821609edfc5ec
+documents 824b82402c2848605ab11b3da901767c583df470610b8be8a99efb45ead3f235
+code main 3b9dd88dd5537d8e9f73a82b9aae9973f4c3feb6
+author claude with Maximillian
+date 2026-12-24T10:10:46Z
+
+In a first pilot on sde-bench with Haiku 5.5, gaggle solved 9 of 12 tasks at the first try, Claude Code's own memory 5, no memory 1, and the facts told again 12
+
+Run pilot-haiku-1 in ~/Development/sde-bench-gaggle, 2026-12-24, one round, 0.43 dollars. gaggle solved every task that the own memory did and four more; with 12 tasks that difference alone may be chance (sign test p = 0.13), the one to no memory hardly (8 to 0, p = 0.008). By a reading of both memories, gaggle held the needed facts in 11 tasks and Claude Code's own in 5, and the latter solved exactly those 5. gaggle's three failures: one fact never recorded, two rules read and deliberately left out of the fix.
+
+The setup weighs on both: the chats' code changes are thrown away, though the scripted chats speak as if they were made. The own memory is told not to save what the code already shows, so it may have left facts out because it had just written them into code that then vanished. gaggle's later sessions saw a recorded rule that the code did not follow, and left it alone.

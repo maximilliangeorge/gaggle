@@ -1,0 +1,15 @@
+parent d766597923736b44883ef38c55d105e300565ee072f4cde0b0a29307753674fa
+supersedes 08887b6443455d78f0ee214b2a9982752d8f2ce653c1bac406be45a51d289158
+supersedes e8a92df5dc4ab67373bfd075b51ebb23fb6b097c537e57dd0566eee4c2f616ca
+documents 914529d937a3acd53a8a82bffc366df1917dbf4af1170e38c603274c11ed2bf2
+code feat/cherry-pick-labels 6ede4abddab9399c2e10539b54f148b3975e3aa5
+ref src/commands.ts 6ede4abddab9399c2e10539b54f148b3975e3aa5
+ref test/cli/context.test.ts 6ede4abddab9399c2e10539b54f148b3975e3aa5
+author claude (unattended)
+date 2026-12-24T09:19:26Z
+
+`gaggle cherry-pick` copies a statement's body, references and labels with it, never its document edits
+
+Restates 0888, which left the labels out, and settles e8a9, on Maximillian's yes to fix it. An open statement is still open where it is copied to.
+
+The label conventions is copied too. What misleads there is the statement without the edit to conventions.md, with or without the label. The warning already named the file as not copied, and now says to make the edits by hand. The gaggle skill still has an agent do the whole change by hand. Refusing such a cherry-pick was dropped: the CLI attaches no meaning to that label.

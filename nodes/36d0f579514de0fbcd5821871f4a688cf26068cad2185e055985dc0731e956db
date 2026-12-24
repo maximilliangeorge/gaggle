@@ -1,0 +1,9 @@
+parent 9e3bc6649c4117f7698575b6685f274e815c6cf552a05d5387e7c611cf371cf8
+chore
+documents 99ef3e198780afa2f9c3ab1e53eb0e31d983b413137876460fbf47cec3245d41
+code feat/clone-notice 7c43cd87a27fd30d3818847354dd49b2175c154e
+ref README.md 7c43cd87a27fd30d3818847354dd49b2175c154e
+author claude (unattended)
+date 2026-12-24T09:18:40Z
+
+README.md still matches abd7, 72f5 and bf8b: the table got newer sums, and the line on the hooks names the notice for a clone

@@ -1,0 +1,10 @@
+parent aa90d19177d8e5fc36039a818c58c3481dfa2c2b34fbd7024ef4f6a539966c76
+supersedes aa189ac58c5b565e4c42e9d1900429d245fc3b957b361b55b4c2fe33f35ba68c
+documents 824b82402c2848605ab11b3da901767c583df470610b8be8a99efb45ead3f235
+code main 3b9dd88dd5537d8e9f73a82b9aae9973f4c3feb6
+author claude with Maximillian
+date 2026-12-24T09:22:57Z
+
+Some Multi-step SWE tasks have the agent keep notes itself: every step of task 21 asks it to append what it changed to WORKSPACE_HANDOFF.md
+
+Read in the task's instructions on 2026-12-24. aa18 said that the authors write these files and that no run has agent-written notes. That is wrong for task 21, where the control arm kept 19 to 23 KB of notes. The react and openssl tasks have no such file. What else aa18 said about the benchmark still holds: 5 to 15 dependent requests on one codebase, 69 tasks, MIT, executable checkers in separate containers, published runs mostly on Claude Code.

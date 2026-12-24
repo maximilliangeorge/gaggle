@@ -1,0 +1,10 @@
+parent 3b1d400fcbe6499c473787a94b79135cfd1c7df47a1c3164a522403cb2e69cfa
+documents 99ef3e198780afa2f9c3ab1e53eb0e31d983b413137876460fbf47cec3245d41
+code feat/clone-notice 7c43cd87a27fd30d3818847354dd49b2175c154e
+ref skills/gaggle/SKILL.md 7c43cd87a27fd30d3818847354dd49b2175c154e
+author claude (unattended)
+date 2026-12-24T09:18:21Z
+
+An agent told by the session-start hook that a clone has not pulled its context history runs `gaggle init` itself, without suggesting setup to the person first
+
+Chosen while building the notice, not discussed with the person. The gaggle skill tells an agent not to create a context history on its own when a command is refused for want of one. In such a clone init creates nothing new, it pulls what exists, and gaggle init already does so without asking when an agent runs it. A person's own rule to ask first still wins.

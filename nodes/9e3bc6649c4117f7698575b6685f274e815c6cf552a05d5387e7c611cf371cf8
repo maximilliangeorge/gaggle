@@ -1,0 +1,16 @@
+parent b50bdb2273bc461604950b8702a86466b606e58a35b222bdcc98cf14abbc092f
+chore
+documents 99ef3e198780afa2f9c3ab1e53eb0e31d983b413137876460fbf47cec3245d41
+code feat/clone-notice 7c43cd87a27fd30d3818847354dd49b2175c154e
+ref skills/gaggle/hooks/session-start.sh 7c43cd87a27fd30d3818847354dd49b2175c154e
+ref test/cli/hook.test.ts 7c43cd87a27fd30d3818847354dd49b2175c154e
+ref skills/gaggle/SKILL.md 7c43cd87a27fd30d3818847354dd49b2175c154e
+ref src/kind/git.ts 7c43cd87a27fd30d3818847354dd49b2175c154e
+ref .gaggle/files/design.md 7c43cd87a27fd30d3818847354dd49b2175c154e
+content 759398d209f2f65760a9fdac63b32863aad560e3a6b2e9a312d15f554a02da0a .gaggle/files/design.md
+author claude (unattended)
+date 2026-12-24T09:18:28Z
+
+The session-start hook, its test, the gaggle skill, src/kind/git.ts and design.md still match the statements resting on them after the notice for a clone
+
+What a session hears once init has run is unchanged, src/kind/git.ts gained a comment only, and the skill gained one exception to when setup is suggested.

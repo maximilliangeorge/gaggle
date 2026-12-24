@@ -1,0 +1,8 @@
+parent aa90d19177d8e5fc36039a818c58c3481dfa2c2b34fbd7024ef4f6a539966c76
+parent 36d0f579514de0fbcd5821871f4a688cf26068cad2185e055985dc0731e956db
+documents 99ef3e198780afa2f9c3ab1e53eb0e31d983b413137876460fbf47cec3245d41
+code release/0.1.1 decb2e67dad46b5621ea692b7955aa0181054849
+author claude with Maximillian
+date 2026-12-24T09:20:29Z
+
+The notice for clones that have not run `gaggle init` and the Linux fix of the long-output test are in the release candidate release/0.1.1

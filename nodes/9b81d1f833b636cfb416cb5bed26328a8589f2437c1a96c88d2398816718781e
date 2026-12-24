@@ -1,0 +1,11 @@
+parent 944327a3f3d61f760a07f365ac06031af77fb1ca6a96a73d5b29b3769915b081
+parent 2e309e665351c728c1e3c24a5253887c066ce817c202960232d94b9ac3bbf6c7
+supersedes e57642a1df471ceceb0f6aa5f230855f2ce80833d9b5a0fa4b29f7b2005814b0
+documents 89376c37388b0261c1ac6c7466dc1d7055d0095293b26f73fc06cda47920f427
+code main 8e7d2e48b6f022377f06be23daa15667209d0403
+author claude with Maximillian
+date 2026-12-24T11:19:47Z
+
+release/0.1.1 is in main, with Maximillian's yes: a notice for clones that have not run `gaggle init`, and `gaggle cherry-pick` with labels
+
+Agreed 2026-12-24. Its full benchmark did as well as main's before it, and the whole suite passed. The two sides touched different subjects: main's nodes are about public benchmarks. 9443 stays open until the change Maximillian agreed to for it is built.

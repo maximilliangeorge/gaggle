@@ -1,0 +1,11 @@
+parent a36e32c712d72fa6c9122a2ef9c21f9964773e6abf7a0e60dca12e2c0fe6ea91
+supersedes fb666a69a857243a3c066e626f2ed7ede4244af4cae6dbf6e30ec396e0e397fb
+documents 824b82402c2848605ab11b3da901767c583df470610b8be8a99efb45ead3f235
+code feat/linux-long-output-test 7a847fb56d56e438b1db4667f706fc8a3bec72b2
+ref test/cli/context.test.ts 7a847fb56d56e438b1db4667f706fc8a3bec72b2
+author claude (unattended)
+date 2026-12-24T09:17:05Z
+
+The test for output longer than a pipe's buffer builds that output from several nodes, since Linux takes at most 128 KiB in one argument
+
+Settles fb66 the way it suggested. Four nodes with bodies of 60,000 characters are shown in one command, read by a reader that waits a second. The test checks that the output is over three times a pipe's default 64 KiB, and that all four bodies arrive as recorded, not only that enough bytes do. Checked by putting process.exit back into src/main.ts: the reader then got 65,536 bytes and the test failed.

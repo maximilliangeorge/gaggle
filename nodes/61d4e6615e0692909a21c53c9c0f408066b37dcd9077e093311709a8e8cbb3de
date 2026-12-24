@@ -1,0 +1,11 @@
+parent a3abc6a4165d3417fd7bd6eac6841140e96f39c732d13c9b2c12be3f0ccd39dd
+supersedes 83b29bb5dda6cd0a7bdc124bcde5eb917c7937560c12e84ac804e0895c5703e4
+supersedes aa90d19177d8e5fc36039a818c58c3481dfa2c2b34fbd7024ef4f6a539966c76
+documents 824b82402c2848605ab11b3da901767c583df470610b8be8a99efb45ead3f235
+code main 3b9dd88dd5537d8e9f73a82b9aae9973f4c3feb6
+author claude with Maximillian
+date 2026-12-24T09:57:10Z
+
+Multi-step SWE is dropped as a benchmark for gaggle, whichever model would run it
+
+Agreed by Maximillian on 2026-12-24, on the reading of its failed steps (adb0): its steps repeat what must hold, so a stronger model would not make it show a memory's effect.

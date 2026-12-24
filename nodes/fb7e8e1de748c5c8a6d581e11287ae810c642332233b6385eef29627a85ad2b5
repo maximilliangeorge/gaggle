@@ -1,0 +1,15 @@
+parent 14ddbbd146084a94a1fa0bcba66e1e33e4bbedffa18972b9af8eab4013727302
+chore
+documents 914529d937a3acd53a8a82bffc366df1917dbf4af1170e38c603274c11ed2bf2
+code feat/cherry-pick-labels 6ede4abddab9399c2e10539b54f148b3975e3aa5
+ref skills/gaggle/SKILL.md 6ede4abddab9399c2e10539b54f148b3975e3aa5
+ref src/commands.ts 6ede4abddab9399c2e10539b54f148b3975e3aa5
+ref test/cli/context.test.ts 6ede4abddab9399c2e10539b54f148b3975e3aa5
+ref .gaggle/files/design.md 6ede4abddab9399c2e10539b54f148b3975e3aa5
+content 53794048ae7d4ceb2808f481c5c2f20ab090785fdc91adf3bbe7c2598e63c0fe .gaggle/files/design.md
+author claude (unattended)
+date 2026-12-24T09:19:33Z
+
+The gaggle skill, src/commands.ts, test/cli/context.test.ts and design.md still match the statements resting on them after cherry-pick copies labels
+
+Only cherry-pick, its tests and the lines that describe it changed. The digest of commands (60d9) still says that the labels are not copied; it is stale and is left for main, since two branches that each rewrite a digest block their merge.

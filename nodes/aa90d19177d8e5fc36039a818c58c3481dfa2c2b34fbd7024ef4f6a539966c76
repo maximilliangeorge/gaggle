@@ -1,0 +1,10 @@
+parent a36e32c712d72fa6c9122a2ef9c21f9964773e6abf7a0e60dca12e2c0fe6ea91
+documents 824b82402c2848605ab11b3da901767c583df470610b8be8a99efb45ead3f235
+code main 3b9dd88dd5537d8e9f73a82b9aae9973f4c3feb6
+label open
+author claude with Maximillian
+date 2026-12-24T09:19:49Z
+
+Further Multi-step SWE runs use a Claude model through the Anthropic API instead of DeepSeek V4.1 Flash
+
+Suggested by Maximillian on 2026-12-24 ('if we are going to use multi-step swe, perhaps we should use our anthropic api keys'); neither the model nor whether to go on with this benchmark is settled. The last of the 18 DeepSeek runs (openssl, round 3, both arms) stopped with HTTP 402 because the OpenRouter credit had run out; the 16 before it finished.

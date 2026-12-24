@@ -1,0 +1,16 @@
+parent 61d4e6615e0692909a21c53c9c0f408066b37dcd9077e093311709a8e8cbb3de
+supersedes c387cce65982bbed45dd26642ac76c146944d1c9a381168cd565efa62c30882f
+supersedes a3abc6a4165d3417fd7bd6eac6841140e96f39c732d13c9b2c12be3f0ccd39dd
+documents 824b82402c2848605ab11b3da901767c583df470610b8be8a99efb45ead3f235
+code main 3b9dd88dd5537d8e9f73a82b9aae9973f4c3feb6
+ref https://github.com/hindsightai/hindsight-datasets
+author claude with Maximillian
+date 2026-12-24T09:57:10Z
+
+sde-bench's chat tasks are the public benchmark gaggle is tried on next, by the first try, against Claude Code's own memory, no memory and the facts told again
+
+Agreed by Maximillian on 2026-12-24: first two tasks and then a pilot of 12 on Haiku 5.5, for at most 7 dollars; a pilot on Sonnet 5 is asked about after that. Built in ~/Development/sde-bench-gaggle, a local repository.
+
+Why this one (survey of 2026-12-24, c387): 27 tasks have their deciding fact only in one past chat, 6 more in a second chat that replaces the first one's rule; the published Claude Code runs on Sonnet 5 were right at the first try in 0 of 54 attempts without memory and 25 of 54 with the Hindsight memory system. The chats are pre-written, so each is played through a session that decides what to record. Of the others, PAST-Bench fits in part, canon-bench's licence excludes Anthropic, SlopCodeBench and EvoCode-Bench state their rules in full, and MemDev-Bench is unreleased.
+
+How (a3ab): all tasks share one repository and one memory; code changes of the chats are thrown away; both memory arms are told alike to read their memory and record what later sessions need. Scores cannot be compared with the published ones.

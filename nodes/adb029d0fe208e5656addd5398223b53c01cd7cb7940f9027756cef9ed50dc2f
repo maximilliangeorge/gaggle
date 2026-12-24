@@ -1,0 +1,9 @@
+parent 73d516d6da8f9e779e2abc558bf95ccf6233a17ac16ec911b4b61744dfc10333
+documents 824b82402c2848605ab11b3da901767c583df470610b8be8a99efb45ead3f235
+code main 3b9dd88dd5537d8e9f73a82b9aae9973f4c3feb6
+author claude with Maximillian
+date 2026-12-24T09:22:57Z
+
+The three Multi-step SWE tasks we ran cannot show what a memory does, because their steps repeat what must hold and the rest can be read from the code
+
+From a subagent's reading of all 48 failed steps on 2026-12-24. One failed because a session lacked something an earlier one had learned, and there gaggle was available but the session had not recorded it. 17 were the model's own error, 19 a defect carried over that no session had noticed, 11 the checker's limits, all in the gaggle arm by chance of what those runs wrote. The other tasks were only skimmed; none was found that clearly depends more on earlier decisions. For any later run: stop at a payment error, give the control arm a git repository too, and keep .git/gaggle out of what a checker searches.

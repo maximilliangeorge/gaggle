@@ -1,0 +1,10 @@
+parent e008e0f3eb4db54ac3a45dd73924fc401279797308c1f3a3671f3167d1ec3346
+documents 824b82402c2848605ab11b3da901767c583df470610b8be8a99efb45ead3f235
+code main 3b9dd88dd5537d8e9f73a82b9aae9973f4c3feb6
+label backfill
+author claude with Maximillian
+date 2026-12-24T09:22:57Z
+
+The paired Multi-step SWE runs on DeepSeek V4.1 Flash show no difference between gaggle and no memory: 34 of 58 valid steps against 38 of 62
+
+Runs of 2026-12-20 to 23 on the PC, read on 2026-12-24 from ~/Development/mstep-gaggle/jobs. Three tasks, three rounds. The OpenRouter credit ran out in the third round (HTTP 402), which voids both last openssl runs and steps 5 to 8 of the last gaggle react run; the batch log says exit 0 for them all the same. Runs of the same arm differ more than the arms do, and the direction differs by task (task 21: 15 of 18 with gaggle against 10 of 18; react 5 of 20 against 10 of 24; openssl 14 of 20 against 18 of 20). A permutation test gives p = 0.67.

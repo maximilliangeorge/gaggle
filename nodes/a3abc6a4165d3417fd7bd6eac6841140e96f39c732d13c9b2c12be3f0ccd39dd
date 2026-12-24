@@ -1,0 +1,10 @@
+parent c387cce65982bbed45dd26642ac76c146944d1c9a381168cd565efa62c30882f
+documents 824b82402c2848605ab11b3da901767c583df470610b8be8a99efb45ead3f235
+code main 3b9dd88dd5537d8e9f73a82b9aae9973f4c3feb6
+label open
+author claude with Maximillian
+date 2026-12-24T09:50:58Z
+
+gaggle is compared on sde-bench with Claude Code's own memory, no memory and the facts told again, by the first try on 27 chat tasks
+
+Built by a subagent on 2026-12-24 in ~/Development/sde-bench-gaggle, a local repository without a remote; no paid run yet. Each chat's earlier turns are given to Claude Code as a session file and its last message is sent live, so the agent decides what to record; code changes are thrown away; a fresh session then gets the bug report. All tasks share one repository, since they share one memory. Both memory arms get the same note to read their memory first and record what later sessions need, which people do not usually give. gaggle's file references show as drifted, since the code changes are dropped. Scores cannot be compared with the published ones, which count retries.

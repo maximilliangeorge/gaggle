@@ -1,0 +1,14 @@
+parent adb029d0fe208e5656addd5398223b53c01cd7cb7940f9027756cef9ed50dc2f
+documents 824b82402c2848605ab11b3da901767c583df470610b8be8a99efb45ead3f235
+code main 3b9dd88dd5537d8e9f73a82b9aae9973f4c3feb6
+ref https://github.com/hindsightai/hindsight-datasets
+ref https://github.com/hindsightai/agent-memory-benchmark
+label open
+author claude with Maximillian
+date 2026-12-24T09:27:57Z
+
+sde-bench's 33 tasks whose deciding fact was said only in a past chat fit gaggle best among the public benchmarks known on 2026-12-24, once the chats are replayed
+
+From a subagent's survey of 2026-12-24 that read tasks and runner code; one task and the published scores were checked again. 27 tasks have the fact in one chat, 6 have a second chat that replaces the rule. Published Claude Code runs on Sonnet 5, right at the first try: 0 of 54 without memory, 25 of 54 with the Hindsight memory system. What does not fit: the chats are pre-written, so a session has to be played through them for an agent to record anything, and the published memory scores are then not directly comparable. Its runner carries no licence, so ours is written new; the data is MIT.
+
+Others: PAST-Bench (nine families fit; office work, not code). canon-bench fits by shape, but its licence excludes Anthropic and names Claude, and a notes file already reaches 18 of 20. SlopCodeBench and EvoCode-Bench state each step's rules in full (0 of 5 tasks opened in each needed a hidden fact). MemDev-Bench is still unreleased, and GiulioDER/agent-memory-bench is gone.

@@ -1,0 +1,19 @@
+parent d766597923736b44883ef38c55d105e300565ee072f4cde0b0a29307753674fa
+supersedes 3bcb5ad7946ed42d24f98f747330bc4301ae1715f21ea835e66e0011cf1c70ea
+documents 99ef3e198780afa2f9c3ab1e53eb0e31d983b413137876460fbf47cec3245d41
+code feat/clone-notice 7c43cd87a27fd30d3818847354dd49b2175c154e
+ref skills/gaggle/hooks/session-start.sh 7c43cd87a27fd30d3818847354dd49b2175c154e
+ref test/cli/hook.test.ts 7c43cd87a27fd30d3818847354dd49b2175c154e
+ref src/kind/git.ts 7c43cd87a27fd30d3818847354dd49b2175c154e
+author claude (unattended)
+date 2026-12-24T09:18:21Z
+
+In a clone where `gaggle init` has not been run, the session-start hook says that the project has a context history and names `gaggle init`
+
+Carries out what 3bcb suggested, on Maximillian's yes to fix it. One line in place of the usual notice, in every worktree of the clone, until init has run.
+
+It is read from the remote-tracking gaggle branch, without the network. The branch is recognised by the message of its last commit, 'context history' or the earlier 'gaggle graph', so a code branch called gaggle says nothing. Looking for the nodes folder was dropped: in a clone made with --filter=tree:0 that could make git fetch.
+
+gaggle init asks origin, or the first remote where there is no origin. When the context history is on another remote, the hook adds 'gaggle pull <remote>', since init alone would start an empty one.
+
+Tried on clones of this repository with the remote moved away: a plain clone, a second worktree, a remote called upstream, a clone without trees. Known gap: a clone that fetched one branch only (--single-branch, or --depth without --no-single-branch) holds no trace of the gaggle branch, and the hook stays silent there. Somebody who does not want the context history in a clone sees the line at every session start; there is no switch for it.
