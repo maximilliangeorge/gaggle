@@ -6,7 +6,8 @@
 # since the head node, drift, whether a report is behind, and open
 # statements. Then it names the conventions the project follows (its own file, or
 # gaggle's defaults where it has none) and the person's own instructions, which
-# win over them. A
+# win over them. In a clone that has not pulled the project's context history
+# yet, it names `gaggle init` instead. A
 # harness that runs it as a session-start hook adds what it prints to the
 # agent's context. Everywhere else it is silent.
 #
@@ -18,7 +19,28 @@ INSTALL='curl -fsSL https://raw.githubusercontent.com/maximilliangeorge/gaggle/m
 # The graph lives in the repository's shared git folder, so a new worktree
 # that has no .gaggle/ yet is found too.
 common=$(git rev-parse --git-common-dir 2>/dev/null) || exit 0
-[ -d "$common/gaggle/nodes" ] || exit 0
+if [ ! -d "$common/gaggle/nodes" ]; then
+  # A clone in which `gaggle init` has not been run. A remote whose context
+  # history git fetched has a remote-tracking `gaggle` branch. The commits
+  # `gaggle push` makes on it are known by their message, so that a code branch
+  # of that name says nothing. The message is there in a partial clone too,
+  # where looking for files could make git fetch them.
+  found=$(git for-each-ref --format='%(refname) %(contents:subject)' 'refs/remotes/*/gaggle' 2>/dev/null |
+    sed -n -e 's|^refs/remotes/\(.*\)/gaggle context history$|\1|p' -e 's|^refs/remotes/\(.*\)/gaggle gaggle graph$|\1|p')
+  [ -n "$found" ] || exit 0
+  # `gaggle init` asks one remote: origin, or the first one where there is no origin.
+  asked=$(git remote | grep -x origin || git remote | head -n 1)
+  if printf '%s\n' "$found" | grep -Fqx -e "$asked"; then
+    remote=$asked
+    run='`gaggle init`'
+  else
+    remote=$(printf '%s\n' "$found" | head -n 1)
+    run="\`gaggle init\` and then \`gaggle pull $remote\`"
+  fi
+  echo "This project records its reasoning in a context history, which this clone has not pulled from $remote yet. Before you start, run $run, then open the gaggle skill."
+  command -v "$GAGGLE" >/dev/null 2>&1 || echo "gaggle is not on PATH. Install it first with: $INSTALL"
+  exit 0
+fi
 
 echo "This project records its reasoning in a context history. Use the gaggle skill before relying on it or adding to it."
 if ! command -v "$GAGGLE" >/dev/null 2>&1; then

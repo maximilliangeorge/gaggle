@@ -148,7 +148,7 @@ Nothing is deleted: `gaggle branch -d` removes only the pointer.
 
 ## When a command refuses
 
-A refusal exits non-zero with a reason and a `try:` line (JSON: `error.reason`, `error.hint`). Run the hint. When the refusal says the project has no context history yet, suggest the **setup** skill to the person instead of creating a graph yourself. If `commit` reports your node "sits off the branch", another agent moved the branch first: your node is saved; run `gaggle branch <name>` and then `gaggle merge <their branch>`.
+A refusal exits non-zero with a reason and a `try:` line (JSON: `error.reason`, `error.hint`). Run the hint. When the refusal says the project has no context history yet, suggest the **setup** skill to the person instead of creating a graph yourself. The exception is a clone of a project that has one, which the session-start notice points out: there `gaggle init` pulls what exists and creates nothing new, so run the commands the notice names, then start the session as above. If `commit` reports your node "sits off the branch", another agent moved the branch first: your node is saved; run `gaggle branch <name>` and then `gaggle merge <their branch>`.
 
 ## Syncing
 
