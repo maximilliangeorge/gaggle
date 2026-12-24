@@ -310,3 +310,19 @@ test("a merge node that is open replaces an agreed statement of either side only
   p.ok(node);
   expect(p.ok(["context"]).nodes.map((n: any) => n.id)).toContain(theirs);
 });
+
+test("an empty name, or the folder of a branch, is refused with a next step and makes no node", () => {
+  const p = gaggleProject();
+  const id = p.commit("Two columns");
+  p.ok(["branch", "feat/a"]);
+  const empty = p.run(["commit", "-m", "Three columns", "--supersedes", ""]);
+  expect(empty.code).toBe(1);
+  expect(empty.json.error.reason).toBe("the name of a node or branch is empty");
+  expect(empty.json.error.hint).toContain("leave out the option");
+  for (const args of [["show", ""], ["checkout", ""], ["branch", "-d", ""], ["show", "feat"], ["checkout", "feat"], ["branch", "-d", "feat"], ["commit", "-m", "x", "--supersedes", "feat"]]) {
+    const r = p.run(args);
+    expect(r.code).toBe(1);
+    expect(JSON.stringify(r.json.error)).not.toContain("internal error");
+  }
+  expect(p.ok(["log"]).nodes.map((n: any) => n.id)).toEqual([id]);
+});

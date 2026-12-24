@@ -257,6 +257,8 @@ test("without a conventions file of its own, a project's session-start notice na
   const rules = out.slice(out.indexOf("Two rules for every task:")).trim().split("\n");
   expect(rules).toHaveLength(3);
   expect(rules[1]).toContain("never carried out");
+  // Without this, a session undid what the person had just set, to fit an older decision.
+  expect(rules[1]).toContain("Never change something the person set after that decision");
   expect(rules[2]).toContain("--supersedes");
   expect(out.indexOf("Two rules")).toBeGreaterThan(out.lastIndexOf("gaggle context --brief"));
   // Once the project has its own file, only that one is named.

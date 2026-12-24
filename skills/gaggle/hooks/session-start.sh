@@ -84,7 +84,7 @@ if [ -f "$conventions" ]; then
   # work, or dropped a rule from the context by recording a problem with it.
   echo
   echo "Two rules for every task:"
-  echo "- When your task changes something that a recorded decision covers, and the decision was never carried out there: if what is missing is small and easy to undo, carry it out in that part, say so, and ask whether to keep it. Otherwise finish the task and ask first."
+  echo "- When your task changes something that a recorded decision covers, and the decision was never carried out there: if what is missing is small and easy to undo, carry it out in that part, say so, and ask whether to keep it. Otherwise finish the task and ask first. Never change something the person set after that decision: ask first."
   echo "- Replace a statement (--supersedes) only when it no longer holds. A problem you find with a rule does not replace the rule: record the problem with --label open, and name the rule in the body."
 fi
 exit 0

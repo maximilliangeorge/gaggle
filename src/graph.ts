@@ -284,6 +284,7 @@ export class Graph {
 
   // Resolves a branch name or a node prefix. Branch names win.
   resolve(name: string): { id: string; branch?: string } {
+    if (!name.trim()) refuse("the name of a node or branch is empty", "give a node ID or a branch name, or leave out the option it was meant for");
     const tip = this.store.getBranch(name);
     if (tip !== undefined) {
       if (tip === "") refuse(`branch ${name} has no nodes yet`, `gaggle commit -m "<statement>"`);

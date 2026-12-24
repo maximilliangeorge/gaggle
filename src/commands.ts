@@ -863,7 +863,7 @@ export function branchCreate(app: App, name: string, at: string | undefined) {
 }
 
 export function branchDelete(app: App, name: string) {
-  if (!app.store.hasBranch(name)) refuse(`no branch named ${name}`, "gaggle branch");
+  if (app.store.getBranch(name) === undefined) refuse(`no branch named ${name}`, "gaggle branch");
   if (app.wt.branch() === name) refuse(`cannot delete ${name}: this worktree is on it`, "gaggle checkout <other branch>");
   const tip = app.store.getBranch(name) || undefined;
   app.store.deleteBranch(name);
