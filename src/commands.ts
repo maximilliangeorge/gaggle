@@ -516,6 +516,7 @@ export type CommitOpts = {
   take?: string[];
   confirm?: string;
   unfold?: boolean;
+  reopen?: string;
 };
 
 function corpusName(name: string): string {
@@ -637,6 +638,34 @@ function openAfter(app: App, node: Node) {
   return { statements: open.length, nodes: open.slice(0, OPEN_LISTED).map((n) => view(app, n, { body: false, refs: false })) };
 }
 
+// An open statement takes the place of an agreed one only when the person said
+// that the decision is open again. Agents that found a problem with a rule
+// superseded the rule itself, which dropped it from the context. Returns the
+// person's words, for the body. A chore, and a node that something on the path
+// has superseded already, are not in the context, so nothing is lost with them.
+function reopened(app: App, o: CommitOpts, supersedes: string[], paths: string[]): string | undefined {
+  const g = app.graph;
+  const gone = new Set(paths.flatMap((id) => g.path(id)).flatMap((n) => n.supersedes));
+  const agreed = (o.label ?? []).includes(OPEN)
+    ? supersedes.map((id) => g.node(id)).filter((n) => !n.labels.includes(OPEN) && !n.chore && !gone.has(n.id))
+    : [];
+  if (o.reopen === undefined) {
+    if (!agreed.length) return undefined;
+    const ids = agreed.map((n) => g.short(n.id));
+    throw new Refusal(
+      `an open statement does not replace an agreed one: ${agreed.map((n) => `${g.short(n.id)} "${n.statement}"`).join("; ")}`,
+      `leave out --supersedes ${ids.join(" and ")} and name ${ids.length === 1 ? "it" : "them"} in --body, since a problem or a question about a decision leaves it standing; only when the person said in this session that the decision is open again, add --reopen "<their words>"`,
+    );
+  }
+  const words = o.reopen.trim();
+  if (!words) refuse("--reopen needs the words with which the person reopened the decision", `--reopen "<their words>"`);
+  if (!agreed.length) refuse("--reopen goes with --label open and --supersedes on an agreed statement", "leave out --reopen");
+  if (/\(unattended\)/i.test(app.author(o.author))) {
+    refuse("only a person reopens a decision, and the author says that none is present", `leave out --reopen and --supersedes, and name ${agreed.map((n) => g.short(n.id)).join(" and ")} in --body`);
+  }
+  return words;
+}
+
 export function commit(app: App, o: CommitOpts) {
   const statement = checkStatement(o.message);
   const warnings: string[] = [];
@@ -709,12 +738,13 @@ export function commit(app: App, o: CommitOpts) {
       );
     }
   }
+  const words = reopened(app, o, supersedes, [...(app.wt.head() ? [app.wt.head()!] : []), ...extraParents]);
   const refs = resolveRefs(app, o.ref ?? [], warnings);
   const r = makeNode(
     app,
     {
       statement,
-      body: o.body,
+      body: words === undefined ? o.body : [o.body?.trimEnd(), `Reopened by the person: "${words}"`].filter(Boolean).join("\n\n"),
       refs,
       supersedes,
       chore: !!o.chore || lines.confirms !== undefined,
