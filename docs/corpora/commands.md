@@ -3,7 +3,7 @@
 
 **Commands take git's names, print text or --json, refuse with a next step, and never lose a commit or move a branch another session has moved.**
 
-Digest `60d9`.
+Digest `5aec`.
 
 Where a command means the same as in git, it takes git's name. [8eef]
 
@@ -17,7 +17,7 @@ A branch made at the head takes the worktree along, so the next commit lands on 
 
 commit is refused when the head is not a branch's tip, so no node is left that no branch reaches; from a detached head it is allowed only when exactly one branch has that head as its tip. A commit always writes its node, then moves the branch only if it still points at the node the worktree started from. So when two agents commit on one branch, the second agent's node is kept, the branch stays with the first agent's node, and the second is told its node sits off the branch. status says when the worktree's branch has moved on past its head. [b099 6678 fd08 6adc cc4d]
 
-cherry-pick copies a node's statement, body and references, never its document edits. [0888]
+cherry-pick copies a node's statement, body, references and labels, never its document edits, so an open statement stays open where it is copied to. A chore is copied as a statement without its labels, with a warning, because a label such as tidy marks work done on the branch the chore was made on. [c36c 14dd]
 
 pull fast-forwards a branch that only moved on the remote, and moves a worktree's head along when it has no unsaved edits. A remote branch whose tip this graph already had but whose name is gone here counts as deleted and is not recreated by pull. push fetches first and refuses when the remote has nodes this graph lacks. [e443 9ed3 1393]
 
@@ -31,7 +31,6 @@ Kept outside this corpus: merge, drift, and what the commands do with corpora an
 - `1f90` gaggle is interactive only at a terminal; called by an agent it takes the default, prints what it did, and offers a flag for the other choice.
 - `89f2` Every command looks only at the head's path unless given `--all` or a branch name.
 - `6adc` When two agents commit on one branch, the second agent's node is kept, the branch stays with the first agent's node, and the second is told its node sits off the branch.
-- `0888` `cherry-pick` copies a node's statement, body and references, never its document edits.
 - `8eef` Where a command means the same as in git, it takes git's name.
 - `0f8a` `gaggle init` creates an empty graph with one branch, `main`, and the first commit is the root.
 - `3d63` In a clone whose remote has a `gaggle` branch, `init` pulls it; it asks first at a terminal, and `--empty` starts fresh.
@@ -56,3 +55,5 @@ Kept outside this corpus: merge, drift, and what the commands do with corpora an
 - `a0f3` Commands that do not load references leave `refs` out of their JSON.
 - `ee57` gaggle status (first line) and commit (last line) print the project folder whose graph they use.
 - `76c4` `gaggle status` gives the number of statements in the context, and names a report on a `Report:` line only where one exists, with how many statements it is behind.
+- `c36c` `gaggle cherry-pick` copies a statement's body, references and labels with it, never its document edits
+- `14dd` `gaggle cherry-pick` leaves the labels of a chore behind and says so, since they mark work done on the branch the chore was made on
