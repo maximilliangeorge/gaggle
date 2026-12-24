@@ -141,7 +141,7 @@ Set the author to describe the situation, through `GAGGLE_AUTHOR` or `--author`:
 - New branch from here: `gaggle branch <name>` (the worktree moves onto it).
 - Back to an earlier point: `gaggle checkout <node>`, then `gaggle branch <name>`.
 - Switch branch: `gaggle checkout <branch>`. Commit or discard document edits first; checkout refuses while documents have unsaved changes.
-- Adopt one idea from another branch: `gaggle cherry-pick <node>`. It copies the statement, body and references, not document edits. A statement labelled `conventions` is not cherry-picked, since the edit to `conventions.md` and the label would be left behind and the statement and the file would disagree: make the same edit by hand and commit it with the same statement and label.
+- Adopt one idea from another branch: `gaggle cherry-pick <node>`. It copies the statement, body, references and labels, not document edits, so an open statement stays open. A chore arrives as a statement without its labels. A statement labelled `conventions` is not cherry-picked, since the edit to `conventions.md` would be left behind and the statement and the file would disagree: make the same edit by hand and commit it with the same statement and label.
 - Join two branches: the **merge** skill.
 
 Nothing is deleted: `gaggle branch -d` removes only the pointer.

@@ -210,6 +210,24 @@ test("status says how many naked nodes were added since the last tidy pass", () 
   expect(growth(p).sinceTidy).toBe(0);
 });
 
+test("cherry-picking the mark of a tidy pass does not end a pass here", () => {
+  const p = gaggleProject();
+  p.commit("Root idea");
+  p.ok(["branch", "side"]);
+  const pass = p.commit("Tidied: nothing folded", "--chore", "--label", "tidy");
+  const about = p.commit("Tidying is offered at the end", "--label", "tidy");
+  p.ok(["checkout", "main"]);
+  // The mark says what was done on the other branch, so its label stays there.
+  const out = p.ok(["cherry-pick", pass]);
+  expect(out.node.labels).toEqual([]);
+  expect(out.warnings).toEqual([`${pass} is a chore; it was copied as a statement, without its label tidy`]);
+  expect(growth(p).sinceTidy).toBeNull();
+  expect(p.ok(["log", "--label", "tidy"]).nodes).toEqual([]);
+  // On a statement the label is a word like any other.
+  expect(p.ok(["cherry-pick", about]).node.labels).toEqual(["tidy"]);
+  expect(growth(p).sinceTidy).toBeNull();
+});
+
 test("naked nodes that a merge brings in count as new", () => {
   const p = gaggleProject();
   p.commit("Root idea");
