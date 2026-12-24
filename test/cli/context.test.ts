@@ -147,13 +147,17 @@ test("cherry-pick copies a node from another branch and says when document edits
 
 test("output longer than a pipe's buffer reaches a slow reader whole", () => {
   const p = gaggleProject();
-  const id = p.commit("A node with a long body", "--body", "x".repeat(200_000));
+  // Several nodes make the length, since Linux takes at most 128 KiB in one argument.
+  const bodies = ["a", "b", "c", "d"].map((c) => c.repeat(60_000));
+  const ids = bodies.map((body, i) => p.commit(`Long node ${i + 1}`, "--body", body));
   const main = resolve(import.meta.dir, "../../src/main.ts");
-  const r = Bun.spawnSync(["sh", "-c", `bun "${main}" show ${id} --json | (sleep 1; wc -c)`], {
+  const r = Bun.spawnSync(["sh", "-c", `bun "${main}" show ${ids.join(" ")} --json | (sleep 1; cat)`], {
     cwd: p.dir,
     env: { ...process.env, ...GIT_ENV, GAGGLE_NO_UPDATE_CHECK: "1" },
   });
-  expect(Number(r.stdout.toString().trim())).toBeGreaterThan(200_000);
+  // A pipe holds 64 KiB by default on Linux and macOS.
+  expect(r.stdout.length).toBeGreaterThan(3 * 64 * 1024);
+  expect(JSON.parse(r.stdout.toString()).nodes.map((n: any) => n.body)).toEqual(bodies);
 });
 
 test("context and log can be narrowed to labels, or leave labels out", () => {
