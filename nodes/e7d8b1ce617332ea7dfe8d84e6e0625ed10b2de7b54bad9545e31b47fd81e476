@@ -1,0 +1,13 @@
+parent 0e91dc51460e5d5324a4c876f4b8efbcc6465167dccfb888ed47d4126a4697cb
+supersedes fd4e69101f7aaf8a31aa410eda028c1da1bd13ec78d4d46df700343d56fe0359
+documents 824b82402c2848605ab11b3da901767c583df470610b8be8a99efb45ead3f235
+code feat/release-candidates 5bb8713e0e4f3808c8fa5704ca65f9d6ee697959
+ref CLAUDE.md 5bb8713e0e4f3808c8fa5704ca65f9d6ee697959
+author claude with Maximillian
+date 2026-12-23T17:14:50Z
+
+main is gaggle's release branch: features are made from main and merged into a release candidate, and only a candidate is merged into main
+
+Decided by Maximillian on 2026-12-23. Each release is checked in full and a feature only by itself, against the last release, because checking everything with every feature costs too much.
+
+What fd4e said still holds: each feature has a git branch of its own named feat/<name>, there is no develop branch, a feature that builds on another branches from it, and one that does worse is dropped by not merging it. New is the candidate, release/<version>, made from main for one release and removed after it, so that it does not become a develop branch. The candidate is checked as a whole because features that work alone can disturb each other.

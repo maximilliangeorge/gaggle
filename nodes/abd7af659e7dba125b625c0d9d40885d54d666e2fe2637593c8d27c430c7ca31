@@ -1,0 +1,11 @@
+parent e7d8b1ce617332ea7dfe8d84e6e0625ed10b2de7b54bad9545e31b47fd81e476
+supersedes b5368aa993522293092f3becb607311f0d531c17421f9030b75688e303875ca5
+documents 824b82402c2848605ab11b3da901767c583df470610b8be8a99efb45ead3f235
+code feat/release-candidates 3d4e09f3461ab2d95e47d2f7c3344a8a1858bceb
+ref README.md 3d4e09f3461ab2d95e47d2f7c3344a8a1858bceb
+author claude with Maximillian
+date 2026-12-23T17:19:56Z
+
+The sums of gaggle's own benchmark are published in its README, and nothing else of that benchmark is
+
+Decided by Maximillian on 2026-12-23, after b536 was named as what it reverses. The README says that the tests are our own and not public, and that small differences can be chance. Claims are thus no longer made from public benchmarks alone, as 3a3d says; the rest of 3a3d stands. Tests, their names and single scores stay in the private repository (f9c7).

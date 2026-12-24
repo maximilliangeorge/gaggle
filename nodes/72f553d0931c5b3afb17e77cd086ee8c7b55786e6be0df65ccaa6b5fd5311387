@@ -1,0 +1,12 @@
+parent 0e91dc51460e5d5324a4c876f4b8efbcc6465167dccfb888ed47d4126a4697cb
+parent abd7af659e7dba125b625c0d9d40885d54d666e2fe2637593c8d27c430c7ca31
+documents 824b82402c2848605ab11b3da901767c583df470610b8be8a99efb45ead3f235
+code feat/release-candidates 806f212e9d213e8a00acf2bec6ede0fab4c46692
+ref README.md 806f212e9d213e8a00acf2bec6ede0fab4c46692
+ref CLAUDE.md 806f212e9d213e8a00acf2bec6ede0fab4c46692
+author claude with Maximillian
+date 2026-12-24T09:02:50Z
+
+The release-candidate rules and the table of benchmark sums are in main, with Maximillian's yes, and went in without a release candidate because they change only docs
+
+Merged 2026-12-24, git branch and gaggle branch together. main had nothing of its own since the branch split off. The built files are those of c9fa4d7, so its full benchmark results are also this version's. The next change to what gaggle does goes through a candidate, as e7d8 says.
