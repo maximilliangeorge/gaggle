@@ -253,6 +253,7 @@ export class GitKind implements ProjectKind {
     // gone to another remote, and its history would be sent along.
     const theirs = remoteHasGraph ? gitOk(this.root, ["rev-parse", tracking]).trim() : null;
     const theirTree = theirs ? gitOk(this.root, ["rev-parse", `${theirs}^{tree}`]).trim() : null;
+    // The session-start hook knows a context history by this commit message.
     const commit =
       theirs && theirTree === tree
         ? theirs

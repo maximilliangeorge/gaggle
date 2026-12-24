@@ -140,20 +140,50 @@ test("cherry-pick copies a node from another branch and says when document edits
   expect(p.exists(".gaggle/files/o.md")).toBe(false);
   const copy = p.ok(["show", out.node.id]).nodes[0];
   expect([copy.statement, copy.body, copy.from, copy.refs[0].target]).toEqual(["Good idea from other", "Details.", src, "README.md"]);
-  // Only the statement, body and references travel.
-  expect(copy.labels).toEqual([]);
+  expect(copy.labels).toEqual(["theirs"]);
   expect(statements(p.ok(["context", "--brief"]))).toEqual(["root", "Good idea from other"]);
+});
+
+test("an undecided statement is still undecided after a cherry-pick", () => {
+  const p = gaggleProject();
+  p.commit("root");
+  p.ok(["branch", "other"]);
+  const src = p.commit("Drift is listed by file", "--label", "open", "--label", "drift");
+  p.ok(["checkout", "main"]);
+  const copy = p.ok(["cherry-pick", src]).node;
+  expect(copy.labels).toEqual(["open", "drift"]);
+  expect(p.ok(["status"]).open).toBe(1);
+  expect(p.ok(["context", "--label", "open"]).nodes.map((n: any) => n.id)).toEqual([copy.id]);
+});
+
+test("a cherry-picked statement about a convention is found by its label, with a warning that the file was left behind", () => {
+  const p = gaggleProject();
+  p.doc("conventions.md", "One fact per statement.\n");
+  p.commit("Add gaggle's default conventions", "--chore");
+  p.ok(["branch", "other"]);
+  p.doc("conventions.md", "Several facts per statement.\n");
+  const src = p.commit("A statement may hold several facts", "--label", "conventions");
+  p.ok(["checkout", "main"]);
+  const out = p.ok(["cherry-pick", src]);
+  expect(p.ok(["log", "--label", "conventions"]).nodes.map((n: any) => n.id)).toEqual([out.node.id]);
+  expect(out.documentsNotCopied).toEqual(["conventions.md"]);
+  expect(out.warnings[0]).toContain("make them by hand");
+  expect(p.doc("conventions.md")).toBe("One fact per statement.\n");
 });
 
 test("output longer than a pipe's buffer reaches a slow reader whole", () => {
   const p = gaggleProject();
-  const id = p.commit("A node with a long body", "--body", "x".repeat(200_000));
+  // Several nodes make the length, since Linux takes at most 128 KiB in one argument.
+  const bodies = ["a", "b", "c", "d"].map((c) => c.repeat(60_000));
+  const ids = bodies.map((body, i) => p.commit(`Long node ${i + 1}`, "--body", body));
   const main = resolve(import.meta.dir, "../../src/main.ts");
-  const r = Bun.spawnSync(["sh", "-c", `bun "${main}" show ${id} --json | (sleep 1; wc -c)`], {
+  const r = Bun.spawnSync(["sh", "-c", `bun "${main}" show ${ids.join(" ")} --json | (sleep 1; cat)`], {
     cwd: p.dir,
     env: { ...process.env, ...GIT_ENV, GAGGLE_NO_UPDATE_CHECK: "1" },
   });
-  expect(Number(r.stdout.toString().trim())).toBeGreaterThan(200_000);
+  // A pipe holds 64 KiB by default on Linux and macOS.
+  expect(r.stdout.length).toBeGreaterThan(3 * 64 * 1024);
+  expect(JSON.parse(r.stdout.toString()).nodes.map((n: any) => n.body)).toEqual(bodies);
 });
 
 test("context and log can be narrowed to labels, or leave labels out", () => {

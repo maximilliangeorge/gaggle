@@ -1,9 +1,9 @@
 // The staleness hook shipped with the report skill, run after commit, checkout
 // and merge the way an agent's harness would run it.
 import { expect, test } from "bun:test";
-import { chmodSync, existsSync, mkdirSync, realpathSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdirSync, realpathSync, renameSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
-import { GIT_ENV, gaggleProject, gitProject, tempDir, type Project } from "../helpers";
+import { GIT_ENV, gaggleProject, gitProject, Project, sh, tempDir } from "../helpers";
 
 const HOOK = resolve(import.meta.dir, "../../skills/report/hooks/stale-check.sh");
 const MAIN = resolve(import.meta.dir, "../../src/main.ts");
@@ -157,6 +157,85 @@ test("a session in a project with a graph starts with gaggle status; other proje
   // A git project without a graph, and a folder outside git, are left alone.
   expect(sessionStart(gitProject().dir)).toBe("");
   expect(sessionStart(tempDir())).toBe("");
+});
+
+// A project whose context history was pushed to a bare repository, for clones
+// in which `gaggle init` has not been run.
+function pushedProject(): { p: Project; bare: string } {
+  const p = gaggleProject();
+  p.commit("Here we are");
+  const bare = join(tempDir(), "shared.git");
+  p.git("init", "-q", "--bare", "-b", "main", bare);
+  p.git("remote", "add", "origin", bare);
+  p.git("push", "-q", "origin", "main");
+  p.ok(["push"]);
+  return { p, bare };
+}
+
+function cloneOf(bare: string, ...options: string[]): Project {
+  const dir = join(tempDir(), "clone");
+  sh(tempDir(), ["git", "clone", "-q", ...options, bare, dir]);
+  return new Project(dir);
+}
+
+test("in a clone where gaggle init has not been run, the session-start notice names it", () => {
+  const { bare } = pushedProject();
+  const c = cloneOf(bare);
+  // The remote is gone, so the notice can only come from what the clone holds.
+  renameSync(bare, `${bare}.away`);
+  const out = sessionStart(c.dir);
+  expect(out).toContain("context history");
+  expect(out).toContain("`gaggle init`");
+  expect(out.trim().split("\n")).toHaveLength(1);
+  // From a subfolder and in a second worktree as well.
+  mkdirSync(join(c.dir, "sub"));
+  expect(sessionStart(join(c.dir, "sub"))).toBe(out);
+  const second = join(tempDir(), "second");
+  c.git("worktree", "add", "-q", second, "-b", "feature");
+  expect(sessionStart(second)).toBe(out);
+  // Without the binary it says how to get it.
+  const withoutGaggle = `${pathWithoutGaggle()}:${dirname(Bun.which("git")!)}`;
+  expect(sessionStart(c.dir, withoutGaggle)).toContain("install.sh | sh");
+  // The hook set nothing up.
+  expect(c.exists(".gaggle")).toBe(false);
+  expect(c.exists(".git/gaggle")).toBe(false);
+  // Once init has pulled the context history, the usual notice takes over in both worktrees.
+  renameSync(`${bare}.away`, bare);
+  c.ok(["init"]);
+  expect(sessionStart(c.dir)).toContain("On branch main at");
+  expect(sessionStart(second)).toContain("On branch main at");
+  expect(sessionStart(c.dir)).not.toContain("gaggle init");
+});
+
+test("the notice in a clone gives commands that work when the remote is not called origin", () => {
+  const { p, bare } = pushedProject();
+  const c = cloneOf(bare, "-o", "upstream");
+  const out = sessionStart(c.dir);
+  expect(out).toContain("upstream");
+  expect(out).not.toContain("gaggle pull");
+  c.ok(["init"]);
+  expect(c.ok(["status"]).statements).toBe(1);
+
+  // init asks origin alone where there is one; a context history on another remote needs a pull.
+  const plain = join(tempDir(), "plain.git");
+  p.git("init", "-q", "--bare", "-b", "main", plain);
+  p.git("push", "-q", plain, "main");
+  const two = cloneOf(plain);
+  expect(sessionStart(two.dir)).toBe("");
+  two.git("remote", "add", "shared", bare);
+  two.git("fetch", "-q", "shared");
+  expect(sessionStart(two.dir)).toContain("`gaggle init` and then `gaggle pull shared`");
+  two.ok(["init"]);
+  two.ok(["pull", "shared"]);
+  expect(two.ok(["status"]).statements).toBe(1);
+});
+
+test("a git branch that only happens to be called gaggle is no context history", () => {
+  const p = gitProject();
+  const bare = join(tempDir(), "code.git");
+  p.git("init", "-q", "--bare", "-b", "main", bare);
+  p.git("push", "-q", bare, "main", "main:gaggle", "main:feat/gaggle");
+  expect(sessionStart(cloneOf(bare).dir)).toBe("");
 });
 
 test("without a conventions file of its own, a project's session-start notice names gaggle's defaults", () => {

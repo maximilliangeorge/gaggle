@@ -122,7 +122,7 @@ What you write in `CLAUDE.md`, `AGENTS.md` or another file of instructions for y
 
 ## Skills
 
-The plugin ships eight skills: **gaggle** (recording and reading), **report** (a prose summary for people; agents work from the context history itself), **digest** (folding a part of a long graph into one node), **merge**, **drift-review** (settling references whose files changed), **setup** and **retrofit** (seeding an empty graph from a project's existing docs) and **restate** (bringing older statements in line with the project's conventions), plus two hooks: one prints `gaggle status` when a session starts and names the project's conventions, the other reports stale summaries.
+The plugin ships eight skills: **gaggle** (recording and reading), **report** (a prose summary for people; agents work from the context history itself), **digest** (folding a part of a long graph into one node), **merge**, **drift-review** (settling references whose files changed), **setup** and **retrofit** (seeding an empty graph from a project's existing docs) and **restate** (bringing older statements in line with the project's conventions), plus two hooks: one prints `gaggle status` when a session starts and names the project's conventions, or names `gaggle init` in a clone that has not pulled the context history yet, the other reports stale summaries.
 
 ## Develop
 

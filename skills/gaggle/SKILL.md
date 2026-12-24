@@ -141,14 +141,14 @@ Set the author to describe the situation, through `GAGGLE_AUTHOR` or `--author`:
 - New branch from here: `gaggle branch <name>` (the worktree moves onto it).
 - Back to an earlier point: `gaggle checkout <node>`, then `gaggle branch <name>`.
 - Switch branch: `gaggle checkout <branch>`. Commit or discard document edits first; checkout refuses while documents have unsaved changes.
-- Adopt one idea from another branch: `gaggle cherry-pick <node>`. It copies the statement, body and references, not document edits. A statement labelled `conventions` is not cherry-picked, since the edit to `conventions.md` and the label would be left behind and the statement and the file would disagree: make the same edit by hand and commit it with the same statement and label.
+- Adopt one idea from another branch: `gaggle cherry-pick <node>`. It copies the statement, body, references and labels, not document edits, so an open statement stays open. A chore arrives as a statement without its labels. A statement labelled `conventions` is not cherry-picked, since the edit to `conventions.md` would be left behind and the statement and the file would disagree: make the same edit by hand and commit it with the same statement and label.
 - Join two branches: the **merge** skill.
 
 Nothing is deleted: `gaggle branch -d` removes only the pointer.
 
 ## When a command refuses
 
-A refusal exits non-zero with a reason and a `try:` line (JSON: `error.reason`, `error.hint`). Run the hint. When the refusal says the project has no context history yet, suggest the **setup** skill to the person instead of creating a graph yourself. If `commit` reports your node "sits off the branch", another agent moved the branch first: your node is saved; run `gaggle branch <name>` and then `gaggle merge <their branch>`.
+A refusal exits non-zero with a reason and a `try:` line (JSON: `error.reason`, `error.hint`). Run the hint. When the refusal says the project has no context history yet, suggest the **setup** skill to the person instead of creating a graph yourself. The exception is a clone of a project that has one, which the session-start notice points out: there `gaggle init` pulls what exists and creates nothing new, so run the commands the notice names, then start the session as above. If `commit` reports your node "sits off the branch", another agent moved the branch first: your node is saved; run `gaggle branch <name>` and then `gaggle merge <their branch>`.
 
 ## Syncing
 
