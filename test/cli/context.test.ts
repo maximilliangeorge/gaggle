@@ -140,9 +140,35 @@ test("cherry-pick copies a node from another branch and says when document edits
   expect(p.exists(".gaggle/files/o.md")).toBe(false);
   const copy = p.ok(["show", out.node.id]).nodes[0];
   expect([copy.statement, copy.body, copy.from, copy.refs[0].target]).toEqual(["Good idea from other", "Details.", src, "README.md"]);
-  // Only the statement, body and references travel.
-  expect(copy.labels).toEqual([]);
+  expect(copy.labels).toEqual(["theirs"]);
   expect(statements(p.ok(["context", "--brief"]))).toEqual(["root", "Good idea from other"]);
+});
+
+test("an undecided statement is still undecided after a cherry-pick", () => {
+  const p = gaggleProject();
+  p.commit("root");
+  p.ok(["branch", "other"]);
+  const src = p.commit("Drift is listed by file", "--label", "open", "--label", "drift");
+  p.ok(["checkout", "main"]);
+  const copy = p.ok(["cherry-pick", src]).node;
+  expect(copy.labels).toEqual(["open", "drift"]);
+  expect(p.ok(["status"]).open).toBe(1);
+  expect(p.ok(["context", "--label", "open"]).nodes.map((n: any) => n.id)).toEqual([copy.id]);
+});
+
+test("a cherry-picked statement about a convention is found by its label, with a warning that the file was left behind", () => {
+  const p = gaggleProject();
+  p.doc("conventions.md", "One fact per statement.\n");
+  p.commit("Add gaggle's default conventions", "--chore");
+  p.ok(["branch", "other"]);
+  p.doc("conventions.md", "Several facts per statement.\n");
+  const src = p.commit("A statement may hold several facts", "--label", "conventions");
+  p.ok(["checkout", "main"]);
+  const out = p.ok(["cherry-pick", src]);
+  expect(p.ok(["log", "--label", "conventions"]).nodes.map((n: any) => n.id)).toEqual([out.node.id]);
+  expect(out.documentsNotCopied).toEqual(["conventions.md"]);
+  expect(out.warnings[0]).toContain("make them by hand");
+  expect(p.doc("conventions.md")).toBe("One fact per statement.\n");
 });
 
 test("output longer than a pipe's buffer reaches a slow reader whole", () => {

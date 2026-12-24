@@ -750,7 +750,7 @@ export function cherryPick(app: App, target: string) {
   const edited = [...new Set([...before.keys(), ...after.keys()])].filter((p) => before.get(p) !== after.get(p)).sort();
   if (edited.length) {
     warnings.push(
-      `${app.graph.short(src.id)} also edited documents (${edited.join(", ")}); those edits were not copied`,
+      `${app.graph.short(src.id)} also edited documents (${edited.join(", ")}); those edits were not copied, so make them by hand if the statement needs them`,
     );
   }
   if (src.corpora.length || src.digest !== undefined) {
@@ -760,9 +760,18 @@ export function cherryPick(app: App, target: string) {
         : `${app.graph.short(src.id)} is in ${src.corpora.join(", ")}; the corpus was not copied`,
     );
   }
+  // The copy of a chore is a statement. A label on a chore marks work done on
+  // the branch it was made on, such as the end of a tidy or a restate pass, so
+  // it would be untrue here.
+  const labels = src.chore ? [] : src.labels;
+  if (src.chore && src.labels.length) {
+    warnings.push(
+      `${app.graph.short(src.id)} is a chore; it was copied as a statement, without its label${src.labels.length === 1 ? "" : "s"} ${src.labels.join(", ")}`,
+    );
+  }
   const r = makeNode(
     app,
-    { statement: src.statement, body: src.body, refs: src.refs, supersedes: [], chore: false, labels: [], from: src.id },
+    { statement: src.statement, body: src.body, refs: src.refs, supersedes: [], chore: false, labels, from: src.id },
     "head",
   );
   return {
