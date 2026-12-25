@@ -1,4 +1,4 @@
-<!-- conventions: gaggle defaults, 2026-12-23 -->
+<!-- conventions: gaggle defaults, 2026-12-25 -->
 
 # Conventions
 
@@ -41,7 +41,7 @@ Anything with a fact in it is not a chore, however small: a default value, where
 
 - **Statement**: one line that stands alone when read in a list of others. Not "The hook is silent without `.gaggle/`" in a project with two hooks, but "The staleness hook is silent without `.gaggle/`". It records what is now agreed, not what you did ("Use one store per project", not "Looked at stores"). Something that exists but is not agreed, such as a question or a finding, carries the label `open`.
 - **One fact per statement.** A statement is superseded whole, so one that holds five facts has to be restated in full when one of them changes, and in practice is amended instead. Not "The store is plain files, one per node, named by hash, and never changed", but four statements. `commit` prints a notice for a statement over 160 characters; split it next time.
-- **A revision supersedes what it revises,** and states the whole fact as it now stands. Look for the earlier statement before you commit (`gaggle grep <word>`) and name it with `--supersedes <node>`. Not "The store goes back to one file per node" beside the earlier statement, but one node that supersedes it: "The store holds one file per node". When only half of a statement is replaced, restate the other half without it.
+- **A revision supersedes what it revises,** and states the whole fact as it now stands. What the person says today about something recorded is a revision, also when they do not call it one. Look for the earlier statement before you commit (`gaggle grep <word>`) and name it with `--supersedes <node>`. Not "The store goes back to one file per node" beside the earlier statement, but one node that supersedes it: "The store holds one file per node". When only half of a statement is replaced, restate the other half without it.
 - **No status in the wording.** Never write "proposed", "next", "for now" or "agreed" into a statement: the words stay after they stop being true. Not "Proposed: drift is listed by file", but "Drift is listed by file", labelled `open` while it is a proposal; agreeing to it is a node that supersedes it.
 - **Body**: the reasoning, alternatives dropped, open doubts. If the statement derives from a source or a premise, say so here. A source or premise may be something outside the context history, such as a file, a test run or a URL, or another node, named by ID.
 
