@@ -78,6 +78,7 @@ The CLI is deterministic and runs no model. Everything that needs judgement, suc
 44. As an agent, I want `gaggle cherry-pick <node>` to copy a node's statement, body, references and labels onto my branch with a `from` line, and to tell me when the original's document edits were not copied, so that I can adopt an idea from another direction knowingly.
 44a. As an agent, I want a cherry-picked statement labelled `open` to arrive with that label, so that something undecided on one branch does not look agreed on another.
 44b. As an agent, I want a chore's labels to stay behind when I cherry-pick it, with a warning, so that the mark of a tidy or restate pass does not say the pass was done on my branch.
+44c. As a person, I want an open statement refused when it supersedes an agreed one, unless the agent passes my words that the decision is open again, so that a problem found with a rule never removes the rule from the context.
 
 ### Drift
 
@@ -283,6 +284,7 @@ Specified and built 2026-12-23. gaggle is split in two. The **core** is the same
 180. As an agent, I want the gaggle skill to have me read that file after `gaggle status` and before the context, so that I know how to read the statements when I get to them.
 181. As an agent, I want the session-start notice to name the file, or gaggle's defaults when the project has none, so that I do not depend on having opened the skill to know which conventions to read.
 181a. As an agent in a clone where `gaggle init` has not been run, I want the session-start notice to say that the project has a context history and to name the command that pulls it, so that I do not start work without it.
+181b. As an agent, I want the session-start notice to state in full the two rules I need in every task, on decisions never carried out and on replacing statements, so that they reach me when I open nothing else.
 182. As an agent in a project without the file, I want to follow the defaults that ship with gaggle, so that a project made before this change works as it does today.
 183. As an agent, I want the other skills that write or judge statements (digest, retrofit, restate, merge) to use the project's file where they now carry rules of their own, so that two skills never ask for different things.
 184. As an agent, I want the skills to keep what is the same in every project, which is how each command and procedure works, so that a conventions file does not have to explain gaggle.
