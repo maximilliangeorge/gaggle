@@ -1,0 +1,12 @@
+parent 8d1628385bdc946f2e951f6bcf594b6d996b7afd06c7e355ba2e58e17f5f3b13
+documents 6ec04d6e1a5f60206ec1069439c614ac73b67dc5dd0a9aaba534300269da5797
+code main ea0f26cdbfe04734e536933dcf76791fbe8cfd9b
+ref https://github.com/for-ai/MemoryCode
+ref https://huggingface.co/datasets/emmatliu/StateMemBench
+ref https://github.com/jq-ding/MemProbe
+author claude with Maximillian
+date 2026-12-25T01:14:08Z
+
+Whether gaggle beats Claude Code's own memory under change is decided on held-out parts of MemoryCode, StateMemBench and MemProbe, by a plan written before any comparison
+
+Written on 2026-12-25 in PLAN.md of ~/Development/sde-bench-gaggle, a local repository. From a survey of about 20 public benchmarks: all three are public, openly licensed and made by others; two are scored without a judge. Histories are played as real Claude Code sessions with Haiku 5.5, both memories are told alike to read and record, and gaggle may be improved only on a part kept apart. Superior means a significant gain on at least two of the three and no significant loss. DreamBench-SWE fits better by design, but the tests of its last session are withheld.

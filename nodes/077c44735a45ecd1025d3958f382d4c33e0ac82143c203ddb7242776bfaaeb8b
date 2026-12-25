@@ -1,0 +1,10 @@
+parent 21f123c8349e1876f30b9bdc718a1ea9e6f249a1675b150f8ba7864455759747
+documents 1dae8e72d66460a0a7a6e856c29d35eb28a0ce00be77bde4ef62c91fe2d299fa
+code feat/apply-earlier-decision b84d6b9c2fad5716d8b4181b36853c19b47d698d
+label open
+author claude with Maximillian
+date 2026-12-24T18:39:29Z
+
+Whether an agent asks the person before it carries out an earlier decision that was never built is not settled
+
+Maximillian on 2026-12-24, about the example of an invoice whose total is fixed and whose due date, decided in March, is added along with it: 'Good, but perhaps ask the user. But this is a good proactive routine to implement.' This bears on 77e7, which has the agent carry the decision out in the part it is changing and say so, and ask first only when a wrong guess is hard to take back or the part was changed on purpose.

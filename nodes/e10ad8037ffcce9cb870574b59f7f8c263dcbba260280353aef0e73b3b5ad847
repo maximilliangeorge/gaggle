@@ -1,0 +1,12 @@
+parent 077c44735a45ecd1025d3958f382d4c33e0ac82143c203ddb7242776bfaaeb8b
+supersedes 77e70d33c14c48041ad808d475515fd8c68c0d55133f281cfab3be78570fb513
+supersedes 077c44735a45ecd1025d3958f382d4c33e0ac82143c203ddb7242776bfaaeb8b
+documents bf83bbf9b613ca661648267667e8bc7a6d78ade4a44957da138fb78ed1b003d0
+code feat/apply-earlier-decision 959e2ce6c2e08b18b07a148e6496d57b357fb009
+ref skills/gaggle/SKILL.md 959e2ce6c2e08b18b07a148e6496d57b357fb009
+author claude with Maximillian
+date 2026-12-24T19:02:31Z
+
+An agent carries out a decision that was never built when it is small, easy to undo and in the part its task changes, and asks whether to keep it; otherwise it finishes the task and asks first
+
+Agreed with Maximillian on 2026-12-24. They found carrying it out a good proactive routine, but wanted the person asked. Asking first every time was turned down: the person decided it already, and an unread question leaves the work undone. Asked first: what is large, hard to take back or seen by other people, and what something since then speaks against. Parts the task leaves alone are named and not changed. With no person present the small ones are carried out and named. A statement labelled open is not a decision. It stands beside 8f6c.

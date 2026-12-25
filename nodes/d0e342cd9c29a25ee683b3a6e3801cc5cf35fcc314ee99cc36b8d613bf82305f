@@ -1,0 +1,11 @@
+parent c6fa1500e6c1c02f47c5412a646a6061e909f5e5623e8bd61a068c160e832f7d
+documents 873ff7a5d9aa4290216887ad67cec6ec872ace3c7288f74fd75997b56bd5afc6
+code feat/reopen bbeee88f74a05ca36681bf783add74f9ee63bcf0
+ref src/commands.ts bbeee88f74a05ca36681bf783add74f9ee63bcf0
+ref skills/gaggle/SKILL.md bbeee88f74a05ca36681bf783add74f9ee63bcf0
+author claude with Maximillian
+date 2026-12-24T19:02:30Z
+
+An open statement supersedes an agreed one only when the person said that the decision is open again, and their words are kept in its body
+
+Agreed with Maximillian on 2026-12-24. They turned down a refusal without exception: replacing something agreed with something open is fine, but only upon clear acceptance. Seen before: sessions that found a problem with a rule recorded it as open and superseded the rule itself, which took the rule out of the context until they noticed. The skill forbade it, but most of those sessions had not opened the skill, so gaggle commit now refuses it and names --reopen for the exception. An author marked (unattended) cannot reopen. Chores and statements superseded already do not count as agreed, since nothing is lost with them. On a merge node the same holds. gaggle cannot tell whether the quoted words were said; keeping them makes a wrong claim visible afterwards.

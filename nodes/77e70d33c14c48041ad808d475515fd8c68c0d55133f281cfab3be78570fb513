@@ -1,0 +1,11 @@
+parent 9b81d1f833b636cfb416cb5bed26328a8589f2437c1a96c88d2398816718781e
+supersedes 944327a3f3d61f760a07f365ac06031af77fb1ca6a96a73d5b29b3769915b081
+documents 1dae8e72d66460a0a7a6e856c29d35eb28a0ce00be77bde4ef62c91fe2d299fa
+code feat/apply-earlier-decision b84d6b9c2fad5716d8b4181b36853c19b47d698d
+ref skills/gaggle/SKILL.md b84d6b9c2fad5716d8b4181b36853c19b47d698d
+author claude with Maximillian
+date 2026-12-24T11:22:50Z
+
+When a task changes something an earlier decision is about, and it was never carried out there, the agent carries it out in that part and says so
+
+Agreed with Maximillian on 2026-12-24, after the first sde-bench pilot. Sessions that read a decision the code did not follow reported the gap and left the code as it was, in 2 of 12 tasks, also when they were fixing that very function; 9443 recorded this as a question. The person had made the decision already, so carrying it out needs no new yes. Limits chosen while writing: parts the task leaves alone are named and not changed; the agent asks first when a wrong guess is hard to take back or when the part was plainly changed on purpose after the decision; a statement labelled open is not a decision. It stands beside 8f6c, which covers a request that does not fit an earlier statement. The example in the skill was chosen so that it resembles no task of the benchmarks it is measured with.

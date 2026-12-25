@@ -1,0 +1,11 @@
+parent 06e958810e597a4ee6b462e38065aeb56a8b996c280029f84f3f8b7441ced70e
+documents 6ec04d6e1a5f60206ec1069439c614ac73b67dc5dd0a9aaba534300269da5797
+code release/0.1.2 e9d4a98efa67d233508bd15395ae1558476f6af8
+ref skills/gaggle/hooks/session-start.sh e9d4a98efa67d233508bd15395ae1558476f6af8
+ref test/cli/hook.test.ts e9d4a98efa67d233508bd15395ae1558476f6af8
+author claude with Maximillian
+date 2026-12-24T21:54:01Z
+
+The first rule in the session-start message also says never to change something the person set after the decision, but to ask first
+
+Agreed with Maximillian on 2026-12-24. The rule told sessions to carry out a small decision that was never built (e10a), and only the skill had the exception for something changed on purpose since. A session that had not opened the skill changed back what the person had just set, committed it, and asked afterwards. An older version without the rule did this once too, so the rule is not shown to be the cause. The message still has two rules and no more (f2d7).

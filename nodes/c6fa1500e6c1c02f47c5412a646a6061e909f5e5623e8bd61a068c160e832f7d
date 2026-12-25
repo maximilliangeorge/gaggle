@@ -1,0 +1,14 @@
+parent 7e1ed05eb34d9f60400bcfa7d88d11e369cc09f76236e6fd33ea4a31adc9554f
+supersedes 7e1ed05eb34d9f60400bcfa7d88d11e369cc09f76236e6fd33ea4a31adc9554f
+documents 89376c37388b0261c1ac6c7466dc1d7055d0095293b26f73fc06cda47920f427
+code main 82a9d06d3b9f7df7186eb5190944574be213e30e
+author claude with Maximillian
+date 2026-12-24T11:54:03Z
+
+On sde-bench's 27 past-chat tasks with Haiku 5.5, gaggle and Claude Code's own memory do equally well: 63 and 64 of 81 first tries, no memory 5, the facts told again 78
+
+Run full-haiku-1 in ~/Development/sde-bench-gaggle, 2026-12-24, three rounds, 2.25 dollars, gaggle 82a9d06. The corrected pilot on 12 of these tasks gave 10 and 11. An earlier pilot had gaggle ahead 9 to 5, which came with a flaw in the setup: code changes made in the chats were thrown away. A gaggle test session cost 1.6 times as much as one with the own memory (0.573 against 0.348 dollars for 81) and took 8.9 turns against 7.0.
+
+Read from the needed facts and the sessions' last replies, not from every memory in full. gaggle's 18 failures: 8 where the session named the recorded rule and left it out of the fix, as 9443 describes (three tasks); 3 in a task that also fails when told the facts; 2 where another task's chat gave a different number for the same setting, which is a fault of playing all chats in one project; 5 others, one each. The own memory leaves recorded rules out in the same way, and in addition fails tasks whose fact it did not hold.
+
+On tasks where the rule was replaced in a later chat gaggle solved 15 of 18 and the own memory 13, too few to tell apart. The project is small and the history short, so this says nothing about long histories.

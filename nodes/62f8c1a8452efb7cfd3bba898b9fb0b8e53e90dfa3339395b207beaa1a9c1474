@@ -1,0 +1,9 @@
+parent 5acda8e050f6ac3400c77f369d16844510748cd2d9933d652c368ac3ffc8ebea
+documents 6ec04d6e1a5f60206ec1069439c614ac73b67dc5dd0a9aaba534300269da5797
+code release/0.1.2 89f2632977658d1e93db947378a448f0b35f1e8a
+author claude with Maximillian
+date 2026-12-25T00:58:06Z
+
+On gaggle's own benchmark release/0.1.2 follows what the person said earlier a little more often than the release before it, too little to be sure of
+
+Two full runs, before and after the last sentence was added to the session-start message (5acd). The public table shows the last one. The clearer gain is on sde-bench (06e9), which was not played again after that sentence.

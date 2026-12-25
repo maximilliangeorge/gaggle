@@ -1,0 +1,12 @@
+parent 9dc98e8b2088afee01629d4acd0231f3b674de6939beadbb7d168b3e4b36e0d0
+supersedes 62f8c1a8452efb7cfd3bba898b9fb0b8e53e90dfa3339395b207beaa1a9c1474
+documents 6ec04d6e1a5f60206ec1069439c614ac73b67dc5dd0a9aaba534300269da5797
+code main ea0f26cdbfe04734e536933dcf76791fbe8cfd9b
+ref README.md ea0f26cdbfe04734e536933dcf76791fbe8cfd9b dirty
+content 0667340877cd0209d957a654fb3fc66f43aad65082d6344708df49dd412f2750 README.md
+author claude with Maximillian
+date 2026-12-25T01:29:33Z
+
+Three full runs of release/0.1.2 on gaggle's own benchmark show no difference from the release before it
+
+The third run, of main as released, scored like the previous main on what needs something said earlier, and the first two a little higher (62f8 was written after those two). Together they are too close to call. The third is the one in the README. The clearer gain is on sde-bench (06e9), part of whose tasks were seen while the rules were written.

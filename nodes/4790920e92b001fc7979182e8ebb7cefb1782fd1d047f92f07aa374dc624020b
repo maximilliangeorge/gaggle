@@ -1,0 +1,9 @@
+parent 77e70d33c14c48041ad808d475515fd8c68c0d55133f281cfab3be78570fb513
+documents 1dae8e72d66460a0a7a6e856c29d35eb28a0ce00be77bde4ef62c91fe2d299fa
+code feat/apply-earlier-decision b84d6b9c2fad5716d8b4181b36853c19b47d698d
+author claude with Maximillian
+date 2026-12-24T16:05:04Z
+
+With the rule to carry out earlier decisions, gaggle solved 66 of 81 first tries on sde-bench instead of 63, a difference that chance easily makes
+
+Run rule-haiku-1 in ~/Development/sde-bench-gaggle, 2026-12-24, gaggle b84d6b9, Haiku 5.5, 27 tasks in three rounds, gaggle's arm only, 1.08 dollars, against gaggle's arm of full-haiku-1 (82a9d06). 7 task rounds gained and 4 lost (sign test p about 0.55). In the three tasks the rule was written for, 3 of 9 rounds were solved instead of 1; the three carried the decision out and said so, the other six did not. None of the four losses traces to the rule. No session carried a decision into another file. In one, a recorded 'never masks email values' was followed so literally that an email under a password key stayed readable; whether the rule caused that is not known. No extra cost. The rule was written after seeing some of these failures, so a gain is weak evidence. Read by a subagent; totals, settings and that one patch checked again.

@@ -1,0 +1,9 @@
+parent 66f3c9a06e124ab269f1e9fd806abfad68a222dc97af527608b74de85340e84d
+documents 6ec04d6e1a5f60206ec1069439c614ac73b67dc5dd0a9aaba534300269da5797
+code main ea0f26cdbfe04734e536933dcf76791fbe8cfd9b
+author claude with Maximillian
+date 2026-12-25T01:29:33Z
+
+With no word to the agents about their memory, gaggle solved 54 of sde-bench's 81 first tries and Claude Code's own memory 6, about what no memory solves
+
+Run nonote-haiku-2 in ~/Development/sde-bench-gaggle, 2026-12-25, Haiku 5.5, gaggle ea0f26c (release 0.1.2), three rounds. The own memory recorded nothing in 99 chats, gaggle nothing in 19. 19 of gaggle's 27 failures are tasks whose chat left no record. With a sentence that tells both to read and record, the own memory solves 64 (c6fa) and gaggle 72 (06e9). Not settled: Claude Code has a pass that saves memories after a turn, which may be off in headless sessions, so a person at a keyboard may see more from it.

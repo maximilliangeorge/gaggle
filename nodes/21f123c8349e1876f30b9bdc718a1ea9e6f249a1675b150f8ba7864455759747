@@ -1,0 +1,10 @@
+parent 4790920e92b001fc7979182e8ebb7cefb1782fd1d047f92f07aa374dc624020b
+documents 1dae8e72d66460a0a7a6e856c29d35eb28a0ce00be77bde4ef62c91fe2d299fa
+code feat/apply-earlier-decision b84d6b9c2fad5716d8b4181b36853c19b47d698d
+label open
+author claude with Maximillian
+date 2026-12-24T16:05:04Z
+
+About three in ten test sessions on sde-bench never open the gaggle skill, though the session-start message tells them to, so rules that stand only there do not reach them
+
+Counted in the transcripts of 2026-12-24: 22 of 81 sessions with gaggle 82a9d06 and 24 of 81 with b84d6b9, Haiku 5.5. Two more opened it only after their edit. gaggle's own benchmark shows the same pattern in sessions that wrongly superseded a statement.

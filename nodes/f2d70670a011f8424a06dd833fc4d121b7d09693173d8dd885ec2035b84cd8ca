@@ -1,0 +1,12 @@
+parent e10ad8037ffcce9cb870574b59f7f8c263dcbba260280353aef0e73b3b5ad847
+supersedes fdae702077f1f695dc5ddea00f797fbe88e931be0e170695ef6176dd7c7e41e2
+documents bf83bbf9b613ca661648267667e8bc7a6d78ade4a44957da138fb78ed1b003d0
+code feat/apply-earlier-decision 959e2ce6c2e08b18b07a148e6496d57b357fb009
+ref skills/gaggle/hooks/session-start.sh 959e2ce6c2e08b18b07a148e6496d57b357fb009
+ref test/cli/hook.test.ts 959e2ce6c2e08b18b07a148e6496d57b357fb009
+author claude with Maximillian
+date 2026-12-24T19:02:31Z
+
+The session-start hook asks for the skill, the conventions, a lookup of the person's own rules and the whole list of statements, then states two rules in full: on decisions never carried out and on replacing statements
+
+Agreed with Maximillian on 2026-12-24. About three in ten sessions never open the skill (21f1), so a rule that stands only there does not reach them. Two rules and no more, since a longer notice is easier to pass over. As before, the hook comes after gaggle status and is silent where there is no context history.

@@ -1,0 +1,9 @@
+parent 62f8c1a8452efb7cfd3bba898b9fb0b8e53e90dfa3339395b207beaa1a9c1474
+documents 6ec04d6e1a5f60206ec1069439c614ac73b67dc5dd0a9aaba534300269da5797
+code main ea0f26cdbfe04734e536933dcf76791fbe8cfd9b
+author claude with Maximillian
+date 2026-12-25T00:58:26Z
+
+release/0.1.2 is in main, with Maximillian's yes: small decisions that were never built are carried out and asked about, two rules stand in the session-start message, and an open statement no longer replaces an agreed one
+
+Merged on 2026-12-25 and pushed to GitHub with its context history, sde-bench's results included.

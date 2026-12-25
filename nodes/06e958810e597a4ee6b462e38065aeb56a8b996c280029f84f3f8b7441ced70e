@@ -1,0 +1,9 @@
+parent 30d5ba5a02ee32d51d6b7a7ad694069c3af599a9c9ecfb8ec466a32cf551bba3
+documents 6ec04d6e1a5f60206ec1069439c614ac73b67dc5dd0a9aaba534300269da5797
+code release/0.1.2 633bec782f643b84a1fceac20327d515cbeb8675
+author claude with Maximillian
+date 2026-12-24T19:55:46Z
+
+gaggle's release candidate 0.1.2 solved 72 of 81 first tries on sde-bench, against 63 for main
+
+Run rc-012-haiku-1 in ~/Development/sde-bench-gaggle, 2026-12-24, gaggle 633bec7, Haiku 5.5, 27 tasks in three rounds, gaggle's arm only, 1.11 dollars, against full-haiku-1 (82a9d06). 12 task rounds gained and 3 lost (sign test p = 0.035), five tasks better and none worse (p = 0.06). Claude Code's own memory had 64 in full-haiku-1. The rules were written after seeing some of these tasks fail, so this is no fair comparison with it. In the three tasks the first rule was written for, 7 of 9 rounds were solved, against 1. Sessions named what they had carried out and asked whether to keep it, though not always in as many words. The refusal of an open statement replacing an agreed one came up twice; one of the two sessions had labelled a decision open by mistake and then recorded it rightly.

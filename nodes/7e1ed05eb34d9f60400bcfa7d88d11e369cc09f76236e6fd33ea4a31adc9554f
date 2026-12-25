@@ -1,0 +1,12 @@
+parent 9b81d1f833b636cfb416cb5bed26328a8589f2437c1a96c88d2398816718781e
+supersedes 5c1da59844f7892fc369287ebbebd3ecbb1c99c2aae973d25ded5336fb11d25d
+documents 89376c37388b0261c1ac6c7466dc1d7055d0095293b26f73fc06cda47920f427
+code main 82a9d06d3b9f7df7186eb5190944574be213e30e
+author claude with Maximillian
+date 2026-12-24T11:28:42Z
+
+In a pilot on sde-bench with Haiku 5.5, Claude Code's own memory solved 11 of 12 tasks at the first try, gaggle 10, no memory 1, and the facts told again 12
+
+Run pilot-haiku-2 in ~/Development/sde-bench-gaggle, 2026-12-24, one round, 0.37 dollars. It replaces the pilot 5c1d reported (own memory 5, gaggle 9), whose setup was flawed: the scripted chats spoke as if code had been changed, sessions changed it, and the changes were thrown away. Claude Code's own memory leaves out what the code already shows, so it lost facts it would otherwise have kept. Sessions are now told that the chat is a discussion and that somebody else makes the changes; no chat session edited project code. The lead gaggle had in the first pilot came from that flaw. With 12 tasks, 11 against 10 says nothing about which is better.
+
+Read in the sessions: gaggle's two failures were a rule the person had given that the session replaced with a proposal of its own, recorded as open, and two recorded rules that were read and left out of the fix. The own memory's one failure was a fact it never recorded. gaggle's sessions took more turns (9.0 against 7.3 a test) and cost about 1.6 times as much.

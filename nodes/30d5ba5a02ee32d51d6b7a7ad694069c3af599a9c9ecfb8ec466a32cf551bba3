@@ -1,0 +1,8 @@
+parent 184675fb1f3b64fe23830427c12fa9551bcbfd09360073324e84659bc3e79eaa
+chore
+documents 6ec04d6e1a5f60206ec1069439c614ac73b67dc5dd0a9aaba534300269da5797
+code release/0.1.2 633bec782f643b84a1fceac20327d515cbeb8675
+author claude with Maximillian
+date 2026-12-24T19:03:41Z
+
+design.md and spec.md follow from e10a and d0e3: a conflict left in design.md by the merge 1846 is resolved, and the new story is 44c
