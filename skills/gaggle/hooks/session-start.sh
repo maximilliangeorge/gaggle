@@ -6,7 +6,7 @@
 # since the head node, drift, whether a report is behind, and open
 # statements. Then it names the conventions the project follows (its own file, or
 # gaggle's defaults where it has none) and the person's own instructions, which
-# win over them, and says the two rules that a session needs even when it opens
+# win over them, and says the rules that a session needs even when it opens
 # nothing else. In a clone that has not pulled the project's context history
 # yet, it names `gaggle init` instead. A
 # harness that runs it as a session-start hook adds what it prints to the
