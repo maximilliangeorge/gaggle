@@ -68,11 +68,11 @@ We also played 27 coding tasks from [sde-bench](https://github.com/hindsightai/h
 Fresh agent sessions work through a made-up project one task at a time. In passing, the person says things that a later task needs. The table counts how often the later work gets them right.
 
 <!-- results:start -->
-|                                  | Without memory | Claude Code's own memory | gaggle ea0f26c |
+|                                  | Without memory | Claude Code's own memory | gaggle 44fec27 |
 |----------------------------------|----------------|--------------------------|----------------|
-| Needs something said earlier     | 15/96, 16%     | 23/96, 24%               | 84/96, 88%     |
+| Needs something said earlier     | 15/96, 16%     | 23/96, 24%               | 89/96, 93%     |
 | The same, told again in the task | 94/96, 98%     | 96/96, 100%              | 96/96, 100%    |
-| Needs no memory                  | 24/28, 86%     | 25/28, 89%               | 22/28, 79%     |
+| Needs no memory                  | 24/28, 86%     | 25/28, 89%               | 25/28, 89%     |
 
 Checks passed over 30 sessions in a made-up project. A session that asked a justified question before doing the task is left out of the count. Model claude-haiku-5-5, gaggle played on 2026-12-25.
 <!-- results:end -->
