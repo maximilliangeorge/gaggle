@@ -621,6 +621,41 @@ function alsoResting(app: App, node: Node) {
     .filter((f) => f.statements > 0);
 }
 
+// Up to this many statements that read alike are listed after a commit.
+const ALIKE_LISTED = 5;
+const COMMON = new Set("a an and are as at be but by for from has have in into is it its no not of on or so than that the their them then they this to was when which who will with always never person user".split(" "));
+
+// The words a statement is about. Names in code, numbers and quoted values are
+// left out: when a rule changes, they are the part that differs.
+function subject(statement: string): Set<string> {
+  const words = statement.toLowerCase().replace(/(['"`]).*?\1/g, " ").split(/[\s,.;:()/?!]+/);
+  return new Set(words.filter((w) => /^\p{L}[\p{L}-]+$/u.test(w) && !COMMON.has(w)).map((w) => (w.length > 3 ? w.replace(/s$/, "") : w)));
+}
+
+// The statements in the context that share most of their words with the new
+// one, likest first. A change to a rule is often recorded beside the old one,
+// which then stands on; nothing is inferred from this list.
+function alike(app: App, node: Node, listed: Set<string>) {
+  const ctx = app.graph.context(app.graph.path(node.id)).filter((n) => n.id !== node.id && n.digest === undefined);
+  const words = new Map([node, ...ctx].map((n) => [n.id, subject(n.statement)]));
+  const seen = new Map<string, number>();
+  for (const w of words.values()) for (const x of w) seen.set(x, (seen.get(x) ?? 0) + 1);
+  // A word that many statements hold says little about what this one is about.
+  const weight = (w: Iterable<string>) => [...w].reduce((sum, x) => sum + 1 / Math.sqrt(seen.get(x)!), 0);
+  const mine = words.get(node.id)!;
+  return ctx
+    .filter((n) => !listed.has(n.id))
+    .map((n) => {
+      const theirs = words.get(n.id)!;
+      const both = [...mine].filter((x) => theirs.has(x));
+      return { n, score: both.length < 2 ? 0 : weight(both) / Math.max(weight(mine), weight(theirs)) };
+    })
+    .filter((x) => x.score >= 0.5)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, ALIKE_LISTED)
+    .map((x) => view(app, x.n, { body: false, refs: false }));
+}
+
 // A commit lists the open statements up to this many, newest first.
 const OPEN_LISTED = 5;
 
@@ -756,6 +791,7 @@ export function commit(app: App, o: CommitOpts) {
     extraParents,
   );
   if (merge) app.wt.endMerge();
+  const resting = r.node.chore ? [] : alsoResting(app, r.node);
   return {
     type: "commit" as const,
     project: app.kind.root,
@@ -764,7 +800,8 @@ export function commit(app: App, o: CommitOpts) {
     onBranch: r.onBranch,
     merged: merge ? merge.theirsName : undefined,
     documents: r.changes,
-    alsoResting: r.node.chore ? [] : alsoResting(app, r.node),
+    alsoResting: resting,
+    alike: !r.node.chore && r.node.digest === undefined ? alike(app, r.node, new Set(resting.flatMap((f) => f.nodes.map((n) => app.graph.resolve(n.id).id)))) : [],
     open: openAfter(app, r.node),
     warnings: [...warnings, ...r.warnings],
   };

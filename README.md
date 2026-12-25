@@ -27,7 +27,45 @@ gaggle push                            # push the context history onto the `gagg
 
 ## Does it help?
 
-In our own benchmark, fresh agent sessions work through a made-up project one task at a time. In passing, the person says things that a later task needs. The table counts how often the later work gets them right.
+Yes, when later work depends on something said earlier, also when it has changed since. We compared gaggle with Claude Code's own memory on public benchmarks and on one of our own.
+
+### On public benchmarks
+
+We played three public benchmarks in which facts and rules change over time, each with four kinds of memory. The score is the share of rules followed or questions answered correctly.
+
+| gaggle 0.1.3, played on 2026-12-25 | Without memory | Claude Code's own memory | gaggle | Told everything again |
+|---|---|---|---|---|
+| [MemoryCode](https://github.com/for-ai/MemoryCode), coding rules that change over many sessions | 1% | 15% | 88% | 98% |
+| [StateMemBench](https://huggingface.co/datasets/emmatliu/StateMemBench), exceptions that end and totals whose input changed | 2% | 31% | 65% | 76% |
+| [MemProbe](https://github.com/jq-ding/MemProbe), updated facts and false alarms | 9% | 48% | 61% | 74% |
+
+"Told everything again" has no memory at all. Those sessions get what they need in the same message as the question: the rules that hold now on MemoryCode, and the whole earlier conversation on the other two. The column shows how well the model does when nothing had to be remembered, so it is a practical ceiling for a memory.
+
+- **The gains over Claude Code's own memory on MemoryCode and StateMemBench are significant.** On MemoryCode gaggle did better in all 22 histories. On StateMemBench it did better in 49 of 124 histories and worse in 8.
+- **The gain on MemProbe is not significant** (p = 0.08). gaggle did better in 9 of 16 groups of histories and worse in 4.
+- **Rules that had changed** were followed 89% of the time with gaggle and 10% with Claude Code's own memory, on MemoryCode.
+- **The likely reason is how often sessions record.** Claude Code's own memory stayed unchanged in 77% of the sessions that were there to learn from, and gaggle's context history in 16%.
+
+How we played them:
+
+- We improved gaggle on one part of each benchmark, fixed the version, and then played the other part once. The table shows that other part. We had written down the measures and the bar for success before: a significant gain on at least two of the three and no significant loss.
+- The tests are two-sided paired permutation tests, with Holm's correction for three tests.
+- All sessions ran Claude Haiku 5.5 in Claude Code 2.1.354. We have not tested other models.
+- Both memories were told in every session to read their memory and to record what later sessions need.
+- Claude Code can also save memories in a pass after a turn. We have not checked whether that pass ran in this setup.
+- gaggle cost 2.9 times as much as Claude Code's own memory: $27 against $9 for the whole run.
+- The scores cannot be compared with published ones. We used other models, played the histories as Claude Code sessions, and corrected MemoryCode's scorer.
+
+We also played 27 coding tasks from [sde-bench](https://github.com/hindsightai/hindsight-datasets), three times each. Each task depends on a fact that was only said in an earlier chat. We had used these tasks while improving gaggle, so they are weaker evidence.
+
+| Tasks solved at the first try, of 81 | Without memory | Claude Code's own memory | gaggle 0.1.3 |
+|---|---|---|---|
+| Sessions told to use their memory and record | 5 | 64 | 71 |
+| Sessions not told | | 6 | 67 |
+
+### On our own benchmark
+
+Fresh agent sessions work through a made-up project one task at a time. In passing, the person says things that a later task needs. The table counts how often the later work gets them right.
 
 <!-- results:start -->
 |                                  | Without memory | Claude Code's own memory | gaggle ea0f26c |

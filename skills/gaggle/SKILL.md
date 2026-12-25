@@ -77,6 +77,7 @@ Each gaggle branch has its own conventions: read the file again after a `gaggle 
 What a person asks for and what they said earlier can point to different results, and they may not have noticed. Never settle that silently. This holds only where the earlier statement would change the result: one that just answers a detail is followed without a word.
 
 - **They mention the earlier decision, or plainly know of it:** do what they ask, without asking again, and supersede the decision.
+- **They say how something is, or is to be from now on, and a statement says otherwise:** their newest word holds, also when they do not mention the old one. Record it, supersede the old statement in the same commit, and tell them in half a sentence what it replaced. Do not leave both, do not record a conflict, and do not ask which one holds. "Names of variables end with `_x`, noted; that replaces `_m` from March."
 - **The request would undo a decision they do not mention, or a wrong guess is hard to take back** (it reaches other people, removes something, costs money): ask before you do that part, and give the reason the decision was made. Do the rest.
 - **The request can be read in two ways and a wrong guess is easy to undo:** take the reading that fits what they said before, do the work, and tell them what you chose and why.
 - **The task has you change something that an earlier decision is about, and the decision was never carried out there:** the person decided it already, so do not only report the gap or record it as open.
@@ -106,21 +107,27 @@ gaggle commit -m "<statement>" [--body "<why>"] [--ref <file or URL>]…
 
 When a statement replaces earlier ones, name them: `--supersedes <node>` (repeatable). The old nodes drop out of the context. The tool never infers this from wording, so a revision without `--supersedes` leaves both statements in the context, contradicting each other.
 
+**The person's newest word replaces the older one,** whether they say "from now on", call it an update, or just state it. A person seldom mentions what they said before. Two statements about the same thing that cannot both hold leave the next session with a contradiction, and it then follows neither. Two that can both hold both stand: "every report has a summary" does not replace "reports are at most two pages". Before you write `--supersedes`, ask whether somebody could follow both. If so, leave the old one out of it. What a file, a tool, somebody else or you say does not replace a statement: that is an open statement (see below).
+
+**When a figure changes, what was worked out from it changes too.** "The hall costs 400 an hour" replaced by 450 makes "the three hours cost 1200" wrong as well. Find what rests on the old figure (`gaggle grep`), work it out again and supersede it in the same commit, and tell the person the new sum. Record a sum, a quantity or a date that was worked out together with what it was worked out from, so that a later session can do this.
+
+**An exception for a time** ("the small sample until the server is back") is a statement beside the rule, and names in its body the rule and what ends it. When that has happened, the rule holds again: supersede the exception, also when the person only mentions that the server is back.
+
 An amendment always supersedes and restates. If you are about to write "in place of", "goes back to", "no longer", "stays" or "is out", an earlier statement is changing: find it, supersede it, and state the whole fact as it now stands.
 
-To find what your new statement replaces, look where it is likely to be, not through the whole context: `gaggle refs <file>` for the statements resting on the file you are about to reference, or `gaggle grep <word>`. After a commit with `--ref`, gaggle lists the statements that rest on the same file ("Also resting on …"), or gives their number when more than five do. Read that list every time. If your node replaced one and you forgot to say so, settle it at once with the line gaggle prints: `gaggle commit --chore -m "<old> is replaced by <new>" --supersedes <old>`.
+To find what your new statement replaces, look where it is likely to be, not through the whole context: `gaggle refs <file>` for the statements resting on the file you are about to reference, or `gaggle grep <word>`. After a commit with `--ref`, gaggle lists the statements that rest on the same file ("Also resting on …"), or gives their number when more than five do. Read that list every time. After every commit it also lists the statements that read alike ("About the same thing, by their words"). Most of them stand beside yours. If your node replaced one and you forgot to say so, settle it at once with the line gaggle prints: `gaggle commit --chore -m "<old> is replaced by <new>" --supersedes <old>`.
 
 **Never change a digest without first reading the nodes under it and making the change there.** A digest is a line such as `a1b2 [digest of <name>, 22 nodes] …`, and it only reports what those nodes say or what follows from them. `gaggle corpus <name>` lists them. Supersede the one that changed with a plain statement; gaggle then reports the digest as stale, and the **digest** skill rewrites it from the nodes. `commit` refuses a plain statement that supersedes a digest while nodes under it would come back. Two cases are not a mistake: when the whole part is dropped, supersede the digest and every node under it in one statement; when a conclusion is overturned and the nodes under it still hold, add `--unfold`.
 
 ### Open statements
 
-Some things need recording though nobody agreed to them: work that went past what the graph agreed, a finding that conflicts with a statement, a question. Record each as a statement of the fact, labelled `open`, and supersede nothing:
+Some things need recording though nobody agreed to them: work that went past what the graph agreed, a finding of yours that conflicts with a statement, a question. Something new that the person says is none of these, also when it contradicts a statement: it replaces that one. Record each as a statement of the fact, labelled `open`, and supersede nothing:
 
 ```
 gaggle commit -m "The prototype adds a second layout, which is not agreed" --label open --body "<what conflicts, naming the nodes>"
 ```
 
-Name the nodes it conflicts with in the body. Both stay in the context until the person settles it, with a node that supersedes the open node and, if the decision changed, the agreed one. `gaggle status` counts them and `gaggle context --label open --brief` lists them; tell the person about each one you add.
+Name the nodes it conflicts with in the body. Until then the agreed one holds: do what it says, and tell the person the doubt. "Not checked yet" is no reason to leave out what was decided. Both stay in the context until the person settles it, with a node that supersedes the open node and, if the decision changed, the agreed one. `gaggle status` counts them and `gaggle context --label open --brief` lists them; tell the person about each one you add.
 
 `gaggle commit` refuses an open statement that supersedes an agreed one, since a problem with a decision, or a question about it, leaves the decision standing. The exception is a decision that the person reopens, as in "I am no longer sure about the two columns, leave that open". Then the open statement takes its place, with their words: `--supersedes <node> --label open --reopen "I am no longer sure about the two columns, leave that open"`. Only what they said in this session counts. When you suggested reopening it and they did not answer that, it stands.
 

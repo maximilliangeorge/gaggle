@@ -253,14 +253,18 @@ test("without a conventions file of its own, a project's session-start notice na
   expect(out).toContain("grep -n");
   // Then it asks for the whole list: told of the conventions alone, sessions read those and searched the rest.
   expect(out.lastIndexOf("gaggle context --brief")).toBeGreaterThan(out.indexOf("grep -n"));
-  // After that come only the two rules that a session needs even when it opens none of these files.
-  const rules = out.slice(out.indexOf("Two rules for every task:")).trim().split("\n");
-  expect(rules).toHaveLength(3);
-  expect(rules[1]).toContain("never carried out");
+  // After that come only the rules that a session needs even when it opens none of these files.
+  const rules = out.slice(out.indexOf("Rules for every task:")).trim().split("\n");
+  expect(rules).toHaveLength(9);
+  expect(rules[1]).toContain("newest word holds");
+  expect(rules[1]).toContain("--supersedes");
+  expect(rules[2]).toContain("both stand");
+  expect(rules[3]).toContain("worked out");
+  expect(rules[4]).toContain("--label open");
+  expect(rules[8]).toContain("never carried out");
   // Without this, a session undid what the person had just set, to fit an older decision.
-  expect(rules[1]).toContain("Never change something the person set after that decision");
-  expect(rules[2]).toContain("--supersedes");
-  expect(out.indexOf("Two rules")).toBeGreaterThan(out.lastIndexOf("gaggle context --brief"));
+  expect(rules[8]).toContain("Never change something the person set after that decision");
+  expect(out.indexOf("Rules for every task")).toBeGreaterThan(out.lastIndexOf("gaggle context --brief"));
   // Once the project has its own file, only that one is named.
   p.doc("conventions.md", "# Conventions\n");
   p.commit("Add gaggle's default conventions", "--chore");
