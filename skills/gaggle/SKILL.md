@@ -127,7 +127,7 @@ Some things need recording though nobody agreed to them: work that went past wha
 gaggle commit -m "The prototype adds a second layout, which is not agreed" --label open --body "<what conflicts, naming the nodes>"
 ```
 
-Name the nodes it conflicts with in the body. Both stay in the context until the person settles it, with a node that supersedes the open node and, if the decision changed, the agreed one. `gaggle status` counts them and `gaggle context --label open --brief` lists them; tell the person about each one you add.
+Name the nodes it conflicts with in the body. Until then the agreed one holds: do what it says, and tell the person the doubt. "Not checked yet" is no reason to leave out what was decided. Both stay in the context until the person settles it, with a node that supersedes the open node and, if the decision changed, the agreed one. `gaggle status` counts them and `gaggle context --label open --brief` lists them; tell the person about each one you add.
 
 `gaggle commit` refuses an open statement that supersedes an agreed one, since a problem with a decision, or a question about it, leaves the decision standing. The exception is a decision that the person reopens, as in "I am no longer sure about the two columns, leave that open". Then the open statement takes its place, with their words: `--supersedes <node> --label open --reopen "I am no longer sure about the two columns, leave that open"`. Only what they said in this session counts. When you suggested reopening it and they did not answer that, it stands.
 
