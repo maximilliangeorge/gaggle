@@ -336,7 +336,7 @@ test("a commit lists the statements that read alike, without the ones it superse
   expect(now.alike.map((n: any) => n.id)).toEqual([old]);
   expect(p.ok(["context"]).nodes).toHaveLength(4);
   const text = p.ok(["commit", "-m", "The names of variables end with '_x'", "--supersedes", old], { text: true });
-  expect(text).toContain("About the same thing, by their words:\n  " + now.node.id);
+  expect(text).toContain("About the same thing, by their words. Most can hold beside the new one, and then stay:\n  " + now.node.id);
   expect(text).not.toContain(`  ${old} `);
   expect(text).toContain("--supersedes <node>");
   expect(p.ok(["commit", "-m", "Tickets are printed on yellow paper"]).alike).toEqual([]);

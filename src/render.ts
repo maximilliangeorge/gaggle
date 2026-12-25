@@ -218,10 +218,10 @@ export function renderText(r: Result): string {
           if (f.nodes.length) lines.push(`Also resting on ${f.target}:`, ...f.nodes.map((n) => `  ${n.id} ${n.statement}`));
           else lines.push(`Also resting on ${f.target}: ${f.statements} statements (gaggle refs ${f.target})`);
         }
-        if (r.alike.length) lines.push("About the same thing, by their words:", ...r.alike.map((n) => `  ${n.id} ${n.statement}`));
+        if (r.alike.length) lines.push("About the same thing, by their words. Most can hold beside the new one, and then stay:", ...r.alike.map((n) => `  ${n.id} ${n.statement}`));
         if (r.alike.length || r.alsoResting.some((f) => f.nodes.length)) {
           lines.push(
-            `If ${r.node.id} replaces one of these, supersede it: gaggle commit --chore -m "<node> is replaced by ${r.node.id}" --supersedes <node>`,
+            `If one of these can no longer hold beside ${r.node.id}, supersede it: gaggle commit --chore -m "<node> is replaced by ${r.node.id}" --supersedes <node>`,
           );
         }
         if (r.open) {
