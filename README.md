@@ -30,13 +30,13 @@ gaggle push                            # push the context history onto the `gagg
 In our own benchmark, fresh agent sessions work through a made-up project one task at a time. In passing, the person says things that a later task needs. The table counts how often the later work gets them right.
 
 <!-- results:start -->
-|                                  | Without memory | Claude Code's own memory | gaggle 8e7d2e4 |
+|                                  | Without memory | Claude Code's own memory | gaggle 82a9d06 |
 |----------------------------------|----------------|--------------------------|----------------|
 | Needs something said earlier     | 15/96, 16%     | 23/96, 24%               | 85/96, 89%     |
 | The same, told again in the task | 94/96, 98%     | 96/96, 100%              | 96/96, 100%    |
 | Needs no memory                  | 24/28, 86%     | 25/28, 89%               | 26/28, 93%     |
 
-Checks passed over 30 sessions in a made-up project. A session that asked a justified question before doing the task is left out of the count. Model claude-haiku-5-5, gaggle played on 2026-12-24.
+Checks passed over 30 sessions in a made-up project. A session that asked a justified question before doing the task is left out of the count. Model claude-haiku-5-5, gaggle played on 2026-12-24. gaggle's main has changed since, and 35b11be has no full results yet.
 <!-- results:end -->
 
 The first row is the one that needs a memory. In the second row the same facts are told again in the task, which shows that the tasks can be done. Each column is two runs through all sessions, so small differences can be chance. The tests are ours and not public, because they hold the answers.
