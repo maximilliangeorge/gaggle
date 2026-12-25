@@ -138,10 +138,11 @@ export class Store {
     return existsSync(this.branchPath(name));
   }
 
-  // The node a branch points at, or "" for a branch with no nodes yet.
+  // The node a branch points at, or "" for a branch with no nodes yet. A folder
+  // of branches (feat, beside feat/a) and the empty name are no branch.
   getBranch(name: string): string | undefined {
     const p = this.branchPath(name);
-    if (!existsSync(p)) return undefined;
+    if (!statSync(p, { throwIfNoEntry: false })?.isFile()) return undefined;
     return readFileSync(p, "utf8").trim();
   }
 

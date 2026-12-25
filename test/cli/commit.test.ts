@@ -246,3 +246,83 @@ test("status and commit name the project whose graph they use, from a subfolder 
   expect(other.ok(["status"]).project).toBe(realpathSync(other.dir));
   expect(other.ok(["context", "--brief"]).nodes).toEqual([]);
 });
+
+test("an open statement does not replace an agreed one, unless the person reopened it", () => {
+  const p = gaggleProject();
+  const rule = p.commit("The overview has two columns");
+  const question = p.commit("Whether the overview has a footer is not settled", "--label", "open");
+  const open = ["commit", "-m", "The overview's two columns do not fit a small window", "--label", "open"];
+
+  const r = p.run([...open, "--supersedes", rule]);
+  expect(r.code).not.toBe(0);
+  expect(r.json.error.reason).toContain(`${rule} "The overview has two columns"`);
+  expect(r.json.error.hint).toContain(`leave out --supersedes ${rule}`);
+  expect(r.json.error.hint.indexOf("leave out")).toBeLessThan(r.json.error.hint.indexOf("--reopen"));
+  expect(p.run([...open, "--supersedes", rule], { text: true }).stderr).toContain("try: leave out --supersedes");
+  // Beside an open one, only the agreed one is named. Nothing was committed.
+  const both = p.run([...open, "--supersedes", question, "--supersedes", rule]);
+  expect(both.json.error.reason).not.toContain(question);
+  expect(p.ok(["status"]).statements).toBe(2);
+
+  // An open statement still replaces an open one.
+  p.ok(["commit", "-m", "Whether the overview has a footer waits for the print layout", "--label", "open", "--supersedes", question]);
+
+  // Reopened: the person's words are in the body, after the reasoning.
+  const again = p.ok([...open, "--supersedes", rule, "--body", "Seen on a small screen.", "--reopen", " not sure about two, leave it open "]).node;
+  expect(again.body).toBe('Seen on a small screen.\n\nReopened by the person: "not sure about two, leave it open"');
+  expect(p.ok(["context"]).nodes.map((n: any) => n.id)).not.toContain(rule);
+
+  // It is out of the context now, so naming it once more loses nothing.
+  p.ok(["commit", "-m", "One column is tried", "--label", "open", "--supersedes", rule, "--supersedes", again.id]);
+});
+
+test("--reopen needs words, a decision to reopen and a person", () => {
+  const p = gaggleProject();
+  const rule = p.commit("The overview has two columns");
+  const question = p.commit("Whether the overview has a footer is not settled", "--label", "open");
+  const open = ["commit", "-m", "How many columns the overview has is not settled", "--label", "open"];
+  const reason = (args: string[], env = {}) => {
+    const r = p.run(args, { env });
+    expect(r.code).not.toBe(0);
+    return r.json.error.reason;
+  };
+  expect(reason([...open, "--supersedes", rule, "--reopen", " "])).toContain("needs the words");
+  expect(reason([...open, "--reopen", "leave it open"])).toContain("goes with");
+  expect(reason([...open, "--supersedes", question, "--reopen", "leave it open"])).toContain("goes with");
+  expect(reason(["commit", "-m", "One column", "--supersedes", rule, "--reopen", "one"])).toContain("goes with");
+  const reopen = [...open, "--supersedes", rule, "--reopen", "leave it open"];
+  expect(reason(reopen, { GAGGLE_AUTHOR: "claude (unattended)" })).toContain("only a person");
+  expect(reason([...reopen, "--author", "claude (unattended)"])).toContain("only a person");
+  expect(p.ok(reopen).node.supersedes).toEqual([rule]);
+});
+
+test("a merge node that is open replaces an agreed statement of either side only when reopened", () => {
+  const p = gaggleProject();
+  p.commit("Start");
+  p.ok(["branch", "side"]);
+  const theirs = p.commit("The overview has one column");
+  p.ok(["checkout", "main"]);
+  p.commit("The overview has two columns");
+  p.ok(["merge", "side"]);
+  const node = ["commit", "-m", "How many columns the overview has is not settled", "--label", "open", "--keep-rest"];
+  expect(p.run([...node, "--supersedes", theirs]).json.error.reason).toContain(theirs);
+  // The merge is still going on, and is finished by keeping both.
+  p.ok(node);
+  expect(p.ok(["context"]).nodes.map((n: any) => n.id)).toContain(theirs);
+});
+
+test("an empty name, or the folder of a branch, is refused with a next step and makes no node", () => {
+  const p = gaggleProject();
+  const id = p.commit("Two columns");
+  p.ok(["branch", "feat/a"]);
+  const empty = p.run(["commit", "-m", "Three columns", "--supersedes", ""]);
+  expect(empty.code).toBe(1);
+  expect(empty.json.error.reason).toBe("the name of a node or branch is empty");
+  expect(empty.json.error.hint).toContain("leave out the option");
+  for (const args of [["show", ""], ["checkout", ""], ["branch", "-d", ""], ["show", "feat"], ["checkout", "feat"], ["branch", "-d", "feat"], ["commit", "-m", "x", "--supersedes", "feat"]]) {
+    const r = p.run(args);
+    expect(r.code).toBe(1);
+    expect(JSON.stringify(r.json.error)).not.toContain("internal error");
+  }
+  expect(p.ok(["log"]).nodes.map((n: any) => n.id)).toEqual([id]);
+});

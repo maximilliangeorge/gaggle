@@ -6,7 +6,8 @@
 # since the head node, drift, whether a report is behind, and open
 # statements. Then it names the conventions the project follows (its own file, or
 # gaggle's defaults where it has none) and the person's own instructions, which
-# win over them. In a clone that has not pulled the project's context history
+# win over them, and says the two rules that a session needs even when it opens
+# nothing else. In a clone that has not pulled the project's context history
 # yet, it names `gaggle init` instead. A
 # harness that runs it as a session-start hook adds what it prints to the
 # agent's context. Everywhere else it is silent.
@@ -78,5 +79,12 @@ if [ -f "$conventions" ]; then
   # Without this line, sessions read the conventions and then only searched the
   # statements, and missed what they had no word for.
   echo "Then read every statement: gaggle context --brief, not cut short or filtered. A search finds only what you already thought of, and what the person said earlier may bear on your task under another word."
+  # These two stand in the skill as well. Many sessions never open it, whatever
+  # the lines above say, and then left a decision they had read out of their
+  # work, or dropped a rule from the context by recording a problem with it.
+  echo
+  echo "Two rules for every task:"
+  echo "- When your task changes something that a recorded decision covers, and the decision was never carried out there: if what is missing is small and easy to undo, carry it out in that part, say so, and ask whether to keep it. Otherwise finish the task and ask first. Never change something the person set after that decision: ask first."
+  echo "- Replace a statement (--supersedes) only when it no longer holds. A problem you find with a rule does not replace the rule: record the problem with --label open, and name the rule in the body."
 fi
 exit 0

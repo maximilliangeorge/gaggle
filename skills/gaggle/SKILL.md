@@ -12,7 +12,7 @@ description: Record and read reasoning in a project's context history, kept by g
 What the person says in the session, and what they wrote for their agents, wins over these skills and over the project's conventions. They wrote it in `CLAUDE.md`, `AGENTS.md` or whatever file your tool loads (`GEMINI.md`, `.cursor/rules/`), for the project or for all their projects. Before you record anything, go through those instructions for a rule on it, and follow it as written:
 
 - "Ask me before you record anything": show the statement and wait, though the conventions say to commit without asking.
-- "The label `open` marks what is agreed here": use it so, though these skills use it for what is not agreed, and tell them once what stops working (`gaggle status` counts those as undecided).
+- "The label `open` marks what is agreed here": use it so, though these skills use it for what is not agreed, and tell them once what stops working (`gaggle status` counts those as undecided, and `gaggle commit` refuses such a statement when it supersedes one without the label).
 - "Correct the old node": gaggle cannot edit a node. Do the nearest thing it can, a node that supersedes it, and say so.
 
 ## Talking to the person
@@ -79,6 +79,13 @@ What a person asks for and what they said earlier can point to different results
 - **They mention the earlier decision, or plainly know of it:** do what they ask, without asking again, and supersede the decision.
 - **The request would undo a decision they do not mention, or a wrong guess is hard to take back** (it reaches other people, removes something, costs money): ask before you do that part, and give the reason the decision was made. Do the rest.
 - **The request can be read in two ways and a wrong guess is easy to undo:** take the reading that fits what they said before, do the work, and tell them what you chose and why.
+- **The task has you change something that an earlier decision is about, and the decision was never carried out there:** the person decided it already, so do not only report the gap or record it as open.
+  - *What is missing is small, in the part you are changing, and easy to undo:* carry it out, in a commit of its own where you commit code, say so, and ask whether to keep it. "The footer is fixed. I also added the page number you decided on in March, since it was missing there. Shall I keep it?"
+  - *It is large, hard to take back, or seen by other people:* finish the task without it, and ask whether to add it now.
+  - *Something since then speaks against it,* for example somebody plainly changed that part on purpose: finish the task without it, and ask whether the decision still holds.
+  - *It reaches parts that your task leaves alone:* name those and leave them.
+
+  When no person is present, carry out the small ones, say so, and leave the rest. A statement labelled `open` is not a decision.
 
 Say it near the top of your reply, in a sentence or two that they can answer with yes or no, and in their words: what they said and about when, never only a node's ID. "The dates have the day first, as you asked for in March, though your example has the month first. Is that right?" Record their answer, so that no later session asks again.
 
@@ -114,6 +121,8 @@ gaggle commit -m "The prototype adds a second layout, which is not agreed" --lab
 ```
 
 Name the nodes it conflicts with in the body. Both stay in the context until the person settles it, with a node that supersedes the open node and, if the decision changed, the agreed one. `gaggle status` counts them and `gaggle context --label open --brief` lists them; tell the person about each one you add.
+
+`gaggle commit` refuses an open statement that supersedes an agreed one, since a problem with a decision, or a question about it, leaves the decision standing. The exception is a decision that the person reopens, as in "I am no longer sure about the two columns, leave that open". Then the open statement takes its place, with their words: `--supersedes <node> --label open --reopen "I am no longer sure about the two columns, leave that open"`. Only what they said in this session counts. When you suggested reopening it and they did not answer that, it stands.
 
 A proposal is recorded the same way: state the thing itself ("Drift is listed by file"), label it `open`, and leave "proposed" out of the wording. When the person agrees, or the thing is built as proposed, commit a node that supersedes the open one and states it without the label. Until that node exists the proposal still counts as open, whatever a later statement says. After a commit that supersedes no open statement, gaggle lists the open ones ("Open: …"), newest first. Read that list every time: if your node carried one out or answered it, settle it at once with the line gaggle prints.
 
