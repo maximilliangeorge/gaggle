@@ -1,0 +1,10 @@
+parent 5b66621dce24cdc2d477ec908b25e9bc663dfc7554cb5f5e03a9fc7cc545578d
+supersedes c83b678b13c024c34c27da4542a8f24ceed188eec297eedc0911d89405cb44a9
+documents 6ec04d6e1a5f60206ec1069439c614ac73b67dc5dd0a9aaba534300269da5797
+code feat/newer-word b5c5811b21f248f73a1b6451b060dce9ca4da614
+author claude with Maximillian
+date 2026-12-25T09:33:24Z
+
+On held-out parts of three public benchmarks of changing facts, gaggle 0.1.3 as a candidate beat Claude Code's own memory clearly on two and not significantly on the third
+
+Run heldout in ~/Development/sde-bench-gaggle, 2026-12-25, Haiku 5.5, the version frozen and the tests written before. MemoryCode 88.3 against 14.8 percent (22 of 22 histories better), StateMemBench 64.5 against 31.5 (49 better, 8 worse), MemProbe 60.8 against 48.1 (p = 0.08). Complete: this replaces c83b, whose numbers were provisional. The last 51 questions and the StateMemBench judge went through OpenRouter to the same model at Anthropic. With 0.1.2 on the development part gaggle was no better than the own memory at rules that changed. gaggle cost about 2.9 times as much. Both were told to record in every session. RESULTS.md there has the rest.

@@ -1,0 +1,10 @@
+parent 4134a0e143ff3d35ca54a4eb9c8ee49e818216d1ac9e795f02448870bcbf65ab
+documents 6ec04d6e1a5f60206ec1069439c614ac73b67dc5dd0a9aaba534300269da5797
+code feat/newer-word fa1e88151be817df2e4746344f8fd88697efee54
+label open
+author claude with Maximillian
+date 2026-12-25T02:14:04Z
+
+When a person changes a rule, sessions mostly record the new one beside the old as an open conflict, and later sessions then follow neither
+
+Seen on the development part of MemoryCode, 2026-12-25, Haiku 5.5, gaggle 0.1.2: of 25 rules that the mentor changed, one replaced the earlier statement, 19 stood beside it, and 5 were not recorded. One history ended with 35 open statements, most of them about such conflicts, and a session that wrote code there said that the rules conflict and applied none. On StateMemBench a temporary exception stayed in force after the reason for it had ended. Claude Code's own memory was no better on changed rules, and much worse on rules said once. The rule of release 0.1.2, to replace a statement only when it no longer holds, and the label open for whatever conflicts, both point sessions this way.

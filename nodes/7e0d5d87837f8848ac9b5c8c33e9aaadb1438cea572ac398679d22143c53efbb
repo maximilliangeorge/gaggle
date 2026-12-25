@@ -1,0 +1,11 @@
+parent e4c94b2a8a540f2cb2ca94101cafdb3f07a1867ebc31a36be83db3bd06f55127
+supersedes e4c94b2a8a540f2cb2ca94101cafdb3f07a1867ebc31a36be83db3bd06f55127
+documents 6ec04d6e1a5f60206ec1069439c614ac73b67dc5dd0a9aaba534300269da5797
+code feat/newer-word cd259db7c887b2c70e1e4a5988a40a67b97dde86
+ref skills/gaggle/hooks/session-start.sh cd259db7c887b2c70e1e4a5988a40a67b97dde86
+author claude with Maximillian
+date 2026-12-25T04:24:17Z
+
+The person's newest word replaces the older statement in the same commit, also when they do not mention the old one, and sessions neither record a conflict nor ask which one holds
+
+Made on 2026-12-25 in an unattended run, for which Maximillian allowed changes to the system; the release has not had his yes yet. Before this, 1 of 25 changed rules in the development part of MemoryCode replaced the old one, and later sessions that found both followed neither (e4c9). What a file, a tool, somebody else or the session itself says still replaces nothing. Told only this, sessions also replaced rules that the new one merely added to, so the message also says that what can still hold beside the new statement stays, and that figures worked out from a changed figure are revised with it.
