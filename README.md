@@ -39,6 +39,8 @@ We played three public benchmarks in which facts and rules change over time, eac
 | [StateMemBench](https://huggingface.co/datasets/emmatliu/StateMemBench), exceptions that end and totals whose input changed | 2% | 31% | 65% | 76% |
 | [MemProbe](https://github.com/jq-ding/MemProbe), updated facts and false alarms | 9% | 48% | 61% | 74% |
 
+"Told everything again" has no memory at all. Those sessions get what they need in the same message as the question: the rules that hold now on MemoryCode, and the whole earlier conversation on the other two. The column shows how well the model does when nothing had to be remembered, so it is a practical ceiling for a memory.
+
 - **The gains over Claude Code's own memory on MemoryCode and StateMemBench are significant.** On MemoryCode gaggle did better in all 22 histories. On StateMemBench it did better in 49 of 124 histories and worse in 8.
 - **The gain on MemProbe is not significant** (p = 0.08). gaggle did better in 9 of 16 groups of histories and worse in 4.
 - **Rules that had changed** were followed 89% of the time with gaggle and 10% with Claude Code's own memory, on MemoryCode.
