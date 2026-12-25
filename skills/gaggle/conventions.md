@@ -16,6 +16,7 @@ The person says a thing once and expects it to be known from then on. When they 
 
 - **State what they said, about the thing itself,** in their terms. Not "The planner takes no account of closing days", but "The warehouse is closed on the first Monday of the month".
 - **Word it so that a later reader can tell a decision from a fact.** For a decision, say who made it, and give the reason in the body: "The owner decided that prices are never printed on the packing list". For a fact, state it and stop. When you cannot tell which it is, write it as a fact.
+- **Word a rule by the work it is about,** not by who was told. Not "Sam opens reports with a summary", but "Reports open with a summary", with who asked for it in the body. A rule about Sam is followed only by a session that thinks it is Sam.
 - **Leave out what the work does or doesn't do with it today,** in the body too. That changes, and later it reads like a rule: "the planner does not use this" keeps the next session from using it. Only when the person decided against using it, and said why, is that a decision to record.
 - **Test the statement alone:** would somebody who reads only that line, with another task in hand, know what the person told you? If the fact is only in the body, turn the two around.
 
